@@ -398,12 +398,36 @@ function populateFilters() {
                 const ia = _ord[a], ib = _ord[b];
                 return (ia === undefined ? 9999 : ia) - (ib === undefined ? 9999 : ib);
             });
-        } else if (key === 'family' || key === 'source') {
+        } else if (key === 'source') {
+            // 起源：顺序取 data/sort_order.json 的 source 分组（语言无关的 ID 顺序），
+            // 未收录的排在最后再按显示文本兜底 ⇒ 切换语言不会改变排列。
             values.sort((a, b) => {
-                // 使用 getDisplayName 获取将要显示的文本来进行排序
-                const nameA = getDisplayName(a, key);
-                const nameB = getDisplayName(b, key);
-                return nameA.localeCompare(nameB, locale, sortOptions);
+                const ia = Lang.orderIndex('source', a);
+                const ib = Lang.orderIndex('source', b);
+                if (ia !== 9999 && ib !== 9999) return ia - ib;
+                if (ia !== 9999) return -1;
+                if (ib !== 9999) return 1;
+                return getDisplayName(a, key).localeCompare(getDisplayName(b, key), locale, sortOptions);
+            });
+        } else if (key === 'family') {
+            // 家族：先按**所属起源**在 data/sort_order.json 的 source 分组里的排名分组，
+            // 再在组内按当前界面语言的显示名排序。
+            // 家族 → 起源 取自英雄对象（等价于 data/source_info.json 的 source → 家族 反查），
+            // zodiac_* 已在 utils.js 归一成 zodiac，这里直接用 hero.family 即可。
+            const famSource = {};
+            listHeroes().forEach(h => {
+                const f = String(h.family || '');
+                if (f && !(f in famSource)) famSource[f] = String(h.sourceId || '');
+            });
+            const srcRank = id => {
+                const i = Lang.orderIndex('source', id);
+                return i === 9999 ? Number.MAX_SAFE_INTEGER : i;   // 不在 source 表里的起源排最后
+            };
+            values.sort((a, b) => {
+                const ra = srcRank(famSource[a] || '');
+                const rb = srcRank(famSource[b] || '');
+                if (ra !== rb) return ra - rb;
+                return getDisplayName(a, 'family').localeCompare(getDisplayName(b, 'family'), locale, sortOptions);
             });
         } else {
             values.sort((a, b) => String(a).localeCompare(String(b), locale, sortOptions));

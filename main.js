@@ -470,16 +470,11 @@ async function initializeApp() {
             history.replaceState({ view: _seed }, '');
         }
     }
-    document.getElementById('hero-academy-date-display').textContent = formatLocalDate(new Date().toISOString().split('T')[0]);
-    document.getElementById('one-click-max-date-display').textContent = formatLocalDate(oneClickMaxDate);
-    document.getElementById('purchase-costume-date-display').textContent = formatLocalDate(purchaseCostumeDate);
+    // 活动日期：统一走 `utils.js::refreshLocalizedDates()`（按站点语言格式化，切语言后可整体重画）
+    refreshLocalizedDates();
     // 初始化灵魂交换行
-    const soulExchangeDateDisplay = document.getElementById('soul-exchange-date-display');
     const showSoulExchangeBtn = document.getElementById('show-soul-exchange-btn');
-    if (soulExchangeDateDisplay && showSoulExchangeBtn) {
-        soulExchangeDateDisplay.textContent = formatLocalDate(soulExchange.Date);
-        showSoulExchangeBtn.disabled = !soulExchange.show;
-    }
+    if (showSoulExchangeBtn) showSoulExchangeBtn.disabled = !soulExchange.show;
 
     const bfavsFromUrl = urlParams.get('bfavs');
 

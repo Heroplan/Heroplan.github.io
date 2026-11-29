@@ -2803,7 +2803,7 @@ function renderDetailsInModal(hero, context = {}) {
                 <button class="close-btn" id="hide-details-btn" title="${langDict.closeBtnTitle}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.4 6.4l11.2 11.2"/><path d="M17.6 6.4L6.4 17.6"/></svg></button>
             </div>
         </div>
-        <div class="hero-title-block">${nameBlockHTML}${hero.fancy_name ? `<p class="hero-fancy-name">${hero.fancy_name}</p>` : ''}${hero['Release date'] ? `<p class="modal-release-date modal-release-date-title">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}</div>
+        <div class="hero-title-block">${nameBlockHTML}${hero.fancy_name ? `<p class="hero-fancy-name">${hero.fancy_name}</p>` : ''}${hero['Release date'] ? `<p class="modal-release-date modal-release-date-title" data-release-date="${hero['Release date']}">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}</div>
         <div class="details-body">
             <div class="details-top-left">
                 <div class="hero-avatar-container-modal ${avatarGlowClass}">
@@ -2820,7 +2820,7 @@ function renderDetailsInModal(hero, context = {}) {
                         ${aetherPowerIconHTML}
                     </div>
                 </div>
-                ${hero['Release date'] ? `<p class="hero-info-block modal-release-date modal-release-date-rail">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}
+                ${hero['Release date'] ? `<p class="hero-info-block modal-release-date modal-release-date-rail" data-release-date="${hero['Release date']}">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}
             </div>
             <div class="details-top-right">
                 <h3 id="modal-core-stats-header">${langDict.modalCoreStats}${balancedToggleHTML(hero, 'stats')}</h3>

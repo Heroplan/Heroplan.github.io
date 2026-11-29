@@ -1345,7 +1345,21 @@ function preloadAssets(assetUrls) {
 }
 
 /**
- * 将 "YYYY-MM-DD" 格式的日期字符串格式化为用户本地化的日期格式。
+ * 站点语言 → BCP 47 区域码（只有简繁中文要映射，其余语言码本身就是 BCP 47）。
+ * 末尾统一加 `-u-nu-latn`：日期**一律用 0-9 阿拉伯数字**，
+ * 免得 `ar` 等区域默认吐阿拉伯-印度数字（游戏数据站统一西文数字更好读）。
+ */
+const DATE_LOCALE_BY_LANG = { cn: 'zh-CN', tc: 'zh-TW' };
+function siteDateLocale() {
+    const lang = (typeof state !== 'undefined' && state && state.currentLang)
+        ? String(state.currentLang) : '';
+    const base = DATE_LOCALE_BY_LANG[lang] || lang;
+    return base ? (base + '-u-nu-latn') : undefined;
+}
+
+/**
+ * 将 "YYYY-MM-DD" 格式的日期字符串格式化为**站点当前语言**的日期写法。
+ * 例：cn `2026/12/01`、da/de/ru `01.12.2026`、en `12/01/2026`、sv `2026-12-01`。
  * @param {string} dateString - "YYYY-MM-DD" 格式的日期字符串。
  * @returns {string} 本地化格式的日期字符串，或原始字符串（如果格式无效）。
  */
@@ -1363,9 +1377,7 @@ function formatLocalDate(dateString) {
         const day = parseInt(parts[2], 10);
         const date = new Date(year, month, day);
 
-        // 让浏览器根据用户的系统/浏览器设置自动决定区域格式
-        // 传入 undefined 作为第一个参数，会使用运行时的默认locale
-        return date.toLocaleDateString(undefined, {
+        return date.toLocaleDateString(siteDateLocale(), {
             year: 'numeric',
             month: '2-digit',
             day: '2-digit'
@@ -1374,4 +1386,27 @@ function formatLocalDate(dateString) {
         console.error("日期格式化失败:", dateString, e);
         return dateString; // 如果发生错误，返回原始字符串
     }
+}
+
+/**
+ * 把所有"按语言格式化"的日期重画一遍 —— 语言切换后调用。
+ * 覆盖：高级筛选页四个活动日期 + 已打开详情页里的发布日期（`[data-release-date]`）。
+ */
+function refreshLocalizedDates() {
+    const setText = (id, iso) => {
+        const el = document.getElementById(id);
+        if (el && iso) el.textContent = formatLocalDate(iso);
+    };
+    // 高级筛选页：英雄学院（今天）/ 一键满级 / 购买服装 / 灵魂交换
+    setText('hero-academy-date-display', new Date().toISOString().split('T')[0]);
+    if (typeof oneClickMaxDate !== 'undefined') setText('one-click-max-date-display', oneClickMaxDate);
+    if (typeof purchaseCostumeDate !== 'undefined') setText('purchase-costume-date-display', purchaseCostumeDate);
+    if (typeof soulExchange !== 'undefined' && soulExchange && soulExchange.Date) {
+        setText('soul-exchange-date-display', soulExchange.Date);
+    }
+    // 详情页：发布日期那份（头像下 / 名字下各一份，同一个 data 属性）
+    document.querySelectorAll('[data-release-date]').forEach(function (n) {
+        const iso = n.getAttribute('data-release-date');
+        if (iso) n.textContent = '📅 ' + formatLocalDate(iso);
+    });
 }

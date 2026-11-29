@@ -675,6 +675,8 @@ async function changeLanguage(lang) {
         syncLanguageUrl(lang);
         applyLanguage(lang);
         refreshFiltersAfterLanguageChange();
+        // 日期：高级筛选页四个活动日期 + 详情页发布日期，按新语言重新格式化
+        if (typeof refreshLocalizedDates === 'function') refreshLocalizedDates();
         // 关键：先让「文案已换」这一帧真正画出来，再去做重建名词/批量渲染的长任务。
         await _nextPaint();
         // ② 英雄名/属性：只等名词/属性表（`langs_json/*_<码>.json` 那 9 张 + sort_order，原始 ~75~87KB，

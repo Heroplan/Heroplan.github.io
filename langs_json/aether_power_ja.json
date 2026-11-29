@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "防御異常",
-  "aether_ailment_reflect": "異常反射",
-  "aether_ailment_shield": "異常無効化",
-  "aether_attack": "攻撃力増加",
-  "aether_boosted_regen": "ブースト回復",
-  "aether_bulwark": "砦",
-  "aether_cleanse": "浄化",
-  "aether_counterattack": "カウンターアタック",
-  "aether_damage_reduction": "ダメージ軽減",
-  "aether_defense": "防御力増加",
-  "aether_dodge": "回避",
-  "aether_fiend_resist": "フィエンド耐性",
-  "aether_flesh_wound": "騎士の忍耐",
-  "aether_gamble": "賭け",
-  "aether_heal_increase": "回復量増加",
-  "aether_mana_boost": "マナブースト",
-  "aether_mana_generation": "マナ生成",
-  "aether_mummy": "ミイラ",
-  "aether_pain_return": "痛み返し",
-  "aether_rage": "怒り",
-  "aether_regen": "回復",
-  "aether_revive": "復活",
-  "aether_special_armor": "スキル防御",
-  "aether_special_boost": "スキルブースト",
-  "aether_taunt": "挑発",
-  "aether_vampire": "吸血鬼"
+  "aether_ailment_defense": {
+    "name": "防御異常",
+    "description": "バトル開始時に、 6 ターンの間、この英雄がステータス異常とマイナスの累積から受けるダメージが -75% 軽減される。"
+  },
+  "aether_ailment_reflect": {
+    "name": "異常反射",
+    "description": "バトル開始時に、 6 ターンの間、この英雄が浄化可能なステータス異常を相手チームのランダムなキャラクターに跳ね返す。"
+  },
+  "aether_ailment_shield": {
+    "name": "異常無効化",
+    "description": "バトル開始時に、この英雄は新たなステータス異常への耐性を持つ。この効果は、ステータス異常が 1 回無効化されると消失する。"
+  },
+  "aether_attack": {
+    "name": "攻撃力増加",
+    "description": "バトル開始時に、 6 ターンの間、この英雄の攻撃力が 20% になる。"
+  },
+  "aether_boosted_regen": {
+    "name": "ブースト回復",
+    "description": "バトル開始時に、 6 ターンの間、この英雄のHPが合計 300 ブーストされる。ライフ値が最大HPを超えた場合は、一時的に最大HP値が増加する。"
+  },
+  "aether_bulwark": {
+    "name": "砦",
+    "description": "バトル開始時に、 6 ターンの間、この英雄の防御力が 15% になり、攻撃を受けるたびに 1% ずつ増加する。（最大 25% ）"
+  },
+  "aether_cleanse": {
+    "name": "浄化",
+    "description": "バトル開始時に、 6 ターンの間、この英雄に付与されたステータス異常が各ターン終了時に浄化される。"
+  },
+  "aether_counterattack": {
+    "name": "カウンターアタック",
+    "description": "バトル開始時に、 6 ターンの間、この英雄が受けたダメージの 60% で反撃する。"
+  },
+  "aether_damage_reduction": {
+    "name": "ダメージ軽減",
+    "description": "バトル開始時に、 6 ターンの間、この英雄が受けるすべてのダメージが -10% 軽減される。"
+  },
+  "aether_defense": {
+    "name": "防御力増加",
+    "description": "バトル開始時に、 6 ターンの間、この英雄の防御力が 20% になる。"
+  },
+  "aether_dodge": {
+    "name": "回避",
+    "description": "バトル開始時に、 6 ターンの間、この英雄が 20% の確率でダメージ付きの特殊スキルを回避する。"
+  },
+  "aether_favor": {
+    "name": "神の恩恵",
+    "description": "各バトル開始時に、この英雄は 6 ターンの間、神の恩恵を受ける。神の恩恵は特殊スキルフェーズで発動可能で、一回限り選択可能な効果を発揮できる。"
+  },
+  "aether_fiend_resist": {
+    "name": "フィエンド耐性",
+    "description": "バトル開始時に、 6 ターンの間、新たなフィエンドを無効化する。"
+  },
+  "aether_flesh_wound": {
+    "name": "騎士の忍耐",
+    "description": "各バトル開始時に、 6 ターンの間、この英雄が受けたダメージを 15% の確率で 1 に減少させる。"
+  },
+  "aether_gamble": {
+    "name": "賭け",
+    "description": "バトル開始時に、 6 ターンの間、この英雄の攻撃力が 60% に、命中率が -20% になる。"
+  },
+  "aether_heal_increase": {
+    "name": "回復量増加",
+    "description": "バトル開始時に、 6 ターンの間、この英雄の回復量が 50% 増加する。"
+  },
+  "aether_mana_boost": {
+    "name": "マナブースト",
+    "description": "バトル開始時に、 6 ターンの間、この英雄のマナが少量増加する。"
+  },
+  "aether_mana_generation": {
+    "name": "マナ生成",
+    "description": "バトル開始時に、 6 ターンの間、この英雄のマナ生成が 5% になる。"
+  },
+  "aether_mummy": {
+    "name": "ミイラ",
+    "description": "バトル開始から 5 ターン以内にこの英雄が倒された場合、 10% の攻撃力と -50% の防御力を持つミイラの状態で甦る。"
+  },
+  "aether_pain_return": {
+    "name": "痛み返し",
+    "description": "バトル開始時に、 6 ターンの間、この英雄がステータス異常とマイナスの累積から受けたすべてのダメージの 100% を敵全員に跳ね返す。"
+  },
+  "aether_rage": {
+    "name": "怒り",
+    "description": "バトル開始時に、 6 ターンの間、この英雄の攻撃力が 15% になり、攻撃を受けるたびに 1% ずつ増加する。（最大 25% ）"
+  },
+  "aether_regen": {
+    "name": "回復",
+    "description": "バトル開始時に、 6 ターンの間、この英雄のHPが合計 420 ブーストされる。"
+  },
+  "aether_revive": {
+    "name": "復活",
+    "description": "この英雄が最初の 4 ターン以内に倒れた場合、次のターン開始時に、 1% のライフを保有した状態で復活する。すべてのステータス効果と累積効果は、英雄が倒れた時に解除される。"
+  },
+  "aether_special_armor": {
+    "name": "スキル防御",
+    "description": "バトル開始時に、 6 ターンの間、この英雄の特殊スキルに対する防御力が 40% になる。"
+  },
+  "aether_special_boost": {
+    "name": "スキルブースト",
+    "description": "6 ターンの間、各バトル開始時に、この英雄が特殊スキルによって与えるダメージが 30% 増加する。"
+  },
+  "aether_taunt": {
+    "name": "挑発",
+    "description": "バトル開始時に、 3 ターンの間、この英雄が挑発の効果を獲得し、敵が自らの仲間に特殊スキルを使用するのを防ぐ。"
+  },
+  "aether_vampire": {
+    "name": "吸血鬼",
+    "description": "バトル開始時に、 6 ターンの間、この英雄が通常ダメージから受けたダメージの 100% を回復する。"
+  }
 }

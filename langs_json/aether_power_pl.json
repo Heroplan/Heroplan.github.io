@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Obrona przed dolegliwością",
-  "aether_ailment_reflect": "Odbicie dolegliwości",
-  "aether_ailment_shield": "Odporność na dolegliwość",
-  "aether_attack": "Wzrost ataku",
-  "aether_boosted_regen": "Zwiększona regeneracja",
-  "aether_bulwark": "Bastion",
-  "aether_cleanse": "Oczyszczenie",
-  "aether_counterattack": "Kontratak",
-  "aether_damage_reduction": "Zmniejszenie obrażeń",
-  "aether_defense": "Zwiększona obrona",
-  "aether_dodge": "Unik",
-  "aether_fiend_resist": "Odporność na potwory",
-  "aether_flesh_wound": "Rycerska wytrzymałość",
-  "aether_gamble": "Hazard",
-  "aether_heal_increase": "Zwiększone leczenie",
-  "aether_mana_boost": "Premia do many",
-  "aether_mana_generation": "Generowanie many",
-  "aether_mummy": "Mumia",
-  "aether_pain_return": "Odbijanie obrażeń",
-  "aether_rage": "Furia",
-  "aether_regen": "Regeneracja",
-  "aether_revive": "Odrodzenie",
-  "aether_special_armor": "Specjalny pancerz",
-  "aether_special_boost": "Wzmocnienie umiejętności specjalnej",
-  "aether_taunt": "Prowokacja",
-  "aether_vampire": "Wampiryzm"
+  "aether_ailment_defense": {
+    "name": "Obrona przed dolegliwością",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje -75% redukcji obrażeń wynikających z dolegliwości ze statusu i kumulacji negatywnych na czas 6 tur."
+  },
+  "aether_ailment_reflect": {
+    "name": "Odbicie dolegliwości",
+    "description": "Na początku każdej bitwy ten bohater odbija oczyszczalne dolegliwości ze statusu na losową postać w przeciwnej drużynie przez okres 6 tur."
+  },
+  "aether_ailment_shield": {
+    "name": "Odporność na dolegliwość",
+    "description": "Na początku każdej bitwy bohater jest niewrażliwy na nowe dolegliwości ze statusu. Efekt trwa aż do odparcia łącznie 1 dolegliwości."
+  },
+  "aether_attack": {
+    "name": "Wzrost ataku",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 20% do ataku przez okres 6 tur."
+  },
+  "aether_boosted_regen": {
+    "name": "Zwiększona regeneracja",
+    "description": "Na początku każdej bitwy ten bohater regeneruje 300 pkt. wzmocnionego zdrowia przez okres 6 tur. Wzmocnione zdrowie może przekroczyć maks. liczbę PŻ."
+  },
+  "aether_bulwark": {
+    "name": "Bastion",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 15% do obrony i dodatkowe 1% za każde otrzymane trafienie przez okres 6 tur, maksymalnie do 25% obrony."
+  },
+  "aether_cleanse": {
+    "name": "Oczyszczenie",
+    "description": "Na początku każdej bitwy dolegliwości ze statusu tego bohatera zostają oczyszczone na koniec każdej tury przez okres 6 tur."
+  },
+  "aether_counterattack": {
+    "name": "Kontratak",
+    "description": "Na początku każdej bitwy ten bohater kontratakuje z siłą 60% otrzymanych obrażeń przez okres 6 tur."
+  },
+  "aether_damage_reduction": {
+    "name": "Zmniejszenie obrażeń",
+    "description": "Na początku każdej bitwy wszystkie obrażenia otrzymywane przez tego bohatera zostają zmniejszone o -10% na okres 6 tur."
+  },
+  "aether_defense": {
+    "name": "Zwiększona obrona",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 20% do obrony przez okres 6 tur."
+  },
+  "aether_dodge": {
+    "name": "Unik",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 20% szans unikania umiejętności specjalnych zadających obrażenia na okres 6 tur."
+  },
+  "aether_favor": {
+    "name": "Boska przychylność",
+    "description": "Na początku każdej bitwy ten bohater zyskuje boską przychylność na okres 6 tur. Boska przychylność może zostać aktywowana podczas fazy umiejętności specjalnej, aby uzyskać jednorazowy efekt."
+  },
+  "aether_fiend_resist": {
+    "name": "Odporność na potwory",
+    "description": "Na początku każdej bitwy ten bohater zyskuje odporność na nowe potwory na okres 6 tur."
+  },
+  "aether_flesh_wound": {
+    "name": "Rycerska wytrzymałość",
+    "description": "Na początku każdej bitwy ten bohater ma 15% szans na niwelowanie otrzymanych obrażeń do 1 pkt. przez okres 6 tur."
+  },
+  "aether_gamble": {
+    "name": "Hazard",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 60% do ataku oraz -20% do precyzji przez okres 6 tur."
+  },
+  "aether_heal_increase": {
+    "name": "Zwiększone leczenie",
+    "description": "Na początku każdej bitwy regeneracja zdrowia tego bohatera ze wszystkich źródeł rośnie o 50% na okres 6 tur."
+  },
+  "aether_mana_boost": {
+    "name": "Premia do many",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje niewielką ilość many przez okres 6 tur."
+  },
+  "aether_mana_generation": {
+    "name": "Generowanie many",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 5% regeneracji many na okres 6 tur."
+  },
+  "aether_mummy": {
+    "name": "Mumia",
+    "description": "Jeśli ten bohater zostanie pokonany podczas pierwszych 5 tur bitwy, odrodzi się pod postacią mumii z 10% ataku i -50% obrony."
+  },
+  "aether_pain_return": {
+    "name": "Odbijanie obrażeń",
+    "description": "Na początku każdej bitwy ten bohater odbija 100% obrażeń otrzymanych z dolegliwości ze statusu i kumulacji negatywnych w kierunku wszystkich wrogów przez okres 6 tur."
+  },
+  "aether_rage": {
+    "name": "Furia",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 15% do ataku i dodatkowe 1% za każde otrzymane trafienie przez okres 6 tur, maksymalnie do 25% ataku."
+  },
+  "aether_regen": {
+    "name": "Regeneracja",
+    "description": "Na początku każdej bitwy ten bohater regeneruje 420 pkt. zdrowia przez okres 6 tur."
+  },
+  "aether_revive": {
+    "name": "Odrodzenie",
+    "description": "Jeśli bohater umrze w trakcie pierwszych 4 tur bitwy, zostanie wskrzeszony na początku kolejnej tury z 1% zdrowia. Gdy bohater zostanie pokonany, wszystkie efekty statusu i kumulacji zostaną anulowane."
+  },
+  "aether_special_armor": {
+    "name": "Specjalny pancerz",
+    "description": "Na początku każdej bitwy ten bohater otrzymuje 40% do obrony przeciwko umiejętnościom specjalnym przez okres 6 tur."
+  },
+  "aether_special_boost": {
+    "name": "Wzmocnienie umiejętności specjalnej",
+    "description": "Na początku każdej bitwy umiejętność specjalna tego bohatera zadaje dodatkowo 30% obrażeń przez okres 6 tur."
+  },
+  "aether_taunt": {
+    "name": "Prowokacja",
+    "description": "Na początku każdej bitwy ten bohater zyskuje Prowokację, która uniemożliwia wrogom używanie umiejętności specjalnych na sojusznikach bohatera przez okres 3 tur."
+  },
+  "aether_vampire": {
+    "name": "Wampiryzm",
+    "description": "Na początku każdej bitwy ten bohater odzyskuje 100% zadanych normalnych obrażeń na okres 6 tur."
+  }
 }

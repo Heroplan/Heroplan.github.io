@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Vaivasuoja",
-  "aether_ailment_reflect": "Vaivojen heijastus",
-  "aether_ailment_shield": "Vaivaimmuniteetti",
-  "aether_attack": "Hyökkäyslisä",
-  "aether_boosted_regen": "Tehostettu paraneminen",
-  "aether_bulwark": "Suojaus",
-  "aether_cleanse": "Puhdistus",
-  "aether_counterattack": "Vastahyökkäys",
-  "aether_damage_reduction": "Vaurion vähennys",
-  "aether_defense": "Puolustuslisä",
-  "aether_dodge": "Väistö",
-  "aether_fiend_resist": "Riiviöiden vastustus",
-  "aether_flesh_wound": "Ritarin kestävyys",
-  "aether_gamble": "Uhkapeliä",
-  "aether_heal_increase": "Parannuslisä",
-  "aether_mana_boost": "Manatehostus",
-  "aether_mana_generation": "Manatuotanto",
-  "aether_mummy": "Muumio",
-  "aether_pain_return": "Tuskan palautus",
-  "aether_rage": "Raivo",
-  "aether_regen": "Paraneminen",
-  "aether_revive": "Elvytys",
-  "aether_special_armor": "Erikoishaarniska",
-  "aether_special_boost": "Erikoistehostus",
-  "aether_taunt": "Piikittely",
-  "aether_vampire": "Vampyyri"
+  "aether_ailment_defense": {
+    "name": "Vaivasuoja",
+    "description": "Tämä sankari saa jokaisen taistelun alussa -75% vähennyksen vaivoista ja negatiivisista kasaumista tulevaan vaurioon 6 vuoron ajaksi."
+  },
+  "aether_ailment_reflect": {
+    "name": "Vaivojen heijastus",
+    "description": "Tämä sankari heijastaa jokaisen taistelun alusta alkaen kaikki vaivat, jotka olisi saanut, vastapuolen satunnaiselle hahmolle 6 vuoron ajan."
+  },
+  "aether_ailment_shield": {
+    "name": "Vaivaimmuniteetti",
+    "description": "Tämä sankari on jokaisen taistelun alusta alkaen immuuni uusille vaivoille. Vaikutus kestää, kunnes 1 vaiva on vastustettu."
+  },
+  "aether_attack": {
+    "name": "Hyökkäyslisä",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 20% hyökkäystä 6 vuoron ajaksi."
+  },
+  "aether_boosted_regen": {
+    "name": "Tehostettu paraneminen",
+    "description": "Tämä sankari saa jokaisen taistelun alusta alkaen 300 tehostettua terveyttä 6 vuoron ajan. Tehostettu terveys voi ylittää maksimiterveyden."
+  },
+  "aether_bulwark": {
+    "name": "Suojaus",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 15% puolustusta ja 1% lisää aina kun häneen osutaan 6 vuoron aikana, yhteensä enintään 25% puolustusta."
+  },
+  "aether_cleanse": {
+    "name": "Puhdistus",
+    "description": "Tämän sankarin vaivat puhdistuvat jokaisen taistelun alusta alkaen jokaisen vuoron lopussa 6 vuoron ajan."
+  },
+  "aether_counterattack": {
+    "name": "Vastahyökkäys",
+    "description": "Tämä sankari tekee jokaisen taistelun alusta alkaen vastahyökkäyksiä tehden 60% kärsimästään vauriosta 6 vuoron ajan."
+  },
+  "aether_damage_reduction": {
+    "name": "Vaurion vähennys",
+    "description": "Tämä sankari saa jokaisen taistelun alusta alkaen -10% vähemmän vauriota 6 vuoron ajan."
+  },
+  "aether_defense": {
+    "name": "Puolustuslisä",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 20% puolustusta 6 vuoron ajaksi."
+  },
+  "aether_dodge": {
+    "name": "Väistö",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 20%:n mahdollisuuden väistää vauriota tekevät erikoistaidot 6 vuoron ajaksi."
+  },
+  "aether_favor": {
+    "name": "Taivaallinen suosio",
+    "description": "Tämä sankari saa jokaisen taistelun alussa taivaallisen suosion 6 vuoron ajaksi. Taivaallisen suosion voi aktivoida erikoistaitovaiheen aikana kertaluonteisena, itse valittavana vaikutuksena."
+  },
+  "aether_fiend_resist": {
+    "name": "Riiviöiden vastustus",
+    "description": "Tämä sankari on jokaisen taistelun alusta alkaen immuuni uusille riiviöille 6 vuoron ajan."
+  },
+  "aether_flesh_wound": {
+    "name": "Ritarin kestävyys",
+    "description": "Tällä sankarilla on jokaisen taistelun alusta alkaen 6 vuoron ajan 15%:n mahdollisuus, että hänen saamansa vaurio laskee 1:een."
+  },
+  "aether_gamble": {
+    "name": "Uhkapeliä",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 60% hyökkäystä ja -20% tarkkuutta 6 vuoron ajaksi."
+  },
+  "aether_heal_increase": {
+    "name": "Parannuslisä",
+    "description": "Tämä sankari saa jokaisen taistelun alusta alkaen 50% lisäystä kaikkeen saatuun parannukseen 6 vuoron ajan."
+  },
+  "aether_mana_boost": {
+    "name": "Manatehostus",
+    "description": "Tämä sankari saa jokaisen taistelun alussa pienen määrän manaa 6 vuoron aikana."
+  },
+  "aether_mana_generation": {
+    "name": "Manatuotanto",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 5% manatuotantoa 6 vuoron ajaksi."
+  },
+  "aether_mummy": {
+    "name": "Muumio",
+    "description": "Jos tämä sankari kukistuu 5 ensimmäisen taisteluvuoron aikana, hän elpyy muumiona, jolla on 10% hyökkäystä ja -50% puolustusta."
+  },
+  "aether_pain_return": {
+    "name": "Tuskan palautus",
+    "description": "Tämä sankari heijastaa jokaisen taistelun alusta alkaen 100% vaivoistaan ja negatiivisista kasaumistaan saamasta vauriosta kaikille vihollisille 6 vuoron ajan."
+  },
+  "aether_rage": {
+    "name": "Raivo",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 15% hyökkäystä ja 1% lisää aina kun häneen osutaan 6 vuoron aikana, yhteensä enintään 25% hyökkäystä."
+  },
+  "aether_regen": {
+    "name": "Paraneminen",
+    "description": "Tämä sankari saa jokaisen taistelun alusta alkaen 420 terveyttä 6 vuoron ajan."
+  },
+  "aether_revive": {
+    "name": "Elvytys",
+    "description": "Jos tämä sankari kukistuu taistelun 4 ensimmäisen vuoron aikana, hän palaa kuolleista seuraavan vuoronsa alussa ja hänellä on 1% terveyttä. Kaikki tilaefektit ja kasaumat poistuvat sankarin kukistuessa."
+  },
+  "aether_special_armor": {
+    "name": "Erikoishaarniska",
+    "description": "Tämä sankari saa jokaisen taistelun alussa 40% puolustusta erikoistaitoja vastaan 6 vuoron ajaksi."
+  },
+  "aether_special_boost": {
+    "name": "Erikoistehostus",
+    "description": "Tämän sankarin erikoistaito tekee jokaisen taistelun alussa 30% lisävauriota 6 vuoron ajan."
+  },
+  "aether_taunt": {
+    "name": "Piikittely",
+    "description": "Tämä sankari saa taistelun alussa piikittelyn, joka estää vihollisia käyttämästä erikoistaitoa sankarin liittolaisiin 3 vuoron ajan."
+  },
+  "aether_vampire": {
+    "name": "Vampyyri",
+    "description": "Tämä sankari parantaa jokaisen taistelun alusta alkaen 100% tehdystä normaalivauriosta 6 vuoron ajan."
+  }
 }

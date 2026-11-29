@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Effektförsvar",
-  "aether_ailment_reflect": "Effektreflektion",
-  "aether_ailment_shield": "Effektimmunitet",
-  "aether_attack": "Attack upp",
-  "aether_boosted_regen": "Boostad regeneration",
-  "aether_bulwark": "Bålverk",
-  "aether_cleanse": "Rensa",
-  "aether_counterattack": "Motanfall",
-  "aether_damage_reduction": "Skademinskning",
-  "aether_defense": "Försvar upp",
-  "aether_dodge": "Undvik",
-  "aether_fiend_resist": "Odjursmotstånd",
-  "aether_flesh_wound": "Riddarens uthållighet",
-  "aether_gamble": "Spela",
-  "aether_heal_increase": "Ökad läkning",
-  "aether_mana_boost": "Manaboost",
-  "aether_mana_generation": "Manaskapande",
-  "aether_mummy": "Mumie",
-  "aether_pain_return": "Smärta tillbaka",
-  "aether_rage": "Ilska",
-  "aether_regen": "Regeneration",
-  "aether_revive": "Återuppliva",
-  "aether_special_armor": "Specialrustning",
-  "aether_special_boost": "Specialboost",
-  "aether_taunt": "Hån",
-  "aether_vampire": "Vampyr"
+  "aether_ailment_defense": {
+    "name": "Effektförsvar",
+    "description": "I början av striden får hjälten -75% minskning av skada från negativa statuseffekter och negativa staplar i 6 rundor."
+  },
+  "aether_ailment_reflect": {
+    "name": "Effektreflektion",
+    "description": "I början av striden reflekterar hjälten reningsbara negativa statuseffekter den får vidare till en slumpad karaktär i motståndarlaget under 6 rundor."
+  },
+  "aether_ailment_shield": {
+    "name": "Effektimmunitet",
+    "description": "I början av varje strid är den här hjälten immun mot nya negativa statuseffekter. Den här effekten varar tills 1 negativa statuseffekter har blockerats."
+  },
+  "aether_attack": {
+    "name": "Attack upp",
+    "description": "I början av striden får hjälten 20% attack under 6 rundor."
+  },
+  "aether_boosted_regen": {
+    "name": "Boostad regeneration",
+    "description": "I början av striden regenererar hjälten 300 ökad hälsa över 6 rundor. Hälsan kan komma att överstiga maxhälsan."
+  },
+  "aether_bulwark": {
+    "name": "Bålverk",
+    "description": "I början av striden får hjälten 15% försvar och ytterligare 1% varje gång hjälten blir träffad de kommande 6 rundorna, upp till 25% försvar."
+  },
+  "aether_cleanse": {
+    "name": "Rensa",
+    "description": "I början av striden rensas hjältens negativa statuseffekter i slutet av varje runda under 6 rundor."
+  },
+  "aether_counterattack": {
+    "name": "Motanfall",
+    "description": "I början av striden motanfaller hjälten med 60% av skadan som tas under 6 rundor."
+  },
+  "aether_damage_reduction": {
+    "name": "Skademinskning",
+    "description": "I början av striden sänks all skada som hjälten tar med -10% under 6 rundor."
+  },
+  "aether_defense": {
+    "name": "Försvar upp",
+    "description": "I början av striden får hjälten 20% försvar under 6 rundor."
+  },
+  "aether_dodge": {
+    "name": "Undvik",
+    "description": "I början av striden får hjälten 20% chans att undvika specialförmågor som gör skada under 6 rundor."
+  },
+  "aether_favor": {
+    "name": "Gudomlig gunst",
+    "description": "I början av varje strid får den här hjälten gudomlig gunst i 6 rundor. Gudomlig gunst kan aktiveras under specialförmågefasen för en valbar engångseffekt."
+  },
+  "aether_fiend_resist": {
+    "name": "Odjursmotstånd",
+    "description": "I början av striden är hjälten immun mot nya odjur under 6 rundor."
+  },
+  "aether_flesh_wound": {
+    "name": "Riddarens uthållighet",
+    "description": "I början av striden får hjälten en 15% chans att all skada som tas sänks till 1 under 6 rundor."
+  },
+  "aether_gamble": {
+    "name": "Spela",
+    "description": "I början av striden får hjälten 60% attack med -20% träffsäkerhet under 6 rundor."
+  },
+  "aether_heal_increase": {
+    "name": "Ökad läkning",
+    "description": "I början av striden får hjälten 50% bättre läkning under 6 rundor."
+  },
+  "aether_mana_boost": {
+    "name": "Manaboost",
+    "description": "I början av striden får hjälten en liten mängd mana under 6 rundor."
+  },
+  "aether_mana_generation": {
+    "name": "Manaskapande",
+    "description": "I början av striden får hjälten 5% manaskapande under 6 rundor."
+  },
+  "aether_mummy": {
+    "name": "Mumie",
+    "description": "Om hjälten besegras under en strids 5 första rundor återupplivas den som en mumie med 10% attack och -50% försvar."
+  },
+  "aether_pain_return": {
+    "name": "Smärta tillbaka",
+    "description": "I början av striden reflekterar hjälten 100% av tagen skada från sina negativa statuseffekter och negativa staplar på alla fiender i 6 rundor."
+  },
+  "aether_rage": {
+    "name": "Ilska",
+    "description": "I början av striden får hjälten 15% attack och ytterligare 1% varje gång hjälten blir träffad de kommande 6 rundorna, upp till 25% attack."
+  },
+  "aether_regen": {
+    "name": "Regeneration",
+    "description": "I början av striden regenererar hjälten 420 hälsa under 6 rundor."
+  },
+  "aether_revive": {
+    "name": "Återuppliva",
+    "description": "Om hjälten besegras under en strids 4 första rundor återupplivas användaren i början av nästkommande runda med 1% hälsa. Alla statuseffekter och staplar tas bort när hjälten besegras."
+  },
+  "aether_special_armor": {
+    "name": "Specialrustning",
+    "description": "I början av striden får hjälten 40% försvar mot specialförmågor under 6 rundor."
+  },
+  "aether_special_boost": {
+    "name": "Specialboost",
+    "description": "I början av varje strid gör hjältens specialförmåga ytterligare 30% skada i 6 rundor."
+  },
+  "aether_taunt": {
+    "name": "Hån",
+    "description": "I början av striden får hjälten hån som hindrar fiender från att använda specialförmågor på hjältens allierade under 3 rundor."
+  },
+  "aether_vampire": {
+    "name": "Vampyr",
+    "description": "I början av striden får hjälten 100% av normal skada som görs under 6 rundor."
+  }
 }

@@ -191,19 +191,38 @@
         return _deferredEnsure;
     }
 
-    /** 取词：t('element','red') → 当前语言的显示文本；查不到回退到 ID 本身 */
+    /** 取词：t('element','red') → 当前语言的显示文本；查不到回退到 ID 本身。
+     *  Aether Power 等表的值是 `{name, description}`，这里统一取 name；
+     *  需要描述时用 Lang.entry(table, id).description。 */
     function t(table, id) {
         if (id === null || id === undefined || id === '') return '';
         var m = _tables[table];
-        if (m && m[id] !== undefined) return m[id];
+        if (m && m[id] !== undefined) {
+            var v = m[id];
+            if (v && typeof v === 'object') {
+                if (v.name !== undefined) return v.name;
+                return String(id);
+            }
+            return v;
+        }
         return String(id);
+    }
+
+    /** 取整条记录（Aether Power 为 {name, description}；普通表为字符串/undefined） */
+    function entry(table, id) {
+        if (id === null || id === undefined || id === '') return undefined;
+        var m = _tables[table];
+        return m ? m[id] : undefined;
     }
 
     /** 反查：本地化文本 → ID（用于筛选器里"当前语言文本"的场景） */
     function idOf(table, text) {
         var m = _tables[table];
         if (!m) return text;
-        for (var k in m) if (m[k] === text) return k;
+        for (var k in m) {
+            var v = m[k];
+            if (v === text || (v && typeof v === 'object' && v.name === text)) return k;
+        }
         return text;
     }
 
@@ -221,7 +240,7 @@
     global.Lang = {
         LANGS: LANGS, TABLES: TABLES, DEFERRED_TABLES: DEFERRED_TABLES,
         loadAll: loadAll, loadI18n: loadI18n, loadCore: loadCore, ensureDeferred: ensureDeferred,
-        t: t, idOf: idOf, orderIndex: orderIndex,
+        t: t, entry: entry, idOf: idOf, orderIndex: orderIndex,
         normalizeCode: normalizeCode, langFromPath: langFromPath, sortOrder: sortOrder,
         get: function (table) { return _tables[table] || {}; }
     };

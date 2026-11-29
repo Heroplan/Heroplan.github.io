@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Ailment Defense",
-  "aether_ailment_reflect": "Ailment Reflect",
-  "aether_ailment_shield": "Ailment Immunity",
-  "aether_attack": "Attack Up",
-  "aether_boosted_regen": "Boosted Regen",
-  "aether_bulwark": "Bulwark",
-  "aether_cleanse": "Cleanse",
-  "aether_counterattack": "Counterattack",
-  "aether_damage_reduction": "Damage Reduction",
-  "aether_defense": "Defense Up",
-  "aether_dodge": "Dodge",
-  "aether_fiend_resist": "Fiend Resist",
-  "aether_flesh_wound": "Knight's Endurance",
-  "aether_gamble": "Gamble",
-  "aether_heal_increase": "Heal Increase",
-  "aether_mana_boost": "Mana Boost",
-  "aether_mana_generation": "Mana Generation",
-  "aether_mummy": "Mummy",
-  "aether_pain_return": "Pain Return",
-  "aether_rage": "Rage",
-  "aether_regen": "Regen",
-  "aether_revive": "Revive",
-  "aether_special_armor": "Special Armor",
-  "aether_special_boost": "Special Boost",
-  "aether_taunt": "Taunt",
-  "aether_vampire": "Vampire"
+  "aether_ailment_defense": {
+    "name": "Ailment Defense",
+    "description": "At the start of each battle, this Hero gets -75% reduction to damage received from status ailments and negative stacks for 6 turns."
+  },
+  "aether_ailment_reflect": {
+    "name": "Ailment Reflect",
+    "description": "At the start of each battle, this Hero reflects cleansable status ailments they would receive to a random character on the opposing team for 6 turns."
+  },
+  "aether_ailment_shield": {
+    "name": "Ailment Immunity",
+    "description": "At the start of each battle, this Hero is immune to new status ailments. This effect lasts until 1 ailment has been resisted."
+  },
+  "aether_attack": {
+    "name": "Attack Up",
+    "description": "At the start of each battle, this Hero gets 20% attack for 6 turns."
+  },
+  "aether_boosted_regen": {
+    "name": "Boosted Regen",
+    "description": "At the start of each battle, this Hero regenerates 300 boosted health over 6 turns. Boosted health can exceed max HP."
+  },
+  "aether_bulwark": {
+    "name": "Bulwark",
+    "description": "At the start of each battle, this Hero gets 15% defense, and a further 1% increase every time they are hit during 6 turns, up to 25% defense."
+  },
+  "aether_cleanse": {
+    "name": "Cleanse",
+    "description": "At the start of each battle, this Hero's status ailments are cleansed at the end of each turn for 6 turns."
+  },
+  "aether_counterattack": {
+    "name": "Counterattack",
+    "description": "At the start of each battle, this Hero counterattacks with 60% of the damage received for 6 turns."
+  },
+  "aether_damage_reduction": {
+    "name": "Damage Reduction",
+    "description": "At the start of each battle, all damage received by this Hero is reduced by -10% for 6 turns."
+  },
+  "aether_defense": {
+    "name": "Defense Up",
+    "description": "At the start of each battle, this Hero gets 20% defense for 6 turns."
+  },
+  "aether_dodge": {
+    "name": "Dodge",
+    "description": "At the start of each battle, this Hero gets 20% chance to dodge Special Skills that deal damage for 6 turns."
+  },
+  "aether_favor": {
+    "name": "Divine Favor",
+    "description": "At the start of each battle, this Hero gains Divine Favor for 6 turns. Divine Favor can be activated during Special Skill phase for a one-time selectable effect."
+  },
+  "aether_fiend_resist": {
+    "name": "Fiend Resist",
+    "description": "At the start of each battle, this Hero is immune to new Fiends for 6 turns."
+  },
+  "aether_flesh_wound": {
+    "name": "Knight's Endurance",
+    "description": "At the start of each battle, this Hero has a 15% chance to drop any received damage to 1 for 6 turns."
+  },
+  "aether_gamble": {
+    "name": "Gamble",
+    "description": "At the start of each battle, this Hero gets 60% attack with -20% accuracy for 6 turns."
+  },
+  "aether_heal_increase": {
+    "name": "Heal Increase",
+    "description": "At the start of each battle, this Hero gets 50% increase for any healing received for 6 turns."
+  },
+  "aether_mana_boost": {
+    "name": "Mana Boost",
+    "description": "At the start of each battle, this Hero receives a small amount of mana over 6 turns."
+  },
+  "aether_mana_generation": {
+    "name": "Mana Generation",
+    "description": "At the start of each battle, this Hero gets 5% mana generation for 6 turns."
+  },
+  "aether_mummy": {
+    "name": "Mummy",
+    "description": "If this Hero is defeated during the first 5 turns of a battle, they revive as a Mummy with 10% attack and -50% defense."
+  },
+  "aether_pain_return": {
+    "name": "Pain Return",
+    "description": "At the start of each battle, this Hero reflects 100% of the damage received from their status ailments and negative stacks to all enemies for 6 turns."
+  },
+  "aether_rage": {
+    "name": "Rage",
+    "description": "At the start of each battle, this Hero gets 15% attack, and a further 1% increase every time they are hit during 6 turns, up to 25% attack."
+  },
+  "aether_regen": {
+    "name": "Regen",
+    "description": "At the start of each battle, this Hero regenerates 420 health over 6 turns."
+  },
+  "aether_revive": {
+    "name": "Revive",
+    "description": "If this Hero is defeated during the first 4 turns of a battle, they are resurrected in the beginning of their next turn with 1% health. All status effects and stacks are removed when the Hero is defeated."
+  },
+  "aether_special_armor": {
+    "name": "Special Armor",
+    "description": "At the start of each battle, this Hero gets 40% defense against Special Skills for 6 turns."
+  },
+  "aether_special_boost": {
+    "name": "Special Boost",
+    "description": "At the start of each battle, this Hero's Special Skill deals an additional 30% damage for 6 turns."
+  },
+  "aether_taunt": {
+    "name": "Taunt",
+    "description": "At the start of each battle, this Hero gets Taunt that prevents enemies from using Special Skills on the Hero's allies for 3 turns."
+  },
+  "aether_vampire": {
+    "name": "Vampire",
+    "description": "At the start of each battle, this Hero heals 100% of dealt normal damage for 6 turns."
+  }
 }

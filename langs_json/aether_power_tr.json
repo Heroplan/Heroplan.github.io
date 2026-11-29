@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Engel Savunma",
-  "aether_ailment_reflect": "Engel Yansıtma",
-  "aether_ailment_shield": "Engele Bağışıklık",
-  "aether_attack": "Saldırı Artışı",
-  "aether_boosted_regen": "Güçlendirilmiş Yenileme",
-  "aether_bulwark": "Siper",
-  "aether_cleanse": "Arındırma",
-  "aether_counterattack": "Kontratak",
-  "aether_damage_reduction": "Hasar Azaltma",
-  "aether_defense": "Savunma Artışı",
-  "aether_dodge": "Savuştur",
-  "aether_fiend_resist": "Canavara Direnç",
-  "aether_flesh_wound": "Şövalyenin Mukavemeti",
-  "aether_gamble": "Riske Atma",
-  "aether_heal_increase": "Şifa Artışı",
-  "aether_mana_boost": "Mana Güçlendirme",
-  "aether_mana_generation": "Mana Üretimi",
-  "aether_mummy": "Mumya",
-  "aether_pain_return": "Acı Dönüşü",
-  "aether_rage": "Öfke",
-  "aether_regen": "Yenileme",
-  "aether_revive": "Dirilt",
-  "aether_special_armor": "Özel Zırh",
-  "aether_special_boost": "Özel Güçlendirme",
-  "aether_taunt": "Alay et",
-  "aether_vampire": "Vampir"
+  "aether_ailment_defense": {
+    "name": "Engel Savunma",
+    "description": "Her savaşın başında bu Kahraman, durum engellerinden ve olumsuz istiflerden alınan hasar için 6 tur boyunca% -75 azaltma alır."
+  },
+  "aether_ailment_reflect": {
+    "name": "Engel Yansıtma",
+    "description": "Her savaşın başında, bu Kahraman alacağı arındırılabilen durum engellerini 6 tur boyunca rakip takımdaki rastgele bir karaktere yansıtır."
+  },
+  "aether_ailment_shield": {
+    "name": "Engele Bağışıklık",
+    "description": "Her savaşın başında bu Kahraman, yeni durum engellerine bağışıklık kazanır. Bu efekt, 1 engele direnilene kadar sürer."
+  },
+  "aether_attack": {
+    "name": "Saldırı Artışı",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca% 20 saldırı alır."
+  },
+  "aether_boosted_regen": {
+    "name": "Güçlendirilmiş Yenileme",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca 300 güçlendirilmiş sağlık yeniler. Güçlendirilmiş sağlık, maks. SP'yi geçebilir."
+  },
+  "aether_bulwark": {
+    "name": "Siper",
+    "description": "Her savaşın başında, bu Kahraman% 15 savunma ve 6 tur boyunca her vurulduğunda en fazla% 25 savunma olmak üzere% 1 artış daha alır."
+  },
+  "aether_cleanse": {
+    "name": "Arındırma",
+    "description": "Her savaşın başında, 6 tur boyunca bu Kahramanın durum engelleri turun sonunda arındırılır."
+  },
+  "aether_counterattack": {
+    "name": "Kontratak",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca alınan hasarın% 60 kadarıyla kontratak yapar."
+  },
+  "aether_damage_reduction": {
+    "name": "Hasar Azaltma",
+    "description": "Her savaşın başında, bu Kahramanın aldığı tüm hasar 6 tur boyunca% -10 azalır."
+  },
+  "aether_defense": {
+    "name": "Savunma Artışı",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca% 20 savunma alır."
+  },
+  "aether_dodge": {
+    "name": "Savuştur",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca hasar veren Özel Yetenekleri savuşturmak için% 20 şans alır."
+  },
+  "aether_favor": {
+    "name": "İlahi Lütuf",
+    "description": "Her bir savaşın başında bu Kahraman 6 tur boyunca İlahi Lütuf kazanır. İlahi Lütuf, bir kereliğine seçilebilir bir efekt için Özel Yetenek aşamasında etkinleştirilebilir."
+  },
+  "aether_fiend_resist": {
+    "name": "Canavara Direnç",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca yeni Canavarlara bağışıklık kazanır."
+  },
+  "aether_flesh_wound": {
+    "name": "Şövalyenin Mukavemeti",
+    "description": "Her savaşın başında, 6 tur boyunca bu Kahramanın alınan herhangi bir hasarı 1 'e düşürmesi için% 15 şans bulunur."
+  },
+  "aether_gamble": {
+    "name": "Riske Atma",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca% -20 isabetlilikle% 60 saldırı alır."
+  },
+  "aether_heal_increase": {
+    "name": "Şifa Artışı",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca alınan herhangi bir şifa için% 50 artış alır."
+  },
+  "aether_mana_boost": {
+    "name": "Mana Güçlendirme",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca küçük bir miktarda mana alır."
+  },
+  "aether_mana_generation": {
+    "name": "Mana Üretimi",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca% 5 mana üretimi alır."
+  },
+  "aether_mummy": {
+    "name": "Mumya",
+    "description": "Bu Kahraman savaşın ilk 5 turunda yenilirse% 10 saldırı ve% -50 savunmaya sahip bir Mumya olarak dirilir."
+  },
+  "aether_pain_return": {
+    "name": "Acı Dönüşü",
+    "description": "Her savaşın başında bu Kahraman, durum engellerinden ve olumsuz istiflerden aldığı hasarın% 100 kadarını 6 tur boyunca düşmanlara yansıtır."
+  },
+  "aether_rage": {
+    "name": "Öfke",
+    "description": "Her savaşın başında, bu kahraman% 15 saldırı alır ve 6 tur boyunca her vurulduğunda en fazla% 25 saldırı olmak üzere% 1 artış daha alır."
+  },
+  "aether_regen": {
+    "name": "Yenileme",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca 420 sağlık yeniler."
+  },
+  "aether_revive": {
+    "name": "Dirilt",
+    "description": "Bu Kahraman, bir savaştaki ilk 4 tur sırasında ölürse bir sonraki turun başında% 1 sağlık ile dirilir. Kahraman yenildiğinde tüm durum efektleri ve istifler kaldırılır."
+  },
+  "aether_special_armor": {
+    "name": "Özel Zırh",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca Özel Yeteneklere karşı% 40 savunma alır."
+  },
+  "aether_special_boost": {
+    "name": "Özel Güçlendirme",
+    "description": "Her savaşın başında, bu Kahramanın Özel Yeteneği 6 tur boyunca ek% 30 hasar verir."
+  },
+  "aether_taunt": {
+    "name": "Alay et",
+    "description": "Her savaşın başında, bu Kahraman 3 tur boyunca Alay alır. Alay, düşmanların Kahramanın müttefiklerine Özel Yetenek uygulamasını önler."
+  },
+  "aether_vampire": {
+    "name": "Vampir",
+    "description": "Her savaşın başında, bu Kahraman 6 tur boyunca verilen normal hasarın% 100 kadarını iyileştirir."
+  }
 }

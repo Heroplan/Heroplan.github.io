@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "상태 이상 방어력",
-  "aether_ailment_reflect": "상태 이상 반사",
-  "aether_ailment_shield": "상태 이상 면역",
-  "aether_attack": "공격력 증가",
-  "aether_boosted_regen": "증폭된 재생산",
-  "aether_bulwark": "방어벽",
-  "aether_cleanse": "정화",
-  "aether_counterattack": "반격",
-  "aether_damage_reduction": "피해 감소",
-  "aether_defense": "방어력 증가",
-  "aether_dodge": "회피",
-  "aether_fiend_resist": "악마 저항",
-  "aether_flesh_wound": "기사의 인내심",
-  "aether_gamble": "도박",
-  "aether_heal_increase": "회복력 증가",
-  "aether_mana_boost": "마나 증폭",
-  "aether_mana_generation": "마나 생산력",
-  "aether_mummy": "미라",
-  "aether_pain_return": "통증 재발",
-  "aether_rage": "분노",
-  "aether_regen": "재생산",
-  "aether_revive": "부활",
-  "aether_special_armor": "특별 갑옷",
-  "aether_special_boost": "특별 부스트",
-  "aether_taunt": "도발",
-  "aether_vampire": "뱀파이어"
+  "aether_ailment_defense": {
+    "name": "상태 이상 방어력",
+    "description": "전투가 시작될 때마다 이 영웅의 상태 이상 효과 및 부정적 중첩 피해가 6 턴 동안 -75% 감소합니다."
+  },
+  "aether_ailment_reflect": {
+    "name": "상태 이상 반사",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 자신이 받게 될 정화 가능한 상태 이상 효과를 상대 팀 캐릭터 중 하나에게 무작위로 반사합니다."
+  },
+  "aether_ailment_shield": {
+    "name": "상태 이상 면역",
+    "description": "각 전투 시작 시 이 영웅은 새로운 상태 이상에 면역이 됩니다. 이 효과는 상태 이상 1 개에 저항할 때까지 지속됩니다."
+  },
+  "aether_attack": {
+    "name": "공격력 증가",
+    "description": "전투가 시작될 때마다 이 영웅이 6 턴 동안 20% 공격력을 얻습니다."
+  },
+  "aether_boosted_regen": {
+    "name": "증폭된 재생산",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 높아진 300 HP를 회복합니다. 높아진 HP는 최대 HP를 초과할 수 있습니다."
+  },
+  "aether_bulwark": {
+    "name": "방어벽",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 15% 방어력을 얻고 이후 공격을 받을 때마다 1% 씩 최대 25% 까지 증가합니다."
+  },
+  "aether_cleanse": {
+    "name": "정화",
+    "description": "전투가 시작될 때마다 6 턴 동안 매 턴이 종료될 때마다 이 영웅의 상태 이상 효과가 정화됩니다."
+  },
+  "aether_counterattack": {
+    "name": "반격",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 받은 피해의 60% 를 반격합니다."
+  },
+  "aether_damage_reduction": {
+    "name": "피해 감소",
+    "description": "전투가 시작될 때마다 6 턴 동안 이 영웅에 의해 받은 모든 피해가 -10% 씩 감소합니다."
+  },
+  "aether_defense": {
+    "name": "방어력 증가",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 20% 방어력을 얻습니다."
+  },
+  "aether_dodge": {
+    "name": "회피",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 피해를 주는 특수 스킬을 20% 확률로 회피합니다."
+  },
+  "aether_favor": {
+    "name": "신성한 은총",
+    "description": "각 전투 시작 시 이 영웅이 6 턴 동안 신성한 은총을 얻습니다. 신성한 은총은 특수 스킬 단계에서 한 번 사용할 수 있는 선택형 효과로 활성화할 수 있습니다."
+  },
+  "aether_fiend_resist": {
+    "name": "악마 저항",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 새로운 악마에 면역을 갖습니다."
+  },
+  "aether_flesh_wound": {
+    "name": "기사의 인내심",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 15% 확률로 받은 피해를 1 로 감소시킵니다."
+  },
+  "aether_gamble": {
+    "name": "도박",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 60% 공격력과 -20% 명중률을 얻습니다."
+  },
+  "aether_heal_increase": {
+    "name": "회복력 증가",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 HP 회복을 받을 때마다 그 효과가 50% 증가합니다."
+  },
+  "aether_mana_boost": {
+    "name": "마나 증폭",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴에 걸쳐 소량의 마나를 받습니다."
+  },
+  "aether_mana_generation": {
+    "name": "마나 생산력",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 5% 마나 생산력을 갖게 됩니다."
+  },
+  "aether_mummy": {
+    "name": "미라",
+    "description": "전투 시작 후 최초 5 턴 안에 이 영웅이 쓰러지면, 10% 공격력과 -50% 방어력을 가진 미라가 되어 부활할 것입니다."
+  },
+  "aether_pain_return": {
+    "name": "통증 재발",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 상태 이상 효과 및 부정적 중첩으로 받은 피해의 100% 를 모든 적에게 반사합니다."
+  },
+  "aether_rage": {
+    "name": "분노",
+    "description": "전투가 시작될 때마다 이 영웅이 6 턴 동안 15% 공격력을 얻고, 이후 공격을 받을 때마다 1% 씩 최대 25% 까지 증가합니다."
+  },
+  "aether_regen": {
+    "name": "재생산",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 420 HP를 회복합니다."
+  },
+  "aether_revive": {
+    "name": "부활",
+    "description": "전투에서 첫 4 턴 안에 이 영웅이 쓰러지면, 그다음 턴이 시작될 때 1% 의 HP를 가지고 부활합니다. 영웅 사망 시, 모든 상태 효과와 중첩 효과는 제거됩니다."
+  },
+  "aether_special_armor": {
+    "name": "특별 갑옷",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 특수 스킬에 대하여 40% 방어력을 갖게 됩니다."
+  },
+  "aether_special_boost": {
+    "name": "특별 부스트",
+    "description": "전투가 시작될 때마다 6 턴 동안 이 영웅의 특수 스킬은 30% 추가 피해를 줍니다."
+  },
+  "aether_taunt": {
+    "name": "도발",
+    "description": "전투가 시작될 때마다 이 영웅은 3 턴 동안 상대팀이 아군에게 특수 스킬을 사용하지 못하도록 도발을 합니다."
+  },
+  "aether_vampire": {
+    "name": "뱀파이어",
+    "description": "전투가 시작될 때마다 이 영웅은 6 턴 동안 일반 피해의 100% 를 회복합니다."
+  }
 }

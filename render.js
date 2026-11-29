@@ -2573,6 +2573,31 @@ function renderDetailsInModal(hero, context = {}) {
         return `<img loading="lazy" src="${src}" decoding="async" class="big-skill-icon" alt="${key}" onerror="this.style.display='none'">`;
     };
 
+    // ── 艾瑟尔之力段：大图标 + 名称（可点 ⇒ 一键筛选），下一元素是词条 ──
+    // 名称/描述来自 `langs_json/aether_power_<码>.json` 的 `{name, description}`；
+    // 名称优先用英雄身上的显示名（旧缓存没有 `aetherPowerId` 时用 `Lang.idOf` 反查）。
+    // 区块标题文字取官方字典 `shop.offers.subtitle.manualoffer_limitbreak_tier1_description`
+    // 里 `[#!]…[#]` 的高亮词（各语言已写进 i18n 的 `modalAetherPowerName`）。
+    const _aetherId = hero.aetherPowerId
+        || ((typeof Lang !== 'undefined' && hero.AetherPower) ? Lang.idOf('aether_power', hero.AetherPower) : '');
+    const _aetherEntry = (typeof Lang !== 'undefined' && _aetherId)
+        ? Lang.entry('aether_power', _aetherId) : null;
+    const _aetherName = hero.AetherPower
+        || ((typeof Lang !== 'undefined' && _aetherId) ? Lang.t('aether_power', _aetherId) : '');
+    const _aetherDesc = (_aetherEntry && typeof _aetherEntry === 'object')
+        ? (_aetherEntry.description || '') : '';
+    const _aetherLabel = langDict.modalAetherPowerName || 'Aether Power';
+    const hasAetherPower = !!(_aetherId || _aetherName);
+    const aetherPowerSectionHTML = hasAetherPower ? `
+        <div id="modal-aether-power-section" class="skill-category-block">
+            <p class="uniform-style">⏫ ${_aetherLabel}:</p>
+            <div class="skill-header-container">
+                <img loading="lazy" src="imgs/Aether Power/${String(_aetherId || _aetherName).toLowerCase()}.webp" decoding="async" class="big-skill-icon" alt="${_aetherName}" onerror="this.style.display='none'">
+                <div class="skill-name-speed-block"><p class="uniform-style big-skill-name skill-type-tag" data-filter-type="aetherpower" data-filter-value="${_aetherId || _aetherName}" title="${langDict.filterBy} ${_aetherName}">${_aetherName}</p></div>
+            </div>
+            ${_aetherDesc ? `<ul class="skill-list">${renderListAsHTML([_aetherDesc], 'effects', { clickable: false })}</ul>` : ''}
+        </div>` : '';
+
     // ── 被动技能段：每个被动 = 大图标 + 被动名（同一行），下一元素是该被动的词条 ──
     // 新数据 `hero.passiveSkills = [{id,title,text}]`；旧形状（纯文本数组）走 `hero.passives` 兜底。
     // **展示逆序**（与头像被动图标同一口径）：本体组与服装奖励组**各自内部**倒序、本体组在前 ——
@@ -2613,9 +2638,24 @@ function renderDetailsInModal(hero, context = {}) {
     const familyTitleTag = hero.family
         ? ` class="uniform-style big-skill-name skill-type-tag" data-filter-type="family" data-filter-value="${hero.family}" title="${langDict.filterBy} ${familyTitleName}"`
         : ' class="uniform-style big-skill-name"';
+
+    // ── 起源（source）行：插在「家族加成:」标题与家族名之间 ──
+    //    用**起源长名**（`神话召唤 - 月英`），与旧顶部信息行同口径；
+    //    名字同样是可点筛选按钮（按 sourceId 过滤，与列表页起源筛选同值）。
+    const _sourceName = hero.source
+        ? ((typeof Lang !== 'undefined' && Lang.t('source', String(hero.sourceId))) || hero.source)
+        : '';
+    const sourceTitleTag = hero.source
+        ? ` class="uniform-style big-skill-name skill-type-tag" data-filter-type="source" data-filter-value="${hero.sourceId}" title="${langDict.filterBy} ${_sourceName}"`
+        : ' class="uniform-style big-skill-name"';
+
     const familyBonusSectionHTML = familyBonus.length > 0 ? `
         <div id="modal-family-bonus-section" class="skill-category-block">
             <p class="uniform-style">${langDict.modalFamilyBonus('')}</p>
+            ${hero.source ? `<div class="skill-header-container family-origin-row">
+                <img loading="lazy" src="imgs/coins/${sourceIconMap[hero.sourceId]}" decoding="async" class="big-skill-icon" alt="${hero.sourceId}" onerror="this.style.display='none'">
+                <div class="skill-name-speed-block"><p${sourceTitleTag}>${_sourceName}</p></div>
+            </div>` : ''}
             <div class="skill-header-container">
                 <img loading="lazy" src="imgs/family/${String(hero.family).toLowerCase()}.webp" decoding="async" class="big-skill-icon" alt="${hero.family}" onerror="this.style.display='none'">
                 <div class="skill-name-speed-block"><p${familyTitleTag}>${familyTitleName}</p></div>
@@ -2752,6 +2792,7 @@ function renderDetailsInModal(hero, context = {}) {
                     <button id="scroll-to-stats-btn" class="scroll-btn action-button">${langDict.modalAttributeTalentBtn}</button>
                     <button id="scroll-to-skill-tags-btn" class="scroll-btn action-button">${langDict.modalSkillDetailsBtn}</button>
                     <button id="scroll-to-skill-effects-btn" class="scroll-btn action-button">${langDict.modalSkillEffectBtn}</button>
+                    ${hasAetherPower ? `<button id="scroll-to-aether-btn" class="scroll-btn action-button">${_aetherLabel}</button>` : ''}
                     <button id="scroll-to-passives-btn" class="scroll-btn action-button">${langDict.modalPassiveBtn}</button>
                     ${familyBonus.length > 0 ? `<button id="scroll-to-family-btn" class="scroll-btn action-button">${langDict.modalFamilyBonusBtn}</button>` : ''}
                  </div>
@@ -2762,7 +2803,7 @@ function renderDetailsInModal(hero, context = {}) {
                 <button class="close-btn" id="hide-details-btn" title="${langDict.closeBtnTitle}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.4 6.4l11.2 11.2"/><path d="M17.6 6.4L6.4 17.6"/></svg></button>
             </div>
         </div>
-        <div class="hero-title-block">${nameBlockHTML}${hero.fancy_name ? `<p class="hero-fancy-name">${hero.fancy_name}</p>` : ''}</div>
+        <div class="hero-title-block">${nameBlockHTML}${hero.fancy_name ? `<p class="hero-fancy-name">${hero.fancy_name}</p>` : ''}${hero['Release date'] ? `<p class="modal-release-date modal-release-date-title">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}</div>
         <div class="details-body">
             <div class="details-top-left">
                 <div class="hero-avatar-container-modal ${avatarGlowClass}">
@@ -2779,16 +2820,9 @@ function renderDetailsInModal(hero, context = {}) {
                         ${aetherPowerIconHTML}
                     </div>
                 </div>
+                ${hero['Release date'] ? `<p class="hero-info-block modal-release-date modal-release-date-rail">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}
             </div>
             <div class="details-top-right">
-                <div class="details-info-line">
-                    ${hero.class ? `<span class="hero-info-block skill-type-tag" data-filter-type="class" data-filter-value="${hero.classId}"><img loading="lazy" src="imgs/classes/${String(hero.classId || hero.class).toLowerCase()}.webp" decoding="async" class="class-icon"/>${hero.class}</span>` : ''}
-                    ${getCostumeIconName(hero) ? `<span class="hero-info-block skill-type-tag" data-filter-type="costume" data-filter-value="${getCostumeIconName(hero)}">${langDict.modalSkin} <img loading="lazy" src="imgs/costume/${getCostumeIconName(hero)}.webp" decoding="async" class="costume-icon"/></span>` : ''}
-                    ${hero.AetherPower ? `<span class="hero-info-block skill-type-tag" data-filter-type="aetherpower" data-filter-value="${hero.aetherPowerId}">⏫<img loading="lazy" src="imgs/Aether Power/${String(hero.aetherPowerId || hero.AetherPower).toLowerCase()}.webp" decoding="async" class="aether-power-icon"/>${hero.AetherPower}</span>` : ''}
-                    ${hero.family ? `<span class="hero-info-block skill-type-tag" data-filter-type="family" data-filter-value="${hero.family}"><img loading="lazy" src="imgs/family/${String(hero.family).toLowerCase()}.webp" decoding="async" class="family-icon"/>${getDisplayName(hero.family, 'family')}</span>` : ''}
-                    ${hero.source ? `<span class="hero-info-block skill-type-tag" data-filter-type="source" data-filter-value="${hero.sourceId}"><img loading="lazy" src="imgs/coins/${sourceIconMap[hero.sourceId]}" decoding="async" class="source-icon"/>${getDisplayName(hero.source, 'source')}</span>` : ''}
-                    ${hero['Release date'] ? `<span class="hero-info-block">📅 ${formatLocalDate(hero['Release date'])}</span>` : ''}
-                </div>
                 <h3 id="modal-core-stats-header">${langDict.modalCoreStats}${balancedToggleHTML(hero, 'stats')}</h3>
                 <div class="details-stats-grid">
                     <div><p class="metric-value-style">💪 ${hero.displayStats.power || 0}</p></div>
@@ -2815,6 +2849,7 @@ function renderDetailsInModal(hero, context = {}) {
                 <p class="uniform-style">${langDict.modalSpecialSkill}${balancedToggleHTML(hero, 'effects')}</p>
                 <ul class="skill-list">${renderListAsHTML(hero.effects, 'effects')}</ul>
             </div>
+            ${aetherPowerSectionHTML}
             ${passivesSectionHTML}
             ${familyBonusSectionHTML}
         </div>
@@ -2871,6 +2906,7 @@ function renderDetailsInModal(hero, context = {}) {
     document.getElementById('scroll-to-stats-btn')?.addEventListener('click', () => scrollToSection('modal-core-stats-header'));
     document.getElementById('scroll-to-skill-tags-btn')?.addEventListener('click', () => scrollToSection('modal-skill-details-header'));
     document.getElementById('scroll-to-skill-effects-btn')?.addEventListener('click', () => scrollToSection('modal-skill-effects-section'));
+    document.getElementById('scroll-to-aether-btn')?.addEventListener('click', () => scrollToSection('modal-aether-power-section'));
     document.getElementById('scroll-to-passives-btn')?.addEventListener('click', () => scrollToSection('modal-passives-section'));
     document.getElementById('scroll-to-family-btn')?.addEventListener('click', () => scrollToSection('modal-family-bonus-section'));
 
@@ -4013,7 +4049,8 @@ function getColorFilterForHero(color) {
   var PANEL_COOKIES = {
     'panel-settings': 'modal_settings_state',
     'panel-custom': 'modal_custom_talent_state',
-    'panel-skill-tags': 'modal_skill_tags_state'
+    'panel-skill-tags': 'modal_skill_tags_state',
+    'panel-aether': 'modal_aether_power_state'
   };
 
   /* 跳转：滚到对应面板；折叠的自动展开（「属性天赋」除外——只滚过去，不展开
@@ -4061,7 +4098,6 @@ function getColorFilterForHero(color) {
     var titleBlock = mc.querySelector('.hero-title-block');
     var topLeft = detailsBody.querySelector('.details-top-left');
     var topRight = detailsBody.querySelector('.details-top-right');
-    var infoLine = detailsBody.querySelector('.details-info-line');
     var statsTitle = mc.querySelector('#modal-core-stats-header');
     var statsGrid = mc.querySelector('.details-stats-grid');
     var bottom = mc.querySelector('.details-bottom-section');
@@ -4082,14 +4118,8 @@ function getColorFilterForHero(color) {
     var shell = div('cy-shell');
     if (header) shell.appendChild(header);
 
-    var meta = div('cy-meta');
-    if (infoLine) {
-      /* 族系（职业）筛选按钮：详情页按用户要求移除；家族标签保留 */
-      var classChip = infoLine.querySelector('.hero-info-block[data-filter-type="class"]');
-      if (classChip) classChip.remove();
-      meta.appendChild(infoLine);
-    }
-    if (meta.children.length) shell.appendChild(meta);
+    /* 顶部信息行（职业 / 服装 / 家族 / 起源 / 发布日期 chips）已按用户要求**整条删除**：
+       家族与起源移到「家族加成」区块内（起源行在前），发布日期移到英雄头像下方。 */
 
     var layout = div('cy-layout');
     var rail = document.createElement('aside');
@@ -4164,8 +4194,25 @@ function getColorFilterForHero(color) {
     var effectsSec = mc.querySelector('#modal-skill-effects-section');
     if (effectsSec) colA.appendChild(sectionPanel('panel-effects', effectsSec));
 
+    /* 艾瑟尔之力：可折叠面板（与「系列面板」同一套开合动画 + Cookie 记忆），排在被动技能之上 */
     var passivesSec = mc.querySelector('#modal-passives-section');
-    if (passivesSec) colB.appendChild(sectionPanel('panel-passives', passivesSec));
+    var passivesPanel = passivesSec ? sectionPanel('panel-passives', passivesSec) : null;
+
+    var aetherSec = mc.querySelector('#modal-aether-power-section');
+    if (aetherSec) {
+      var aetherTitle = aetherSec.querySelector('p.uniform-style');
+      var aetherWrap = div('');
+      aetherWrap.id = aetherSec.id;
+      while (aetherSec.firstChild) {
+        var aNode = aetherSec.firstChild;
+        if (aNode === aetherTitle) { aetherSec.removeChild(aNode); continue; }
+        aetherWrap.appendChild(aNode);
+      }
+      aetherSec.remove();
+      colB.appendChild(togglePanel('panel-aether', aetherTitle, aetherWrap, true,
+        'modal_aether_power_state'));
+    }
+    if (passivesPanel) colB.appendChild(passivesPanel);
 
     var familySec = mc.querySelector('#modal-family-bonus-section');
     if (familySec) colB.appendChild(sectionPanel('panel-family', familySec));
@@ -4188,6 +4235,7 @@ function getColorFilterForHero(color) {
       'scroll-to-stats-btn': 'panel-settings',
       'scroll-to-skill-tags-btn': 'panel-skill-tags',
       'scroll-to-skill-effects-btn': 'panel-effects',
+      'scroll-to-aether-btn': 'panel-aether',
       'scroll-to-passives-btn': 'panel-passives',
       'scroll-to-family-btn': 'panel-family'
     };

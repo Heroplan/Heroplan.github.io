@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Defesa de males",
-  "aether_ailment_reflect": "Reflexão de males",
-  "aether_ailment_shield": "Imunidade a males",
-  "aether_attack": "Ataque extra",
-  "aether_boosted_regen": "Regeneração reforçada",
-  "aether_bulwark": "Baluarte",
-  "aether_cleanse": "Limpeza",
-  "aether_counterattack": "Contraataque",
-  "aether_damage_reduction": "Redução de dano",
-  "aether_defense": "Defesa extra",
-  "aether_dodge": "Desviar",
-  "aether_fiend_resist": "Resistência a demônios",
-  "aether_flesh_wound": "Resistência do Cavaleiro",
-  "aether_gamble": "Aposta",
-  "aether_heal_increase": "Aumento de cura",
-  "aether_mana_boost": "Reforço de mana",
-  "aether_mana_generation": "Geração de mana",
-  "aether_mummy": "Múmia",
-  "aether_pain_return": "Devolve dor",
-  "aether_rage": "Fúria",
-  "aether_regen": "Regeneração",
-  "aether_revive": "Reviver",
-  "aether_special_armor": "Armadura especial",
-  "aether_special_boost": "Reforço especial",
-  "aether_taunt": "Provocar",
-  "aether_vampire": "Vampiro"
+  "aether_ailment_defense": {
+    "name": "Defesa de males",
+    "description": "No início de cada batalha, este herói recebe -75% menos dano de males de status e acumulações negativas por 6 turnos."
+  },
+  "aether_ailment_reflect": {
+    "name": "Reflexão de males",
+    "description": "No início de cada batalha, este herói reflete os males de status expurgáveis que receberia, aplicando-os a um personagem aleatório da equipe adversária, por 6 turnos."
+  },
+  "aether_ailment_shield": {
+    "name": "Imunidade a males",
+    "description": "No início da batalha, este herói fica imune a novos males de status. Este efeito dura até que 1 mal seja resistido."
+  },
+  "aether_attack": {
+    "name": "Ataque extra",
+    "description": "No início de cada batalha, este herói recebe 20% de ataque por 6 turnos."
+  },
+  "aether_boosted_regen": {
+    "name": "Regeneração reforçada",
+    "description": "No início de cada batalha, este herói recupera 300 de vida reforçada ao longo de 6 turnos. A vida reforçada pode exceder o limite de PV."
+  },
+  "aether_bulwark": {
+    "name": "Baluarte",
+    "description": "No início de cada batalha, este herói recebe 15% de defesa, e mais 1% sempre que é atingido durante 6 turnos, até o limite de 25% de defesa."
+  },
+  "aether_cleanse": {
+    "name": "Limpeza",
+    "description": "No início de cada batalha, os males de status deste herói são expurgados ao fim de cada turno por 6 turnos."
+  },
+  "aether_counterattack": {
+    "name": "Contraataque",
+    "description": "No início de cada batalha, este herói contra-ataca com 60% do dano recebido por 6 turnos."
+  },
+  "aether_damage_reduction": {
+    "name": "Redução de dano",
+    "description": "No início de cada batalha, o dano recebido por este herói é reduzido em -10% por 6 turnos."
+  },
+  "aether_defense": {
+    "name": "Defesa extra",
+    "description": "No início de cada batalha, este herói recebe 20% de defesa por 6 turnos."
+  },
+  "aether_dodge": {
+    "name": "Desviar",
+    "description": "No início de cada batalha, este herói recebe 20% de chance de se esquivar de habilidades especiais que causam dano por 6 turnos."
+  },
+  "aether_favor": {
+    "name": "Graça Divina",
+    "description": "No início de cada batalha, este herói ganha Graça Divina por 6 turnos. A Graça Divina pode ser ativada durante a fase de habilidade especial para receber um efeito selecionável uma vez."
+  },
+  "aether_fiend_resist": {
+    "name": "Resistência a demônios",
+    "description": "No início de cada batalha, este Herói fica imune a novos demônios por 6 turnos."
+  },
+  "aether_flesh_wound": {
+    "name": "Resistência do Cavaleiro",
+    "description": "No início de cada batalha, este herói recebe 15% de chance de reduzir qualquer dano recebido a 1 , por 6 turnos."
+  },
+  "aether_gamble": {
+    "name": "Aposta",
+    "description": "No início de cada batalha, este herói recebe 60% de ataque com -20% de precisão por 6 turnos."
+  },
+  "aether_heal_increase": {
+    "name": "Aumento de cura",
+    "description": "No início de cada batalha, este herói recebe 50% mais cura por 6 turnos."
+  },
+  "aether_mana_boost": {
+    "name": "Reforço de mana",
+    "description": "No início de cada batalha, este herói recebe uma pequena quantidade de mana por 6 turnos."
+  },
+  "aether_mana_generation": {
+    "name": "Geração de mana",
+    "description": "No início de cada batalha, este herói recebe 5% de geração de mana por 6 turnos."
+  },
+  "aether_mummy": {
+    "name": "Múmia",
+    "description": "Quando derrotado nos primeiros 5 turnos de uma batalha, este herói revive como uma Múmia com 10% de ataque e -50% de defesa."
+  },
+  "aether_pain_return": {
+    "name": "Devolve dor",
+    "description": "No início de cada batalha, este herói aplica 100% do dano recebido dos próprios males de status e acumulações negativas a todos os inimigos por 6 turnos."
+  },
+  "aether_rage": {
+    "name": "Fúria",
+    "description": "No início de cada batalha, este herói recebe 15% de ataque, e mais 1% sempre que é atingido durante 6 turnos, até o limite de 25% de ataque."
+  },
+  "aether_regen": {
+    "name": "Regeneração",
+    "description": "No início de cada batalha, este herói recupera 420 de vida ao longo de 6 turnos."
+  },
+  "aether_revive": {
+    "name": "Reviver",
+    "description": "Quando morre durante os primeiros 4 turnos de uma batalha, este Herói é ressuscitado no início do turno seguinte com 1% de vida. Todos os efeitos de status e acumulações são removidos quando o Herói é derrotado."
+  },
+  "aether_special_armor": {
+    "name": "Armadura especial",
+    "description": "No início de cada batalha, este herói recebe 40% de defesa contra habilidades especiais por 6 turnos."
+  },
+  "aether_special_boost": {
+    "name": "Reforço especial",
+    "description": "No início de cada batalha, a habilidade especial deste herói causa 30% mais dano por 6 turnos."
+  },
+  "aether_taunt": {
+    "name": "Provocar",
+    "description": "No início de cada batalha, este herói recebe Provocar, impedindo que os inimigos usem Habilidades Especiais nos aliados do Herói por 3 turnos."
+  },
+  "aether_vampire": {
+    "name": "Vampiro",
+    "description": "No início de cada batalha, este herói recebe cura equivalente a 100% do dano normal causado por 6 turnos."
+  }
 }

@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Difesa dai disturbi",
-  "aether_ailment_reflect": "Riflesso dei disturbi",
-  "aether_ailment_shield": "Immunità dai disturbi",
-  "aether_attack": "Attacco potenziato",
-  "aether_boosted_regen": "Rigenerazione potenziata",
-  "aether_bulwark": "Baluardo",
-  "aether_cleanse": "Annullamento",
-  "aether_counterattack": "Contrattacco",
-  "aether_damage_reduction": "Riduzione dei danni",
-  "aether_defense": "Difesa potenziata",
-  "aether_dodge": "Schiva",
-  "aether_fiend_resist": "Resistenza ai demoni",
-  "aether_flesh_wound": "Resistenza del cavaliere",
-  "aether_gamble": "Azzardo",
-  "aether_heal_increase": "Aumento della guarigione",
-  "aether_mana_boost": "Potenziamento mana",
-  "aether_mana_generation": "Rigenerazione mana",
-  "aether_mummy": "Mummia",
-  "aether_pain_return": "Restituzione del dolore",
-  "aether_rage": "Rabbia",
-  "aether_regen": "Rigenerazione",
-  "aether_revive": "Rianima",
-  "aether_special_armor": "Armatura speciale",
-  "aether_special_boost": "Potenziamento speciale",
-  "aether_taunt": "Deridi",
-  "aether_vampire": "Vampiro"
+  "aether_ailment_defense": {
+    "name": "Difesa dai disturbi",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il -75% di riduzione dei danni subiti a causa di disturbi e iterazioni negative per 6 turni."
+  },
+  "aether_ailment_reflect": {
+    "name": "Riflesso dei disturbi",
+    "description": "All'inizio di ogni battaglia, questo Eroe riflette su un personaggio a caso della squadra avversaria i disturbi annullabili che subirebbe per 6 turni."
+  },
+  "aether_ailment_shield": {
+    "name": "Immunità dai disturbi",
+    "description": "All'inizio di ogni battaglia, questo Eroe diventa immune dai nuovi disturbi. Questo effetto dura finché non ha resistito a 1 disturbo."
+  },
+  "aether_attack": {
+    "name": "Attacco potenziato",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 20% di Attacco per 6 turni."
+  },
+  "aether_boosted_regen": {
+    "name": "Rigenerazione potenziata",
+    "description": "All'inizio di ogni battaglia, questo Eroe rigenera 300 punti Salute in più nel corso di 6 turni. La Salute potenziata può superare gli HP massimi."
+  },
+  "aether_bulwark": {
+    "name": "Baluardo",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 15% di Difesa, che aumenta del 1% ogni volta che subisce un colpo nel corso di 6 turni, fino a un massimo del 25% di Difesa."
+  },
+  "aether_cleanse": {
+    "name": "Annullamento",
+    "description": "All'inizio di ogni battaglia, i disturbi di questo Eroe vengono annullati alla fine di ogni turno per 6 turni."
+  },
+  "aether_counterattack": {
+    "name": "Contrattacco",
+    "description": "All'inizio di ogni battaglia, questo Eroe contrattacca con il 60% dei danni subiti per 6 turni."
+  },
+  "aether_damage_reduction": {
+    "name": "Riduzione dei danni",
+    "description": "All'inizio di ogni battaglia, tutti i danni subiti da questo Eroe vengono ridotti del -10% per 6 turni."
+  },
+  "aether_defense": {
+    "name": "Difesa potenziata",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 20% di Difesa per 6 turni."
+  },
+  "aether_dodge": {
+    "name": "Schiva",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 20% di probabilità di schivare le Abilità speciali che infliggono danni per 6 turni."
+  },
+  "aether_favor": {
+    "name": "Favore divino",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene Favore divino per 6 turni. Favore divino può essere attivato durante la fase dell'Abilità speciale per ottenere un effetto selezionabile una sola volta."
+  },
+  "aether_fiend_resist": {
+    "name": "Resistenza ai demoni",
+    "description": "All'inizio di ogni battaglia, questo Eroe diventa immune dai nuovi demoni per 6 turni."
+  },
+  "aether_flesh_wound": {
+    "name": "Resistenza del cavaliere",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 15% di probabilità di ridurre i danni subiti a 1 per 6 turni."
+  },
+  "aether_gamble": {
+    "name": "Azzardo",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 60% di Attacco con il -20% di precisione per 6 turni."
+  },
+  "aether_heal_increase": {
+    "name": "Aumento della guarigione",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 50% in più per qualsiasi guarigione ricevuta per 6 turni."
+  },
+  "aether_mana_boost": {
+    "name": "Potenziamento mana",
+    "description": "All'inizio di ogni battaglia, questo Eroe riceve una piccola quantità di mana nel corso di 6 turni."
+  },
+  "aether_mana_generation": {
+    "name": "Rigenerazione mana",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 5% di rigenerazione mana per 6 turni."
+  },
+  "aether_mummy": {
+    "name": "Mummia",
+    "description": "Se questo Eroe viene sconfitto durante i primi 5 turni di una battaglia, si rianima come mummia con il 10% di Attacco e il -50% di Difesa."
+  },
+  "aether_pain_return": {
+    "name": "Restituzione del dolore",
+    "description": "All'inizio di ogni battaglia, questo Eroe riflette a tutti i nemici il 100% dei danni subiti a causa di disturbi e iterazioni negative per 6 turni."
+  },
+  "aether_rage": {
+    "name": "Rabbia",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 15% di Attacco, che aumenta del 1% ogni volta che subisce un colpo nel corso di 6 turni, fino a un massimo del 25% di Attacco."
+  },
+  "aether_regen": {
+    "name": "Rigenerazione",
+    "description": "All'inizio di ogni battaglia, questo Eroe rigenera 420 punti Salute nel corso di 6 turni."
+  },
+  "aether_revive": {
+    "name": "Rianima",
+    "description": "Se questo Eroe viene sconfitto nei primi 4 turni di una battaglia, viene rianimato all'inizio del suo turno successivo con il 1% di Salute. Tutti gli effetti di stato e le iterazioni vengono rimossi quando l'Eroe viene sconfitto."
+  },
+  "aether_special_armor": {
+    "name": "Armatura speciale",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene il 40% di Difesa contro le Abilità speciali per 6 turni."
+  },
+  "aether_special_boost": {
+    "name": "Potenziamento speciale",
+    "description": "All'inizio di ogni battaglia, l'Abilità speciale di questo Eroe infligge il 30% di danni extra per 6 turni."
+  },
+  "aether_taunt": {
+    "name": "Deridi",
+    "description": "All'inizio di ogni battaglia, questo Eroe ottiene Deridi, che impedisce ai nemici di usare le Abilità speciali sugli alleati dell'Eroe per 3 turni."
+  },
+  "aether_vampire": {
+    "name": "Vampiro",
+    "description": "All'inizio di ogni battaglia, questo Eroe recupera in HP il 100% dei danni normali inflitti per 6 turni."
+  }
 }

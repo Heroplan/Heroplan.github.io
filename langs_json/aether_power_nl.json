@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Verdediging tegen aandoeningen",
-  "aether_ailment_reflect": "Terugkaatsing van aandoeningen",
-  "aether_ailment_shield": "Immuniteit voor aandoeningen",
-  "aether_attack": "Meer aanval",
-  "aether_boosted_regen": "Regeneratieboost",
-  "aether_bulwark": "Bolwerk",
-  "aether_cleanse": "Zuivering",
-  "aether_counterattack": "Tegenaanval",
-  "aether_damage_reduction": "Minder schade",
-  "aether_defense": "Meer verdediging",
-  "aether_dodge": "Ontwijken",
-  "aether_fiend_resist": "Weerstand tegen demonen",
-  "aether_flesh_wound": "Uithoudingsvermogen van een ridder",
-  "aether_gamble": "Gokken",
-  "aether_heal_increase": "Meer genezing",
-  "aether_mana_boost": "Manaboost",
-  "aether_mana_generation": "Manarecuperatie",
-  "aether_mummy": "Mummie",
-  "aether_pain_return": "Pijnomkeer",
-  "aether_rage": "Woede",
-  "aether_regen": "Regeneratie",
-  "aether_revive": "Terugkeren",
-  "aether_special_armor": "Speciaal harnas",
-  "aether_special_boost": "Speciaalboost",
-  "aether_taunt": "Uitlokken",
-  "aether_vampire": "Vampier"
+  "aether_ailment_defense": {
+    "name": "Verdediging tegen aandoeningen",
+    "description": "Aan het begin van elk gevecht krijgt deze held gedurende 6 beurten -75% verlaging van opgelopen schade door statusaandoeningen en negatieve cumulatieve effecten."
+  },
+  "aether_ailment_reflect": {
+    "name": "Terugkaatsing van aandoeningen",
+    "description": "Aan het begin van elk gevecht reflecteert deze held zuiverbare statuseffecten die hij of zij zou ontvangen naar een willekeurig personage van het andere team gedurende 6 beurten."
+  },
+  "aether_ailment_shield": {
+    "name": "Immuniteit voor aandoeningen",
+    "description": "Aan het begin van elk gevecht is deze held immuun voor nieuwe statusaandoeningen. Dit effect duurt totdat er 1 aandoening is weerstaan."
+  },
+  "aether_attack": {
+    "name": "Meer aanval",
+    "description": "Aan het begin van elk gevecht krijgt deze held 20% aanval gedurende 6 beurten."
+  },
+  "aether_boosted_regen": {
+    "name": "Regeneratieboost",
+    "description": "Aan het begin van elk gevecht krijgt deze held 300 gebooste gezondheid gedurende 6 beurten. Gebooste gezondheid kan het maximumaantal HP overstijgen."
+  },
+  "aether_bulwark": {
+    "name": "Bolwerk",
+    "description": "Aan het begin van elk gevecht krijgt deze held 15% verdediging en 6 beurten lang een verdere toename van 1% telkens als deze wordt geraakt, tot maximaal 25% verdedigingskracht."
+  },
+  "aether_cleanse": {
+    "name": "Zuivering",
+    "description": "Aan het begin van elk gevecht worden de statussen van deze held gezuiverd aan het einde van elke beurt gedurende 6 beurten."
+  },
+  "aether_counterattack": {
+    "name": "Tegenaanval",
+    "description": "Aan het begin van elk gevecht zet deze held de tegenaanval in met 60% van de opgelopen schade gedurende 6 beurten."
+  },
+  "aether_damage_reduction": {
+    "name": "Minder schade",
+    "description": "Aan het begin van elk gevecht wordt alle schade die is opgelopen door deze held verlaagd met -10% gedurende 6 beurten."
+  },
+  "aether_defense": {
+    "name": "Meer verdediging",
+    "description": "Aan het begin van elk gevecht krijgt deze held 20% verdediging gedurende 6 beurten."
+  },
+  "aether_dodge": {
+    "name": "Ontwijken",
+    "description": "Aan het begin van elk gevecht krijgt deze held een kans van 20% om speciale vaardigheden die schade toebrengen gedurende 6 beurten te ontwijken."
+  },
+  "aether_favor": {
+    "name": "Goddelijke gunst",
+    "description": "Aan het begin van elk gevecht krijgt deze held 6 beurten lang goddelijke gunst. Goddelijke gunst kan worden geactiveerd tijdens de speciale-vaardigheidsfase voor een eenmalig effect."
+  },
+  "aether_fiend_resist": {
+    "name": "Weerstand tegen demonen",
+    "description": "Aan het begin van elk gevecht is deze held immuun voor nieuwe demonen gedurende 6 beurten."
+  },
+  "aether_flesh_wound": {
+    "name": "Uithoudingsvermogen van een ridder",
+    "description": "Aan het begin van elk gevecht heeft deze held een kans van 15% om alle opgelopen schade te verlagen naar 1 gedurende 6 beurten."
+  },
+  "aether_gamble": {
+    "name": "Gokken",
+    "description": "Aan het begin van elk gevecht krijgt deze held 60% aanval met -20% trefzekerheid gedurende 6 beurten."
+  },
+  "aether_heal_increase": {
+    "name": "Meer genezing",
+    "description": "Aan het begin van elk gevecht krijgt deze held een toename van 50% voor elke genezing die wordt genoten gedurende 6 beurten."
+  },
+  "aether_mana_boost": {
+    "name": "Manaboost",
+    "description": "Aan het begin van elk gevecht krijgt deze held een kleine hoeveelheid mana gedurende 6 beurten."
+  },
+  "aether_mana_generation": {
+    "name": "Manarecuperatie",
+    "description": "Aan het begin van elk gevecht krijgt deze held 5% manarecuperatie gedurende 6 beurten."
+  },
+  "aether_mummy": {
+    "name": "Mummie",
+    "description": "Als deze held verslagen wordt in de eerste 5 beurten van een gevecht, komt deze weer tot leven als een mummie met 10% aanval en -50% verdediging."
+  },
+  "aether_pain_return": {
+    "name": "Pijnomkeer",
+    "description": "Aan het begin van elk gevecht reflecteert deze held gedurende 6 beurten 100% van de opgelopen schade door statusaandoeningen en negatieve cumulatieve effecten naar alle vijanden."
+  },
+  "aether_rage": {
+    "name": "Woede",
+    "description": "Aan het begin van elk gevecht krijgt deze held 15% aanval en 6 beurten lang een verdere toename van 1% telkens als deze wordt geraakt, maximaal 25% aanvalskracht."
+  },
+  "aether_regen": {
+    "name": "Regeneratie",
+    "description": "Aan het begin van elk gevecht krijgt deze held 420 gezondheid gedurende 6 beurten."
+  },
+  "aether_revive": {
+    "name": "Terugkeren",
+    "description": "Als deze held wordt verslagen binnen de eerste 4 beurten van een gevecht, wordt deze aan het begin van de volgende beurt teruggebracht met 1% gezondheid. Alle statuseffecten en cumulatieve effecten worden verwijderd als de held verslagen wordt."
+  },
+  "aether_special_armor": {
+    "name": "Speciaal harnas",
+    "description": "Aan het begin van elk gevecht krijgt deze held 40% verdediging tegen speciale vaardigheden gedurende 6 beurten."
+  },
+  "aether_special_boost": {
+    "name": "Speciaalboost",
+    "description": "Aan het begin van elk gevecht brengt de speciale vaardigheid van deze held 30% schade toe gedurende 6 beurten."
+  },
+  "aether_taunt": {
+    "name": "Uitlokken",
+    "description": "Aan het begin van elk gevecht krijgt deze held een uitlokkingskans die voorkomt dat vijanden speciale vaardigheden gebruiken tegen de bondgenoten van de held gedurende 3 beurten."
+  },
+  "aether_vampire": {
+    "name": "Vampier",
+    "description": "Aan het begin van elk gevecht geneest deze held 100% van de normale toegebrachte schade gedurende 6 beurten."
+  }
 }

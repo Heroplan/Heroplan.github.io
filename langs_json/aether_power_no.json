@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Lidelseforsvar",
-  "aether_ailment_reflect": "Lidelserefleksjon",
-  "aether_ailment_shield": "Lidelseimmunitet",
-  "aether_attack": "Angrep opp",
-  "aether_boosted_regen": "Økt regenerasjon",
-  "aether_bulwark": "Beskyttelsesmur",
-  "aether_cleanse": "Rens",
-  "aether_counterattack": "Motangrep",
-  "aether_damage_reduction": "Skadereduksjon",
-  "aether_defense": "Forsvar opp",
-  "aether_dodge": "Dukk",
-  "aether_fiend_resist": "Motstå undersått",
-  "aether_flesh_wound": "Ridders utholdenhet",
-  "aether_gamble": "Gambling",
-  "aether_heal_increase": "Økt helse",
-  "aether_mana_boost": "Økt mana",
-  "aether_mana_generation": "Mana-generering",
-  "aether_mummy": "Mumie",
-  "aether_pain_return": "Smerteretur",
-  "aether_rage": "Sinne",
-  "aether_regen": "Regenerasjon",
-  "aether_revive": "Gjenoppliv",
-  "aether_special_armor": "Spesill rustning",
-  "aether_special_boost": "Spesialøkning",
-  "aether_taunt": "Provoser",
-  "aether_vampire": "Vampyr"
+  "aether_ailment_defense": {
+    "name": "Lidelseforsvar",
+    "description": "Ved starten av hver kamp vil denne helten få -75% reduksjon av skade tatt fra statuslidelser og negative stabler i 6 runder."
+  },
+  "aether_ailment_reflect": {
+    "name": "Lidelserefleksjon",
+    "description": "Ved starten av hver kamp vil denne helten reflektere rensbare statuslidelser de mottar til en tilfeldig figur på det andre laget i 6 runder."
+  },
+  "aether_ailment_shield": {
+    "name": "Lidelseimmunitet",
+    "description": "Ved starten av hver kamp er denne helten immun mot nye statuslidelser. Denne effekten varer til 1 lidelser har blitt motstått."
+  },
+  "aether_attack": {
+    "name": "Angrep opp",
+    "description": "Ved starten av hver kamp vil denne helten få 20% angrep i 6 runder."
+  },
+  "aether_boosted_regen": {
+    "name": "Økt regenerasjon",
+    "description": "Ved starten av hver kamp vil denne helten få 300 økt helse over 6 runder. Økt helse kan overskride maksimal helse."
+  },
+  "aether_bulwark": {
+    "name": "Beskyttelsesmur",
+    "description": "Ved starten av hver kamp vil denne helten få 15% forsvar, og en ytterligere økning på 1% hver gang helten treffes, i 6 runder, opptil 25% forsvar."
+  },
+  "aether_cleanse": {
+    "name": "Rens",
+    "description": "Ved starten av hver kamp vil denne heltens statuslidelser renses ved starten av hver runde i 6 runder."
+  },
+  "aether_counterattack": {
+    "name": "Motangrep",
+    "description": "Ved starten av hver kamp vil denne helten gjennomføre motangrep med 60% av skaden tatt i 6 runder."
+  },
+  "aether_damage_reduction": {
+    "name": "Skadereduksjon",
+    "description": "Ved starten av hver kamp vil all skade tatt av denne helten reduseres med -10% i 6 runder."
+  },
+  "aether_defense": {
+    "name": "Forsvar opp",
+    "description": "Ved starten av hver kamp vil denne helten få 20% forsvar i 6 runder."
+  },
+  "aether_dodge": {
+    "name": "Dukk",
+    "description": "Ved starten av hver kamp vil denne helten ha 20% sjanse til å unnvike spesialferdigheter som påfører skade i 6 runder."
+  },
+  "aether_favor": {
+    "name": "Himmelsk gunst",
+    "description": "Ved starten av hver kamp får denne helten himmelsk gunst i 6 runder. Himmelsk gunst kan aktiveres under spesialferdighetsfasen for en valgbar engangseffekt."
+  },
+  "aether_fiend_resist": {
+    "name": "Motstå undersått",
+    "description": "Ved starten av hver kamp vil denne helten være immun mot nye djevler i 6 runder."
+  },
+  "aether_flesh_wound": {
+    "name": "Ridders utholdenhet",
+    "description": "Ved starten av hver kamp vil denne helten ha en 15% sjanse til å redusere tatt skade til 1 i 6 runder."
+  },
+  "aether_gamble": {
+    "name": "Gambling",
+    "description": "Ved starten av hver kamp vil denne helten få 60% angrep med -20% treffsikkerhet i 6 runder."
+  },
+  "aether_heal_increase": {
+    "name": "Økt helse",
+    "description": "Ved starten av hver kamp vil denne helten få 50% økning av all helbredelse mottatt i 6 runder."
+  },
+  "aether_mana_boost": {
+    "name": "Økt mana",
+    "description": "Ved starten av hver kamp vil denne helten motta en liten mengde mana over 6 runder."
+  },
+  "aether_mana_generation": {
+    "name": "Mana-generering",
+    "description": "Ved starten av hver kamp vil denne helten få 5% mana-generering i 6 runder."
+  },
+  "aether_mummy": {
+    "name": "Mumie",
+    "description": "Hvis denne helten beseires i løpet av de 5 første rundene i en kamp, vil helten gjenopplives som en mumie med 10% angrep og -50% forsvar."
+  },
+  "aether_pain_return": {
+    "name": "Smerteretur",
+    "description": "Ved starten av hver kamp vil denne helten reflektere 100% av skaden tatt fra sine statuslidelser og negative stabler til alle fiender i 6 runder."
+  },
+  "aether_rage": {
+    "name": "Sinne",
+    "description": "Ved starten av hver kamp vil denne helten få 15% angrep, og en ytterligere økning på 1% hver gang helten treffes, i 6 runder, opptil 25% angrep."
+  },
+  "aether_regen": {
+    "name": "Regenerasjon",
+    "description": "Ved starten av hver kamp vil denne helten få 420 helse over 6 runder."
+  },
+  "aether_revive": {
+    "name": "Gjenoppliv",
+    "description": "Hvis denne helten beseires i løpet av første 4 rundene av en kamp, gjenopplives helten i begynnelsen av neste runde med 1% helse. Alle statustilstander og stabler fjernes når helten beseires."
+  },
+  "aether_special_armor": {
+    "name": "Spesill rustning",
+    "description": "Ved starten av hver kamp vil denne helten få 40% forsvar mot spesialferdigheter i 6 runder."
+  },
+  "aether_special_boost": {
+    "name": "Spesialøkning",
+    "description": "Ved starten av hver kamp vil denne heltens spesialferdighet påføre ytterligere 30% skade i 6 runder."
+  },
+  "aether_taunt": {
+    "name": "Provoser",
+    "description": "Ved starten av hver kamp vil denne helten få Provoser, noe som hindrer fiender fra å bruke spesialferdigheter på heltens allierte i 3 runder."
+  },
+  "aether_vampire": {
+    "name": "Vampyr",
+    "description": "Ved starten av hver kamp vil denne helten helbrede 100% av påført normal skade i 6 runder."
+  }
 }

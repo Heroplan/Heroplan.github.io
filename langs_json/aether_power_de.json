@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Änderungsabwehr",
-  "aether_ailment_reflect": "Änderungsreflexion",
-  "aether_ailment_shield": "Änderungsimmunität",
-  "aether_attack": "Angriff verstärkt",
-  "aether_boosted_regen": "Verstärkte Regeneration",
-  "aether_bulwark": "Bollwerk",
-  "aether_cleanse": "Reinigen",
-  "aether_counterattack": "Gegenangriff",
-  "aether_damage_reduction": "Schadensreduzierung",
-  "aether_defense": "Verteidigung verstärkt",
-  "aether_dodge": "Ausweichen",
-  "aether_fiend_resist": "Feindresistenz",
-  "aether_flesh_wound": "Ausdauer eines Ritters",
-  "aether_gamble": "Glücksspiel",
-  "aether_heal_increase": "Heilungsverbesserung",
-  "aether_mana_boost": "Mana-Boost",
-  "aether_mana_generation": "Manaregeneration",
-  "aether_mummy": "Mumie",
-  "aether_pain_return": "Schmerz-Rückkehr",
-  "aether_rage": "Wut",
-  "aether_regen": "Regeneration",
-  "aether_revive": "Wiederbeleben",
-  "aether_special_armor": "Spezialrüstung",
-  "aether_special_boost": "Spezial-Boost",
-  "aether_taunt": "Verspotten",
-  "aether_vampire": "Vampir"
+  "aether_ailment_defense": {
+    "name": "Änderungsabwehr",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang -75% Reduzierung des Schadens, den er durch negative Statusänderungen und negative Stapel erleidet."
+  },
+  "aether_ailment_reflect": {
+    "name": "Änderungsreflexion",
+    "description": "Zu Beginn jedes Kampfes reflektiert dieser Held 6 Züge lang reinigbare negative Statusänderungen, die er erhalten würde, auf einen zufälligen Charakter des gegnerischen Teams."
+  },
+  "aether_ailment_shield": {
+    "name": "Änderungsimmunität",
+    "description": "Zu Beginn jedes Kampfes ist dieser Held immun gegen neue Statusveränderungen. Dieser Effekt hält so lange an, bis 1 Statusveränderung abgewehrt wurde."
+  },
+  "aether_attack": {
+    "name": "Angriff verstärkt",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang 20% Angriff."
+  },
+  "aether_boosted_regen": {
+    "name": "Verstärkte Regeneration",
+    "description": "Zu Beginn jedes Kampfes stellt dieser Held 6 Züge lang 300 verstärktes Leben wieder her. Verstärktes Leben kann die max. LP übersteigen."
+  },
+  "aether_bulwark": {
+    "name": "Bollwerk",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang 15% Verteidigung sowie weitere 1% für jeden erlittenen Treffer, bis zu 25% Abwehr."
+  },
+  "aether_cleanse": {
+    "name": "Reinigen",
+    "description": "Zu Beginn jedes Kampfes werden die negativen Statusänderungen dieses Helden 6 Züge lang am Ende jeder Runde zurückgesetzt."
+  },
+  "aether_counterattack": {
+    "name": "Gegenangriff",
+    "description": "Zu Beginn jedes Kampfes führt dieser Held 6 Züge lang einen Gegenangriff mit 60% des erlittenen Schadens aus."
+  },
+  "aether_damage_reduction": {
+    "name": "Schadensreduzierung",
+    "description": "Zu Beginn jedes Kampfes wird der gesamte erlittene Schaden dieses Helden 6 Züge lang um -10% reduziert."
+  },
+  "aether_defense": {
+    "name": "Verteidigung verstärkt",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang 20% Verteidigung."
+  },
+  "aether_dodge": {
+    "name": "Ausweichen",
+    "description": "Zu Beginn jedes Kampfes weicht dieser Held 6 Züge lang mit einer Wahrscheinlichkeit von 20% Spezialfähigkeiten aus, die Schaden verursachen."
+  },
+  "aether_favor": {
+    "name": "Göttliche Gunst",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held für 6 Runden Göttliche Gunst. Göttliche Gunst kann während der Spezialfähigkeit-Phase aktiviert werden, um einen einmaligen Effekt auszuwählen."
+  },
+  "aether_fiend_resist": {
+    "name": "Feindresistenz",
+    "description": "Zu Beginn jedes Kampfes ist dieser Held 6 Züge lang gegen neue Feinde immun."
+  },
+  "aether_flesh_wound": {
+    "name": "Ausdauer eines Ritters",
+    "description": "Zu Beginn jedes Kampfes wird jeglicher erlittene Schaden dieses Helden 6 Züge lang mit einer Wahrscheinlichkeit von 15% auf 1 reduziert."
+  },
+  "aether_gamble": {
+    "name": "Glücksspiel",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang 60% Angriff mit -20% Genauigkeit."
+  },
+  "aether_heal_increase": {
+    "name": "Heilungsverbesserung",
+    "description": "Zu Beginn jedes Kampfes wird die Heilung dieses Helden 6 Züge lang für jede erhaltene Heilung um 50% erhöht."
+  },
+  "aether_mana_boost": {
+    "name": "Mana-Boost",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang eine kleine Menge Mana."
+  },
+  "aether_mana_generation": {
+    "name": "Manaregeneration",
+    "description": "Zu Beginn jedes Kampfes regeneriert dieser Held 6 Züge lang 5% Mana."
+  },
+  "aether_mummy": {
+    "name": "Mumie",
+    "description": "Wenn dieser Held während der ersten 5 Züge eines Kampfes besiegt wird, ersteht er als Mumie mit 10% Angriff und -50% Verteidigung wieder auf."
+  },
+  "aether_pain_return": {
+    "name": "Schmerz-Rückkehr",
+    "description": "Zu Beginn jedes Kampfes reflektiert dieser Held 6 Züge lang 100% des Schadens, den er durch negative Statusänderungen und negative Stapel erleidet, auf alle Gegner."
+  },
+  "aether_rage": {
+    "name": "Wut",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang 15% Angriff sowie weitere 1% für jeden erlittenen Treffer, bis zu 25% Angriff."
+  },
+  "aether_regen": {
+    "name": "Regeneration",
+    "description": "Zu Beginn jedes Kampfes stellt dieser Held 6 Züge lang 420 Leben wieder her."
+  },
+  "aether_revive": {
+    "name": "Wiederbeleben",
+    "description": "Wenn der Held während der ersten 4 Züge eines Kampfes besiegt wird, dann wird er zu Beginn der nächsten Runde mit 1% Leben wiederbelebt. Alle Statuseffekte und Stapel werden entfernt, wenn der Held besiegt wird."
+  },
+  "aether_special_armor": {
+    "name": "Spezialrüstung",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 6 Züge lang 40% Verteidigung gegen Spezialfähigkeiten."
+  },
+  "aether_special_boost": {
+    "name": "Spezial-Boost",
+    "description": "Zu Beginn jedes Kampfes verursacht die Spezialfähigkeit dieses Helden 6 Züge lang zusätzlich 30% Schaden."
+  },
+  "aether_taunt": {
+    "name": "Verspotten",
+    "description": "Zu Beginn jedes Kampfes erhält dieser Held 3 Züge lang Verspotten. Dadurch können Gegner keine Spezialfähigkeiten auf Verbündete des Helden anwenden."
+  },
+  "aether_vampire": {
+    "name": "Vampir",
+    "description": "Zu Beginn jedes Kampfes heilt dieser Held 6 Züge lang 100% des verursachten normalen Schadens."
+  }
 }

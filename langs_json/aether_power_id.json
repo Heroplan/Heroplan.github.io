@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Pertahanan Pelemahan",
-  "aether_ailment_reflect": "Pemantulan Pelemahan",
-  "aether_ailment_shield": "Kekebalan Pelemahan",
-  "aether_attack": "Serangan Naik",
-  "aether_boosted_regen": "Peningkatan Regenerasi",
-  "aether_bulwark": "Bulwark",
-  "aether_cleanse": "Bersihkan",
-  "aether_counterattack": "Tangkisserangan",
-  "aether_damage_reduction": "Pengurangan Kerusakan",
-  "aether_defense": "Pertahanan Naik",
-  "aether_dodge": "Kelit",
-  "aether_fiend_resist": "Tampik Iblis",
-  "aether_flesh_wound": "Ketahanan Kesatria",
-  "aether_gamble": "Bertaruh",
-  "aether_heal_increase": "Tambah Sembuh",
-  "aether_mana_boost": "Peningkatan Mana",
-  "aether_mana_generation": "Generasi Mana",
-  "aether_mummy": "Mumi",
-  "aether_pain_return": "Sakit Lagi",
-  "aether_rage": "Kemarahan",
-  "aether_regen": "Regenerasi",
-  "aether_revive": "Bangkit",
-  "aether_special_armor": "Zirah Khusus",
-  "aether_special_boost": "Peningkatan Khusus",
-  "aether_taunt": "Ejek",
-  "aether_vampire": "Vampir"
+  "aether_ailment_defense": {
+    "name": "Pertahanan Pelemahan",
+    "description": "Di awal setiap pertempuran, kerusakan yang diterima dari status pelemahan dan tumpukan negatif Pahlawan ini berkurang -75% selama 6 giliran."
+  },
+  "aether_ailment_reflect": {
+    "name": "Pemantulan Pelemahan",
+    "description": "Di awal setiap pertempuran, Pahlawan ini memantulkan status pelemahan yang dapat dibersihkan yang diterimanya ke karakter acak di tim lawan selama 6 giliran."
+  },
+  "aether_ailment_shield": {
+    "name": "Kekebalan Pelemahan",
+    "description": "Di awal setiap pertempuran, Pahlawan ini kebal terhadap status pelemahan baru. Efek ini bertahan sampai 1 pelemahan telah ditampik."
+  },
+  "aether_attack": {
+    "name": "Serangan Naik",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat 20% serangan selama 6 giliran."
+  },
+  "aether_boosted_regen": {
+    "name": "Peningkatan Regenerasi",
+    "description": "Di awal setiap pertempuran, Pahlawan ini meregenerasi 300 peningkatan kesehatan selama 6 giliran. Peningkatan kesehatan dapat melampaui HP maksimal"
+  },
+  "aether_bulwark": {
+    "name": "Bulwark",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat 15% pertahanan, dan naik 1% lagi setiap kali terkena selama 6 giliran, hingga 25% pertahanan."
+  },
+  "aether_cleanse": {
+    "name": "Bersihkan",
+    "description": "Di awal setiap pertempuran, status pelemahan Pahlawan ini dibersihkan di akhir setiap giliran selama 6 giliran."
+  },
+  "aether_counterattack": {
+    "name": "Tangkisserangan",
+    "description": "Di awal setiap pertempuran, Pahlawan ini meneyerang balik dengan 60% dari kerusakan yang diterima selama 6 giliran."
+  },
+  "aether_damage_reduction": {
+    "name": "Pengurangan Kerusakan",
+    "description": "Di awal setiap pertempuran, semua kerusakan yang diterima oleh Pahlawan ini berkurang sebesar -10% selama 6 giliran."
+  },
+  "aether_defense": {
+    "name": "Pertahanan Naik",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat 20% pertahanan selama 6 giliran."
+  },
+  "aether_dodge": {
+    "name": "Kelit",
+    "description": "Di awal setiap pertempuran, Pahlawan ini berpeluang 20% untuk mengelak dari Keahlian Khusus yang menimbulkan kerusakan selama 6 giliran."
+  },
+  "aether_favor": {
+    "name": "Kebaikan Ilahi",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapatkan Kebaikan Ilahi selama 6 giliran. Kebaikan Ilahi dapat diaktifkan selama fase Keahlian Khusus untuk efek satu kali yang dapat dipilih."
+  },
+  "aether_fiend_resist": {
+    "name": "Tampik Iblis",
+    "description": "Di awal setiap pertempuran, Pahlawan ini kebal terhadap Iblis baru selama 6 giliran."
+  },
+  "aether_flesh_wound": {
+    "name": "Ketahanan Kesatria",
+    "description": "Di awal setiap pertempuran, Pahlawan ini berpeluang 15% untuk memberikan apa pun kerusakan yang diterima ke 1 musuh selama 6 giliran."
+  },
+  "aether_gamble": {
+    "name": "Bertaruh",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat 60% serangan dengan akurasi -20% selama 6 giliran."
+  },
+  "aether_heal_increase": {
+    "name": "Tambah Sembuh",
+    "description": "Di awal setiap pertempuran, penyembuhan yamg diterima Pahlawan ini naik 50% selama 6 giliran."
+  },
+  "aether_mana_boost": {
+    "name": "Peningkatan Mana",
+    "description": "Di awal setiap pertempuran, Pahlawan ini menerima sejumlah kecil mana selama 6 giliran."
+  },
+  "aether_mana_generation": {
+    "name": "Generasi Mana",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat generasi mana 5% selama 6 giliran."
+  },
+  "aether_mummy": {
+    "name": "Mumi",
+    "description": "Jika Pahlawan ini dikalahkan selama 5 giliran pertama pertempuran, dia bangkit kembali sebagai Mumi dengan 10% serangan dan -50% pertahanan."
+  },
+  "aether_pain_return": {
+    "name": "Sakit Lagi",
+    "description": "Di awal setiap pertempuran, Pahlawan ini memantulkan 100% dari kerusakan yang diterima dari status pelemahan dan tumpukan negatif kepada semua musuh selama 6 giliran."
+  },
+  "aether_rage": {
+    "name": "Kemarahan",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat 15% serangan, dan naik 1% lagi setiap kali terkena selama 6 giliran, hingga 25% serangan."
+  },
+  "aether_regen": {
+    "name": "Regenerasi",
+    "description": "Di awal setiap pertempuran, Pahlawan ini meregenerasi 420 kesehatan selama 6 giliran."
+  },
+  "aether_revive": {
+    "name": "Bangkit",
+    "description": "Jika Pahlawan ini kalah selama 4 giliran pertama dari pertempuran, dia dibangkitkan pada awal giliran berikutnya dengan kesehatan 1%. Semua efek status dan tumpukan dihapus saat Pahlawan kalah."
+  },
+  "aether_special_armor": {
+    "name": "Zirah Khusus",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat 40% pertahanan terhadap Keahlian Khusus selama 6 giliran."
+  },
+  "aether_special_boost": {
+    "name": "Peningkatan Khusus",
+    "description": "Di awal setiap pertempuran, Keahlian Khusus Pahlawan ini menimbulkan 30% kerusakan tambahan selama 6 giliran."
+  },
+  "aether_taunt": {
+    "name": "Ejek",
+    "description": "Di awal setiap pertempuran, Pahlawan ini mendapat Ejekan yang mencegah musuh agar tidak menggunakan Keahlian Khusus pada sekutu Pahlawan selama 3 giliran."
+  },
+  "aether_vampire": {
+    "name": "Vampir",
+    "description": "Di awal setiap pertempuran, Pahlawan ini menyembuhkan 100% dari kerusakan normal yang ditimbulkan selama 6 giliran."
+  }
 }

@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Défense contre les statuts",
-  "aether_ailment_reflect": "Renvoi des statuts",
-  "aether_ailment_shield": "Immunité aux statuts",
-  "aether_attack": "Augmentation d'attaque",
-  "aether_boosted_regen": "Régénération boostée",
-  "aether_bulwark": "Rempart",
-  "aether_cleanse": "Purification",
-  "aether_counterattack": "Contreattaque",
-  "aether_damage_reduction": "Réduction de dégâts",
-  "aether_defense": "Augmentation de défense",
-  "aether_dodge": "Esquiver",
-  "aether_fiend_resist": "Résistance aux démons",
-  "aether_flesh_wound": "Endurance de chevalier",
-  "aether_gamble": "Pari",
-  "aether_heal_increase": "Augmentation de soin",
-  "aether_mana_boost": "Boost de mana",
-  "aether_mana_generation": "Génération de mana",
-  "aether_mummy": "Momie",
-  "aether_pain_return": "Renvoi de la douleur",
-  "aether_rage": "Rage",
-  "aether_regen": "Régénération",
-  "aether_revive": "Ressusciter",
-  "aether_special_armor": "Armure spéciale",
-  "aether_special_boost": "Boost spécial",
-  "aether_taunt": "Provoquer",
-  "aether_vampire": "Vampire"
+  "aether_ailment_defense": {
+    "name": "Défense contre les statuts",
+    "description": "Au début de chaque combat, les dégâts que les effets et cumuls négatifs infligent à ce héros sont réduit de -75% pendant 6 tours."
+  },
+  "aether_ailment_reflect": {
+    "name": "Renvoi des statuts",
+    "description": "Au début de chaque combat, ce héros renvoie ses effets négatifs dissipables à un personnage aléatoire de l'équipe adverse pendant 6 tours."
+  },
+  "aether_ailment_shield": {
+    "name": "Immunité aux statuts",
+    "description": "Au début de chaque combat, ce héros est immunisé contre les nouveaux effets négatifs. Cet effet dure jusqu'à ce que 1 effet ait été annulé."
+  },
+  "aether_attack": {
+    "name": "Augmentation d'attaque",
+    "description": "Au début de chaque combat, ce héros reçoit 20% d'attaque pour 6 tours."
+  },
+  "aether_boosted_regen": {
+    "name": "Régénération boostée",
+    "description": "Au début de chaque combat, la santé de ce héros est boostée de 300 sur 6 tours. Le maximum de PV peut être dépassé."
+  },
+  "aether_bulwark": {
+    "name": "Rempart",
+    "description": "Au début de chaque combat, ce héros reçoit 15% de défense avec une augmentation supplémentaire de 1% à chaque coup subi pour 6 tours, jusqu'à un maximum de 25%."
+  },
+  "aether_cleanse": {
+    "name": "Purification",
+    "description": "Au début de chaque combat, les effets négatifs de ce héros sont purifiés à la fin de chaque tour pendant 6 tours."
+  },
+  "aether_counterattack": {
+    "name": "Contreattaque",
+    "description": "Au début de chaque combat, ce héros riposte avec 60% des dégâts reçus pendant 6 tours."
+  },
+  "aether_damage_reduction": {
+    "name": "Réduction de dégâts",
+    "description": "Au début de chaque combat, tous les dégâts subis par ce héros sont réduits de -10% pendant 6 tours."
+  },
+  "aether_defense": {
+    "name": "Augmentation de défense",
+    "description": "Au début de chaque combat, ce héros reçoit 20% de défense pour 6 tours."
+  },
+  "aether_dodge": {
+    "name": "Esquiver",
+    "description": "Au début de chaque combat, ce héros a 20% de chances d'éviter les compétences spéciales qui infligent des dégâts pendant 6 tours."
+  },
+  "aether_favor": {
+    "name": "Faveur divine",
+    "description": "Au début de chaque combat, ce héros gagne la Faveur divine pendant 6 tours. La Faveur divine peut être activée pendant la phase des compétences spéciales pour obtenir un effet unique au choix."
+  },
+  "aether_fiend_resist": {
+    "name": "Résistance aux démons",
+    "description": "Au début de chaque combat, ce héros est immunisé contre les nouveaux démons pendant 6 tours."
+  },
+  "aether_flesh_wound": {
+    "name": "Endurance de chevalier",
+    "description": "Au début du combat, il y a 15% de chances que les dégâts que ce héros reçoit soient réduits à 1 pendant 6 tours."
+  },
+  "aether_gamble": {
+    "name": "Pari",
+    "description": "Au début de chaque combat, ce héros reçoit 60% d'attaque et -20% de précision pour 6 tours."
+  },
+  "aether_heal_increase": {
+    "name": "Augmentation de soin",
+    "description": "Au début de chaque combat, les soins reçus par ce héros sont augmentés de 50% pour 6 tours."
+  },
+  "aether_mana_boost": {
+    "name": "Boost de mana",
+    "description": "Au début de chaque combat, ce héros récupère une petite quantité de mana sur 6 tours."
+  },
+  "aether_mana_generation": {
+    "name": "Génération de mana",
+    "description": "Au début de chaque combat, ce héros reçoit 5% de génération de mana pour 6 tours."
+  },
+  "aether_mummy": {
+    "name": "Momie",
+    "description": "Si ce héros est vaincu pendant les 5 premiers tours du combat, il revient à la vie sous forme de momie avec 10% d'attaque et -50% de défense."
+  },
+  "aether_pain_return": {
+    "name": "Renvoi de la douleur",
+    "description": "Au début de chaque combat, ce héros renvoie à tous les ennemis 100% des dégâts que lui infligent les effets et cumuls négatifs pendant 6 tours."
+  },
+  "aether_rage": {
+    "name": "Rage",
+    "description": "Au début de chaque combat, ce héros reçoit 15% d'attaque avec une augmentation supplémentaire de 1% à chaque coup subi pour 6 tours, jusqu'à un maximum de 25%."
+  },
+  "aether_regen": {
+    "name": "Régénération",
+    "description": "Au début de chaque combat, ce héros récupère 420 PV sur 6 tours."
+  },
+  "aether_revive": {
+    "name": "Ressusciter",
+    "description": "Si ce héros est vaincu au cours des 4 premiers tours, il est ressuscité au début de son tour suivant avec 1% de santé. Tous les effets appliqués sont retirés au moment où le héros est vaincu."
+  },
+  "aether_special_armor": {
+    "name": "Armure spéciale",
+    "description": "Au début de chaque combat, ce héros reçoit 40% de défense contre les compétences spéciales pour 6 tours."
+  },
+  "aether_special_boost": {
+    "name": "Boost spécial",
+    "description": "Au début de chaque combat, la compétence spéciale de ce héros inflige 30% de dégâts supplémentaires pendant 6 tours."
+  },
+  "aether_taunt": {
+    "name": "Provoquer",
+    "description": "Au début de chaque combat, ce héros lance une provocation qui empêche les ennemis d'utiliser leurs compétences spéciales contre ses alliés pendant 3 tours."
+  },
+  "aether_vampire": {
+    "name": "Vampire",
+    "description": "Au début de chaque combat, ce héros se soigne à hauteur de 100% des dégâts infligés pendant 6 tours."
+  }
 }

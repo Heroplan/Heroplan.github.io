@@ -1496,7 +1496,8 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
   }
 }
 
-/* 被动技能 / 家族奖励的可点击标题：做成与全站一致的 MD3 outlined 按钮 */
+/* 艾瑟尔之力 / 被动技能 / 家族奖励的可点击标题：做成与全站一致的 MD3 outlined 按钮 */
+#modal-aether-power-section .skill-header-container .big-skill-name.skill-type-tag,
 #modal-passives-section .skill-header-container .big-skill-name.skill-type-tag,
 #modal-family-bonus-section .skill-header-container .big-skill-name.skill-type-tag{
   display:inline-flex;
@@ -1525,12 +1526,14 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
              box-shadow var(--v2-t-fast) var(--v2-ease),
              transform var(--v2-t-fast) var(--v2-ease);
 }
+#modal-aether-power-section .skill-name-speed-block,
 #modal-passives-section .skill-name-speed-block,
 #modal-family-bonus-section .skill-name-speed-block{
   min-width:0;
   max-width:100%;
 }
 @media (hover:hover){
+  #modal-aether-power-section .skill-header-container .big-skill-name.skill-type-tag:hover,
   #modal-passives-section .skill-header-container .big-skill-name.skill-type-tag:hover,
   #modal-family-bonus-section .skill-header-container .big-skill-name.skill-type-tag:hover{
     background-image:var(--md-state-hover-layer);
@@ -1540,12 +1543,14 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
     box-shadow:var(--v2-shadow-1);
   }
 }
+#modal-aether-power-section .skill-header-container .big-skill-name.skill-type-tag:focus-visible,
 #modal-passives-section .skill-header-container .big-skill-name.skill-type-tag:focus-visible,
 #modal-family-bonus-section .skill-header-container .big-skill-name.skill-type-tag:focus-visible{
   outline:2px solid var(--md-sys-color-primary);
   outline-offset:2px;
 }
 @media (max-width:768px){
+  #modal-aether-power-section .skill-header-container .big-skill-name.skill-type-tag,
   #modal-passives-section .skill-header-container .big-skill-name.skill-type-tag,
   #modal-family-bonus-section .skill-header-container .big-skill-name.skill-type-tag{
     min-height:34px;
@@ -1694,6 +1699,27 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
   width:auto;
   max-height:18px;
 }
+
+/* 发布日期：桌面贴在英雄头像正下方；平板/手机改到名字块最后一行（见 @container sheet ≤1023） */
+#modal .details-top-left .modal-release-date{
+  margin:0;
+  align-self:center;
+  color:var(--md-sys-color-primary);
+  font-size:.95rem;
+}
+/* 名字块里的日期：默认不显示（桌面用头像下那一份），窄屏才出现，做成无边框小字 */
+#modal .hero-title-block .modal-release-date-title{
+  display:none;
+  margin:.36rem 0 0;
+  font-size:1rem;
+  font-weight:500;
+  line-height:1.25;
+  letter-spacing:.02em;
+  color:var(--md-sys-color-primary);
+  text-align:center;
+}
+/* 家族加成区块：起源行紧贴家族行（「起源 → 家族」成一组） */
+#modal #modal-family-bonus-section .family-origin-row{margin-bottom:.5rem}
 
 @media (max-width:768px){
   #modal .hero-title-block .hero-main-name.skill-type-tag{
@@ -2928,7 +2954,12 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   transition:grid-template-rows .24s cubic-bezier(.4,0,.2,1)}
 #modal.detail-sheet .cy-panel.is-open .cy-panel-body{grid-template-rows:1fr}
 #modal.detail-sheet .cy-panel-body>.cy-body-inner{overflow:hidden;min-height:0}
-#modal.detail-sheet .cy-panel.is-open .cy-pad{padding:0 14px 10px}
+/* ⚠ 左右内边距必须**常驻**：以前只在 `.is-open` 时给 `padding:0 14px 10px`，
+   折叠瞬间左边距归零 ⇒ 区块内内容整体向左跳 14px（看着像"往左贴"）。
+   现在左右固定，只有底部内边距参与折叠动画。 */
+#modal.detail-sheet .cy-panel .cy-pad{padding:0 14px;
+  transition:padding-bottom .24s cubic-bezier(.4,0,.2,1)}
+#modal.detail-sheet .cy-panel.is-open .cy-pad{padding-bottom:10px}
 
 /* 内容微调（仍是原有元素，只压缩间距） */
 #modal.detail-sheet .cy-panel .skill-list li{padding:.18rem 0 .18rem .65rem;font-size:.87rem;line-height:1.45}
@@ -3002,6 +3033,9 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   #modal.detail-sheet .cy-rail>.cy-panel{grid-column:1/-1;align-self:stretch;width:100%}
   #modal.detail-sheet .cy-rail .hero-avatar-container-modal{grid-area:avatar;max-width:120px;margin:0}
   #modal.detail-sheet .cy-rail .hero-title-block{grid-area:title;text-align:center}
+  /* 平板/手机：发布日期从「头像下」搬到「名字块最后一行」——头像与名字并排时不再多占一行高度 */
+  #modal.detail-sheet .details-top-left .modal-release-date-rail{display:none}
+  #modal.detail-sheet .cy-rail .hero-title-block .modal-release-date-title{display:block}
   #modal.detail-sheet .cy-rail .hero-fancy-name{margin:.36rem auto 0;width:fit-content}
   #modal.detail-sheet .cy-rail .cy-stats{grid-area:stats;justify-self:end;width:300px}
   #modal.detail-sheet .cy-rail .cy-stats-title{display:none}
@@ -3054,7 +3088,8 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   #modal.detail-sheet .cy-col{gap:8px}
   #modal.detail-sheet .cy-panel-head{min-height:40px;padding:4px 12px}
   #modal.detail-sheet .cy-panel-head .uniform-style{font-size:.94rem}
-  #modal.detail-sheet .cy-panel.is-open .cy-pad{padding:0 12px 9px}
+  #modal.detail-sheet .cy-panel .cy-pad{padding:0 12px}
+  #modal.detail-sheet .cy-panel.is-open .cy-pad{padding-bottom:9px}
   #modal.detail-sheet .cy-panel .special-skill-icon{width:63px;height:63px;flex:0 0 63px}
   #modal.detail-sheet .cy-panel .skill-list li{font-size:.9rem;line-height:1.55}
   #modal.detail-sheet .cy-panel .skill-types-container .hero-info-block{padding:.18rem .42rem;font-size:.72rem;gap:4px}

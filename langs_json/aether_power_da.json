@@ -1,28 +1,110 @@
 {
-  "aether_ailment_defense": "Lidelsesforsvar",
-  "aether_ailment_reflect": "Lidelsesrefleksion",
-  "aether_ailment_shield": "Lidelsesimmunitet",
-  "aether_attack": "Angreb op",
-  "aether_boosted_regen": "Boostet gendannelse",
-  "aether_bulwark": "Bolværk",
-  "aether_cleanse": "Fjernelse",
-  "aether_counterattack": "Modangreb",
-  "aether_damage_reduction": "Skadereduktion",
-  "aether_defense": "Forsvar op",
-  "aether_dodge": "Undgå",
-  "aether_fiend_resist": "Djævlemodstand",
-  "aether_flesh_wound": "Ridderens udholdenhed",
-  "aether_gamble": "Hasard",
-  "aether_heal_increase": "Helbredelsesforøgelse",
-  "aether_mana_boost": "Manaboost",
-  "aether_mana_generation": "Managendannelse",
-  "aether_mummy": "Mumie",
-  "aether_pain_return": "Retursmerte",
-  "aether_rage": "Raseri",
-  "aether_regen": "Gendannelse",
-  "aether_revive": "Genopliv",
-  "aether_special_armor": "Særlig rustning",
-  "aether_special_boost": "Særlig boost",
-  "aether_taunt": "Håne",
-  "aether_vampire": "Vampyr"
+  "aether_ailment_defense": {
+    "name": "Lidelsesforsvar",
+    "description": "I begyndelsen af hver kamp får helten -75% mindre i skade fra statuslidelser og negative kumulative effekter i 6 runder."
+  },
+  "aether_ailment_reflect": {
+    "name": "Lidelsesrefleksion",
+    "description": "I begyndelsen af hver kamp tilbagekaster denne helt alle statuslidelser, der kan ryddes, mod en tilfældig figur på modstanderholdet i 6 runder."
+  },
+  "aether_ailment_shield": {
+    "name": "Lidelsesimmunitet",
+    "description": "I starten af hver kamp bliver helten immun over for nye statuslidelser. Denne effekt varer indtil 1 lidelser er blevet modkæmpet."
+  },
+  "aether_attack": {
+    "name": "Angreb op",
+    "description": "I starten af hver kamp får helten 20% angreb i 6 runder."
+  },
+  "aether_boosted_regen": {
+    "name": "Boostet gendannelse",
+    "description": "I begyndelsen af hver kamp regenerer helten 300 forstærket helbred i løbet af 6 runder. Forstærket helbred kan overstige maks. HP."
+  },
+  "aether_bulwark": {
+    "name": "Bolværk",
+    "description": "I begyndelsen af hver kamp får helten 15% forsvar og en stigning på yderligere 1%, hver gang de bliver ramt i løbet af 6 runder, op til 25% forsvar."
+  },
+  "aether_cleanse": {
+    "name": "Fjernelse",
+    "description": "I begyndelsen af hver kamp bliver heltens statuslidelser ryddet i begyndelsen af hver runde i 6 runder."
+  },
+  "aether_counterattack": {
+    "name": "Modangreb",
+    "description": "I starten af hver kamp modangriber helten med 60% af den modtagne skade i 6 runder."
+  },
+  "aether_damage_reduction": {
+    "name": "Skadereduktion",
+    "description": "Ved starten af hver kamp, reduceres al skade, som denne helt har fået med -10% i 6 runder."
+  },
+  "aether_defense": {
+    "name": "Forsvar op",
+    "description": "I begyndelsen af hver kamp får helten 20% forsvar i 6 runder."
+  },
+  "aether_dodge": {
+    "name": "Undgå",
+    "description": "I begyndelsen af hver kamp får helten 20% chance for at undvige særlige evner, som forvolder skade i 6 runder."
+  },
+  "aether_favor": {
+    "name": "Guddommelig gunst",
+    "description": "I starten af hver kamp får denne helt guddommelig gunst i 6 runder. Guddommelig gunst kan aktiveres i fasen for særlige evner og giver en effekt, der kan vælges én gang."
+  },
+  "aether_fiend_resist": {
+    "name": "Djævlemodstand",
+    "description": "I begyndelsen af hver kamp bliver helten immun overfor nye djævle i 6 runder."
+  },
+  "aether_flesh_wound": {
+    "name": "Ridderens udholdenhed",
+    "description": "I begyndelsen af hver kamp har helten 15% chance for at mindske den modtagne skade til 1 i 6 runder."
+  },
+  "aether_gamble": {
+    "name": "Hasard",
+    "description": "I starten af hver kamp får helten 60% angreb med -20% præcision i 6 runder."
+  },
+  "aether_heal_increase": {
+    "name": "Helbredelsesforøgelse",
+    "description": "I begyndelsen af hver kamp får helten 50% mere helbredelse i 6 runder."
+  },
+  "aether_mana_boost": {
+    "name": "Manaboost",
+    "description": "I begyndelsen af hver kamp får helten en lille mængde mana i løbet af 6 runder."
+  },
+  "aether_mana_generation": {
+    "name": "Managendannelse",
+    "description": "I begyndelsen af hver kamp får helten 5% managendannelse i 6 runder."
+  },
+  "aether_mummy": {
+    "name": "Mumie",
+    "description": "Hvis denne helt besejres i løbet af kampens første 5 runder, genoplives den som en mumie med 10% angreb og -50% forsvar."
+  },
+  "aether_pain_return": {
+    "name": "Retursmerte",
+    "description": "I begyndelsen af hver kamp tilbagekaster helten 100% af den modtagne skade fra deres statuslidelser og negative kumulative effekter mod alle fjender i 6 runder."
+  },
+  "aether_rage": {
+    "name": "Raseri",
+    "description": "I starten af hver kamp får helten 15% angreb og en stigning på yderligere 1%, hver gang de bliver ramt i løbet af 6 runder, op til 25% angreb."
+  },
+  "aether_regen": {
+    "name": "Gendannelse",
+    "description": "I begyndelsen af hver kamp regenerer helten 420 helbred i løbet af 6 runder."
+  },
+  "aether_revive": {
+    "name": "Genopliv",
+    "description": "Hvis denne helt besejres i de første 4 runder af kampen, genoplives vedkommende i starten af den næste runde med 1% helbred. Alle statuseffekter og kumulative effekter fjernes, når helten besejres."
+  },
+  "aether_special_armor": {
+    "name": "Særlig rustning",
+    "description": "Ved starten af hver kamp får denne helt 40% forsvar imod særlige evner i 6 runder."
+  },
+  "aether_special_boost": {
+    "name": "Særlig boost",
+    "description": "I begyndelsen af hver kamp forvolder denne helt yderligere 30% skade i 6 runder."
+  },
+  "aether_taunt": {
+    "name": "Håne",
+    "description": "I begyndelsen af hver kamp har helten håneeffekten, som forhindrer fjender i at bruge deres særlige evner mod heltens allierede i 3 runder."
+  },
+  "aether_vampire": {
+    "name": "Vampyr",
+    "description": "I begyndelsen af hver kamp bliver helten helbredt for 100% af den forvoldte almindelige skade i 6 runder."
+  }
 }

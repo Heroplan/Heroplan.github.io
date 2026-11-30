@@ -3573,6 +3573,32 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   margin-bottom:1.25rem;
 }
 
+/* —— 日期行（日期框 + 筛选/展示按钮）在平板宽度下撑破卡片 ——
+   行本身是 flex 且 nowrap、min-width:auto，日期框 150 + 按钮 96 的最小内容宽度
+   让整行拒绝收窄，卡片、外层两列网格跟着被顶宽，最后被弹窗的 overflow 裁掉。
+   放开收缩 + 允许换行：一行放得下时不动，放不下时按钮落到下一行右侧。 */
+#filters-modal .input-with-right-button{
+  flex-wrap:wrap;
+  min-width:0;
+  max-width:100%;
+  row-gap:6px;
+}
+#filters-modal .input-with-right-button > .date-display-box{
+  flex:1 1 130px;
+  width:auto;
+  max-width:100%;
+  min-width:0;
+}
+#filters-modal .input-with-right-button > .action-button-right{
+  flex:0 0 auto;
+  margin-inline-start:auto;
+}
+#filters-modal .filter-item,
+#filters-modal .horizontal-filter-group,
+#filters-modal #advanced-filters-content{
+  min-width:0;
+}
+
 @media (max-width:768px){
   #filters-modal #filters-modal-content{padding:0 1rem}
   #filters-modal .filters-modal-header{margin:0 -1rem;padding:1rem 1rem}

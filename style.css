@@ -3549,9 +3549,47 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   #multi-select-modal .multi-select-footer .action-button{flex:1 1 0;min-height:42px}
 }
 
-/* —— 一级弹窗内边距：桌面的 #filters-modal-content 原本 padding-top:0，
-      40px 的关闭按钮顶在 16px 圆角上会被裁；这里补 24px 顶部与 16px 底部呼吸位 —— */
-#filters-modal #filters-modal-content{padding:1.5rem 2.5rem 1rem}
+/* —— 一级弹窗：标题栏固定，其余内容（含底部 6 个按钮）一起滚动 ——
+   注意 .filter-actions 是 #filters-modal-content 的兄弟节点，直接挂在 dialog 下，
+   所以滚动必须留在 dialog 自己身上；一旦把滚动挪进 content，底部按钮就会变成常驻底栏。
+   头部 sticky 于 dialog 的滚动口，原 padding-top 为 0 时关闭按钮会顶到 16px 圆角上被裁，
+   因此顶部留白由头部自己的 padding 提供。 */
+#filters-modal .filters-modal-header{
+  position:sticky;
+  top:0;
+  z-index:40;               /* 高于 .clear-button 的 10，否则输入框清空按钮会盖在表头上 */
+  margin:0 -2.5rem;         /* 向左拉出 content 的左右内边距，让表头底板铺满整条滚动口 */
+  padding:1.5rem 2.5rem 1rem;
+  background:var(--md-sys-color-surface);
+  box-shadow:0 1.25rem 0 var(--md-sys-color-surface);
+}
+#filters-modal #filters-modal-content{
+  padding:0 2.5rem;
+}
+#filters-modal .filters-grid{
+  margin-top:1.25rem;
+}
+#filters-modal .filter-actions{
+  margin-bottom:1.25rem;
+}
+
 @media (max-width:768px){
-  #filters-modal #filters-modal-content{padding:1.5rem 1rem 1rem}
+  #filters-modal #filters-modal-content{padding:0 1rem}
+  #filters-modal .filters-modal-header{margin:0 -1rem;padding:1rem 1rem}
+}
+
+/* —— 盒模型：站里没有全局 border-box，`width:100%` 的元素会把 padding/border 加在
+      100% 之外，于是比容器宽出一圈。表现为：选值弹窗的选项 chip 右溢出 22px、搜索框
+      把关闭按钮挤出右缘；筛选弹窗的 .filter-card（width:100% + 1px 边框）右侧多出 2px，
+      滚动时从表头左右两侧的留白里透出来。
+      这里只对两个弹窗的子树修正，不动其它区域。 —— */
+#multi-select-modal,
+#multi-select-modal *,
+#multi-select-modal *::before,
+#multi-select-modal *::after,
+#filters-modal,
+#filters-modal *,
+#filters-modal *::before,
+#filters-modal *::after{
+  box-sizing:border-box;
 }

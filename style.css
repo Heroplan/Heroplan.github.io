@@ -3446,3 +3446,105 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
+
+/* ==================== 弹窗尺寸体系（2026-11-30 / 修订 2） ====================
+   两级弹窗的尺寸策略（行业通用：内容区 ≥ 一级弹窗 ≥ 二级弹窗）：
+     · 主页表格容器 .main-container：1300px（视口 ≥1056px 时 1920px，即满宽）
+     · 一级弹窗 #filters-modal（筛选表单）：min(1600px, 100vw - 64px)
+       —— 表单是双栏（40% / 60%），长语言（德语、俄语）需要更宽的落位；
+          1600 在 1920 屏上生效（比原来的 1300 上限宽 300），1366 屏为 1302，
+          任何屏宽下都不超过表格容器（容器 ≥1056px 后是满宽）；左右恒留 32px。
+     · 二级弹窗 #multi-select-modal（选值列表）：内容自适应
+           width: max-content  → 稀有度/筛选范围这类 5~6 项的小列表自动收窄
+           min-width: 340px     → 只有两三项时也不至于挤成一条
+           max-width: min(1200px, 100vw - 128px) → 家族/起源这类上百项时封顶，
+                                                  约为父窗的 75%，且恒比父窗窄 64px
+   高度：一级 min(88vh, 900px)、二级 min(80vh, 760px)；手机 92/84dvh。
+   交互（二级弹窗）：头、脚固定，只让选项区滚动。
+   ========================================================================= */
+
+/* —— 一级弹窗：筛选表单 —— */
+#filters-modal{
+  width:min(1600px,calc(100vw - 64px));
+  max-width:min(1600px,calc(100vw - 64px));
+  max-height:min(88vh,900px);
+}
+
+/* —— 二级弹窗：选值列表（宽度跟内容走，封顶 920） —— */
+#multi-select-modal{
+  width:max-content;
+  min-width:min(340px,calc(100vw - 128px));
+  max-width:min(1200px,calc(100vw - 128px));
+  max-height:min(80vh,760px);
+}
+/* 头脚自带内边距，弹窗内边距上下归零，滚动条只出现在选项区 */
+#multi-select-modal-content{
+  padding:0 2rem 0;
+}
+#multi-select-modal .multi-select-header{
+  position:sticky;
+  top:0;
+  z-index:2;
+  margin-bottom:0;
+  padding:1.25rem 0 1rem;
+  background:var(--md-sys-color-surface);
+}
+#multi-select-modal .multi-select-options-grid{
+  align-content:flex-start;
+  margin-bottom:1rem;
+}
+#multi-select-modal .multi-select-footer{
+  position:sticky;
+  bottom:0;
+  z-index:2;
+  margin-top:0;
+  padding:.75rem 0 1.25rem;
+  background:var(--md-sys-color-surface);
+}
+/* 搜索框跟随弹窗宽度，上限 300px，不挤占标题和关闭按钮 */
+#multi-select-modal .multi-select-search{
+  width:clamp(180px,26%,300px);
+}
+/* 家族/起源的官方全名偏长：允许选项内换行，不让长词把弹窗撑宽 */
+#multi-select-modal .multi-select-option{
+  max-width:100%;
+  min-width:0;
+}
+#multi-select-modal .multi-select-option span{
+  min-width:0;
+  overflow-wrap:break-word;
+}
+
+/* —— 手机：一级弹窗 8px 边距、二级 16px，高度用 dvh —— */
+@media (max-width:600px){
+  #filters-modal{
+    width:calc(100vw - 16px);
+    max-width:calc(100vw - 16px);
+    max-height:92dvh;
+  }
+  #multi-select-modal{
+    width:calc(100vw - 32px);
+    min-width:0;
+    max-width:calc(100vw - 32px);
+    max-height:84dvh;
+    border-radius:14px;
+  }
+  #multi-select-modal-content{padding:0 14px 0}
+  #multi-select-modal .multi-select-header{
+    flex-wrap:wrap;
+    row-gap:8px;
+    padding:14px 0 10px;
+  }
+  #multi-select-modal .multi-select-header h3{font-size:1.25rem}
+  #multi-select-modal .multi-select-search-box{
+    order:3;
+    flex:1 0 100%;
+    margin-inline:0;
+  }
+  #multi-select-modal .multi-select-search{
+    width:100%;
+    flex:1 1 100%;
+  }
+  #multi-select-modal .multi-select-footer{gap:.6rem}
+  #multi-select-modal .multi-select-footer .action-button{flex:1 1 0;min-height:42px}
+}

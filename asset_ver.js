@@ -371,5 +371,5 @@ window.AV = {
   "langs_json/speed_tc.json": "d7aff5ce",
   "langs_json/speed_tr.json": "3fb74f36",
   "lottery_display.json": "2b7df97d",
-  "lottery_official.json": "a701a138",
+  "lottery_official.json": "1835ecfa",
 };

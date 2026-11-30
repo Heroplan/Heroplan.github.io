@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-28 14:57:00",
+    "generatedAt": "2026-11-30 09:08:15",
     "poolCount": 54
   },
   "pools": {
@@ -1446,7 +1446,12 @@
       "productType": "TowerEventSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "TowerNinja"
+      "associatedEvent": "TowerNinja",
+      "featuredHeroes": [
+        "ronin_kogan",
+        "ninja_onyx_costume_corrupted",
+        "ninja_ruby_costume_menancer"
+      ]
     },
     "lottery_tower_ninja_default_bulk": {
       "id": "lottery_tower_ninja_default_bulk",
@@ -1827,18 +1832,6 @@
         "lotteryEntries": [
           {
             "productId": "lottery_wilderness_default",
-            "id": "lottery_wilderness_2026_11_17",
-            "startDate": "2026-11-17 07:00:00",
-            "endDate": "2026-11-21 07:00:00",
-            "featuredHeroes": [
-              "rodent_barleybelly",
-              "rodent_oakspine",
-              "wild_cat_vora",
-              "wild_cat_tyrix"
-            ]
-          },
-          {
-            "productId": "lottery_wilderness_default",
             "id": "lottery_wilderness_2026_11_30",
             "startDate": "2026-11-30 07:00:00",
             "endDate": "2026-12-04 07:00:00",
@@ -1908,12 +1901,6 @@
             "id": "lottery_mimic_2026_11_30",
             "startDate": "2026-11-30 07:00:00",
             "endDate": "2026-12-04 07:00:00"
-          },
-          {
-            "productId": "lottery_mimic_default",
-            "id": "lottery_mimic_2026_11_14",
-            "startDate": "2026-11-14 07:00:00",
-            "endDate": "2026-11-18 07:00:00"
           }
         ]
       },
@@ -2646,17 +2633,6 @@
         "lotteryEntries": [
           {
             "productId": "lottery_season_untold_tales1",
-            "id": "lottery_season_untold_tales1_2026_11_5",
-            "startDate": "2026-11-05 07:00:00",
-            "endDate": "2026-11-09 07:00:00",
-            "featuredHeroes": [
-              "tales1_atlanteia_costume_siren",
-              "tales1_gestalt_costume_pearls",
-              "tales1_gelert_costume_scavenger"
-            ]
-          },
-          {
-            "productId": "lottery_season_untold_tales1",
             "id": "lottery_season_untold_tales1_2026_11_29",
             "startDate": "2026-11-29 07:00:00",
             "endDate": "2026-12-03 07:00:00",
@@ -2822,28 +2798,6 @@
       "lotteryEntries": [
         {
           "productId": "lottery_pickup_default",
-          "id": "pickup262",
-          "startDate": "2026-11-28 07:00:00",
-          "endDate": "2026-11-29 07:00:00",
-          "featuredHeroes": [
-            "slime_gooze",
-            "bard_lyria"
-          ],
-          "extraHeroesPoolId": "default"
-        },
-        {
-          "productId": "lottery_pickup_default",
-          "id": "pickup263",
-          "startDate": "2026-11-29 07:00:00",
-          "endDate": "2026-11-30 07:00:00",
-          "featuredHeroes": [
-            "outlaw_lin_chong",
-            "outlaw_zheng_tianshou"
-          ],
-          "extraHeroesPoolId": "default"
-        },
-        {
-          "productId": "lottery_pickup_default",
           "id": "pickup264",
           "startDate": "2026-11-30 07:00:00",
           "endDate": "2026-12-01 07:00:00",
@@ -2953,55 +2907,6 @@
     "leagueLottery": {
       "enabled": true,
       "lotteryEntries": [
-        {
-          "productId": "lottery_league_default",
-          "id": "league_16_11_2026_registration",
-          "startDate": "2026-11-16 07:00:00",
-          "endDate": "2026-11-23 07:00:00",
-          "playerSelectableFeaturedEntityConfig": {
-            "summonId": "lottery_league_default",
-            "amountOfSelectableFeaturedSlots": 6,
-            "entitiesToChooseFrom": [
-              "forest_god_gregorion_costume_alchemist",
-              "dark_god_september_costume_engineer",
-              "witch_king_costume_cosmic",
-              "forest_god_zeline_costume_avian",
-              "s3_loki_female_costume_mother",
-              "forest_god_evelyn_costume_huntress",
-              "holy_god_musashi_costume_prisoner",
-              "s3_ratatoskr_costume_architect",
-              "s3_norns_costume_puppeteers",
-              "s3_loki_fish_costume_dapper",
-              "s3_alfrike_costume_hatter",
-              "s3_bera_costume_conjurer",
-              "fire_god_natalya_costume_seamstress",
-              "holy_god_delilah_costume_guardian",
-              "s3_loki_male_costume_shapeshifter",
-              "s3_fenrir_costume_guardian",
-              "fire_god_ares_costume_keymaster",
-              "fire_god_zimkitha_costume_adventurer",
-              "s3_odin_costume_champion",
-              "s3_tyr_costume_savage",
-              "dark_god_aeron_costume_periwig",
-              "ice_god_october_costume_farmer",
-              "s3_frigg_costume_clairvoyance",
-              "s3_thor_costume_conduit",
-              "dark_god_hel_costume_omen",
-              "ice_god_perseus_costume_frozen",
-              "s3_baldur_costume_fiery",
-              "s3_heimdall_costume_dreaded",
-              "s3_gefjon_costume_wilderness",
-              "s3_sif_costume_golden",
-              "s3_freya_costume_witch",
-              "s3_skadi_costume_ravager",
-              "holy_god_drake_lee_costume_serene",
-              "ice_god_athena_costume_wargoddess",
-              "ice_god_eskimo_costume_champion",
-              "fire_god_doom_costume_avenger",
-              "forest_god_oberon_costume_everoak"
-            ]
-          }
-        },
         {
           "productId": "lottery_league_default",
           "id": "league_16_11_2026_cooldown_1",
@@ -8460,23 +8365,7 @@
     "towerEventConfig": {
       "towerEventsEnabled": true,
       "towerEventSummonEnabled": true,
-      "towerEventEntries": [
-        {
-          "id": "TowerNinja",
-          "type": "Tower",
-          "startTime": "2026-11-24 07:00:00",
-          "endTime": "2026-11-29 07:00:00",
-          "eventBundle": "",
-          "eventOffer": "com.smallgiantgames.empires.toweroffer",
-          "eventEndingOffer": "",
-          "manuallyOverwritten": true,
-          "featuredCharacters": [
-            "ronin_kogan",
-            "ninja_onyx_costume_corrupted",
-            "ninja_ruby_costume_menancer"
-          ]
-        }
-      ]
+      "towerEventEntries": []
     }
   },
   "shop": {

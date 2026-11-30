@@ -3604,6 +3604,23 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   #filters-modal .filters-modal-header{margin:0 -1rem;padding:1rem 1rem}
 }
 
+/* —— 平板/桌面是两栏（标准筛选 | 高级筛选），两张卡片同底色、只靠 16px 空隙分隔，
+      控件一多就看不出边界。在空隙正中插一条竖线，宽度 1px、高度跟随较高的那张卡片。 —— */
+@media (min-width:769px){
+  #filters-modal .filters-grid{
+    column-gap:12px;
+  }
+  #filters-modal .filters-grid > .filter-card:first-child{order:0}
+  #filters-modal .filters-grid > .filter-card:not(:first-child){order:2}
+  #filters-modal .filters-grid::before{
+    content:"";
+    order:1;                       /* 夹在两张卡片中间 */
+    flex:0 0 1px;
+    align-self:stretch;
+    background:var(--md-sys-color-outline);
+  }
+}
+
 /* —— 盒模型：站里没有全局 border-box，`width:100%` 的元素会把 padding/border 加在
       100% 之外，于是比容器宽出一圈。表现为：选值弹窗的选项 chip 右溢出 22px、搜索框
       把关闭按钮挤出右缘；筛选弹窗的 .filter-card（width:100% + 1px 边框）右侧多出 2px，
@@ -3618,4 +3635,61 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
 #filters-modal *::before,
 #filters-modal *::after{
   box-sizing:border-box;
+}
+
+/* —— 主页英雄表（列表视图）：结果区横向滚动时表头带会缺一块 ——
+   #hero-table 有 min-width:1440px，#results-wrapper 是 75vh 的二维滚动口。
+   表头由两段拼成：顶部「共 N 位」条 sticky top:0，表格 thead 由 JS 设 top=条高-1。
+   两段都只做了纵向 sticky，横向会跟着内容一起左移，于是滑出视野的那一侧
+   露出下面滚上来的行，看着像表头没盖住表格。把这条在横向也钉住即可。 */
+#results-wrapper .results-header{
+  left:0;
+}
+
+/* —— 列表/卡片切换：跟着横向滚动一起左移，钉不住在右缘 ——
+   按钮行在 #hero-table-view 里，表格 1440 比滚动口宽，行本身只有一屏宽，
+   sticky 没有可移动的余量。先把这条的包含块撑到和表格同宽，再让按钮行
+   sticky right:0、宽度收到内容宽，它就能一直贴住可视区右边缘。 */
+@media (min-width:769px){
+  #hero-table-view{
+    width:min-content;      /* 取表格的最小内容宽（= #hero-table 的 1440），不能用 max-content：会和表格的 width:100% 互指 */
+    min-width:100%;
+  }
+  #hero-table-view .hero-view-switch{
+    position:sticky;
+    right:0;
+    width:max-content;
+    margin-inline-start:auto;
+    z-index:5;              /* 低于 thead(10) 与结果头条(11)，纵向滚上去时被表头盖住 */
+  }
+}
+
+/* —— 高级筛选里的 5 个活动/开关行之间没有分隔，一长串分不清条目 ——
+   这一组正好是 .horizontal-filter-group 的 5 个 .filter-item，逐行加一条顶边。
+   间距拆成「margin + border + padding」，线落在两行正中。 */
+#filters-modal .horizontal-filter-group{
+  row-gap:0;
+}
+#filters-modal .horizontal-filter-group > .filter-item{
+  margin-bottom:0;
+}
+#filters-modal .horizontal-filter-group > .filter-item + .filter-item{
+  margin-top:11px;
+  padding-top:11px;
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+
+/* 桌面下 .filter-item 是 display:contents（没有盒子，画不出线），
+   改成跨两列的 subgrid：列宽仍由父网格决定，标签与控件保持对齐，行有了盒子。 */
+@media (min-width:769px){
+  @supports (grid-template-columns:subgrid){
+    #filters-modal .horizontal-filter-group > .filter-item{
+      display:grid;
+      grid-column:1 / -1;
+      grid-template-columns:subgrid;
+      align-items:center;
+      column-gap:.5rem;
+      row-gap:.7rem;
+    }
+  }
 }

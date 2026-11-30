@@ -3548,3 +3548,10 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   #multi-select-modal .multi-select-footer{gap:.6rem}
   #multi-select-modal .multi-select-footer .action-button{flex:1 1 0;min-height:42px}
 }
+
+/* —— 一级弹窗内边距：桌面的 #filters-modal-content 原本 padding-top:0，
+      40px 的关闭按钮顶在 16px 圆角上会被裁；这里补 24px 顶部与 16px 底部呼吸位 —— */
+#filters-modal #filters-modal-content{padding:1.5rem 2.5rem 1rem}
+@media (max-width:768px){
+  #filters-modal #filters-modal-content{padding:1.5rem 1rem 1rem}
+}

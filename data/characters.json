@@ -7156,6 +7156,7 @@
         "aetherGift": "aether_attack"
       },
       {
+        "costumeBonusesId": "ninja_oct26",
         "rarity": 5,
         "specialId": "connect_ki",
         "canBeReceivedDate": "2020-10-13 07:00:00",
@@ -7193,6 +7194,7 @@
         "aetherGift": "aether_attack"
       },
       {
+        "costumeBonusesId": "ninja_oct26",
         "rarity": 5,
         "specialId": "shared_visage",
         "canBeReceivedDate": "2020-10-13 07:00:00",
@@ -9425,6 +9427,7 @@
         "aetherGift": "aether_vampire"
       },
       {
+        "costumeBonusesId": "raven_oct2026",
         "rarity": 5,
         "specialId": "ravaging_talons",
         "canBeReceivedDate": "2022-01-05 07:00:00",
@@ -19283,6 +19286,7 @@
         "aetherGift": "aether_defense"
       },
       {
+        "costumeBonusesId": "construct_blue_mage_costume_candyborne",
         "rarity": 5,
         "specialId": "star_construct",
         "canBeReceivedDate": "2023-09-21 07:00:00",
@@ -19340,6 +19344,7 @@
         "aetherGift": "aether_defense"
       },
       {
+        "costumeBonusesId": "construct_japanese_doll_costume_cursed",
         "rarity": 5,
         "specialId": "songs_of_the_cherry_tree",
         "canBeReceivedDate": "2023-08-24 07:00:00",
@@ -25892,6 +25897,7 @@
       },
       {
         "additionalBattleSpecificHeroEffectOrigin": "LunarNewYear2026",
+        "costumeBonusesId": "lunar_new_year_nov2026",
         "rarity": 5,
         "specialId": "confident_strategy",
         "canBeReceivedDate": "2024-02-08 07:00:00",
@@ -33965,6 +33971,27 @@
         "aetherGift": "aether_attack"
       },
       {
+        "parentHeroId": "undead_running_skeleton",
+        "rarity": 3,
+        "specialId": "stylish_hit",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "Season1",
+        "summonExclusiveTag": "Wardrobe1",
+        "id": "undead_running_skeleton_costume_stylish",
+        "element": "Purple",
+        "family": "classic",
+        "baseHealth": 506,
+        "baseAttack": 223,
+        "baseDefense": 243,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "stylish_rare"
+        ],
+        "classType": "Paladin",
+        "hasImprovedTalentSkill": true,
+        "aetherGift": "aether_special_boost"
+      },
+      {
         "parentHeroId": "magic_telonius",
         "rarity": 5,
         "specialId": "brew_of_the_centaurs",
@@ -34048,6 +34075,25 @@
           "enemy_minion_follower_silencer"
         ],
         "classType": "Fighter",
+        "aetherGift": "aether_regen"
+      },
+      {
+        "parentHeroId": "lunar_new_year_qinglong",
+        "rarity": 5,
+        "specialId": "herbal_strategy",
+        "canBeReceivedDate": "2027-01-11 07:00:00",
+        "origin": "LunarNewYear",
+        "id": "lunar_new_year_qinglong_costume_herbalist",
+        "element": "Green",
+        "family": "zodiac_dragon",
+        "baseHealth": 836,
+        "baseAttack": 488,
+        "baseDefense": 465,
+        "manaSpeedId": "very_fast",
+        "passiveSkills": [
+          "enemy_minion_follower_silencer"
+        ],
+        "classType": "Druid",
         "aetherGift": "aether_regen"
       },
       {
@@ -34727,7 +34773,11 @@
         "baseAttack": 383,
         "baseDefense": 348,
         "manaSpeedId": "average",
-        "classType": "Wizard"
+        "passiveSkills": [
+          "toon_resist_debuffs_manareduction_dispels"
+        ],
+        "classType": "Wizard",
+        "aetherGift": "aether_damage_reduction"
       },
       {
         "parentHeroId": "dark_god_aeron",
@@ -34743,7 +34793,11 @@
         "baseAttack": 356,
         "baseDefense": 346,
         "manaSpeedId": "average",
-        "classType": "Monk"
+        "passiveSkills": [
+          "toon_resist_debuffs_manareduction_dispels"
+        ],
+        "classType": "Monk",
+        "aetherGift": "aether_defense"
       },
       {
         "parentHeroId": "s3_almur",
@@ -36377,9 +36431,9 @@
         "id": "scoundrel_paracelsus",
         "element": "Purple",
         "family": "shady_scoundrels",
-        "baseHealth": 1105,
-        "baseAttack": 661,
-        "baseDefense": 708,
+        "baseHealth": 1174,
+        "baseAttack": 684,
+        "baseDefense": 715,
         "manaSpeedId": "slow",
         "passiveSkills": [
           "cheat_death_mayhem",
@@ -36396,8 +36450,8 @@
         "id": "scoundrel_jaz",
         "element": "Blue",
         "family": "shady_scoundrels",
-        "baseHealth": 1161,
-        "baseAttack": 667,
+        "baseHealth": 1182,
+        "baseAttack": 692,
         "baseDefense": 672,
         "manaSpeedId": "fast",
         "passiveSkills": [
@@ -37061,9 +37115,9 @@
         "id": "titan_hunter_yuralia",
         "element": "Purple",
         "family": "titan_hunter",
-        "baseHealth": 1163,
-        "baseAttack": 694,
-        "baseDefense": 678,
+        "baseHealth": 1188,
+        "baseAttack": 704,
+        "baseDefense": 688,
         "manaSpeedId": "fast",
         "passiveSkills": [
           "titan_hunter_hunting_flare_on_special_cast",
@@ -38072,6 +38126,82 @@
       },
       {
         "rarity": 5,
+        "specialId": "enticing_thorns",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "SolsticeSummon",
+        "id": "dryad_rhodonius",
+        "element": "Red",
+        "family": "dryad",
+        "baseHealth": 1221,
+        "baseAttack": 695,
+        "baseDefense": 687,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "camouflage_on_special_cast",
+          "mesmerize_over_time_dryad"
+        ],
+        "classType": "Cleric",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "night_blooming_allure",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "SolsticeSummon",
+        "id": "dryad_moonvine",
+        "element": "Blue",
+        "family": "dryad",
+        "baseHealth": 1240,
+        "baseAttack": 685,
+        "baseDefense": 691,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "camouflage_on_special_cast",
+          "mesmerize_over_time_dryad"
+        ],
+        "classType": "Sorcerer",
+        "aetherGift": "aether_defense"
+      },
+      {
+        "rarity": 4,
+        "specialId": "bloom_in_the_desert",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "SolsticeSummon",
+        "id": "dryad_echinea",
+        "element": "Green",
+        "family": "dryad",
+        "baseHealth": 697,
+        "baseAttack": 376,
+        "baseDefense": 393,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "camouflage_on_special_cast",
+          "mesmerize_over_time_dryad"
+        ],
+        "classType": "Paladin",
+        "aetherGift": "aether_regen"
+      },
+      {
+        "rarity": 3,
+        "specialId": "turn_towards_the_sun",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "SolsticeSummon",
+        "id": "dryad_helianthus",
+        "element": "Yellow",
+        "family": "dryad",
+        "baseHealth": 571,
+        "baseAttack": 309,
+        "baseDefense": 321,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "camouflage_on_special_cast",
+          "mesmerize_over_time_dryad"
+        ],
+        "classType": "Cleric",
+        "aetherGift": "aether_defense"
+      },
+      {
+        "rarity": 5,
         "specialId": "wicked_lick_red",
         "canBeReceivedDate": "2026-05-10 07:00:00",
         "origin": "SecretSummonFoodMimicRed",
@@ -38514,6 +38644,106 @@
         ],
         "classType": "Monk",
         "aetherGift": "aether_regen"
+      },
+      {
+        "rarity": 5,
+        "specialId": "cosmic_balance",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AstralElves",
+        "id": "astral_demon_namatar",
+        "element": "Green",
+        "family": "astral_demons",
+        "baseHealth": 1168,
+        "baseAttack": 709,
+        "baseDefense": 692,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "never_miss_special",
+          "resist_direct_mana_reductions",
+          "mana_generation_modifier_all_enemies_more_sources"
+        ],
+        "classType": "Monk",
+        "aetherGift": "aether_defense"
+      },
+      {
+        "rarity": 5,
+        "specialId": "cosmic_laceration",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AstralElves",
+        "id": "astral_demon_zharrim",
+        "element": "Blue",
+        "family": "astral_demons",
+        "baseHealth": 1169,
+        "baseAttack": 709,
+        "baseDefense": 692,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "never_miss_special",
+          "resist_direct_mana_reductions",
+          "mana_generation_modifier_all_enemies_more_sources"
+        ],
+        "classType": "Fighter",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "resonant_volley",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AstralElves",
+        "id": "astral_demon_malechor",
+        "element": "Purple",
+        "family": "astral_demons",
+        "baseHealth": 1169,
+        "baseAttack": 709,
+        "baseDefense": 692,
+        "manaSpeedId": "very_fast",
+        "passiveSkills": [
+          "never_miss_special",
+          "resist_direct_mana_reductions",
+          "mana_generation_modifier_all_enemies_more_sources"
+        ],
+        "classType": "Ranger",
+        "aetherGift": "aether_special_boost"
+      },
+      {
+        "rarity": 5,
+        "specialId": "wondrous_wares",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AstralElves",
+        "id": "astral_demon_bel",
+        "element": "Red",
+        "family": "astral_demons",
+        "baseHealth": 1169,
+        "baseAttack": 709,
+        "baseDefense": 692,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "never_miss_special",
+          "resist_direct_mana_reductions",
+          "mana_generation_modifier_all_enemies_more_sources"
+        ],
+        "classType": "Rogue",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "luminous_leash",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AstralElves",
+        "id": "astral_demon_orias",
+        "element": "Yellow",
+        "family": "astral_demons",
+        "baseHealth": 1169,
+        "baseAttack": 709,
+        "baseDefense": 692,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "never_miss_special",
+          "resist_direct_mana_reductions",
+          "mana_generation_modifier_all_enemies_more_sources"
+        ],
+        "classType": "Barbarian",
+        "aetherGift": "aether_fiend_resist"
       },
       {
         "rarity": 5,
@@ -38972,6 +39202,25 @@
       },
       {
         "rarity": 5,
+        "specialId": "envenomed_evasion",
+        "canBeReceivedDate": "2027-02-01 07:00:00",
+        "origin": "MonthlyHeroFebruary2027",
+        "id": "dark_god_veyra",
+        "element": "Purple",
+        "family": "hotm2027",
+        "baseHealth": 1058,
+        "baseAttack": 659,
+        "baseDefense": 624,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "resist_special_blocking",
+          "never_miss_special"
+        ],
+        "classType": "Fighter",
+        "aetherGift": "aether_defense"
+      },
+      {
+        "rarity": 5,
         "specialId": "surrender_your_heart_mayhem",
         "canBeReceivedDate": "2026-07-05 07:00:00",
         "origin": "KingdomWar",
@@ -39258,15 +39507,15 @@
         "element": "Red",
         "family": "mahayoddha",
         "baseHealth": 1203,
-        "baseAttack": 668,
+        "baseAttack": 701,
         "baseDefense": 674,
-        "manaSpeedId": "slow",
+        "manaSpeedId": "average",
         "passiveSkills": [
           "increased_damage_against_minions_and_mega_minions",
           "mana_on_damage_received"
         ],
         "classType": "Wizard",
-        "aetherGift": "aether_regen"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 5,
@@ -39928,8 +40177,8 @@
       },
       {
         "rarity": 3,
-        "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "specialId": "stormswift_strike",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_aella",
         "element": "Red",
@@ -39939,12 +40188,12 @@
         "baseDefense": 320,
         "manaSpeedId": "fast",
         "classType": "Paladin",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 3,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_maera",
         "element": "Blue",
@@ -39954,12 +40203,12 @@
         "baseDefense": 320,
         "manaSpeedId": "fast",
         "classType": "Sorcerer",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 3,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_iolaus",
         "element": "Green",
@@ -39969,12 +40218,12 @@
         "baseDefense": 320,
         "manaSpeedId": "fast",
         "classType": "Rogue",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 3,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_eurylochus",
         "element": "Purple",
@@ -39984,12 +40233,12 @@
         "baseDefense": 320,
         "manaSpeedId": "fast",
         "classType": "Fighter",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 3,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_asclepius",
         "element": "Yellow",
@@ -39999,12 +40248,12 @@
         "baseDefense": 320,
         "manaSpeedId": "fast",
         "classType": "Druid",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 5,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_asbolus",
         "element": "Blue",
@@ -40014,12 +40263,12 @@
         "baseDefense": 700,
         "manaSpeedId": "slow",
         "classType": "Druid",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 5,
-        "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "specialId": "intoxicating_draught",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_dionysos",
         "element": "Green",
@@ -40029,12 +40278,12 @@
         "baseDefense": 700,
         "manaSpeedId": "fast",
         "classType": "Sorcerer",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_regen"
       },
       {
         "rarity": 5,
-        "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "specialId": "guileful_gifts",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_hermes",
         "element": "Yellow",
@@ -40044,12 +40293,12 @@
         "baseDefense": 700,
         "manaSpeedId": "very_fast",
         "classType": "Rogue",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_special_boost"
       },
       {
         "rarity": 5,
-        "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "specialId": "capricious_gaze",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_aphrodite",
         "element": "Red",
@@ -40059,12 +40308,12 @@
         "baseDefense": 700,
         "manaSpeedId": "average",
         "classType": "Wizard",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 5,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_euryale",
         "element": "Purple",
@@ -40074,7 +40323,7 @@
         "baseDefense": 700,
         "manaSpeedId": "slow",
         "classType": "Sorcerer",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "parentHeroId": "s3_heimdall",
@@ -40346,6 +40595,7 @@
         "rarity": 5,
         "specialId": "elegant_spellblade",
         "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "KingdomWar",
         "id": "ghost_baigujing",
         "element": "Yellow",
         "family": "ghost",
@@ -40354,7 +40604,7 @@
         "baseDefense": 686,
         "manaSpeedId": "fast",
         "passiveSkills": [
-          "vengeful_ghost_on_damage_received"
+          "vengeful_ghost_on_damage_received_weaker"
         ],
         "classType": "Cleric",
         "aetherGift": "aether_attack"
@@ -40438,7 +40688,7 @@
       {
         "rarity": 4,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_heracles",
         "element": "Yellow",
@@ -40448,12 +40698,12 @@
         "baseDefense": 380,
         "manaSpeedId": "average",
         "classType": "Fighter",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 4,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_polyphemus",
         "element": "Red",
@@ -40463,12 +40713,12 @@
         "baseDefense": 380,
         "manaSpeedId": "slow",
         "classType": "Barbarian",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 4,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_stheno",
         "element": "Blue",
@@ -40478,12 +40728,12 @@
         "baseDefense": 380,
         "manaSpeedId": "average",
         "classType": "Ranger",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 4,
-        "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "specialId": "triple_treat",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_cerberus",
         "element": "Purple",
@@ -40493,12 +40743,12 @@
         "baseDefense": 380,
         "manaSpeedId": "average",
         "classType": "Rogue",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 4,
         "specialId": "tackle",
-        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "canBeReceivedDate": "2028-10-14 07:00:00",
         "origin": "Season6",
         "id": "s6_thaumantis",
         "element": "Green",
@@ -40508,7 +40758,52 @@
         "baseDefense": 380,
         "manaSpeedId": "very_fast",
         "classType": "Wizard",
-        "aetherGift": "aether_favor"
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "tackle",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "Season6",
+        "id": "s6_apollo",
+        "element": "Yellow",
+        "family": "olympos",
+        "baseHealth": 1190,
+        "baseAttack": 680,
+        "baseDefense": 700,
+        "manaSpeedId": "fast",
+        "classType": "Cleric",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "tackle",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "Season6",
+        "id": "s6_artemis",
+        "element": "Red",
+        "family": "olympos",
+        "baseHealth": 1190,
+        "baseAttack": 680,
+        "baseDefense": 700,
+        "manaSpeedId": "fast",
+        "classType": "Ranger",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "tackle",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "Season6",
+        "id": "s6_phobos",
+        "element": "Purple",
+        "family": "olympos",
+        "baseHealth": 1190,
+        "baseAttack": 680,
+        "baseDefense": 700,
+        "manaSpeedId": "fast",
+        "classType": "Wizard",
+        "aetherGift": "aether_attack"
       },
       {
         "rarity": 3,
@@ -40552,6 +40847,7 @@
         "rarity": 5,
         "specialId": "envious_curse",
         "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "KingdomWar",
         "id": "ghost_xin_niang_gui",
         "element": "Red",
         "family": "ghost",
@@ -40560,7 +40856,7 @@
         "baseDefense": 663,
         "manaSpeedId": "average",
         "passiveSkills": [
-          "vengeful_ghost_on_damage_received"
+          "vengeful_ghost_on_damage_received_weaker"
         ],
         "classType": "Ranger",
         "aetherGift": "aether_vampire"
@@ -40661,6 +40957,139 @@
         "aetherGift": "aether_counterattack"
       },
       {
+        "rarity": 5,
+        "specialId": "thunderbolt_rush_main",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "GridironClub",
+        "id": "gridiron_showtime_roy",
+        "element": "Yellow",
+        "family": "gridiron_club",
+        "baseHealth": 1180,
+        "baseAttack": 696,
+        "baseDefense": 695,
+        "manaSpeedId": "side_dependent_fast_slow",
+        "passiveSkills": [
+          "play_ball_yellow",
+          "stop_chain_strikes"
+        ],
+        "classType": "Paladin",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "mirage_sweep_main",
+        "canBeReceivedDate": "2026-12-22 07:00:00",
+        "origin": "GridironClub",
+        "id": "gridiron_comeback_colton",
+        "element": "Purple",
+        "family": "gridiron_club",
+        "baseHealth": 1200,
+        "baseAttack": 676,
+        "baseDefense": 710,
+        "manaSpeedId": "side_dependent_fast_slow",
+        "passiveSkills": [
+          "play_ball_purple",
+          "stop_chain_strikes"
+        ],
+        "classType": "Cleric",
+        "aetherGift": "aether_defense"
+      },
+      {
+        "rarity": 5,
+        "specialId": "iron_punt_main",
+        "canBeReceivedDate": "2026-12-22 07:00:00",
+        "origin": "GridironClub",
+        "id": "gridiron_beastmode_bob",
+        "element": "Green",
+        "family": "gridiron_club",
+        "baseHealth": 1176,
+        "baseAttack": 710,
+        "baseDefense": 680,
+        "manaSpeedId": "side_dependent_fast_slow",
+        "passiveSkills": [
+          "play_ball_green",
+          "stop_chain_strikes"
+        ],
+        "classType": "Monk",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "monster_of_midlane_main",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "GridironClub",
+        "id": "gridiron_big_boone",
+        "element": "Red",
+        "family": "gridiron_club",
+        "baseHealth": 1201,
+        "baseAttack": 721,
+        "baseDefense": 702,
+        "manaSpeedId": "side_dependent_fast_slow",
+        "passiveSkills": [
+          "play_ball_red",
+          "stop_chain_strikes"
+        ],
+        "classType": "Barbarian",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "jet_dive_main",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "GridironClub",
+        "id": "gridiron_action_austin",
+        "element": "Blue",
+        "family": "gridiron_club",
+        "baseHealth": 1201,
+        "baseAttack": 721,
+        "baseDefense": 702,
+        "manaSpeedId": "side_dependent_fast_slow",
+        "passiveSkills": [
+          "play_ball_blue",
+          "stop_chain_strikes"
+        ],
+        "classType": "Paladin",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 4,
+        "specialId": "turbo_run_main",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "GridironClub",
+        "id": "gridiron_rocket_rose",
+        "element": "Red",
+        "family": "gridiron_club",
+        "baseHealth": 685,
+        "baseAttack": 398,
+        "baseDefense": 370,
+        "manaSpeedId": "side_dependent_fast_slow",
+        "passiveSkills": [
+          "play_ball_red_epic",
+          "stop_chain_strikes"
+        ],
+        "classType": "Fighter",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 3,
+        "specialId": "golden_comet_main",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "GridironClub",
+        "id": "gridiron_jim_cool",
+        "element": "Yellow",
+        "family": "gridiron_club",
+        "baseHealth": 560,
+        "baseAttack": 320,
+        "baseDefense": 309,
+        "manaSpeedId": "side_dependent_fast_slow",
+        "passiveSkills": [
+          "play_ball_yellow_rare",
+          "stop_chain_strikes"
+        ],
+        "classType": "Ranger",
+        "aetherGift": "aether_attack"
+      },
+      {
         "parentHeroId": "goblin_madhammer",
         "rarity": 5,
         "specialId": "heavy_duty_hammer_flurry",
@@ -40733,9 +41162,9 @@
         "id": "royal_knight_commander_costume_stylish",
         "element": "Blue",
         "family": "classic",
-        "baseHealth": 651,
-        "baseAttack": 311,
-        "baseDefense": 386,
+        "baseHealth": 635,
+        "baseAttack": 337,
+        "baseDefense": 363,
         "manaSpeedId": "average",
         "passiveSkills": [
           "stylish_legendary"
@@ -40823,6 +41252,510 @@
         "aetherGift": "aether_regen",
         "costumeBonusPassiveSkillIds": [
           "increase_cast_status_effect_duration"
+        ]
+      },
+      {
+        "rarity": 5,
+        "specialId": "obsidian_twig",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "WildernessSummon",
+        "id": "rodent_branchbrow",
+        "element": "Yellow",
+        "family": "rodent",
+        "baseHealth": 1207,
+        "baseAttack": 686,
+        "baseDefense": 697,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "resist_all_attack_effects",
+          "rodent_effects_on_ally_passive_skill"
+        ],
+        "classType": "Paladin",
+        "aetherGift": "aether_defense"
+      },
+      {
+        "additionalBattleSpecificHeroEffectOrigin": "LunarNewYear2026",
+        "rarity": 5,
+        "specialId": "tranquil_reflection",
+        "canBeReceivedDate": "2027-01-11 07:00:00",
+        "origin": "LunarNewYear",
+        "id": "lunar_new_year_laoyang",
+        "element": "Purple",
+        "family": "zodiac_goat",
+        "baseHealth": 1287,
+        "baseAttack": 638,
+        "baseDefense": 717,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "enemy_minion_follower_silencer"
+        ],
+        "classType": "Paladin",
+        "aetherGift": "aether_damage_reduction"
+      },
+      {
+        "rarity": 5,
+        "specialId": "sweeping_heel_of_the_golden_lion",
+        "canBeReceivedDate": "2027-01-11 07:00:00",
+        "origin": "LunarNewYear2026",
+        "id": "fortune_mei_lin",
+        "element": "Yellow",
+        "family": "fortune",
+        "baseHealth": 1208,
+        "baseAttack": 686,
+        "baseDefense": 696,
+        "manaSpeedId": "dancer",
+        "passiveSkills": [
+          "damage_over_time_on_any_dancing_ally"
+        ],
+        "classType": "Paladin",
+        "aetherGift": "aether_rage"
+      },
+      {
+        "rarity": 5,
+        "specialId": "drink_of_the_divine_dragon",
+        "canBeReceivedDate": "2027-01-11 07:00:00",
+        "origin": "LunarNewYear2026",
+        "id": "fortune_bo_qin",
+        "element": "Purple",
+        "family": "fortune",
+        "baseHealth": 1205,
+        "baseAttack": 681,
+        "baseDefense": 704,
+        "manaSpeedId": "dancer",
+        "passiveSkills": [
+          "boosted_health_over_time_on_any_dancing_ally"
+        ],
+        "classType": "Monk",
+        "aetherGift": "aether_regen"
+      },
+      {
+        "rarity": 5,
+        "specialId": "avalanche_sequence",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "id": "mystery_arctimo",
+        "element": "Blue",
+        "family": "mysterycoin",
+        "baseHealth": 1205,
+        "baseAttack": 681,
+        "baseDefense": 704,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "mystery_coin",
+          "mystery_memorize_mega_familiars_summon_to_single"
+        ],
+        "classType": "Sorcerer",
+        "aetherGift": "aether_special_armor"
+      },
+      {
+        "rarity": 5,
+        "specialId": "tantrum_protocol",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "id": "mystery_furymo",
+        "element": "Red",
+        "family": "mysterycoin",
+        "baseHealth": 1205,
+        "baseAttack": 681,
+        "baseDefense": 704,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "mystery_coin",
+          "mystery_memorize_mega_familiars_summon_to_single"
+        ],
+        "classType": "Fighter",
+        "aetherGift": "aether_counterattack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "galvanizing_cleave",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "id": "mystery_bruzero",
+        "element": "Yellow",
+        "family": "mysterycoin",
+        "baseHealth": 1205,
+        "baseAttack": 681,
+        "baseDefense": 704,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "mystery_coin",
+          "mystery_memorize_buffs_cast_to_all"
+        ],
+        "classType": "Barbarian",
+        "aetherGift": "aether_ailment_reflect"
+      },
+      {
+        "rarity": 5,
+        "specialId": "boars_bane",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AllianceQuestCastle",
+        "id": "castle_boar_mathon",
+        "element": "Blue",
+        "family": "boar",
+        "baseHealth": 1238,
+        "baseAttack": 670,
+        "baseDefense": 701,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "extend_ailment_duration_on_special"
+        ],
+        "classType": "Wizard",
+        "aetherGift": "aether_special_armor"
+      },
+      {
+        "rarity": 5,
+        "specialId": "hunters_insight",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AllianceQuestCastle",
+        "id": "castle_boar_evrard",
+        "element": "Green",
+        "family": "boar",
+        "baseHealth": 1210,
+        "baseAttack": 702,
+        "baseDefense": 675,
+        "manaSpeedId": "very_fast",
+        "passiveSkills": [
+          "extend_ailment_duration_on_special"
+        ],
+        "classType": "Ranger",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "rarity": 5,
+        "specialId": "earthy_ointment",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "RecurringFarmland",
+        "id": "vegetable_master_kintoki",
+        "element": "Red",
+        "family": "vegetable",
+        "baseHealth": 1227,
+        "baseAttack": 671,
+        "baseDefense": 705,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "summon_seedling_parasite_per_turn_veggie",
+          "resist_special_blocking_with_mana_mayhem"
+        ],
+        "classType": "Druid",
+        "aetherGift": "aether_boosted_regen"
+      },
+      {
+        "rarity": 5,
+        "specialId": "botanical_hyper_cultivation",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "RecurringFarmland",
+        "id": "vegetable_doctor_naganegi",
+        "element": "Green",
+        "family": "vegetable",
+        "baseHealth": 1190,
+        "baseAttack": 698,
+        "baseDefense": 694,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "summon_seedling_parasite_per_turn_veggie",
+          "resist_special_blocking_with_mana_mayhem"
+        ],
+        "classType": "Wizard",
+        "aetherGift": "aether_special_armor"
+      },
+      {
+        "rarity": 5,
+        "specialId": "queens_resolve",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AllianceQuestCastle",
+        "id": "castle_boar_bronwyn",
+        "element": "Red",
+        "family": "boar",
+        "baseHealth": 1200,
+        "baseAttack": 696,
+        "baseDefense": 691,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "extend_ailment_duration_on_special"
+        ],
+        "classType": "Monk",
+        "aetherGift": "aether_ailment_shield"
+      },
+      {
+        "parentHeroId": "construct_japanese_doll",
+        "rarity": 5,
+        "specialId": "songs_of_the_withering_butterflies",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "CovenantSummon",
+        "id": "construct_japanese_doll_costume_cursed",
+        "element": "Red",
+        "family": "construct",
+        "baseHealth": 918,
+        "baseAttack": 431,
+        "baseDefense": 486,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "repair_core_costume",
+          "resist_special_blocking"
+        ],
+        "classType": "Druid",
+        "aetherGift": "aether_ailment_shield",
+        "costumeBonusPassiveSkillIds": [
+          "construct_core_charge_saver"
+        ]
+      },
+      {
+        "parentHeroId": "construct_blue_mage",
+        "rarity": 5,
+        "specialId": "sweet_summoning",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "CovenantSummon",
+        "id": "construct_blue_mage_costume_candyborne",
+        "element": "Blue",
+        "family": "construct",
+        "baseHealth": 834,
+        "baseAttack": 483,
+        "baseDefense": 464,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "destructive_core_costume",
+          "resist_special_blocking"
+        ],
+        "classType": "Sorcerer",
+        "aetherGift": "aether_fiend_resist",
+        "costumeBonusPassiveSkillIds": [
+          "construct_core_charge_saver"
+        ]
+      },
+      {
+        "parentHeroId": "ice_god_eskimo",
+        "rarity": 5,
+        "specialId": "toon_arrow",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "MonthlyHeroMay2018",
+        "summonExclusiveTag": "Wardrobe2",
+        "id": "ice_god_eskimo_costume_cute",
+        "element": "Blue",
+        "family": "hotm2018",
+        "baseHealth": 649,
+        "baseAttack": 359,
+        "baseDefense": 343,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "toon_resist_debuffs_manareduction_dispels"
+        ],
+        "classType": "Ranger",
+        "aetherGift": "aether_attack"
+      },
+      {
+        "parentHeroId": "forest_female_elf",
+        "rarity": 5,
+        "specialId": "stylish_eclipse",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "Season1",
+        "summonExclusiveTag": "Wardrobe1",
+        "id": "forest_female_elf_costume_stylish",
+        "element": "Green",
+        "family": "classic",
+        "baseHealth": 605,
+        "baseAttack": 338,
+        "baseDefense": 372,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "stylish_legendary"
+        ],
+        "classType": "Druid",
+        "hasImprovedTalentSkill": true,
+        "aetherGift": "aether_defense"
+      },
+      {
+        "rarity": 5,
+        "specialId": "trainer_slash",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "trainerType": "Normal",
+        "id": "trainer_red_legendary",
+        "element": "Red",
+        "baseHealth": 650,
+        "baseAttack": 420,
+        "baseDefense": 420,
+        "manaSpeedId": "fast"
+      },
+      {
+        "rarity": 5,
+        "specialId": "trainer_slash",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "trainerType": "Normal",
+        "id": "trainer_green_legendary",
+        "element": "Green",
+        "baseHealth": 650,
+        "baseAttack": 420,
+        "baseDefense": 420,
+        "manaSpeedId": "fast"
+      },
+      {
+        "rarity": 5,
+        "specialId": "trainer_slash",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "trainerType": "Normal",
+        "id": "trainer_blue_legendary",
+        "element": "Blue",
+        "baseHealth": 650,
+        "baseAttack": 420,
+        "baseDefense": 420,
+        "manaSpeedId": "fast"
+      },
+      {
+        "rarity": 5,
+        "specialId": "trainer_slash",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "trainerType": "Normal",
+        "id": "trainer_yellow_legendary",
+        "element": "Yellow",
+        "baseHealth": 650,
+        "baseAttack": 420,
+        "baseDefense": 420,
+        "manaSpeedId": "fast"
+      },
+      {
+        "rarity": 5,
+        "specialId": "trainer_slash",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "trainerType": "Normal",
+        "id": "trainer_purple_legendary",
+        "element": "Purple",
+        "baseHealth": 650,
+        "baseAttack": 420,
+        "baseDefense": 420,
+        "manaSpeedId": "fast"
+      },
+      {
+        "rarity": 5,
+        "specialId": "astra_of_prosperity",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "Temple",
+        "id": "mahayoddha_unnati",
+        "element": "Green",
+        "family": "mahayoddha",
+        "baseHealth": 1240,
+        "baseAttack": 671,
+        "baseDefense": 702,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "resist_negative_minion_and_mega_minion_effects",
+          "mana_on_damage_received"
+        ],
+        "classType": "Wizard",
+        "aetherGift": "aether_heal_increase"
+      },
+      {
+        "rarity": 5,
+        "specialId": "primordial_entropy",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "CovenantSummon",
+        "id": "construct_magpyre",
+        "element": "Red",
+        "family": "construct",
+        "baseHealth": 1209,
+        "baseAttack": 701,
+        "baseDefense": 680,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "minion_core",
+          "resist_special_blocking_with_mana_mayhem"
+        ],
+        "classType": "Fighter",
+        "aetherGift": "aether_rage"
+      },
+      {
+        "rarity": 5,
+        "specialId": "phantom_fan",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "KingdomWar",
+        "id": "ghost_zi_hanmo",
+        "element": "Purple",
+        "family": "ghost",
+        "baseHealth": 1223,
+        "baseAttack": 714,
+        "baseDefense": 700,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "vengeful_ghost_on_damage_received_weaker"
+        ],
+        "classType": "Sorcerer",
+        "aetherGift": "aether_fiend_resist"
+      },
+      {
+        "rarity": 5,
+        "specialId": "guardians_promise",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "KingdomWar",
+        "id": "ghost_yang_hao",
+        "element": "Blue",
+        "family": "ghost",
+        "baseHealth": 1253,
+        "baseAttack": 686,
+        "baseDefense": 720,
+        "manaSpeedId": "slow",
+        "passiveSkills": [
+          "vengeful_ghost_on_damage_received_weaker"
+        ],
+        "classType": "Druid",
+        "aetherGift": "aether_regen"
+      },
+      {
+        "parentHeroId": "castle_raven_eloise",
+        "rarity": 5,
+        "specialId": "pillaging_talons",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AllianceQuestCastle",
+        "id": "castle_raven_eloise_costume_ravenmage",
+        "element": "Yellow",
+        "family": "raven",
+        "baseHealth": 676,
+        "baseAttack": 391,
+        "baseDefense": 386,
+        "manaSpeedId": "average",
+        "classType": "Sorcerer",
+        "aetherGift": "aether_regen",
+        "costumeBonusPassiveSkillIds": [
+          "increase_cast_status_effect_duration"
+        ]
+      },
+      {
+        "parentHeroId": "ninja_mica",
+        "rarity": 5,
+        "specialId": "powerful_connection",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "TowerNinja",
+        "id": "ninja_mica_costume_oni",
+        "element": "Yellow",
+        "family": "ninja",
+        "baseHealth": 671,
+        "baseAttack": 349,
+        "baseDefense": 400,
+        "manaSpeedId": "charge_ninja",
+        "passiveSkills": [
+          "reduce_minion_health"
+        ],
+        "classType": "Monk",
+        "aetherGift": "aether_defense",
+        "costumeBonusPassiveSkillIds": [
+          "bleed_on_counter_attack"
+        ]
+      },
+      {
+        "parentHeroId": "ninja_jade",
+        "rarity": 5,
+        "specialId": "vipers_visage",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "TowerNinja",
+        "id": "ninja_jade_costume_vipers",
+        "element": "Green",
+        "family": "ninja",
+        "baseHealth": 703,
+        "baseAttack": 337,
+        "baseDefense": 399,
+        "manaSpeedId": "charge_ninja",
+        "passiveSkills": [
+          "reduce_minion_health"
+        ],
+        "classType": "Druid",
+        "aetherGift": "aether_dodge",
+        "costumeBonusPassiveSkillIds": [
+          "bleed_on_counter_attack"
         ]
       }
     ],
@@ -43370,6 +44303,38 @@
         "manaSpeedId": "fast"
       },
       {
+        "assistSkillId": "dragon_breath_of_retribution_lilux",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritClassBonusesId": "sorcerer",
+        "dragonSpiritElementBonusesId": "purple",
+        "rarity": 3,
+        "specialId": "disarming_cuteness",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_lilux",
+        "element": "Purple",
+        "baseHealth": 5035,
+        "baseAttack": 5527,
+        "baseDefense": 5546,
+        "manaSpeedId": "average"
+      },
+      {
+        "assistSkillId": "dragon_crushing_blaze_fristia",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritClassBonusesId": "druid",
+        "dragonSpiritElementBonusesId": "blue",
+        "rarity": 3,
+        "specialId": "personal_blizzard",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_fristia",
+        "element": "Blue",
+        "baseHealth": 5017,
+        "baseAttack": 5655,
+        "baseDefense": 5404,
+        "manaSpeedId": "average"
+      },
+      {
         "assistSkillId": "dragon_cracking_blaze_cretrix",
         "assistSkillManaSpeedId": "dragon",
         "dragonSpiritClassBonusesId": "wizard",
@@ -43384,6 +44349,38 @@
         "baseAttack": 6401,
         "baseDefense": 6130,
         "manaSpeedId": "fast"
+      },
+      {
+        "assistSkillId": "dragon_wounding_blaze_rithiaz",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritClassBonusesId": "rogue",
+        "dragonSpiritElementBonusesId": "purple",
+        "rarity": 4,
+        "specialId": "invigorating_bite",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_rithiaz",
+        "element": "Purple",
+        "baseHealth": 5440,
+        "baseAttack": 6414,
+        "baseDefense": 6134,
+        "manaSpeedId": "very_fast"
+      },
+      {
+        "assistSkillId": "dragon_fiery_blaze_githrix",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritClassBonusesId": "paladin",
+        "dragonSpiritElementBonusesId": "yellow",
+        "rarity": 4,
+        "specialId": "stormclaws",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_githrix",
+        "element": "Yellow",
+        "baseHealth": 5428,
+        "baseAttack": 6440,
+        "baseDefense": 6116,
+        "manaSpeedId": "average"
       },
       {
         "assistSkillId": "dragon_sacred_flame_florin",
@@ -43443,6 +44440,86 @@
         "manaSpeedId": "average",
         "passiveSkills": [
           "dragon_damage_on_turn_start"
+        ]
+      },
+      {
+        "assistSkillId": "dragon_blazing_storm_torvagh",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritBaseBonusesId": "ancient",
+        "dragonSpiritClassBonusesId": "fighter_ancient",
+        "dragonSpiritElementBonusesId": "red_ancient",
+        "rarity": 5,
+        "specialId": "fangs_and_broadheads",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_torvagh",
+        "element": "Red",
+        "baseHealth": 7387,
+        "baseAttack": 8750,
+        "baseDefense": 8116,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "dragon_bloodlust"
+        ]
+      },
+      {
+        "assistSkillId": "dragon_crushing_blaze_emezar_gorth",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritBaseBonusesId": "ancient",
+        "dragonSpiritClassBonusesId": "barbarian_ancient",
+        "dragonSpiritElementBonusesId": "green_ancient",
+        "rarity": 5,
+        "specialId": "sundering_sweep",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_emezar_gorth",
+        "element": "Green",
+        "baseHealth": 7399,
+        "baseAttack": 8750,
+        "baseDefense": 8197,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "dragon_bloodlust"
+        ]
+      },
+      {
+        "assistSkillId": "dragon_resuscitating_breath_aethyron",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritBaseBonusesId": "ancient",
+        "dragonSpiritClassBonusesId": "wizard_ancient",
+        "dragonSpiritElementBonusesId": "blue_ancient",
+        "rarity": 5,
+        "specialId": "aetherstorms_grace",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_aethyron",
+        "element": "Blue",
+        "baseHealth": 7460,
+        "baseAttack": 8106,
+        "baseDefense": 9058,
+        "manaSpeedId": "fast",
+        "passiveSkills": [
+          "dragon_reduce_max_health_on_damage_received"
+        ]
+      },
+      {
+        "assistSkillId": "dragon_weakening_blaze_vorzaax",
+        "assistSkillManaSpeedId": "dragon",
+        "dragonSpiritBaseBonusesId": "ancient",
+        "dragonSpiritClassBonusesId": "cleric_ancient",
+        "dragonSpiritElementBonusesId": "purple_ancient",
+        "rarity": 5,
+        "specialId": "venom_bane_and_ruin",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
+        "origin": "AncientDragon",
+        "id": "dragon_vorzaax",
+        "element": "Purple",
+        "baseHealth": 7440,
+        "baseAttack": 8782,
+        "baseDefense": 8311,
+        "manaSpeedId": "average",
+        "passiveSkills": [
+          "dragon_bloodlust"
         ]
       }
     ],
@@ -49995,5 +51072,5 @@
       }
     ]
   },
-  "charactersConfigId": -1755938180
+  "charactersConfigId": 420133910
 }

@@ -3598,7 +3598,7 @@ function renderDetailsInModal(hero, context = {}) {
                             'knight': 'knights',
                             'fable': 'fables',
                             'shady_scoundrels': 'scoundrel',
-                            'gridiron': 'american_football',
+                            'gridiron_club': 'american_football',
                         };
 
                         const srcKey = String(hero.sourceId || '').toLowerCase();

@@ -389,7 +389,13 @@
     if (pt === "MapSeasonSummon") {
       const season = product.associatedSeason;
       const cfg = (L.mapSeasonLotteries || []).find(c => c.season === season);
-      return cfg ? { entry: activeEntry(cfg.lotteryEntries, time), config: cfg, kind: "mapSeason" } : null;
+      if (!cfg) return null;
+      const entries = cfg.lotteryEntries || [];
+      // 未来赛季（Season6 的测试档在 2028）尚未进入 activeEntry 的 30 天前瞻窗时，
+      // 模拟器仍需能预览首个档期：用首条未来档作为 active，buildContext 会把
+      // effectiveTime 固定到该档 startDate，未来英雄的 canBeReceivedDate 才会放行。
+      const entry = activeEntry(entries, time) || entries[0] || null;
+      return { entry, config: cfg, kind: "mapSeason" };
     }
     if (pt === "PickupSummon") return { entry: activeEntry(L.pickupLottery && L.pickupLottery.lotteryEntries, time), config: L.pickupLottery, kind: "pickup" };
     if (pt === "LeagueSummon") return { entry: activeEntry(L.leagueLottery && L.leagueLottery.lotteryEntries, time), config: L.leagueLottery, kind: "league" };

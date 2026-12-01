@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-11-30 09:08:15",
-    "poolCount": 54
+    "generatedAt": "2026-12-01 09:21:58",
+    "poolCount": 55
   },
   "pools": {
     "lottery_ascension_default": {
@@ -43,7 +43,11 @@
       "productType": "BlackSummon",
       "amount": 1,
       "gemPrice": 400,
-      "associatedEvent": "7thBirthday"
+      "associatedEvent": "7thBirthday",
+      "bonusChest": "7th_birthday_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 30,
+      "bonusChestEnabled": true
     },
     "lottery_black_7th_birthday_30_bulk": {
       "id": "lottery_black_7th_birthday_30_bulk",
@@ -64,7 +68,11 @@
       "productType": "BlackSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "BlackSummon"
+      "associatedEvent": "BlackSummon",
+      "bonusChest": "black_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 20,
+      "bonusChestEnabled": true
     },
     "lottery_black_default_30_bulk": {
       "id": "lottery_black_default_30_bulk",
@@ -85,7 +93,11 @@
       "productType": "BlackSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "SolsticeSummon"
+      "associatedEvent": "SolsticeSummon",
+      "bonusChest": "solstice_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 20,
+      "bonusChestEnabled": true
     },
     "lottery_black_solstice_default_30_bulk": {
       "id": "lottery_black_solstice_default_30_bulk",
@@ -105,7 +117,11 @@
       "id": "lottery_costume_default",
       "productType": "CostumeSummon",
       "amount": 1,
-      "gemPrice": 350
+      "gemPrice": 350,
+      "bonusChest": "costume_ascension",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_costume_default_bulk": {
       "id": "lottery_costume_default_bulk",
@@ -118,7 +134,11 @@
       "id": "lottery_costume_wardrobe2",
       "productType": "CostumeSummon",
       "amount": 1,
-      "gemPrice": 350
+      "gemPrice": 350,
+      "bonusChest": "costume_ascension",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_costume_wardrobe2_bulk": {
       "id": "lottery_costume_wardrobe2_bulk",
@@ -132,7 +152,11 @@
       "productType": "CovenantSummon",
       "amount": 1,
       "gemPrice": 400,
-      "associatedEvent": "CovenantSummon"
+      "associatedEvent": "CovenantSummon",
+      "bonusChest": "covenant_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 20,
+      "bonusChestEnabled": true
     },
     "lottery_covenant_default_30_bulk": {
       "id": "lottery_covenant_default_30_bulk",
@@ -173,7 +197,11 @@
       "productType": "AllianceEventSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "AllianceQuestCastle"
+      "associatedEvent": "AllianceQuestCastle",
+      "bonusChest": "alliance_quest_chest",
+      "bonusChestRequirement": 5,
+      "bonusChestLimit": 25,
+      "bonusChestEnabled": true
     },
     "lottery_featured_alliance_quest_castle_bulk": {
       "id": "lottery_featured_alliance_quest_castle_bulk",
@@ -211,7 +239,11 @@
         "beauty_beast_henriette",
         "musketeer_rochefort_costume_ratcatcher",
         "beauty_beast_mirielle"
-      ]
+      ],
+      "bonusChest": "alliance_quest_chest",
+      "bonusChestRequirement": 5,
+      "bonusChestLimit": 25,
+      "bonusChestEnabled": true
     },
     "lottery_featured_alliance_quest_musketeers_bulk": {
       "id": "lottery_featured_alliance_quest_musketeers_bulk",
@@ -230,7 +262,11 @@
         "beowulf_hygd",
         "beowulf_hrothgar",
         "beowulf_freawaru"
-      ]
+      ],
+      "bonusChest": "beowulf_chest",
+      "bonusChestRequirement": 5,
+      "bonusChestLimit": 25,
+      "bonusChestEnabled": true
     },
     "lottery_featured_event_beowulf_bulk": {
       "id": "lottery_featured_event_beowulf_bulk",
@@ -244,7 +280,11 @@
       "productType": "ChallengeEventSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "RecurringFarmland"
+      "associatedEvent": "RecurringFarmland",
+      "bonusChest": "beowulf_chest",
+      "bonusChestRequirement": 5,
+      "bonusChestLimit": 25,
+      "bonusChestEnabled": true
     },
     "lottery_featured_event_farmland_bulk": {
       "id": "lottery_featured_event_farmland_bulk",
@@ -262,7 +302,11 @@
       "featuredHeroes": [
         "wonderland_hatter_costume_tea",
         "wonderland_knave_of_hearts"
-      ]
+      ],
+      "bonusChest": "festival_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_featured_event_festival_b": {
       "id": "lottery_featured_event_festival_b",
@@ -274,7 +318,11 @@
         "bard_lyria",
         "villain_dark_lord_costume_astronomer",
         "bard_dunnar_hart"
-      ]
+      ],
+      "bonusChest": "festival_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_featured_event_festival_b_bulk": {
       "id": "lottery_featured_event_festival_b_bulk",
@@ -367,56 +415,24 @@
       "amount": 1,
       "gemPrice": 450,
       "associatedEvent": "Harvest",
-      "additionalDrawWeights": [
-        0,
-        880,
-        60,
-        26,
-        12,
-        9,
-        6,
-        4,
-        2,
-        1
-      ]
+      "bonusChest": "harvest_summon_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 30,
+      "bonusChestEnabled": true
     },
     "lottery_harvest_default_30_bulk": {
       "id": "lottery_harvest_default_30_bulk",
       "productType": "HarvestSummon",
       "amount": 30,
       "gemPrice": 10800,
-      "sourceProductId": "lottery_harvest_default",
-      "additionalDrawWeights": [
-        0,
-        880,
-        60,
-        26,
-        12,
-        9,
-        6,
-        4,
-        2,
-        1
-      ]
+      "sourceProductId": "lottery_harvest_default"
     },
     "lottery_harvest_default_bulk": {
       "id": "lottery_harvest_default_bulk",
       "productType": "HarvestSummon",
       "amount": 10,
       "gemPrice": 3900,
-      "sourceProductId": "lottery_harvest_default",
-      "additionalDrawWeights": [
-        0,
-        880,
-        60,
-        26,
-        12,
-        9,
-        6,
-        4,
-        2,
-        1
-      ]
+      "sourceProductId": "lottery_harvest_default"
     },
     "lottery_hero_beach_party_2026": {
       "id": "lottery_hero_beach_party_2026",
@@ -545,12 +561,7 @@
       "amount": 1,
       "gemPrice": 300,
       "associatedEvent": "LunarNewYear2026",
-      "premiumSummonProductId": "lottery_seasonal_premium_lunar_new_year_2026",
-      "featuredHeroes": [
-        "lunar_new_year_hongyunxing",
-        "lunar_new_year_laohu_costume_golden",
-        "lunar_new_year_xiaotu_costume_golden"
-      ]
+      "premiumSummonProductId": "lottery_seasonal_premium_lunar_new_year_2026"
     },
     "lottery_hero_lunar_new_year_2026_bulk": {
       "id": "lottery_hero_lunar_new_year_2026_bulk",
@@ -584,7 +595,11 @@
       "productType": "LegendsSummon",
       "amount": 1,
       "gemPrice": 400,
-      "associatedEvent": "HeroesOfTheMonthEvent"
+      "associatedEvent": "HeroesOfTheMonthEvent",
+      "bonusChest": "legends_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 12,
+      "bonusChestEnabled": true
     },
     "lottery_hotm_event_default_30_bulk": {
       "id": "lottery_hotm_event_default_30_bulk",
@@ -604,8 +619,7 @@
       "id": "lottery_hotm_event_reroll",
       "productType": "RerollSummon",
       "amount": 1,
-      "sourceProductId": "lottery_hotm_event_default",
-      "extraBucketsPullAmount": 1
+      "sourceProductId": "lottery_hotm_event_default"
     },
     "lottery_hotm_event_reroll_extra": {
       "id": "lottery_hotm_event_reroll_extra",
@@ -703,7 +717,11 @@
         14,
         0,
         3
-      ]
+      ],
+      "bonusChest": "legendary_troops_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 5,
+      "bonusChestEnabled": true
     },
     "lottery_legendary_troop_default_bulk": {
       "id": "lottery_legendary_troop_default_bulk",
@@ -717,7 +735,11 @@
       "productType": "MercenaryWarSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "KingdomWar"
+      "associatedEvent": "KingdomWar",
+      "bonusChest": "3kw_chest",
+      "bonusChestRequirement": 5,
+      "bonusChestLimit": 25,
+      "bonusChestEnabled": true
     },
     "lottery_mercenary_war_default_30_bulk": {
       "id": "lottery_mercenary_war_default_30_bulk",
@@ -751,7 +773,11 @@
       "productType": "MonsterIslandSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "MonsterIsland1"
+      "associatedEvent": "MonsterIsland1",
+      "bonusChest": "monster_island_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 20,
+      "bonusChestEnabled": true
     },
     "lottery_monster_island_default_30_bulk": {
       "id": "lottery_monster_island_default_30_bulk",
@@ -771,13 +797,7 @@
       "id": "lottery_pickup_default",
       "productType": "PickupSummon",
       "amount": 1,
-      "gemPrice": 300,
-      "bucketWeights": [
-        710,
-        265,
-        7,
-        18
-      ]
+      "gemPrice": 300
     },
     "lottery_pickup_default_30_bulk": {
       "id": "lottery_pickup_default_30_bulk",
@@ -790,13 +810,7 @@
       "id": "lottery_pickup_default_ad",
       "productType": "PickupSummon",
       "amount": 1,
-      "sourceProductId": "lottery_pickup_default",
-      "bucketWeights": [
-        3550,
-        1325,
-        7,
-        18
-      ]
+      "sourceProductId": "lottery_pickup_default"
     },
     "lottery_pickup_default_bulk": {
       "id": "lottery_pickup_default_bulk",
@@ -810,7 +824,11 @@
       "productType": "MapSeasonSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedSeason": "Season2"
+      "associatedSeason": "Season2",
+      "bonusChest": "atlantis_ascension",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_season_atlantis_30_bulk": {
       "id": "lottery_season_atlantis_30_bulk",
@@ -840,7 +858,11 @@
       "productType": "MapSeasonSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedSeason": "Season5"
+      "associatedSeason": "Season5",
+      "bonusChest": "season5_ascension",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 12,
+      "bonusChestEnabled": true
     },
     "lottery_season_season5_30_bulk": {
       "id": "lottery_season_season5_30_bulk",
@@ -865,12 +887,43 @@
       "sourceProductId": "lottery_season_season5",
       "associatedSeason": "Season5"
     },
+    "lottery_season_season6": {
+      "id": "lottery_season_season6",
+      "productType": "MapSeasonSummon",
+      "amount": 1,
+      "gemPrice": 350,
+      "associatedSeason": "Season6",
+      "bonusChest": "season6_ascension",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 12,
+      "bonusChestEnabled": true
+    },
+    "lottery_season_season6_30_bulk": {
+      "id": "lottery_season_season6_30_bulk",
+      "productType": "MapSeasonSummon",
+      "amount": 30,
+      "gemPrice": 8400,
+      "sourceProductId": "lottery_season_season6",
+      "associatedSeason": "Season6"
+    },
+    "lottery_season_season6_bulk": {
+      "id": "lottery_season_season6_bulk",
+      "productType": "MapSeasonSummon",
+      "amount": 10,
+      "gemPrice": 3000,
+      "sourceProductId": "lottery_season_season6",
+      "associatedSeason": "Season6"
+    },
     "lottery_season_underwild": {
       "id": "lottery_season_underwild",
       "productType": "MapSeasonSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedSeason": "Season4"
+      "associatedSeason": "Season4",
+      "bonusChest": "underwild_ascension",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 12,
+      "bonusChestEnabled": true
     },
     "lottery_season_underwild_30_bulk": {
       "id": "lottery_season_underwild_30_bulk",
@@ -900,7 +953,11 @@
       "productType": "MapSeasonSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedSeason": "UntoldTales1"
+      "associatedSeason": "UntoldTales1",
+      "bonusChest": "untold_tales1",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 12,
+      "bonusChestEnabled": true
     },
     "lottery_season_untold_tales1_30_bulk": {
       "id": "lottery_season_untold_tales1_30_bulk",
@@ -930,7 +987,11 @@
       "productType": "MapSeasonSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedSeason": "UntoldTales2"
+      "associatedSeason": "UntoldTales2",
+      "bonusChest": "untold_tales2",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 12,
+      "bonusChestEnabled": true
     },
     "lottery_season_untold_tales2_30_bulk": {
       "id": "lottery_season_untold_tales2_30_bulk",
@@ -960,7 +1021,11 @@
       "productType": "MapSeasonSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedSeason": "Season3"
+      "associatedSeason": "Season3",
+      "bonusChest": "valhalla_ascension",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_season_valhalla_30_bulk": {
       "id": "lottery_season_valhalla_30_bulk",
@@ -1179,7 +1244,8 @@
         "lunar_new_year_laohu_costume_golden",
         "lunar_new_year_xiaotu_costume_golden",
         "lunar_new_year_gongniu",
-        "lunar_new_year_qinglong",
+        "lunar_new_year_qinglong_costume_herbalist",
+        "lunar_new_year_laoyang",
         "lunar_new_year_xiaoqing",
         "lunar_new_year_baishu",
         "kingdom_cao_cao_costume_ice",
@@ -1211,12 +1277,14 @@
         "lunar_new_year_hongyunxing",
         "outlaw_gu_dasao",
         "outlaw_liu_tang",
+        "fortune_wei_qi",
+        "fortune_bai_yan",
         "fortune_ling_long",
         "fortune_dragon_kids"
       ],
       "featuredHeroes": [
-        "fortune_wei_qi",
-        "fortune_bai_yan",
+        "fortune_mei_lin",
+        "fortune_bo_qin",
         "fortune_yan_qing"
       ]
     },
@@ -1241,7 +1309,11 @@
         28,
         5,
         6
-      ]
+      ],
+      "bonusChest": "shadow_summon_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 5,
+      "bonusChestEnabled": true
     },
     "lottery_shadow_default_bulk": {
       "id": "lottery_shadow_default_bulk",
@@ -1256,15 +1328,17 @@
       "amount": 1,
       "gemPrice": 350,
       "associatedEvent": "SuperElemental",
-      "extraBucketsPullAmount": 1
+      "bonusChest": "super_elemental_chest_blue",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_super_elemental_blue_bulk": {
       "id": "lottery_super_elemental_blue_bulk",
       "productType": "SuperElementalSummon",
       "amount": 10,
       "gemPrice": 3000,
-      "sourceProductId": "lottery_super_elemental_blue",
-      "extraBucketsPullAmount": 10
+      "sourceProductId": "lottery_super_elemental_blue"
     },
     "lottery_super_elemental_blue_extra": {
       "id": "lottery_super_elemental_blue_extra",
@@ -1278,15 +1352,17 @@
       "amount": 1,
       "gemPrice": 350,
       "associatedEvent": "SuperElemental",
-      "extraBucketsPullAmount": 1
+      "bonusChest": "super_elemental_chest_green",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_super_elemental_green_bulk": {
       "id": "lottery_super_elemental_green_bulk",
       "productType": "SuperElementalSummon",
       "amount": 10,
       "gemPrice": 3000,
-      "sourceProductId": "lottery_super_elemental_green",
-      "extraBucketsPullAmount": 10
+      "sourceProductId": "lottery_super_elemental_green"
     },
     "lottery_super_elemental_green_extra": {
       "id": "lottery_super_elemental_green_extra",
@@ -1300,15 +1376,17 @@
       "amount": 1,
       "gemPrice": 350,
       "associatedEvent": "SuperElemental",
-      "extraBucketsPullAmount": 1
+      "bonusChest": "super_elemental_chest_purple",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_super_elemental_purple_bulk": {
       "id": "lottery_super_elemental_purple_bulk",
       "productType": "SuperElementalSummon",
       "amount": 10,
       "gemPrice": 3000,
-      "sourceProductId": "lottery_super_elemental_purple",
-      "extraBucketsPullAmount": 10
+      "sourceProductId": "lottery_super_elemental_purple"
     },
     "lottery_super_elemental_purple_extra": {
       "id": "lottery_super_elemental_purple_extra",
@@ -1322,15 +1400,17 @@
       "amount": 1,
       "gemPrice": 350,
       "associatedEvent": "SuperElemental",
-      "extraBucketsPullAmount": 1
+      "bonusChest": "super_elemental_chest_red",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_super_elemental_red_bulk": {
       "id": "lottery_super_elemental_red_bulk",
       "productType": "SuperElementalSummon",
       "amount": 10,
       "gemPrice": 3000,
-      "sourceProductId": "lottery_super_elemental_red",
-      "extraBucketsPullAmount": 10
+      "sourceProductId": "lottery_super_elemental_red"
     },
     "lottery_super_elemental_red_extra": {
       "id": "lottery_super_elemental_red_extra",
@@ -1344,15 +1424,17 @@
       "amount": 1,
       "gemPrice": 350,
       "associatedEvent": "SuperElemental",
-      "extraBucketsPullAmount": 1
+      "bonusChest": "super_elemental_chest_yellow",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 9,
+      "bonusChestEnabled": true
     },
     "lottery_super_elemental_yellow_bulk": {
       "id": "lottery_super_elemental_yellow_bulk",
       "productType": "SuperElementalSummon",
       "amount": 10,
       "gemPrice": 3000,
-      "sourceProductId": "lottery_super_elemental_yellow",
-      "extraBucketsPullAmount": 10
+      "sourceProductId": "lottery_super_elemental_yellow"
     },
     "lottery_super_elemental_yellow_extra": {
       "id": "lottery_super_elemental_yellow_extra",
@@ -1374,12 +1456,29 @@
       "gemPrice": 3400,
       "sourceProductId": "lottery_temple_default"
     },
+    "lottery_thors_anvil_default": {
+      "id": "lottery_thors_anvil_default",
+      "productType": "ThorsAnvilSummon",
+      "amount": 1,
+      "associatedEvent": "ThorsAnvilSummon",
+      "bucketWeights": [
+        50,
+        150,
+        520,
+        250,
+        30
+      ]
+    },
     "lottery_thunderbolt_default": {
       "id": "lottery_thunderbolt_default",
       "productType": "ThunderboltSummon",
       "amount": 1,
       "gemPrice": 450,
-      "associatedEvent": "ThunderboltSummon"
+      "associatedEvent": "ThunderboltSummon",
+      "bonusChest": "thunderbolt_chest",
+      "bonusChestRequirement": 30,
+      "bonusChestLimit": 5,
+      "bonusChestEnabled": true
     },
     "lottery_thunderbolt_default_30_bulk": {
       "id": "lottery_thunderbolt_default_30_bulk",
@@ -1446,12 +1545,7 @@
       "productType": "TowerEventSummon",
       "amount": 1,
       "gemPrice": 350,
-      "associatedEvent": "TowerNinja",
-      "featuredHeroes": [
-        "ronin_kogan",
-        "ninja_onyx_costume_corrupted",
-        "ninja_ruby_costume_menancer"
-      ]
+      "associatedEvent": "TowerNinja"
     },
     "lottery_tower_ninja_default_bulk": {
       "id": "lottery_tower_ninja_default_bulk",
@@ -1503,7 +1597,11 @@
       "productType": "WildernessSummon",
       "amount": 1,
       "gemPrice": 400,
-      "associatedEvent": "WildernessSummon"
+      "associatedEvent": "WildernessSummon",
+      "bonusChest": "wilderness_chest",
+      "bonusChestRequirement": 10,
+      "bonusChestLimit": 10,
+      "bonusChestEnabled": true
     },
     "lottery_wilderness_default_30_bulk": {
       "id": "lottery_wilderness_default_30_bulk",
@@ -1553,6 +1651,16 @@
             ]
           },
           {
+            "productId": "lottery_costume_default",
+            "id": "costume_summon_default_2026_11_16",
+            "startDate": "2027-01-07 07:00:00",
+            "endDate": "2027-01-11 07:00:00",
+            "featuredCostumeItems": [
+              "nomad_female_lord_costume_stylish",
+              "nordic_ice_enchantress_costume_stylish"
+            ]
+          },
+          {
             "productId": "lottery_costume_wardrobe2",
             "id": "costume_summon_wardrobe2_2026_12_14",
             "startDate": "2026-11-26 07:00:00",
@@ -1571,6 +1679,46 @@
               "exalted_female_statue_costume_stylish",
               "nomad_female_captain_costume_stylish"
             ]
+          },
+          {
+            "productId": "lottery_costume_default",
+            "id": "costume_summon_default_2027_1_11",
+            "startDate": "2027-02-03 07:00:00",
+            "endDate": "2027-02-07 07:00:00",
+            "featuredCostumeItems": [
+              "nomad_female_lord_costume_stylish",
+              "nordic_ice_enchantress_costume_stylish"
+            ]
+          },
+          {
+            "productId": "lottery_costume_wardrobe2",
+            "id": "costume_summon_wardrobe2_2027_2_8",
+            "startDate": "2026-12-28 07:00:00",
+            "endDate": "2027-01-01 07:00:00",
+            "featuredCostumeItems": [
+              "forest_god_zeline_costume_cute",
+              "fire_god_natalya_costume_cute"
+            ]
+          },
+          {
+            "productId": "lottery_costume_default",
+            "id": "costume_summon_wardrobe2_2027_2_12",
+            "startDate": "2027-02-12 07:00:00",
+            "endDate": "2027-02-16 07:00:00",
+            "featuredCostumeItems": [
+              "forest_god_zeline_costume_cute",
+              "fire_god_natalya_costume_cute"
+            ]
+          },
+          {
+            "productId": "lottery_costume_wardrobe2",
+            "id": "costume_summon_wardrobe2_2027_4_5",
+            "startDate": "2027-01-19 07:00:00",
+            "endDate": "2027-01-23 07:00:00",
+            "featuredCostumeItems": [
+              "forest_god_zeline_costume_cute",
+              "fire_god_natalya_costume_cute"
+            ]
           }
         ]
       },
@@ -1587,6 +1735,26 @@
               "champions_rubio",
               "forest_god_elinor_costume_pirate"
             ]
+          },
+          {
+            "productId": "lottery_hotm_event_default",
+            "id": "lottery_hotm_event_2026_12_21",
+            "startDate": "2026-12-22 07:00:00",
+            "endDate": "2026-12-26 07:00:00",
+            "featuredHeroes": [
+              "gridiron_beastmode_bob",
+              "gridiron_comeback_colton"
+            ]
+          },
+          {
+            "productId": "lottery_hotm_event_default",
+            "id": "lottery_hotm_event_2027_1_14",
+            "startDate": "2027-01-14 07:00:00",
+            "endDate": "2027-01-18 07:00:00",
+            "featuredHeroes": [
+              "champions_katzy",
+              "holy_god_onatel_costume_divine"
+            ]
           }
         ],
         "featuredEntityRotation": [
@@ -1597,7 +1765,8 @@
           },
           {
             "entities": [
-              "champions_norman"
+              "gridiron_beastmode_bob",
+              "gridiron_comeback_colton"
             ]
           },
           {
@@ -1626,16 +1795,6 @@
         "productType": "SuperElementalSummon",
         "enabled": true,
         "lotteryEntries": [
-          {
-            "productId": "lottery_super_elemental_purple",
-            "id": "lottery_super_elemental_purple_2026_7_13",
-            "startDate": "2026-07-01 07:00:00",
-            "endDate": "2026-07-05 07:00:00",
-            "featuredHeroes": [
-              "elemental_farrah_costume_cyber",
-              "slime_slaymire"
-            ]
-          },
           {
             "productId": "lottery_super_elemental_yellow",
             "id": "lottery_super_elemental_yellow_2026_9_7",
@@ -1687,23 +1846,33 @@
             ]
           },
           {
-            "productId": "lottery_super_elemental_blue",
-            "id": "lottery_super_elemental_blue_2026_12_28",
-            "startDate": "2027-01-28 07:00:00",
-            "endDate": "2027-02-01 07:00:00",
+            "productId": "lottery_super_elemental_yellow",
+            "id": "lottery_super_elemental_yellow_2026_12_28",
+            "startDate": "2027-01-08 07:00:00",
+            "endDate": "2027-01-12 07:00:00",
             "featuredHeroes": [
-              "elemental_nylora",
-              "elemental_jolt_costume_mythic"
+              "elemental_grilka",
+              "elemental_ironmaw_costume_legion"
             ]
           },
           {
             "productId": "lottery_super_elemental_green",
-            "id": "lottery_super_elemental_green_2026_10_5",
-            "startDate": "2027-02-25 07:00:00",
-            "endDate": "2027-03-01 07:00:00",
+            "id": "lottery_super_elemental_green_2027_1_25",
+            "startDate": "2027-02-09 07:00:00",
+            "endDate": "2027-02-13 07:00:00",
             "featuredHeroes": [
               "elemental_craum",
               "elemental_desmond_costume_assassin"
+            ]
+          },
+          {
+            "productId": "lottery_super_elemental_blue",
+            "id": "lottery_super_elemental_blue_2026_12_28",
+            "startDate": "2027-03-09 07:00:00",
+            "endDate": "2027-03-13 07:00:00",
+            "featuredHeroes": [
+              "elemental_nylora",
+              "elemental_jolt_costume_mythic"
             ]
           }
         ],
@@ -1898,9 +2067,45 @@
         "lotteryEntries": [
           {
             "productId": "lottery_mimic_default",
+            "id": "lottery_mimic_2027_1_4",
+            "startDate": "2027-01-04 07:00:00",
+            "endDate": "2027-01-06 07:00:00"
+          },
+          {
+            "productId": "lottery_mimic_default",
+            "id": "lottery_mimic_2027_1_11",
+            "startDate": "2027-01-11 07:00:00",
+            "endDate": "2027-01-13 07:00:00"
+          },
+          {
+            "productId": "lottery_mimic_default",
+            "id": "lottery_mimic_2027_1_18",
+            "startDate": "2027-01-18 07:00:00",
+            "endDate": "2027-01-20 07:00:00"
+          },
+          {
+            "productId": "lottery_mimic_default",
+            "id": "lottery_mimic_2027_1_25",
+            "startDate": "2027-01-25 07:00:00",
+            "endDate": "2027-01-27 07:00:00"
+          },
+          {
+            "productId": "lottery_mimic_default",
+            "id": "lottery_mimic_2027_2_1",
+            "startDate": "2027-02-01 07:00:00",
+            "endDate": "2027-02-03 07:00:00"
+          },
+          {
+            "productId": "lottery_mimic_default",
             "id": "lottery_mimic_2026_11_30",
             "startDate": "2026-11-30 07:00:00",
             "endDate": "2026-12-04 07:00:00"
+          },
+          {
+            "productId": "lottery_mimic_default",
+            "id": "lottery_mimic_2026_12_19",
+            "startDate": "2026-12-19 07:00:00",
+            "endDate": "2026-12-23 07:00:00"
           }
         ]
       },
@@ -1908,6 +2113,17 @@
         "productType": "GoblinSummon",
         "enabled": true,
         "lotteryEntries": [
+          {
+            "productId": "lottery_goblin_default",
+            "id": "lottery_goblin_2027_1_22",
+            "startDate": "2027-01-22 07:00:00",
+            "endDate": "2027-01-26 07:00:00",
+            "featuredHeroes": [
+              "scoundrel_brin",
+              "scoundrel_tofana",
+              "goblin_darkfeather_costume_glowing"
+            ]
+          },
           {
             "productId": "lottery_goblin_default",
             "id": "lottery_goblin_2026_11_20",
@@ -1918,6 +2134,23 @@
               "goblin_madhammer_costume_engineer",
               "scoundrel_tofana"
             ]
+          },
+          {
+            "productId": "lottery_goblin_default",
+            "id": "lottery_goblin_2026_12_21",
+            "startDate": "2026-12-21 07:00:00",
+            "endDate": "2026-12-25 07:00:00",
+            "featuredHeroes": [
+              "scoundrel_brin",
+              "scoundrel_tofana",
+              "goblin_darkfeather_costume_glowing"
+            ]
+          },
+          {
+            "productId": "",
+            "id": "lottery_goblin_2027_",
+            "startDate": "2000-01-01 00:00:00",
+            "endDate": "2000-01-01 00:00:00"
           }
         ]
       },
@@ -1944,6 +2177,26 @@
               "astral_demon_coronzom",
               "astral_demon_azaghim"
             ]
+          },
+          {
+            "productId": "lottery_astralelves_default",
+            "id": "lottery_astralelves_2027_1_3",
+            "startDate": "2027-01-02 07:00:00",
+            "endDate": "2027-01-06 07:00:00",
+            "featuredHeroes": [
+              "astral_demon_zhakiturion",
+              "astral_demon_madarika"
+            ]
+          },
+          {
+            "productId": "lottery_astralelves_default",
+            "id": "lottery_astralelves_2027_1_27",
+            "startDate": "2027-01-27 07:00:00",
+            "endDate": "2027-01-31 07:00:00",
+            "featuredHeroes": [
+              "astral_demon_zhakiturion",
+              "astral_demon_madarika"
+            ]
           }
         ]
       },
@@ -1956,6 +2209,54 @@
             "id": "2026_11_18",
             "startDate": "2026-11-18 07:00:00",
             "endDate": "2026-11-22 07:00:00",
+            "featuredHeroes": [
+              "institute_professor_ambrose",
+              "forsaken_nyctalos",
+              "forsaken_vermis"
+            ],
+            "includedHeroes": [
+              "castle_bear_bearnadette",
+              "elemental_gastille",
+              "slime_mucktus",
+              "ballerina_firmin",
+              "masquerade_jana",
+              "fire_god_zidane",
+              "slayer_senan_costume_tentacles",
+              "s4_phileas_fogg_costume_engineer",
+              "musketeer_milady_de_winter_costume_herbalist",
+              "s3_norns_costume_puppeteers",
+              "elemental_zaria_costume_enchanter",
+              "masquerade_umbria",
+              "magic_cristobal_costume_emerald",
+              "masquerade_fortuna",
+              "s4_professor_lidenbrock_costume_jeweler",
+              "fire_god_reuben",
+              "s4_xnolphod_costume_jailer",
+              "masquerade_februus",
+              "pirate_commodore_finley_costume_bleak",
+              "holy_god_onatel_costume_divine",
+              "tales1_sharkhai_costume_butcher",
+              "guardian_jackal_assassin_costume_bones",
+              "masquerade_fosco",
+              "gargoyle_kalo",
+              "s3_shadereave",
+              "elemental_lexi",
+              "s4_griffin_costume_priest",
+              "s4_zila_lei_costume_dancer",
+              "fables_hansel_costume_vampire_hunter",
+              "slayer_cillian",
+              "musketeer_felton_costume_pirate",
+              "knights_treevil",
+              "halloween_goopy",
+              "pirate_vodnik",
+              "magic_kornel"
+            ]
+          },
+          {
+            "productId": "lottery_shadow_default",
+            "id": "2026_12_15",
+            "startDate": "2026-12-15 07:00:00",
+            "endDate": "2026-12-19 07:00:00",
             "featuredHeroes": [
               "institute_professor_ambrose",
               "forsaken_nyctalos",
@@ -2032,6 +2333,62 @@
                 "kingdom_cao_cao_costume_ice"
               ]
             }
+          },
+          {
+            "productId": "lottery_mercenary_war_default",
+            "id": "mercenary_war_5_1_2027",
+            "startDate": "2026-12-12 07:00:00",
+            "endDate": "2026-12-17 07:00:00",
+            "featuredHeroes": [
+              "outlaw_lu_zhishen",
+              "outlaw_ruan_xiaoqi",
+              "outlaw_li_kui"
+            ],
+            "limitedPoolSummonConfiguration": {
+              "enabled": true,
+              "requiredItemId": "lottery_3kw_limited_pool_summon_coin",
+              "requiredItemAmount": 100,
+              "heroes": [
+                "outlaw_xiang_chong",
+                "outlaw_lin_chong",
+                "outlaw_wu_yong",
+                "outlaw_sun_erniang",
+                "outlaw_song_jiang",
+                "kingdom_diaochan_costume_flowers",
+                "kingdom_sun_quan_costume_fire_bat",
+                "journey_nineheaded_beast",
+                "journey_queen_guowang",
+                "kingdom_lu_bu_costume_tiger_lord"
+              ]
+            }
+          },
+          {
+            "productId": "lottery_mercenary_war_default",
+            "id": "mercenary_war_2_3_2027",
+            "startDate": "2027-01-16 07:00:00",
+            "endDate": "2027-01-21 07:00:00",
+            "featuredHeroes": [
+              "outlaw_lu_zhishen",
+              "outlaw_ruan_xiaoqi",
+              "outlaw_li_kui"
+            ],
+            "limitedPoolSummonConfiguration": {
+              "enabled": true,
+              "requiredItemId": "lottery_3kw_limited_pool_summon_coin",
+              "requiredItemAmount": 100,
+              "heroes": [
+                "outlaw_shi_jin",
+                "outlaw_li_kui",
+                "outlaw_chao_gai",
+                "outlaw_hu_sanniang",
+                "outlaw_zheng_tianshou",
+                "journey_sha_wujing",
+                "journey_change",
+                "kingdom_cao_cao_costume_ice",
+                "journey_erlang_shen",
+                "journey_tang_sanzang"
+              ]
+            }
           }
         ],
         "featuredEntityRotation": [
@@ -2093,8 +2450,8 @@
           {
             "productId": "lottery_temple_default",
             "id": "lottery_temple_2027_1_3",
-            "startDate": "2027-01-03 07:00:00",
-            "endDate": "2027-01-07 07:00:00",
+            "startDate": "2027-01-12 07:00:00",
+            "endDate": "2027-01-16 07:00:00",
             "featuredHeroes": [
               "mahayoddha_ajay",
               "mahayoddha_bhima"
@@ -2103,8 +2460,8 @@
           {
             "productId": "lottery_temple_default",
             "id": "lottery_temple_2027_2_7",
-            "startDate": "2027-02-07 07:00:00",
-            "endDate": "2027-02-11 07:00:00",
+            "startDate": "2027-02-15 07:00:00",
+            "endDate": "2027-02-19 07:00:00",
             "featuredHeroes": [
               "mahayoddha_ajay",
               "mahayoddha_bhima"
@@ -2251,6 +2608,18 @@
             "endDate": "2026-12-11 07:00:00"
           }
         ]
+      },
+      {
+        "productType": "ThorsAnvilSummon",
+        "enabled": true,
+        "lotteryEntries": [
+          {
+            "productId": "lottery_thors_anvil_default",
+            "id": "lottery_taptap_1",
+            "startDate": "2026-12-16 07:00:00",
+            "endDate": "2026-12-18 07:00:00"
+          }
+        ]
       }
     ],
     "mapSeasonLotteries": [
@@ -2291,6 +2660,18 @@
               "ice_god_nerasis",
               "s2_fox_girl_costume_white_kitsune",
               "nature_god_theron"
+            ]
+          },
+          {
+            "productId": "lottery_season_atlantis",
+            "id": "lottery_season_atlantis_2027_2_8",
+            "startDate": "2027-01-24 07:00:00",
+            "endDate": "2027-01-28 07:00:00",
+            "featuredHeroes": [
+              "s2_mercenary_woman_costume_dancer",
+              "dark_god_eldwren",
+              "s2_hammerhead_hulk_costume_emerald",
+              "fire_god_zeif"
             ]
           }
         ],
@@ -2370,12 +2751,34 @@
           {
             "productId": "lottery_season_valhalla",
             "id": "lottery_season_valhalla_2027_1_15",
-            "startDate": "2027-01-15 07:00:00",
-            "endDate": "2027-01-19 07:00:00",
+            "startDate": "2027-01-04 07:00:00",
+            "endDate": "2027-01-08 07:00:00",
             "featuredHeroes": [
               "s3_loki_female_costume_mother",
               "s3_heimdall_costume_dreaded",
               "s3_loki_male_costume_shapeshifter"
+            ]
+          },
+          {
+            "productId": "lottery_season_valhalla",
+            "id": "lottery_season_valhalla_2027_2_12",
+            "startDate": "2027-01-28 07:00:00",
+            "endDate": "2027-02-01 07:00:00",
+            "featuredHeroes": [
+              "s3_bera_costume_conjurer",
+              "s3_frigg_costume_clairvoyance",
+              "s3_freya_costume_witch"
+            ]
+          },
+          {
+            "productId": "lottery_season_valhalla",
+            "id": "lottery_season_valhalla_2027_3_12",
+            "startDate": "2027-02-21 07:00:00",
+            "endDate": "2027-02-25 07:00:00",
+            "featuredHeroes": [
+              "s3_alfrike_costume_hatter",
+              "s3_tyr_costume_savage",
+              "s3_sif_costume_golden"
             ]
           }
         ],
@@ -2449,6 +2852,39 @@
               "s4_exeera_costume_hierophant",
               "s4_hannah_costume_drover",
               "s4_akkorog_costume_football"
+            ]
+          },
+          {
+            "productId": "lottery_season_underwild",
+            "id": "lottery_season_underwild_2027_1_28",
+            "startDate": "2027-01-08 07:00:00",
+            "endDate": "2027-01-12 07:00:00",
+            "featuredHeroes": [
+              "s4_akkorog_costume_football",
+              "s4_xnolphod_costume_jailer",
+              "s4_congalach_costume_kelp"
+            ]
+          },
+          {
+            "productId": "lottery_season_underwild",
+            "id": "lottery_season_underwild_2027_2_25",
+            "startDate": "2027-02-01 07:00:00",
+            "endDate": "2027-02-05 07:00:00",
+            "featuredHeroes": [
+              "s4_russula_costume_painter",
+              "s4_octros_costume_suitor",
+              "s4_doctor_moreau_costume_scribe"
+            ]
+          },
+          {
+            "productId": "lottery_season_underwild",
+            "id": "lottery_season_underwild_2027_3_25",
+            "startDate": "2027-02-25 07:00:00",
+            "endDate": "2027-03-01 07:00:00",
+            "featuredHeroes": [
+              "s4_hulda_costume_nurse",
+              "s4_kravekrush_costume_grillmaster",
+              "s4_morel_costume_sage"
             ]
           }
         ],
@@ -2572,6 +3008,39 @@
               "s5_hathor_costume_starlit",
               "s5_hetepheres_costume_spa"
             ]
+          },
+          {
+            "productId": "lottery_season_season5",
+            "id": "lottery_season_season5_2027_2_1",
+            "startDate": "2027-01-12 07:00:00",
+            "endDate": "2027-01-16 07:00:00",
+            "featuredHeroes": [
+              "s5_tetisheri_costume_molten",
+              "s5_horus_costume_golden",
+              "s5_anubis_costume_dancefloor"
+            ]
+          },
+          {
+            "productId": "lottery_season_season5",
+            "id": "lottery_season_season5_2027_3_1",
+            "startDate": "2027-02-05 07:00:00",
+            "endDate": "2027-02-09 07:00:00",
+            "featuredHeroes": [
+              "s5_meresankh_costume_disco",
+              "s5_maat_costume_river",
+              "s5_hathor_costume_starlit"
+            ]
+          },
+          {
+            "productId": "lottery_season_season5",
+            "id": "lottery_season_season5_2027_3_29",
+            "startDate": "2027-03-01 07:00:00",
+            "endDate": "2027-03-05 07:00:00",
+            "featuredHeroes": [
+              "s5_sobek_costume_guardian",
+              "s5_hetepheres_costume_spa",
+              "s5_ahmose_costume_reborn"
+            ]
           }
         ],
         "season": "Season5",
@@ -2651,6 +3120,50 @@
               "tales1_persa_costume_jellyfish_noble",
               "tales1_phorcys_costume_warrior_god",
               "tales1_galapago_costume_quarry"
+            ]
+          },
+          {
+            "productId": "lottery_season_untold_tales1",
+            "id": "lottery_season_untold_tales1_2027_1_16",
+            "startDate": "2027-01-16 07:00:00",
+            "endDate": "2027-01-20 07:00:00",
+            "featuredHeroes": [
+              "tales1_persa_costume_jellyfish_noble",
+              "tales1_phorcys_costume_warrior_god",
+              "tales1_galapago_costume_quarry"
+            ]
+          },
+          {
+            "productId": "lottery_season_untold_tales1",
+            "id": "lottery_season_untold_tales1_2027_2_9",
+            "startDate": "2027-02-09 07:00:00",
+            "endDate": "2027-02-13 07:00:00",
+            "featuredHeroes": [
+              "tales1_atlanteia_costume_siren",
+              "tales1_gestalt_costume_pearls",
+              "tales1_gelert_costume_scavenger"
+            ]
+          },
+          {
+            "productId": "lottery_season_untold_tales1",
+            "id": "lottery_season_untold_tales1_2027_3_5",
+            "startDate": "2027-03-05 07:00:00",
+            "endDate": "2027-03-09 07:00:00",
+            "featuredHeroes": [
+              "tales1_phorcys_costume_warrior_god",
+              "tales1_persa_costume_jellyfish_noble",
+              "tales1_ceto_costume_queen"
+            ]
+          },
+          {
+            "productId": "lottery_season_untold_tales1",
+            "id": "lottery_season_untold_tales1_2027_3_29",
+            "startDate": "2027-03-29 07:00:00",
+            "endDate": "2027-04-02 07:00:00",
+            "featuredHeroes": [
+              "tales1_medea_costume_goddess",
+              "tales1_galapago_costume_quarry",
+              "tales1_atlanteia_costume_siren"
             ]
           }
         ],
@@ -2736,6 +3249,39 @@
               "tales2_ott_costume_herbalist",
               "tales2_gandr_costume_guardian"
             ]
+          },
+          {
+            "productId": "lottery_season_untold_tales2",
+            "id": "lottery_season_untold_tales2_2027_1_20",
+            "startDate": "2027-01-20 07:00:00",
+            "endDate": "2027-01-24 07:00:00",
+            "featuredHeroes": [
+              "tales2_regin_costume_omen",
+              "tales2_ott_costume_herbalist",
+              "tales2_gandr_costume_guardian"
+            ]
+          },
+          {
+            "productId": "lottery_season_untold_tales2",
+            "id": "lottery_season_untold_tales2_2027_2_13",
+            "startDate": "2027-02-13 07:00:00",
+            "endDate": "2027-02-17 07:00:00",
+            "featuredHeroes": [
+              "tales2_regin_costume_omen",
+              "tales2_ott_costume_herbalist",
+              "tales2_gandr_costume_guardian"
+            ]
+          },
+          {
+            "productId": "lottery_season_untold_tales2",
+            "id": "lottery_season_untold_tales2_2027_3_9",
+            "startDate": "2027-03-09 07:00:00",
+            "endDate": "2027-03-13 07:00:00",
+            "featuredHeroes": [
+              "tales2_regin_costume_omen",
+              "tales2_ott_costume_herbalist",
+              "tales2_gandr_costume_guardian"
+            ]
           }
         ],
         "season": "UntoldTales2",
@@ -2786,10 +3332,37 @@
         "referenceDate": "2024-11-05 07:00:00"
       },
       {
-        "enabled": false,
-        "lotteryEntries": [],
+        "enabled": true,
+        "lotteryEntries": [
+          {
+            "productId": "lottery_season_season6",
+            "id": "lottery_s6_test",
+            "startDate": "2028-10-14 07:00:00",
+            "endDate": "2028-10-18 07:00:00",
+            "featuredHeroes": [
+              "s6_asbolus",
+              "s6_aphrodite",
+              "s6_dionysos"
+            ]
+          }
+        ],
         "season": "Season6",
-        "seasonHeroesRotation": [],
+        "seasonHeroesRotation": [
+          {
+            "entities": [
+              "s6_asbolus",
+              "s6_aphrodite",
+              "s6_dionysos"
+            ]
+          },
+          {
+            "entities": [
+              "s6_hermes",
+              "s6_euryale",
+              "s6_asbolus"
+            ]
+          }
+        ],
         "referenceDate": "2000-01-01 00:00:00"
       }
     ],
@@ -2798,25 +3371,13 @@
       "lotteryEntries": [
         {
           "productId": "lottery_pickup_default",
-          "id": "pickup264",
-          "startDate": "2026-11-30 07:00:00",
-          "endDate": "2026-12-01 07:00:00",
-          "featuredHeroes": [
-            "forsaken_khatrox",
-            "magic_carpet_lilli"
-          ],
-          "extraHeroesPoolId": "default"
-        },
-        {
-          "productId": "lottery_pickup_default",
           "id": "pickup265",
           "startDate": "2026-12-01 07:00:00",
           "endDate": "2026-12-02 07:00:00",
           "featuredHeroes": [
             "astral_dwarf_gongoth",
             "circus_emilio_costume_frog"
-          ],
-          "extraHeroesPoolId": "default"
+          ]
         },
         {
           "productId": "lottery_pickup_default",
@@ -2826,8 +3387,7 @@
           "featuredHeroes": [
             "s5_hathor_costume_starlit",
             "magic_becky_costume_gothic"
-          ],
-          "extraHeroesPoolId": "default"
+          ]
         },
         {
           "productId": "lottery_pickup_default",
@@ -2837,8 +3397,7 @@
           "featuredHeroes": [
             "kingdom_zhuge_liang_costume_crane",
             "astral_dwarf_orcur"
-          ],
-          "extraHeroesPoolId": "default"
+          ]
         },
         {
           "productId": "lottery_pickup_default",
@@ -2848,8 +3407,7 @@
           "featuredHeroes": [
             "goblin_grimsteel",
             "beachparty_davey_wavey"
-          ],
-          "extraHeroesPoolId": "default"
+          ]
         },
         {
           "productId": "lottery_pickup_default",
@@ -2859,8 +3417,7 @@
           "featuredHeroes": [
             "villain_toxicandra_costume_rose",
             "shadow_asketel"
-          ],
-          "extraHeroesPoolId": "default"
+          ]
         },
         {
           "productId": "lottery_pickup_default",
@@ -2870,8 +3427,7 @@
           "featuredHeroes": [
             "magic_carpet_naeem",
             "garrison_dima"
-          ],
-          "extraHeroesPoolId": "default"
+          ]
         },
         {
           "productId": "lottery_pickup_default",
@@ -2881,25 +3437,6 @@
           "featuredHeroes": [
             "elemental_doxan_costume_hacker",
             "s4_hulda_costume_nurse"
-          ],
-          "extraHeroesPoolId": "default"
-        }
-      ],
-      "extraHeroPools": [
-        {
-          "id": "default",
-          "heroesIds": [
-            "s5_hathor",
-            "s5_set",
-            "s5_khepri",
-            "s5_ahmose",
-            "s5_bastet",
-            "s5_tetisheri",
-            "s5_papyros",
-            "s5_khonshu",
-            "s5_el_naddaha",
-            "s5_anubis",
-            "s5_sneferu"
           ]
         }
       ]
@@ -3441,8 +3978,8 @@
         {
           "productId": "lottery_monster_island_default",
           "id": "MonsterIsland1_27_12_2026",
-          "startDate": "2026-12-27 19:00:00",
-          "endDate": "2026-12-31 19:00:00",
+          "startDate": "2027-01-07 07:00:00",
+          "endDate": "2027-01-11 07:00:00",
           "featuredHeroes": [
             "monster_hunter_otis",
             "monster_hunter_goretooth",
@@ -3463,11 +4000,11 @@
     },
     "lotteryIncludedEntryConfigs": [
       {
-        "lotteryId": "lottery_hero_christmas",
+        "lotteryId": "lottery_pickup_default",
         "bucketIncludedEntryConfigs": [
           {
             "index": 0,
-            "weight": 568,
+            "weight": 710,
             "rarity": 3,
             "includedCostume": "None",
             "includedFamilies": [
@@ -3476,7 +4013,7 @@
           },
           {
             "index": 1,
-            "weight": 208,
+            "weight": 265,
             "rarity": 4,
             "includedCostume": "None",
             "includedFamilies": [
@@ -3485,55 +4022,25 @@
           },
           {
             "index": 2,
-            "weight": 9,
+            "weight": 7,
             "rarity": 5,
             "includedCostume": "None",
             "includedFamilies": [
-              "classic"
+              "classic",
+              "moon"
             ]
           },
           {
             "index": 3,
-            "weight": 142,
-            "rarity": 3,
-            "includedCostume": "NonExclusive",
-            "includedOrigins": [
-              "Christmas"
-            ]
-          },
-          {
-            "index": 4,
-            "weight": 57,
-            "rarity": 4,
-            "includedCostume": "NonExclusive",
-            "includedOrigins": [
-              "Christmas"
-            ]
-          },
-          {
-            "index": 5,
-            "weight": 7,
+            "weight": 18,
             "rarity": 5,
             "includedCostume": "NonExclusive",
-            "includedOrigins": [
-              "Christmas"
-            ]
-          },
-          {
-            "index": 6,
-            "weight": 9,
-            "rarity": 5,
-            "includedCostume": "NonExclusive",
-            "isFeatured": true,
-            "includedOrigins": [
-              "Christmas2026",
-              "Christmas"
-            ]
+            "isFeatured": true
           }
         ]
       },
       {
-        "lotteryId": "lottery_hero_christmas_dummy",
+        "lotteryId": "lottery_hero_christmas",
         "bucketIncludedEntryConfigs": [
           {
             "index": 0,
@@ -3704,7 +4211,7 @@
           },
           {
             "index": 3,
-            "weight": 3,
+            "weight": 7,
             "rarity": 5,
             "includedCostume": "NonExclusive",
             "includedOrigins": [
@@ -3713,7 +4220,7 @@
           },
           {
             "index": 4,
-            "weight": 13,
+            "weight": 9,
             "rarity": 5,
             "includedCostume": "NonExclusive",
             "isFeatured": true,
@@ -6450,12 +6957,6 @@
         "bucketIncludedEntryConfigs": [
           {
             "index": 0,
-            "weight": 75,
-            "rarity": 0,
-            "includedCostume": "None"
-          },
-          {
-            "index": 1,
             "weight": 10,
             "rarity": 1,
             "includedCostume": "None",
@@ -6465,7 +6966,7 @@
             ]
           },
           {
-            "index": 2,
+            "index": 1,
             "weight": 7,
             "rarity": 2,
             "includedCostume": "None",
@@ -6475,7 +6976,7 @@
             ]
           },
           {
-            "index": 3,
+            "index": 2,
             "weight": 5,
             "rarity": 3,
             "includedCostume": "None",
@@ -6485,7 +6986,7 @@
             ]
           },
           {
-            "index": 4,
+            "index": 3,
             "weight": 3,
             "rarity": 4,
             "includedCostume": "None",
@@ -6577,12 +7078,6 @@
         "bucketIncludedEntryConfigs": [
           {
             "index": 0,
-            "weight": 75,
-            "rarity": 0,
-            "includedCostume": "None"
-          },
-          {
-            "index": 1,
             "weight": 10,
             "rarity": 1,
             "includedCostume": "None",
@@ -6592,7 +7087,7 @@
             ]
           },
           {
-            "index": 2,
+            "index": 1,
             "weight": 7,
             "rarity": 2,
             "includedCostume": "None",
@@ -6602,7 +7097,7 @@
             ]
           },
           {
-            "index": 3,
+            "index": 2,
             "weight": 5,
             "rarity": 3,
             "includedCostume": "None",
@@ -6612,7 +7107,7 @@
             ]
           },
           {
-            "index": 4,
+            "index": 3,
             "weight": 3,
             "rarity": 4,
             "includedCostume": "None",
@@ -6704,12 +7199,6 @@
         "bucketIncludedEntryConfigs": [
           {
             "index": 0,
-            "weight": 75,
-            "rarity": 0,
-            "includedCostume": "None"
-          },
-          {
-            "index": 1,
             "weight": 10,
             "rarity": 1,
             "includedCostume": "None",
@@ -6719,7 +7208,7 @@
             ]
           },
           {
-            "index": 2,
+            "index": 1,
             "weight": 7,
             "rarity": 2,
             "includedCostume": "None",
@@ -6729,7 +7218,7 @@
             ]
           },
           {
-            "index": 3,
+            "index": 2,
             "weight": 5,
             "rarity": 3,
             "includedCostume": "None",
@@ -6739,7 +7228,7 @@
             ]
           },
           {
-            "index": 4,
+            "index": 3,
             "weight": 3,
             "rarity": 4,
             "includedCostume": "None",
@@ -6831,12 +7320,6 @@
         "bucketIncludedEntryConfigs": [
           {
             "index": 0,
-            "weight": 75,
-            "rarity": 0,
-            "includedCostume": "None"
-          },
-          {
-            "index": 1,
             "weight": 10,
             "rarity": 1,
             "includedCostume": "None",
@@ -6846,7 +7329,7 @@
             ]
           },
           {
-            "index": 2,
+            "index": 1,
             "weight": 7,
             "rarity": 2,
             "includedCostume": "None",
@@ -6856,7 +7339,7 @@
             ]
           },
           {
-            "index": 3,
+            "index": 2,
             "weight": 5,
             "rarity": 3,
             "includedCostume": "None",
@@ -6866,7 +7349,7 @@
             ]
           },
           {
-            "index": 4,
+            "index": 3,
             "weight": 3,
             "rarity": 4,
             "includedCostume": "None",
@@ -6958,12 +7441,6 @@
         "bucketIncludedEntryConfigs": [
           {
             "index": 0,
-            "weight": 75,
-            "rarity": 0,
-            "includedCostume": "None"
-          },
-          {
-            "index": 1,
             "weight": 10,
             "rarity": 1,
             "includedCostume": "None",
@@ -6973,7 +7450,7 @@
             ]
           },
           {
-            "index": 2,
+            "index": 1,
             "weight": 7,
             "rarity": 2,
             "includedCostume": "None",
@@ -6983,7 +7460,7 @@
             ]
           },
           {
-            "index": 3,
+            "index": 2,
             "weight": 5,
             "rarity": 3,
             "includedCostume": "None",
@@ -6993,7 +7470,7 @@
             ]
           },
           {
-            "index": 4,
+            "index": 3,
             "weight": 3,
             "rarity": 4,
             "includedCostume": "None",
@@ -7882,7 +8359,8 @@
             "includedCostume": "None",
             "includedFamilies": [
               "classic",
-              "fox"
+              "fox",
+              "gridiron_club"
             ]
           },
           {
@@ -7892,7 +8370,8 @@
             "includedCostume": "None",
             "includedFamilies": [
               "classic",
-              "fox"
+              "fox",
+              "gridiron_club"
             ]
           },
           {
@@ -7912,7 +8391,8 @@
             "includedFamilies": [
               "champions",
               "hotm",
-              "fox"
+              "fox",
+              "gridiron_club"
             ]
           },
           {
@@ -7934,7 +8414,8 @@
             "includedCostume": "None",
             "includedFamilies": [
               "classic",
-              "fox"
+              "fox",
+              "gridiron_club"
             ]
           },
           {
@@ -7944,7 +8425,8 @@
             "includedCostume": "None",
             "includedFamilies": [
               "classic",
-              "fox"
+              "fox",
+              "gridiron_club"
             ]
           },
           {
@@ -7964,7 +8446,8 @@
             "includedFamilies": [
               "champions",
               "hotm",
-              "fox"
+              "fox",
+              "gridiron_club"
             ]
           },
           {
@@ -8134,11 +8617,23 @@
     "lotteryBonusPullConfigs": [
       {
         "lotteryId": "lottery_astralelves_default",
-        "chancePerMil": 1000,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          0,
+          1000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
         "triggersOnEventCharactersOnly": true,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           5,
           6
@@ -8146,11 +8641,23 @@
       },
       {
         "lotteryId": "lottery_goblin_default",
-        "chancePerMil": 1000,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          0,
+          1000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
         "triggersOnEventCharactersOnly": true,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           5,
           6
@@ -8158,11 +8665,23 @@
       },
       {
         "lotteryId": "lottery_temple_default",
-        "chancePerMil": 1000,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          0,
+          1000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
         "triggersOnEventCharactersOnly": true,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           5,
           6
@@ -8170,11 +8689,23 @@
       },
       {
         "lotteryId": "lottery_tower_ninja_default",
-        "chancePerMil": 200,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          800,
+          200,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
         "triggersOnEventCharactersOnly": true,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           5,
           6
@@ -8182,11 +8713,23 @@
       },
       {
         "lotteryId": "lottery_tower_owl_default",
-        "chancePerMil": 200,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          800,
+          200,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
         "triggersOnEventCharactersOnly": true,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           5,
           6
@@ -8194,11 +8737,23 @@
       },
       {
         "lotteryId": "lottery_tower_magic_default",
-        "chancePerMil": 200,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          800,
+          200,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
         "triggersOnEventCharactersOnly": true,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           5,
           6
@@ -8206,11 +8761,23 @@
       },
       {
         "lotteryId": "lottery_featured_event_festival_b",
-        "chancePerMil": 200,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          800,
+          200,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
         "triggersOnEventCharactersOnly": true,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           7,
           8
@@ -8218,10 +8785,22 @@
       },
       {
         "lotteryId": "lottery_shadow_default",
-        "chancePerMil": 300,
-        "pullAmount": 3,
+        "bonusPullAmountWeights": [
+          0,
+          0,
+          0,
+          1000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
+        "luckyChancePerMil": 300,
         "luckyPullBucketIndexes": [
           2,
           5,
@@ -8236,13 +8815,285 @@
       },
       {
         "lotteryId": "lottery_black_7th_birthday",
-        "chancePerMil": 1000,
-        "pullAmount": 1,
+        "bonusPullAmountWeights": [
+          0,
+          1000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "triggersOnReceivedEntityType": "Hero",
         "triggersOnMinCharacterRarity": 5,
+        "luckyChancePerMil": 1000,
         "luckyPullBucketIndexes": [
           2
         ]
+      },
+      {
+        "lotteryId": "lottery_elemental_red",
+        "bonusPullAmountWeights": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_elemental_green",
+        "bonusPullAmountWeights": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_elemental_blue",
+        "bonusPullAmountWeights": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_elemental_yellow",
+        "bonusPullAmountWeights": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_elemental_purple",
+        "bonusPullAmountWeights": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_elemental_onboarding",
+        "bonusPullAmountWeights": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_super_elemental_purple",
+        "bonusPullProductId": "lottery_super_elemental_purple_extra",
+        "bonusPullAmountWeights": [
+          75,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_super_elemental_yellow",
+        "bonusPullProductId": "lottery_super_elemental_yellow_extra",
+        "bonusPullAmountWeights": [
+          75,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_super_elemental_blue",
+        "bonusPullProductId": "lottery_super_elemental_blue_extra",
+        "bonusPullAmountWeights": [
+          75,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_super_elemental_red",
+        "bonusPullProductId": "lottery_super_elemental_red_extra",
+        "bonusPullAmountWeights": [
+          75,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_super_elemental_green",
+        "bonusPullProductId": "lottery_super_elemental_green_extra",
+        "bonusPullAmountWeights": [
+          75,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_hotm_event_reroll",
+        "bonusPullProductId": "lottery_hotm_event_reroll_extra",
+        "bonusPullAmountWeights": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_common_default_improved_ad",
+        "triggersOncePerPurchase": true,
+        "bonusPullAmountWeights": [
+          50,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triggersOnReceivedEntityType": "None",
+        "triggersOnMinCharacterRarity": 0
+      },
+      {
+        "lotteryId": "lottery_harvest_default",
+        "bonusPullAmountWeights": [
+          0,
+          880,
+          60,
+          26,
+          12,
+          9,
+          6,
+          4,
+          2,
+          1,
+          0
+        ],
+        "showsBonusCounter": true,
+        "triggersOnReceivedEntityType": "Hero",
+        "triggersOnMinCharacterRarity": 0
       }
     ],
     "playerSelectedFeaturedEntityConfigs": [
@@ -8318,10 +9169,14 @@
         ]
       },
       {
-        "id": "MonthlyHeroNovember2026",
-        "type": "MonthlyHero",
-        "startTime": "2026-11-01 07:00:00",
-        "endTime": "2026-12-01 06:59:59"
+        "id": "LunarNewYear2026",
+        "type": "Seasonal",
+        "startTime": "2027-01-11 07:00:00",
+        "endTime": "2027-02-08 07:00:00",
+        "featuredCharacters": [
+          "lunar_new_year_laoyang",
+          "lunar_new_year_qinglong_costume_herbalist"
+        ]
       },
       {
         "id": "MonthlyHeroDecember2026",
@@ -8334,6 +9189,12 @@
         "type": "MonthlyHero",
         "startTime": "2027-01-01 07:00:00",
         "endTime": "2027-02-01 06:59:59"
+      },
+      {
+        "id": "MonthlyHeroFebruary2027",
+        "type": "MonthlyHero",
+        "startTime": "2027-02-01 07:00:00",
+        "endTime": "2027-03-01 06:59:00"
       }
     ],
     "challengeEventEntries": [
@@ -8346,6 +9207,17 @@
           "vegetable_taterian",
           "vegetable_yusopea",
           "vegetable_big_barry"
+        ]
+      },
+      {
+        "id": "RecurringFarmland",
+        "type": "Challenge",
+        "startTime": "2026-12-30 07:00:00",
+        "endTime": "2027-01-03 07:00:00",
+        "featuredCharacters": [
+          "vegetable_indigon",
+          "vegetable_broseph",
+          "vegetable_elsbeth"
         ]
       }
     ],
@@ -8360,12 +9232,65 @@
           "castle_raven_lewena_costume_firebrand",
           "castle_boar_feidlimid"
         ]
+      },
+      {
+        "id": "AllianceQuestCastle",
+        "type": "AllianceQuest",
+        "startTime": "2027-01-03 07:00:00",
+        "endTime": "2027-01-08 07:00:00",
+        "featuredCharacters": [
+          "castle_boar_feidlimid",
+          "castle_boar_deilwen",
+          "castle_wolf_esme_costume_abjurer"
+        ]
+      },
+      {
+        "id": "AllianceQuestCastle",
+        "type": "AllianceQuest",
+        "startTime": "2027-02-04 07:00:00",
+        "endTime": "2027-02-09 07:00:00",
+        "featuredCharacters": [
+          "castle_boar_feidlimid",
+          "castle_boar_deilwen",
+          "castle_wolf_esme_costume_abjurer"
+        ]
       }
     ],
     "towerEventConfig": {
       "towerEventsEnabled": true,
       "towerEventSummonEnabled": true,
-      "towerEventEntries": []
+      "towerEventEntries": [
+        {
+          "id": "TowerNinja",
+          "type": "Tower",
+          "startTime": "2026-12-25 07:00:00",
+          "endTime": "2026-12-30 07:00:00",
+          "eventBundle": "",
+          "eventOffer": "com.smallgiantgames.empires.toweroffer",
+          "eventEndingOffer": "",
+          "manuallyOverwritten": true,
+          "featuredCharacters": [
+            "ninja_azurite",
+            "ninja_ekanite",
+            "ninja_garnet_costume_flame"
+          ]
+        },
+        {
+          "id": "TowerNinja",
+          "type": "Tower",
+          "startTime": "2027-01-26 07:00:00",
+          "endTime": "2027-01-31 07:00:00",
+          "eventBundle": "",
+          "eventOffer": "com.smallgiantgames.empires.toweroffer",
+          "eventEndingOffer": "",
+          "manuallyOverwritten": true,
+          "featuredCharacters": [
+            "ninja_azurite",
+            "ninja_ekanite",
+            "ninja_garnet_costume_flame"
+          ]
+        }
+      ]
     }
   },
   "shop": {

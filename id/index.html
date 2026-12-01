@@ -15,7 +15,7 @@
          ⚠ 别再往这里加档：preload 默认 High，加多了会挤掉 defer 脚本链（Low）的带宽，
          脚本链晚到 ⇒ 启动反而更慢（语言表/小数据档预载均实测零和或负收益）。
          其余数据档由 utils.js::loadData 与语言表并行发起。 -->
-    <script src="./asset_ver.js?v=20261201a"></script>
+    <script src="./asset_ver.js?v=20261201f"></script>
     <script>
         (function () {
             if (!window.AV) return;
@@ -414,8 +414,8 @@
 }
     </script>
     <!-- 一律使用系统字体（见 style.css 的 font-family 栈）；跨源 Web 字体渲染阻塞且 font swap 造成 CLS，勿引入。 -->
-    <link rel="stylesheet" href="theme.css?v=20261124a">
-    <link rel="stylesheet" href="style.css?v=20261130s">
+    <link rel="stylesheet" href="theme.css?v=20261201a">
+    <link rel="stylesheet" href="style.css?v=20261201b">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPVF61FMD9"></script>
     <script>
@@ -1223,30 +1223,30 @@
     <!-- 数据档版本表（window.AV：每个 json 的内容哈希）。
          必须排在最前：langs.js / utils.js 取数时经 av() 读它。没加载到也不致命
          （av() 退回 Date.now()，等于不缓存）。 -->
-    <script src="./i18n_funcs.js?v=20261128d" defer></script>
-    <script src="./langs.js?v=20261129a" defer></script>
+    <script src="./i18n_funcs.js?v=20261201a" defer></script>
+    <script src="./langs.js?v=20261201a" defer></script>
     <script src="./lz-string.min.js?v=20261028b" defer></script>
     <script src="./talent-tree.js?v=20261119c" defer></script>
-    <script src="./data.js?v=20261127b" defer></script>
-    <script src="./eva1-parser.js?v=20261119c" defer></script>
-    <script src="./utils.js?v=20261129d" defer></script>
-    <script src="./state.js?v=20261126b" defer></script>
-    <script src="./theme-config.js?v=20261123f" defer></script>
-    <script src="./ui.js?v=20261129c" defer></script>
-    <script src="./filters.js?v=20261129c" defer></script>
-    <script src="./render.js?v=20261201a" defer></script>
-    <script src="./special-views.js?v=20261126a" defer></script>
+    <script src="./data.js?v=20261201b" defer></script>
+    <script src="./eva1-parser.js?v=20261201a" defer></script>
+    <script src="./utils.js?v=20261201c" defer></script>
+    <script src="./state.js?v=20261201a" defer></script>
+    <script src="./theme-config.js?v=20261201a" defer></script>
+    <script src="./ui.js?v=20261201a" defer></script>
+    <script src="./filters.js?v=20261201a" defer></script>
+    <script src="./render.js?v=20261201d" defer></script>
+    <script src="./special-views.js?v=20261201a" defer></script>
     <!-- 视图脚本懒加载（抽奖/队伍/聊天）：type 为非 JS MIME ⇒ 浏览器只当数据块存着，
          不下载也不执行；首次打开对应视图时 special-views.js::ensureViewScripts 按这里的
          先后顺序注入真 <script>（src 原样照抄）。?v= 戳留在原地，pre-commit 钩子照常逐引用换戳。
          ⚠ 顺序即依赖顺序（engine → odds → ui），别调换。 -->
-    <script type="application/x-lazy-view" data-view="lottery" src="./lottery-engine.js?v=20261124a"></script>
-    <script type="application/x-lazy-view" data-view="lottery" src="./lottery-odds.js?v=20261119g"></script>
-    <script type="application/x-lazy-view" data-view="lottery" src="./lottery-ui.js?v=20261124k"></script>
-    <script type="application/x-lazy-view" data-view="team" src="./team-simulator.js?v=20261126a"></script>
-    <script type="application/x-lazy-view" data-view="chat" src="./chat-simulator.js?v=20261125d"></script>
-    <script src="./import-export.js?v=20261126b" defer></script>
-    <script src="./main.js?v=20261129c" defer></script>
+    <script type="application/x-lazy-view" data-view="lottery" src="./lottery-engine.js?v=20261201b"></script>
+    <script type="application/x-lazy-view" data-view="lottery" src="./lottery-odds.js?v=20261201a"></script>
+    <script type="application/x-lazy-view" data-view="lottery" src="./lottery-ui.js?v=20261201b"></script>
+    <script type="application/x-lazy-view" data-view="team" src="./team-simulator.js?v=20261201a"></script>
+    <script type="application/x-lazy-view" data-view="chat" src="./chat-simulator.js?v=20261201a"></script>
+    <script src="./import-export.js?v=20261201a" defer></script>
+    <script src="./main.js?v=20261201a" defer></script>
     <!-- 游戏存档（.eva1）导入：由「打开游戏英雄列表」按钮触发 -->
     <input type="file" id="eva1-importer-input" accept=".eva1" hidden>
     <!-- 友情链接分组框区域 -->

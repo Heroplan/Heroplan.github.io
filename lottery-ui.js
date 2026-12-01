@@ -45,8 +45,26 @@
     }
 
     function refreshLotteryTranslations() {
-        lotteryTitleDict = (typeof Lang !== 'undefined' && Lang.get('lottery_title')) || {};
-        loadOddsDict(state.currentLang);
+        const apply = () => {
+            lotteryTitleDict = (typeof Lang !== 'undefined' && Lang.get('lottery_title')) || {};
+            loadOddsDict(state.currentLang);
+            refreshPoolTitle();
+            if (state.lotterySimulatorActive) {
+                if (typeof renderActivityList === 'function') renderActivityList();
+                if (typeof renderSummonHistory === 'function') renderSummonHistory();
+            }
+        };
+        // lottery_title 属于延后词表：切语言时 ui.js 的这轮刷新可能早于它落地，
+        // 此时标题/活动列表会停在旧语言或奖池 ID。等目标语言词表就位后再补刷一次；
+        // 只刷新表现层，不重新 initialize，避免重置抽奖状态。
+        if (typeof Lang !== 'undefined' && typeof Lang.ensureDeferred === 'function') {
+            const lang = state.currentLang;
+            Lang.ensureDeferred().then(function () {
+                if (lang === state.currentLang) apply();
+            }).catch(function () {});
+        } else {
+            apply();
+        }
     }
 
     // 文案表是奖池浮层与历史统计浮层共同的标签来源（缺失时 Odds.build 会整段丢掉奖励抽/丰收/免责行），
@@ -221,6 +239,10 @@
                 id, productType: p.productType, gemPrice: p.gemPrice, amount: p.amount,
                 enginePoolId: id,
                 banner: meta.banner, lotterybg: meta.lotterybg,
+                // 可选：官方奖池详情长文案（lottery.description.long.<desc>），图片仍走 banner/lotterybg。
+                description: meta.desc,
+                bonusChestRequirement: p.bonusChestRequirement,
+                bonusChestLimit: p.bonusChestLimit,
                 limitedPoolSummonConfiguration: meta.limitedPoolSummonConfiguration,
                 featuredHeroNum: selSlots,
                 amountOfSelectableFeaturedSlots: selSlots,
@@ -737,6 +759,16 @@
                 .map(ln => `<li><span>${esc(Odds.render(ln, []))}</span></li>`).join('');
             harvestHTML = `<h5 class="probability-section-title">${sectionTitle(odds.harvestDraw.titleKey, '丰收额外抽卡')}</h5><ul class="probability-harvest">${hLines}</ul>`;
         }
+        // 官方奖池详情长文案（lottery.description.long.*）：{0}/{1} 用产品里的宝箱参数填充。
+        let descriptionHTML = '';
+        const descKey = poolConfig.description ? 'lottery.description.long.' + poolConfig.description : '';
+        const descTpl = descKey ? oddsDict[descKey] : null;
+        if (descTpl != null) {
+            const paras = String(descTpl).split(/\n+/).map(p => p.trim()).filter(Boolean)
+                .map(p => `<p>${esc(Odds.render(p, [poolConfig.bonusChestRequirement, poolConfig.bonusChestLimit]))}</p>`).join('');
+            descriptionHTML = `<h5 class="probability-section-title">${sectionTitle('odds.details.button', 'Details')}</h5>`
+                + `<div class="probability-description">${paras}</div>`;
+        }
         return `
             <div class="probability-tooltip" popover="manual">
                 ${toggleHTML}
@@ -745,6 +777,7 @@
                 ${harvestHTML}
                 ${bonusHTML}
                 ${disclaimerHTML}
+                ${descriptionHTML}
             </div>`;
     }
 

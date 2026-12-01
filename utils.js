@@ -707,7 +707,7 @@ function isExcludedById(heroId) {
  *   真删会让其后下标全部前移 ⇒ 收藏位图错位。
  * ⚠ 与 `isExcludedById`（`_temp1`，硬排除，任何情况都不展示含抽奖奖池）**是两套机制**。
  */
-const HIDDEN_ID_KEYWORDS = ['trainer', 'guestip', 'temp1'];
+const HIDDEN_ID_KEYWORDS = ['trainer', 'guestip', 'temp1', 's6_'];
 const HIDDEN_YEAR_PREFIX = '2200';
 
 function isHiddenHero(hero) {

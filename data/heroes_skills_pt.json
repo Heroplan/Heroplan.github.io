@@ -1845,7 +1845,7 @@
      "id": "dance_of_the_dunes",
      "lines": [
       "Todos os inimigos recebem[#Dynamic] 432 [#]de dano de areia por 3 turnos.",
-      "Todos os aliados exceto o invocador fazem a Dança das Dunas por 3 turnos.\n[*]Dança das Dunas\n[*]* 10% de geração de mana.\n[*]* Quando a dança acaba, o dançarino recupera 400 PV. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança das Dunas por 3 turnos.\n[*]Dança das Dunas\n[**] 10% de geração de mana.\n[**] Quando a dança acaba, o dançarino recupera 400 PV. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -1879,7 +1879,7 @@
      "id": "ballad_of_condemnation",
      "lines": [
       "Causa 450% de dano ao alvo e inimigos próximos.",
-      "O alvo e os inimigos próximos dançam ao som da Balada da Condenação por 3 turnos.\n[*]Balada da Condenação\n[*]* -50% de geração de mana.\n[*]* -50% de redução por qualquer cura recebida.\n[*]* Quando a dança acaba, o alvo sofre 1500 de dano. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "O alvo e os inimigos próximos dançam ao som da Balada da Condenação por 3 turnos.\n[*]Balada da Condenação\n[**] -50% de geração de mana.\n[**] -50% de redução por qualquer cura recebida.\n[**] Quando a dança acaba, o alvo sofre 1500 de dano. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -1913,7 +1913,7 @@
      "id": "ballad_of_passion",
      "lines": [
       "Causa 355% de dano ao alvo e inimigos próximos.",
-      "O alvo e os inimigos próximos dançam ao som da Balada da Paixão por 3 turnos.\n[*]Balada da Paixão\n[*]* -40% de precisão.\n[*]* -40% de defesa. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "O alvo e os inimigos próximos dançam ao som da Balada da Paixão por 3 turnos.\n[*]Balada da Paixão\n[**] -40% de precisão.\n[**] -40% de defesa. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2090,7 +2090,7 @@
      "lines": [
       "O invocador recupera 609 PV por 3 turnos.",
       "O invocador recebe 45% de chance de se esquivar de habilidades especiais que causam dano por 3 turnos.",
-      "Todos os aliados exceto o invocador fazem a Dança do Cisne por 3 turnos.\n[*]Dança do Cisne\n[*]* 45% de chance de se esquivar de ataques e habilidades especiais.\n[*]* 50% de chance de causar 360% de dano a um inimigo aleatório depois que a habilidade especial de qualquer aliado é lançada. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança do Cisne por 3 turnos.\n[*]Dança do Cisne\n[**] 45% de chance de se esquivar de ataques e habilidades especiais.\n[**] 50% de chance de causar 360% de dano a um inimigo aleatório depois que a habilidade especial de qualquer aliado é lançada. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2124,7 +2124,7 @@
      "id": "dance_of_the_raven",
      "lines": [
       "Aumenta a vida de todos os aliados em 475. A vida reforçada pode exceder o limite de PV.",
-      "Todos os aliados exceto o invocador fazem a Dança do Cisne Negro por 4 turnos.\n[*]Dança do Cisne Negro\n[*]* Ao fim de cada turno, cada dançarino causa 155% de dano a um inimigo aleatório e reforça a própria vida no equivalente a 25% do total de dano causado. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança do Cisne Negro por 4 turnos.\n[*]Dança do Cisne Negro\n[**] Ao fim de cada turno, cada dançarino causa 155% de dano a um inimigo aleatório e reforça a própria vida no equivalente a 25% do total de dano causado. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2158,7 +2158,7 @@
      "id": "ballad_of_obsession",
      "lines": [
       "Causa 405% de dano ao alvo e inimigos próximos.",
-      "O alvo e os inimigos próximos dançam ao som da Balada da Obsessão por 4 turnos.\n[*]Balada da Obsessão\n[*]* -40% de geração de mana.\n[*]* -40% de redução por qualquer cura recebida. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "O alvo e os inimigos próximos dançam ao som da Balada da Obsessão por 4 turnos.\n[*]Balada da Obsessão\n[**] -40% de geração de mana.\n[**] -40% de redução por qualquer cura recebida. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2192,7 +2192,7 @@
      "id": "dance_of_the_heron",
      "lines": [
       "Se derrotado durante os próximos 5 turnos, o invocador ressuscita no começo do turno seguinte com 30% de vida, e todos os aliados recuperam 1100 PV. (Todos os efeitos de status e acumulações são removidos quando o invocador é derrotado.)",
-      "Todos os aliados exceto o invocador fazem a Dança da Garça por 5 turnos.\n[*]Dança da Garça\n[*]* Contra-ataque com 130% do dano recebido.\n[*]* O dano recebido diminui em -35%. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança da Garça por 5 turnos.\n[*]Dança da Garça\n[**] Contra-ataque com 130% do dano recebido.\n[**] O dano recebido diminui em -35%. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2226,7 +2226,7 @@
      "id": "ballad_of_attraction",
      "lines": [
       "Causa 120% de dano ao alvo e inimigos próximos.",
-      "O alvo e os inimigos próximos dançam ao som da Balada da Atração por 3 turnos.\n[*]Balada da Atração\n[*]* -20% de geração de mana.\n[*]* -20% de redução por qualquer cura recebida. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "O alvo e os inimigos próximos dançam ao som da Balada da Atração por 3 turnos.\n[*]Balada da Atração\n[**] -20% de geração de mana.\n[**] -20% de redução por qualquer cura recebida. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2261,7 +2261,7 @@
      "lines": [
       "O invocador recupera 402 PV por 3 turnos.",
       "O invocador recebe 30% de chance de se esquivar de habilidades especiais que causam dano por 3 turnos.",
-      "Todos os aliados exceto o invocador fazem a Dança do Cisne por 3 turnos.\n[*]Dança do Cisne\n[*]* 30% de chance de se esquivar de ataques e habilidades especiais.\n[*]* 35% de chance de causar 240% de dano a um inimigo aleatório depois que a habilidade especial de qualquer aliado é lançada. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança do Cisne por 3 turnos.\n[*]Dança do Cisne\n[**] 30% de chance de se esquivar de ataques e habilidades especiais.\n[**] 35% de chance de causar 240% de dano a um inimigo aleatório depois que a habilidade especial de qualquer aliado é lançada. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2296,7 +2296,7 @@
      "lines": [
       "Causa 250% de dano a todos os inimigos.",
       "Dissipa 1 reforço de todos os inimigos. (Os reforços mais recentes são dissipados primeiro.)",
-      "Todos os aliados exceto o invocador fazem a Dança da Rainha por 3 turnos.\n[*]Dança da Rainha\n[*]* 40% de Ataque. O Ataque aumenta em 10% a cada turno, até o limite de 60%.\n[*]* Quando a dança acaba, o dançarino recupera 850 de Vida Reforçada. A Vida Reforçada pode ultrapassar o Limite de PV. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança da Rainha por 3 turnos.\n[*]Dança da Rainha\n[**] 40% de Ataque. O Ataque aumenta em 10% a cada turno, até o limite de 60%.\n[**] Quando a dança acaba, o dançarino recupera 850 de Vida Reforçada. A Vida Reforçada pode ultrapassar o Limite de PV. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -2330,7 +2330,7 @@
      "id": "ballad_of_pain",
      "lines": [
       "Causa 550% de dano ao alvo.",
-      "O alvo e dança ao som da Balada da Dor por 4 turnos. A dança contagia os inimigos próximos.\n[*]Balada da Dor\n[*]* O dançarino é silenciado.\n[*]* Quando a dança acaba, o alvo sofre 1700 de dano. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "O alvo e dança ao som da Balada da Dor por 4 turnos. A dança contagia os inimigos próximos.\n[*]Balada da Dor\n[**] O dançarino é silenciado.\n[**] Quando a dança acaba, o alvo sofre 1700 de dano. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -3001,7 +3001,7 @@
      "id": "blazing_rave_dance",
      "lines": [
       "Causa 450% de dano a todos os inimigos.",
-      "Todos os aliados exceto o invocador fazem a Dança Flamejante por 3 turnos.\n[*]Dança Flamejante\n[*]* 50% de defesa.\n[*] Quando qualquer dançarino recebe dano direto de uma habilidade especial, a Dança Flamejante é prolongada em 1 turno para todos os dançarinos. Só é possível prolongar a dança uma vez por turno. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança Flamejante por 3 turnos.\n[*]Dança Flamejante\n[**] 50% de defesa.\n[*] Quando qualquer dançarino recebe dano direto de uma habilidade especial, a Dança Flamejante é prolongada em 1 turno para todos os dançarinos. Só é possível prolongar a dança uma vez por turno. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17199,7 +17199,7 @@
      "id": "aura_of_the_fiery_lion",
      "lines": [
       "Reforça a vida do invocador e dos aliados próximos em 1300 com Aura Espiritual.\n[*] O reforço de vida é reduzido em -100 por cada mal removido.\n[*] Os males persistentes e inexpurgáveis também são removidos.",
-      "Os aliados próximos dançam a Dança da Fortuna Flamejante por 4 turnos.\n[*]Dança da Fortuna Flamejante\n[*]* 50% de ataque.\n[*]* O dano causado aumenta em 20%. O efeito é de 30% contra alvos de Natureza.\n[*]* O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de Gelo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna Flamejante por 4 turnos.\n[*]Dança da Fortuna Flamejante\n[**] 50% de ataque.\n[**] O dano causado aumenta em 20%. O efeito é de 30% contra alvos de Natureza.\n[**] O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de Gelo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17226,7 +17226,7 @@
      "id": "protective_aura",
      "lines": [
       "Reforça a vida do invocador e dos aliados próximos em 400 com Aura Espiritual.\n[*] O reforço de vida é reduzido em -40 por cada mal removido.\n[*] Os males persistentes e inexpurgáveis também são removidos.",
-      "Os aliados próximos dançam a Dança da Fortuna Flamejante por 4 turnos.\n[*]Dança da Fortuna Flamejante\n[*]* 30% de ataque.\n[*]* O dano causado aumenta em 10%. O efeito é de 15% contra alvos de Natureza.\n[*]* O dano recebido é reduzido em -10%. O efeito é de -15% contra habilidades especiais de Gelo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna Flamejante por 4 turnos.\n[*]Dança da Fortuna Flamejante\n[**] 30% de ataque.\n[**] O dano causado aumenta em 10%. O efeito é de 15% contra alvos de Natureza.\n[**] O dano recebido é reduzido em -10%. O efeito é de -15% contra habilidades especiais de Gelo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17253,7 +17253,7 @@
      "id": "spirited_slash",
      "lines": [
       "Causa 400% do dano de Corte espiritual ao alvo.\n[*] Corte espiritual remove com segurança os reforços antes de causar dano, inclusive reforços persistentes e indissipáveis.\n[*] O dano é reduzido em -40% por cada reforço removido.",
-      "Os aliados próximos dançam a Dança da Fortuna Vibrante por 4 turnos.\n[*]Dança da Fortuna Vibrante\n[*]* 40% de defesa.\n[*]* O dano causado aumenta em 15%. O efeito é de 20% contra alvos de Gelo.\n[*]* O dano recebido é reduzido em -15%. O efeito é de -20% contra habilidades especiais de Fogo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna Vibrante por 4 turnos.\n[*]Dança da Fortuna Vibrante\n[**] 40% de defesa.\n[**] O dano causado aumenta em 15%. O efeito é de 20% contra alvos de Gelo.\n[**] O dano recebido é reduzido em -15%. O efeito é de -20% contra habilidades especiais de Fogo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17280,7 +17280,7 @@
      "id": "slash_of_the_vibrant_lion",
      "lines": [
       "Causa 700% do dano de Corte espiritual ao alvo.\n[*] Corte espiritual remove com segurança os reforços antes de causar dano, inclusive reforços persistentes e indissipáveis.\n[*] O dano é reduzido em -50% por cada reforço removido.",
-      "Os aliados próximos dançam a Dança da Fortuna Vibrante por 4 turnos.\n[*]Dança da Fortuna Vibrante\n[*]* 50% de defesa.\n[*]* O dano causado aumenta em 20%. O efeito é de 30% contra alvos de Gelo.\n[*]* O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de Fogo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna Vibrante por 4 turnos.\n[*]Dança da Fortuna Vibrante\n[**] 50% de defesa.\n[**] O dano causado aumenta em 20%. O efeito é de 30% contra alvos de Gelo.\n[**] O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de Fogo.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17307,7 +17307,7 @@
      "id": "flowing_dragon_dual_slash",
      "lines": [
       "Causa 500% de dano de Corte espiritual aos inimigos nas bordas da formação inimiga. Quando só há um inimigo, o dano é duplicado.\n[*] Corte espiritual remove com segurança os reforços antes de causar dano, inclusive reforços persistentes e indissipáveis.\n[*] O dano é reduzido em -60% por cada reforço removido.",
-      "Os aliados próximos dançam a Dança da Fortuna Fluida por 4 turnos.\n[*]Dança da Fortuna Fluida\n[*]* 44% de geração de mana.\n[*]* O dano causado aumenta em 20%. O efeito é de 30% contra alvos de Fogo.\n[*]* O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de Natureza.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna Fluida por 4 turnos.\n[*]Dança da Fortuna Fluida\n[**] 44% de geração de mana.\n[**] O dano causado aumenta em 20%. O efeito é de 30% contra alvos de Fogo.\n[**] O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de Natureza.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -27299,7 +27299,7 @@
      "id": "eternal_ishq",
      "lines": [
       "Causa 485% de dano a todos os inimigos.",
-      "Todos os aliados exceto o invocador fazem a Dança do Ishq por 5 turnos.\n[*]Dança do Ishq\n[*]* 44% de geração de mana.\n[*]* O dano recebido diminui em -47%. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança do Ishq por 5 turnos.\n[*]Dança do Ishq\n[**] 44% de geração de mana.\n[**] O dano recebido diminui em -47%. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -28975,7 +28975,7 @@
      "lines": [
       "Causa 410% de dano ao alvo e inimigos próximos.",
       "Dádiva de Crescimento: causa 2x mais dano adicional por cada ponto de ataque modificado. (O dano adicional é baseado no ataque modificado do invocador quando o dano é causado.\n[*] Limite de 600 de dano adicional.\n[*] Os efeitos de status que afetam o dano causado não afetam o dano adicional\n[*] O atributo de defesa não afeta o dano adicional.\n[*] Os efeitos de status que afetam o atributo de ataque não afetam o dano adicional.)",
-      "O alvo e os inimigos próximos dançam ao som da Balada de Biroho por 4 turnos.\n[*]Balada de Biroho\n[*]* -45% de precisão.\n[*]* -45% de defesa. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "O alvo e os inimigos próximos dançam ao som da Balada de Biroho por 4 turnos.\n[*]Balada de Biroho\n[**] -45% de precisão.\n[**] -45% de defesa. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -52053,7 +52053,7 @@
      "id": "dance_of_the_slimy",
      "lines": [
       "Restaura 50% da vida de todos os aliados.",
-      "Todos os aliados exceto o invocador fazem a Dança da Gosma por 4 turnos.\n[*]Dança da Gosma\n[*]* 45% de chance de se esquivar de habilidades especiais. Cada esquiva causa 1600 de dano ao atacante.\n[*]* Quando a dança acaba, o dançarino recupera 700 PV. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Todos os aliados exceto o invocador fazem a Dança da Gosma por 4 turnos.\n[*]Dança da Gosma\n[**] 45% de chance de se esquivar de habilidades especiais. Cada esquiva causa 1600 de dano ao atacante.\n[**] Quando a dança acaba, o dançarino recupera 700 PV. (Todos os efeitos de status existentes são removidos quando um efeito de status de dança é adicionado.\n[*] A dança concede imunidade a novos efeitos de status. Novos efeitos de status de dança substituem este efeito.\n[*] O efeito de dança não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -62001,7 +62001,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Reforça a vida de todos os aliados em 600 com Aura Espiritual.\n[*] Aura espiritual remove com segurança os males de status antes de reforçar a vida, inclusive males de status inexpurgáveis e persistentes.\n[*] O reforço de vida aumenta em +100 por cada mal removido do aliado, até o limite de +300 de vida.",
-      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[*]* 35% de ataque.\n[*]* 35% de defesa.\n[*]* 35% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[**] 35% de ataque.\n[**] 35% de defesa.\n[**] 35% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -62028,7 +62028,7 @@
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
       "Causa 380% do dano de Corte espiritual ao alvo e aos inimigos próximos.\n[*] Corte Espiritual remove com segurança os reforços antes de causar dano, inclusive reforços indissipáveis e persistentes e efeitos de dança.\n[*] O dano aumenta em +150 por cada reforço removido do inimigo, até o limite de +450 de dano.",
-      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[*]* 35% de ataque.\n[*]* 35% de defesa.\n[*]* 35% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[**] 35% de ataque.\n[**] 35% de defesa.\n[**] 35% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]

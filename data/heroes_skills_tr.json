@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Tüm düşmanların Bufflarını bozar.",
-      "Tüm düşmanlara% 400 hasar verir.\n[*]Kaldırılan her durum efekti için% 15 ek hasar verir, toplamda maksimum% 550 hasar olabilir.",
-      "Tüm düşmanlar, Astral Küre efektini alır.\n[*]Bir Astral Küre efekti altındayken sahip, yeni durum efekti buff'ları kazanamaz.\n[*] Astral Küreler, 3 tur sonra patlayarak sahibine 500 hasar verir.\n[*] Astral Küre arındırılırsa sahip, 3 tur boyunca Yankı efektini alır. Yankı her turda, etkilenen düşmanlara[#Dynamic] 617 [#], yakındaki düşmanlara ise[#Dynamic] 308 [#]hasar verir. (Bir Astral Küre, yeni bir Astral Küreyle değiştirilirse patlar. Bu efekt, tur başına 2 defa gerçekleşebilir.)"
+      "Tüm düşmanlara% 450 hasar verir.\n[*]Kaldırılan her durum efekti için% 10 ek hasar verir, toplamda maksimum% 550 hasar olabilir.",
+      "Tüm düşmanlar, Astral Küre efektini alır.\n[*]Bir Astral Küre efekti altındayken sahip, yeni durum efekti buff'ları kazanamaz.\n[*] Astral Küreler, 3 tur sonra patlayarak sahibine 500 hasar verir.\n[*] Astral Küre arındırılırsa sahip, 3 tur boyunca Yankı efektini alır. Yankı her turda, etkilenen düşmanlara[#Dynamic] 485 [#], yakındaki düşmanlara ise[#Dynamic] 242 [#]hasar verir. (Bir Astral Küre, yeni bir Astral Küreyle değiştirilirse patlar. Bu efekt, tur başına 2 defa gerçekleşebilir.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Tüm müttefikler 3 tur boyunca% 35 savunma alır.",
       "[*]% 50 veya üzeri SP:",
       "[**]Tüm müttefikler 3 tur boyunca% 55 savunma alır.",
-      "[**]Sonraki 3 tur boyunca tüm müttefikler turun sonunda% 5 mana alır.",
+      "[**]Tüm müttefikler 3 tur boyunca% 35 mana yenilemesi alır.",
       "[*]% 50 'den az SP:",
       "[**]Tüm müttefikler 3 tur boyunca 900 SP yeniler",
       "[**]Tüm müttefikler 3 tur boyunca% 55 savunma alır.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Hedefe% 600 hasar verir.",
+      "Hedefe% 565 hasar verir.",
       "Saldırı, savunma buff'larını atlatır. (Buna kontrataklar da dâhildir.)",
-      "Hedef 4 tur boyunca[#Dynamic] 760 [#]Kanama hasarı alır.",
-      "Eylemci 4 tur boyunca 1300 SP üretir",
-      "Eylemci, sonraki 4 tur sırasında yenilirse bir sonraki turun başında% 45 sağlık ile dirilir. Eylemci yenildiğinde tüm durum efektleri ve istifler kaldırılır.",
-      "Doğaya ekstra hasar verir."
+      "Hedef 4 tur boyunca[#Dynamic] 948 [#]Kanama hasarı alır.",
+      "Hedef, 4 tur boyunca Ateşe karşı% -34 savunma alır.",
+      "Eylemci, sonraki 4 tur sırasında yenilirse bir sonraki turun başında% 45 sağlık ile dirilir. Eylemci yenildiğinde tüm durum efektleri ve istifler kaldırılır."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Tüm müttefiklerden Kökten Sökme debuff'ları.\n[*]Kökten Sökme; her bir hedeften 2 durum engelini, olumsuz İstifi veya Soldurma efektini güvenle kaldırır. Bunlara, arındırılamaz durum engelleri ve dans efektleri de dâhildir.\n[*]Eylemci, kaldırılan her efekt için% 7 güçlendirilmiş sağlık alır. Güçlendirilmiş sağlık, maks. SP'yi geçebilir.\n[*]Güvenli arındırma; kaldırılan durum engelinin sahip olduğu, kaldırılınca hasar alma gibi ikincil efektleri atlatır. Pasif yetenekler ve aile efektleri gibi dış efektler yine de etkinleşebilir.\n[*]İlk önce soldurma efektleri kaldırılır. Diğer efektlerde, en son uygulanan ilk önce kaldırılır.",
       "Tüm müttefikler 4 tur boyunca alınan her şifa için% 30 artış alır.",
-      "Eylemci dışında tüm müttefikler 4 tur boyunca Özel Yetenekleri savuşturmak için% 45 şans alır. Her savuşturma, sağlığı 450 artırır. Güçlendirilmiş sağlık, maks. SP'yi geçebilir."
+      "Eylemci dışında tüm müttefikler 4 tur boyunca Özel Yetenekleri savuşturmak için% 45 şans alır. Her savuşturma, sağlığı 500 artırır. Güçlendirilmiş sağlık, maks. SP'yi geçebilir."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Tüm müttefikler 5 tur boyunca 1400 güçlendirilmiş sağlık yeniler. Güçlendirilmiş sağlık, maks. SP'yi geçebilir.",
+      "Tüm müttefikler 5 tur boyunca 1500 SP yeniler",
       "Eylemci ve yakındaki müttefikler 5 tur boyunca durum engellerine karşı bağışıklık kazanır. Bu efekt bozulamaz.",
-      "Eylemci ve yakındaki müttefikler 5 tur boyunca Kutsal karşıtı% 94 savunma alır.",
+      "Eylemci ve yakındaki müttefikler 5 tur boyunca Kutsal karşıtı% 40 savunma alır.",
       "Eylemciden ve yakındaki müttefiklerden durum engellerini bozar.",
       "Element Bağlantısı tüm Karanlık müttefiklere 6 tur boyunca% 15 atak ve% 15 defans sağlar. Bu efekt bozulamaz."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Tüm düşmanlara% 300 hasar verir.\n[*]Ek% 15 hasar panodaki her Ateş kalkanı başına uygulanır ve toplamda maks.% 420 hasar mevcuttur.",
+      "Tüm düşmanlara% 320 hasar verir.\n[*]Ek% 10 hasar panodaki her Ateş kalkanı başına uygulanır ve toplamda maks.% 400 hasar mevcuttur.",
       "4 tur boyunca hiçbir düşman, müttefiklerini ya da kendisini diriltemez.",
       "Tüm düşmanlar yeni durum efekti buff'larına karşı 4 tur boyunca bağışıklık kazanır."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Düşman oluşumunun kenarlarındaki düşmanlara% 490 hasar verir. Sadece bir düşman varsa hasar iki katına çıkar.",
+      "Düşman oluşumunun kenarlarındaki düşmanlara% 500 hasar verir. Sadece bir düşman varsa hasar iki katına çıkar.",
       "Joker: 4 tur boyunca düşman oluşumunun kenarlarındaki düşmanlar her tur[#Dynamic] 211 [#]veya[#Dynamic] 633 [#]Kanama hasarı alır. (Joker her tur bu efekte daha fazla güçlü olma şansı ekler.\n[*]Bu Joker efekti, o turda% 50 şansla% 200 ekstra hasar verir. Ekstra hasar verildiğinde efekt ayrıca düşmanların maks. sağlığını azaltır ve güçlendirilmiş sağlığa karşı daha güçlüdür.)",
       "Düşman oluşumunun kenarlarındaki düşmanlar 4 tur boyunca şifaya direnir ve direnilen her şifa başına 250 hasar alır."
      ]

@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Verwijdert de oppeppers van alle vijanden.",
-      "Doet 400% schade aan alle vijanden.\n[*]Doet een extra 15% schade voor elk verwijderd statuseffect, tot een maximum van 550% schade in totaal.",
-      "Alle vijanden worden beïnvloed door de astrale bol.\n[*]Als de eigenaar wordt beïnvloed door een astrale bol, kan deze geen nieuwe statuseffectoppeppers krijgen.\n[*] Astrale bollen exploderen na 3 beurten en brengen 500 schade toe aan hun eigenaar.\n[*] Als de astrale bol wordt gezuiverd, krijgt de eigenaar 3 beurten lang resonantie. Resonantie brengt elke beurt[#Dynamic] 617 [#]schade toe aan de getroffen vijand en[#Dynamic] 308 [#]schade aan vijanden in de buurt. (Als een astrale bol wordt vervangen door een nieuwe astrale bol, explodeert deze. Dit effect kan 2 keer per beurt optreden.)"
+      "Doet 450% schade aan alle vijanden.\n[*]Doet een extra 10% schade voor elk verwijderd statuseffect, tot een maximum van 550% schade in totaal.",
+      "Alle vijanden worden beïnvloed door de astrale bol.\n[*]Als de eigenaar wordt beïnvloed door een astrale bol, kan deze geen nieuwe statuseffectoppeppers krijgen.\n[*] Astrale bollen exploderen na 3 beurten en brengen 500 schade toe aan hun eigenaar.\n[*] Als de astrale bol wordt gezuiverd, krijgt de eigenaar 3 beurten lang resonantie. Resonantie brengt elke beurt[#Dynamic] 485 [#]schade toe aan de getroffen vijand en[#Dynamic] 242 [#]schade aan vijanden in de buurt. (Als een astrale bol wordt vervangen door een nieuwe astrale bol, explodeert deze. Dit effect kan 2 keer per beurt optreden.)"
      ]
     }
    ]
@@ -3001,7 +3001,7 @@
      "id": "blazing_rave_dance",
      "lines": [
       "Alle vijanden lijden 450% schade.",
-      "Alle bondgenoten met uitzondering van de spreukspreker dansen 3 beurten lang de vurige feestdans.\n[**] 50% verdediging.\n[*]Als een danser wordt getroffen door directe schade uit een speciale vaardigheid, wordt de vurige feestdans voor alle dansers met één beurt verlengd. De dans kan maar één keer per beurt worden verlengd. (Alle huidige statuseffecten worden verwijderd als dit effect wordt toegevoegd door een dans.\n[*] Dans geeft immuniteit tegen nieuwe statuseffecten. Nieuwe dansstatuseffecten vervangen dit effect.\n[*] Dans kan niet ongedaan worden gemaakt. Het effect verdwijnt als de spreukspreker wordt verslagen.)"
+      "Alle bondgenoten met uitzondering van de spreukspreker dansen 3 beurten lang de vurige feestdans.\n[*] 50% verdediging.\n[*]Als een danser wordt getroffen door directe schade uit een speciale vaardigheid, wordt de vurige feestdans voor alle dansers met één beurt verlengd. De dans kan maar één keer per beurt worden verlengd. (Alle huidige statuseffecten worden verwijderd als dit effect wordt toegevoegd door een dans.\n[*] Dans geeft immuniteit tegen nieuwe statuseffecten. Nieuwe dansstatuseffecten vervangen dit effect.\n[*] Dans kan niet ongedaan worden gemaakt. Het effect verdwijnt als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Alle bondgenoten hebben 3 beurten lang 35% verdedigende kracht.",
       "[*]HP minimaal 50%:",
       "[**]Alle bondgenoten hebben 3 beurten lang 55% verdedigende kracht.",
-      "[**]De volgende 3 beurten krijgen alle bondgenoten 5% mana aan het eind van de beurt.",
+      "[**]Alle bondgenoten recupereren 3 beurten lang 35% mana.",
       "[*]HP onder 50%:",
       "[**]Alle bondgenoten genezen 900 HP over 3 beurten.",
       "[**]Alle bondgenoten hebben 3 beurten lang 55% verdedigende kracht.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Het doelwit lijdt 600% schade.",
+      "Het doelwit lijdt 565% schade.",
       "De aanval negeert alle verdedigende oppeppers. (Dit geldt ook voor tegenaanvallen.)",
-      "Het doelwit lijdt[#Dynamic] 760 [#]bloedschade gedurende 4 beurten.",
-      "De held geneest 1300 HP over 4 beurten.",
-      "Als de spreukspreker binnen de volgende 4 beurten wordt verslagen, wordt deze aan het begin van de volgende beurt teruggebracht met 45% gezondheid. Alle statuseffecten en cumulatieve effecten worden verwijderd als de spreukspreker wordt verslagen.",
-      "Extra schadelijk tegen Natuur."
+      "Het doelwit lijdt[#Dynamic] 948 [#]bloedschade gedurende 4 beurten.",
+      "Het doelwit krijgt 4 beurten lang -34% verdediging tegen vuur.",
+      "Als de spreukspreker binnen de volgende 4 beurten wordt verslagen, wordt deze aan het begin van de volgende beurt teruggebracht met 45% gezondheid. Alle statuseffecten en cumulatieve effecten worden verwijderd als de spreukspreker wordt verslagen."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Uitroeiingsdebuffs van alle bondgenoten.\n[*]Met uitroeien worden maximaal 2 statusaandoeningen, negetieve cumulatieve effecten of verwerkingseffecten veilig verwijderd van elk doelwit. Dit is inclusief niet-zuiverbare statusaandoeningen en danseffecten.\n[*]De spreukspreker ontvangt een boost van 7% gezondheid voor elk verwijderd effect. De verhoogde gezondheid kan hoger zijn dan de maximale gezondheid.\n[*]Veilig zuiveren omzeilt secundaire effecten, zoals schade bij verwijdering, die optreden bij het verwijderen van statusaandoeningen. Externe effecten zoals passieve vaardigheden en familie-effecten kunnen nog steeds actief zijn.\n[*]Verwelkingseffecten worden het eerst verwijderd. Bij andere effecten wordt het laatste effect het eerst verwijderd.",
       "Alle bondgenoten genezen 4 beurten lang 30% extra wanneer ze worden genezen.",
-      "Alle bondgenoten behalve de spreukspreker krijgen 4 beurten lang 45% kans om speciale vaardigheden te ontwijken. Elke ontwijking levert een gezondheidsboost van 450 op. De verhoogde gezondheid kan niet hoger zijn dan de maximale gezondheid."
+      "Alle bondgenoten behalve de spreukspreker krijgen 4 beurten lang 45% kans om speciale vaardigheden te ontwijken. Elke ontwijking levert een gezondheidsboost van 500 op. De verhoogde gezondheid kan niet hoger zijn dan de maximale gezondheid."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Alle bondgenoten regenereren 1400 verhoogde gezondheid gedurende 5 beurten. De verhoogde gezondheid kan niet hoger zijn dan de maximale gezondheid.",
+      "Alle bondgenoten genezen 1500 HP over 5 beurten.",
       "De held en bondgenoten in de buurt zijn 5 beurten lang immuun voor nieuwe statussen. Dit effect kan niet ongedaan worden gemaakt.",
-      "De held en bondgenoten in de buurt krijgen 5 beurten lang 94% verdediging tegen Heiligheid.",
+      "De held en bondgenoten in de buurt krijgen 5 beurten lang 40% verdediging tegen Heiligheid.",
       "Zuivert de statuseffecten van de spreukspreker en alle bondgenoten in de buurt.",
       "Elementenlink geeft alle Duistere bondgenoten 6 beurten lang 15% aanval en 15% verdediging. Dit effect kan niet ongedaan worden gemaakt."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Alle vijanden lijden 300% schade.\n[*] Doet 15% extra schade voor elk vuurschild op het bord, tot maximaal 420% extra schade.",
+      "Alle vijanden lijden 320% schade.\n[*] Doet 10% extra schade voor elk vuurschild op het bord, tot maximaal 400% extra schade.",
       "Alle vijanden kunnen zichzelf of hun bondgenoten niet laten terugkeren gedurende 4 beurten.",
       "Alle vijanden zijn 4 beurten lang immuun voor nieuwe oppeppers van statuseffecten."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Doet 490% schade aan vijanden aan de randen van vijandelijke formaties. Als er maar één vijand is, wordt de schade verdubbeld.",
+      "Doet 500% schade aan vijanden aan de randen van vijandelijke formaties. Als er maar één vijand is, wordt de schade verdubbeld.",
       "Wild: 4 beurten lang lopen de vijanden aan de uiteinden van de vijandelijke formatie[#Dynamic] 211 [#]of[#Dynamic] 633 [#]bloedschade per beurt op. (Wild voegt elke beurt een kans toe dat dit effect krachtiger wordt.\n[*]Dit wilde effect heeft een kans van 50% om 200% extra schade tijdens die beurt toe te brengen. Als extra schade wordt toegebracht, vermindert het effect ook de maximale gezondheid van vijanden en is het sterker tegen verhoogde gezondheid.)",
       "De vijanden aan de uiteinden van de vijandelijke formatie bieden weerstand tegen genezing en lopen 4 beurten lang 250 schade op voor elke genezing waaraan weerstand werd geboden."
      ]

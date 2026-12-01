@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Ophæver buffere fra alle fjender.",
-      "Påfører 400% skade til alle fjender.\n[*]Påfører yderligere 15% skade for hver fjernet statuseffekt op til 550% skade i alt.",
-      "Alle fjender påvirkes af en astralkugle.\n[*]Mens målet er påvirket af astralkuglen, kan ejeren ikke få nye statuseffektbuffere.\n[*] Astralkugler eksploderer efter 3 runder og forvolder 500 skade på ejeren.\n[*] Hvis astralkuglen bliver ryddet, får ejeren resonans i 3 runder. Hver runde forvolder[#Dynamic] 617 [#]resonansskade på den ramte fjende og[#Dynamic] 308 [#]skade på fjender i nærheden. (Hvis en astralkugle bliver erstattet af en ny astralkugle, eksploderer den. Denne effekt kan ske op til 2 gange pr. tur.)"
+      "Påfører 450% skade til alle fjender.\n[*]Påfører yderligere 10% skade for hver fjernet statuseffekt op til 550% skade i alt.",
+      "Alle fjender påvirkes af en astralkugle.\n[*]Mens målet er påvirket af astralkuglen, kan ejeren ikke få nye statuseffektbuffere.\n[*] Astralkugler eksploderer efter 3 runder og forvolder 500 skade på ejeren.\n[*] Hvis astralkuglen bliver ryddet, får ejeren resonans i 3 runder. Hver runde forvolder[#Dynamic] 485 [#]resonansskade på den ramte fjende og[#Dynamic] 242 [#]skade på fjender i nærheden. (Hvis en astralkugle bliver erstattet af en ny astralkugle, eksploderer den. Denne effekt kan ske op til 2 gange pr. tur.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Alle allierede får 35% forsvar i 3 runder.",
       "[*]Over eller det samme som 50% HP:",
       "[**]Alle allierede får 55% forsvar i 3 runder.",
-      "[**]I de næste 3 ture får alle allierede bortset fra kasteren 5% mana i slutningen af runden.",
+      "[**]Alle allierede gendanner 35% mana i 3 runder.",
       "[*]Under 50% HP:",
       "[**]Alle allierede regenererer 900 HP i 3 runder.",
       "[**]Alle allierede får 55% forsvar i 3 runder.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Giver 600% skade til målet.",
+      "Giver 565% skade til målet.",
       "Angrebet omgår forsvarsbuffere. (Dette inkluderer modangreb)",
-      "Målet får[#Dynamic] 760 [#]bløderskade i 4 runder.",
-      "Kasteren regenererer 1300 HP i 4 runder.",
-      "Hvis kasteren besejres i løbet af de næste 4 runder, bliver de genoplivet i starten af deres næste runde med 45% helbred. Alle statuseffekter og kumulative værdier fjernes, når kasteren besejres.",
-      "Giver ekstra skade mod natur."
+      "Målet får[#Dynamic] 948 [#]bløderskade i 4 runder.",
+      "Målet får -34% i forsvar med ild i 4 runder.",
+      "Hvis kasteren besejres i løbet af de næste 4 runder, bliver de genoplivet i starten af deres næste runde med 45% helbred. Alle statuseffekter og kumulative værdier fjernes, når kasteren besejres."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Uproots debuffer fra alle allierede.\n[*]Uproot fjerner sikkert 2 statuslidelser, negative kumulative effekter eller skrumpeeffekter fra hvert mål. Dette inkluderer urenselige statuslidelser og danseeffekter.\n[*]Kasteren modtager 7% forbedret helbred for hver effekt, der fjernes. Forbedret helbred kan overstige maks. HP.\n[*]Sikker fjernelse omgår sekundære effekter, såsom skade ved fjernelse, fra den fjernede statuslidelse. Eksterne effekter såsom passive egenskaber og familieeffekter kan stadig aktiveres.\n[*]Skrumpeeffekter fjernes først. Ved andre effekter fjernes den seneste først.",
       "Alle allierede får 30% forøgelse af enhver modtaget helbredelse i 4 runder.",
-      "Alle allierede, undtagen kasteren, får en 45% chance for at undvige særlige evner i 4 runder. Hver undvigelse booster helbredet med 450. Boostet helbred kan overstige maks. HP."
+      "Alle allierede, undtagen kasteren, får en 45% chance for at undvige særlige evner i 4 runder. Hver undvigelse booster helbredet med 500. Boostet helbred kan overstige maks. HP."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Alle allierede gendanner 1400 boostet helbred i løbet af 5 runder. Boostet helbred kan overstige maks. HP.",
+      "Alle allierede regenererer 1500 HP i 5 runder.",
       "Kasteren og allierede i nærheden er immune over for nye statuslidelser i 5 runder. Denne effekt kan ikke ophæves.",
-      "Kasteren og allierede i nærheden får 94% forsvar modhelligdom i 5 runder.",
+      "Kasteren og allierede i nærheden får 40% forsvar modhelligdom i 5 runder.",
       "Rydder statuslidelser fra kasteren og allierede i nærheden.",
       "Elementlink giver alle mørke allierede 15% angreb og 15% forsvar i 6 runder. Denne effekt kan ikke ophæves."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Påfører 300% skade til alle fjender.\n[*]Påfører ekstra 15% skade per ild-skjold på brættet, op til 420% skade i alt.",
+      "Påfører 320% skade til alle fjender.\n[*]Påfører ekstra 10% skade per ild-skjold på brættet, op til 400% skade i alt.",
       "Ingen fjender kan genoplive deres allierede eller sig selv i 4 runder.",
       "Alle fjender er immune over for nye statuseffekt-buffere i 4 runder."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Giver 490% skade imod fjenderne yderst i fjendeformationen. Hvis der kun er en enkelt fjende, fordobles skaden.",
+      "Giver 500% skade imod fjenderne yderst i fjendeformationen. Hvis der kun er en enkelt fjende, fordobles skaden.",
       "Vild: I 4 runder får fjenderne i udkanten af fjendeformationen[#Dynamic] 211 [#]eller[#Dynamic] 633 [#]blodskade i hver runde. (Vild giver hver runde en chance for, at denne effekt bliver kraftigere.\n[*]Denne Vild-effekt har en 50% chance for at forvolde 200% ekstra skade i den runde. Når ekstra skade forvoldes, reducerer effekten også fjendens maks. helbred og er stærkere mod boostet helbred.)",
       "Fjenderne i kanterne af fjendens formation modstår helbredelse og får 250 skade for hver modstand mod helbredelse i 4 runder."
      ]

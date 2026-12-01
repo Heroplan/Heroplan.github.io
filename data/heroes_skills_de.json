@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Entfernt Boni von allen Gegnern.",
-      "Fügt allen Gegnern 400% Schaden zu.\n[*]Fügt zusätzlich 15% Schaden pro entferntem Statuseffekt zu – bis zu 550% Schaden insgesamt.",
-      "Alle Gegner sind von der Astralkugel betroffen.\n[*]Solange der Charakter von der Astralkugel betroffen ist, kann er keine neuen Statuseffekt-Buffs erhalten.\n[*] Astralkugeln platzen nach 3 Zügen und fügen ihrem Besitzer 500 Schaden zu.\n[*] Wenn die Astralkugel gereinigt wird, erhält der Besitzer über 3 Züge hinweg Resonanz. Resonanz fügt dem betroffenen Charakter zusätzlich[#Dynamic] 617 [#]Schaden und Gegnern in der Nähe[#Dynamic] 308 [#]Schaden zu. (Wenn eine Astralkugel durch eine neue Astralkugel ersetzt wird, geht sie kaputt. Das kann bis zu 2 -mal pro Zug passieren.)"
+      "Fügt allen Gegnern 450% Schaden zu.\n[*]Fügt zusätzlich 10% Schaden pro entferntem Statuseffekt zu – bis zu 550% Schaden insgesamt.",
+      "Alle Gegner sind von der Astralkugel betroffen.\n[*]Solange der Charakter von der Astralkugel betroffen ist, kann er keine neuen Statuseffekt-Buffs erhalten.\n[*] Astralkugeln platzen nach 3 Zügen und fügen ihrem Besitzer 500 Schaden zu.\n[*] Wenn die Astralkugel gereinigt wird, erhält der Besitzer über 3 Züge hinweg Resonanz. Resonanz fügt dem betroffenen Charakter zusätzlich[#Dynamic] 485 [#]Schaden und Gegnern in der Nähe[#Dynamic] 242 [#]Schaden zu. (Wenn eine Astralkugel durch eine neue Astralkugel ersetzt wird, geht sie kaputt. Das kann bis zu 2 -mal pro Zug passieren.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Alle Verbündeten erhalten 35% Verteidigung für 3 Züge.",
       "[*] 50% LP oder mehr:",
       "[**]Alle Verbündeten erhalten 55% Verteidigung für 3 Züge.",
-      "[**]Für die nächsten 3 Runden erhalten alle Verbündeten am Ende der Runde 5% Mana.",
+      "[**]Alle Verbündeten erhalten 35% Manaregeneration für 3 Züge.",
       "[*]Unter 50% LP:",
       "[**]Alle Verbündeten regenerieren 900 LP für 3 Züge.",
       "[**]Alle Verbündeten erhalten 55% Verteidigung für 3 Züge.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Fügt dem Ziel 600% Schaden zu.",
+      "Fügt dem Ziel 565% Schaden zu.",
       "Der Angriff umgeht Defensivboni. (Schließt auch Gegenangriffe ein.)",
-      "Das Ziel erleidet[#Dynamic] 760 [#]Blutungsschaden über 4 Züge.",
-      "Der Wirker regeneriert 1300 LP über 4 Züge.",
-      "Wenn während der nächsten 4 Züge der Wirker besiegt wird, wird er zu Beginn der nächsten Runde mit 45% Leben wiederbelebt. Alle Statuseffekte und Stapel werden entfernt, wenn der Wirker besiegt wird.",
-      "Fügt Natur zusätzlichen Schaden zu."
+      "Das Ziel erleidet[#Dynamic] 948 [#]Blutungsschaden über 4 Züge.",
+      "Das Ziel erhält -34% Verteidigung gegen Feuer für 4 Züge.",
+      "Wenn während der nächsten 4 Züge der Wirker besiegt wird, wird er zu Beginn der nächsten Runde mit 45% Leben wiederbelebt. Alle Statuseffekte und Stapel werden entfernt, wenn der Wirker besiegt wird."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Entwurzelt Schwächungen von allen Verbündeten.\n[*]Entwurzeln entfernt 2 negative Statusänderungen, negative Stapel oder Verwelken-Effekte sicher von jedem Ziel. Dazu zählen auch nicht säuberbare negative Statusänderungen und Tanzeffekte.\n[*]Der Wirker erhält 7% verstärktes Leben für jeden entfernten Effekt. Das verstärkte Leben kann die max. LP übersteigen.\n[*]Durch sicheres Säubern werden sekundäre Effekte wie Schaden bei Säuberung der Statusänderungen umgangen. Externe Effekte wie passive Fähigkeiten und Familieneffekte können trotzdem aktiviert werden.\n[*]Verwelken-Effekte werden zuerst entfernt. Für alle anderen Effekte gilt: Der neueste wird zuerst entfernt.",
       "Alle Verbündeten erhalten 30% Erhöhung für jede erhaltene Heilung für 4 Züge.",
-      "Alle Verbündeten bis auf den Wirker haben eine Chance von 45%, Spezialfähigkeiten für 4 Züge auszuweichen. Jedes Ausweichen verstärkt das Leben um 450. Das verstärkte Leben kann die max. LP übersteigen."
+      "Alle Verbündeten bis auf den Wirker haben eine Chance von 45%, Spezialfähigkeiten für 4 Züge auszuweichen. Jedes Ausweichen verstärkt das Leben um 500. Das verstärkte Leben kann die max. LP übersteigen."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Alle Verbündeten stellen 1400 verstärktes Leben für 5 Züge wieder her. Verstärktes Leben kann die max. LP überschreiten.",
+      "Alle Verbündeten regenerieren 1500 LP für 5 Züge.",
       "Der Wirker und nahe Verbündete sind für 5 Züge immun gegen neue negative Statusänderungen. Dieser Effekt kann nicht gebannt werden.",
-      "Der Wirker und nahe Verbündete erhalten 94% Verteidigung gegen Licht für 5 Züge.",
+      "Der Wirker und nahe Verbündete erhalten 40% Verteidigung gegen Licht für 5 Züge.",
       "Reinigt negative Statusänderungen vom Wirker und nahen Verbündeten.",
       "Elementare Verbindung verleiht allen Schatten-Verbündeten 15% Angriff und 15% Verteidigung für 6 Züge. Der Effekt kann nicht gebannt werden."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Fügt allen Gegnern 300% Schaden zu.\n[*]Fügt zusätzlich 15% Schaden zu für jeden Feuerschild auf dem Feld, bis zu 420% Schaden total.",
+      "Fügt allen Gegnern 320% Schaden zu.\n[*]Fügt zusätzlich 10% Schaden zu für jeden Feuerschild auf dem Feld, bis zu 400% Schaden total.",
       "Alle Verbündeten können ihre Verbündeten oder sich selbst 4 Züge lang nicht wiederbeleben.",
       "Alle Gegner sind für 4 Runden immun gegen neue Statuseffekt-Boni."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Fügt Gegnern am Rand der gegnerischen Formation 490% Schaden zu. Wenn nur ein Gegner übrig ist, wird der Schaden verdoppelt.",
+      "Fügt Gegnern am Rand der gegnerischen Formation 500% Schaden zu. Wenn nur ein Gegner übrig ist, wird der Schaden verdoppelt.",
       "Wild: Für 4 Runden erhalten die Gegner an den Rändern der Gegnerformation[#Dynamic] 211 [#]oder[#Dynamic] 633 [#]Blutungsschaden pro Runde. (Wild fügt jede Runde eine Chance hinzu, dass dieser Effekt mächtiger wird.\n[*]Dieser Wild-Effekt hat eine Chance von 50%, 200% zusätzlichen Schaden in dieser Runde zu verursachen. Wenn zusätzlicher Schaden verursacht wird, verringert der Effekt außerdem das maximale Leben der Gegner und ist gegen verstärktes Leben stärker.)",
       "Die Gegner an den Rändern der Gegnerformation widerstehen der Heilung und erhalten 250 Schaden für jede widerstandene Heilung für 4 Züge."
      ]

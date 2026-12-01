@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Annulla le magie benefiche da tutti i nemici.",
-      "Infligge il 400% di danni a tutti i nemici.\n[*]Infligge il 15% di danni aggiuntivi per ogni effetto rimosso, fino a un massimo di danni totali pari al 550%.",
-      "Tutti i nemici vengono afflitti da una Sfera astrale.\n[*] Mentre è affetto da Sfera astrale, il proprietario non può ottenere nuove magie benefiche degli effetti di stato.\n[*] Le Sfere astrali esplodono entro 3 turni, infliggendo 500 danni al loro proprietario.\n[*] Se la Sfera astrale viene rimossa, il proprietario ottiene Risonanza per 3 turni. A ogni turno, Risonanza infligge[#Dynamic] 617 [#]danni al nemico colpito e[#Dynamic] 308 [#]danni ai nemici vicini. (Se una Sfera astrale viene sostituita da una nuova Sfera astrale, esplode. Questo effetto può verificarsi fino a 2 volte per turno.)"
+      "Infligge il 450% di danni a tutti i nemici.\n[*]Infligge il 10% di danni aggiuntivi per ogni effetto rimosso, fino a un massimo di danni totali pari al 550%.",
+      "Tutti i nemici vengono afflitti da una Sfera astrale.\n[*] Mentre è affetto da Sfera astrale, il proprietario non può ottenere nuove magie benefiche degli effetti di stato.\n[*] Le Sfere astrali esplodono entro 3 turni, infliggendo 500 danni al loro proprietario.\n[*] Se la Sfera astrale viene rimossa, il proprietario ottiene Risonanza per 3 turni. A ogni turno, Risonanza infligge[#Dynamic] 485 [#]danni al nemico colpito e[#Dynamic] 242 [#]danni ai nemici vicini. (Se una Sfera astrale viene sostituita da una nuova Sfera astrale, esplode. Questo effetto può verificarsi fino a 2 volte per turno.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Tutti gli alleati ricevono 35% Difesa per 3 turni.",
       "[*]HP pari o superiori al 50%:",
       "[**]Tutti gli alleati ricevono 55% Difesa per 3 turni.",
-      "[**]Per i prossimi 3 turni, tutti gli alleati ricevono il 5% di mana alla fine del turno.",
+      "[**]Tutti gli alleati ricevono 35% di rigenerazione mana per 3 turni.",
       "[*]HP sotto al 50%:",
       "[**]Tutti gli alleati recuperano 900 HP nel corso di 3 turni.",
       "[**]Tutti gli alleati ricevono 55% Difesa per 3 turni.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Infligge 600% di danni al bersaglio.",
+      "Infligge 565% di danni al bersaglio.",
       "L'attacco supera le magie benefiche difensive. (Include i contrattacchi.)",
-      "Il bersaglio subisce[#Dynamic] 760 [#]danni da sanguinamento nel corso di 4 turni.",
-      "L'evocatore recupera 1300 HP nel corso di 4 turni.",
-      "Se l'evocatore viene sconfitto nei prossimi 4 turni, viene rianimato all'inizio del suo turno successivo con il 45% di Salute. Tutti gli effetti di stato e le iterazioni vengono rimossi al momento della sconfitta.",
-      "Infligge danni extra contro Natura."
+      "Il bersaglio subisce[#Dynamic] 948 [#]danni da sanguinamento nel corso di 4 turni.",
+      "Il bersaglio riceve il -34% di Difesa contro il Fuoco per 4 turni.",
+      "Se l'evocatore viene sconfitto nei prossimi 4 turni, viene rianimato all'inizio del suo turno successivo con il 45% di Salute. Tutti gli effetti di stato e le iterazioni vengono rimossi al momento della sconfitta."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Sradica i debuff da tutti gli alleati.\n[*]Sradicamento rimuove in sicurezza 2 disturbi, iterazioni negative o effetti di Avvizzimento da ciascun bersaglio. Questo include disturbi non rimovibili ed effetti di danza.\n[*] L'evocatore riceve il 7% di Salute potenziata per ogni effetto rimosso. La Salute potenziata può superare gli HP max.\n[*] La rimozione sicura ignora gli effetti secondari, come i danni alla rimozione, del disturbo rimosso. Effetti esterni come abilità passive ed effetti della famiglia possono comunque attivarsi.\n[*] Gli effetti di Avvizzimento vengono rimossi per primi. Tra gli altri effetti, viene rimosso prima il più recente.",
       "Tutti gli alleati ricevono un aumento del 30% alle cure ricevute per 4 turni.",
-      "Tutti gli alleati tranne l'evocatore ottengono il 45% di probabilità di schivare le Abilità speciali per 4 turni. Ogni schivata aumenta la Salute di 450. La Salute potenziata può superare gli HP massimi."
+      "Tutti gli alleati tranne l'evocatore ottengono il 45% di probabilità di schivare le Abilità speciali per 4 turni. Ogni schivata aumenta la Salute di 500. La Salute potenziata può superare gli HP massimi."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Tutti gli alleati ottengono 1400 punti Salute in più nel corso di 5 turni. La Salute potenziata può superare gli HP massimi.",
+      "Tutti gli alleati recuperano 1500 HP nel corso di 5 turni.",
       "L'evocatore e gli alleati vicini sono immuni dai nuovi disturbi per 5 turni. Questo effetto non può essere annullato.",
-      "L'evocatore e gli alleati vicini ricevono il 94% di Difesa da Sacro per 5 turni.",
+      "L'evocatore e gli alleati vicini ricevono il 40% di Difesa da Sacro per 5 turni.",
       "Annulla i disturbi dell'evocatore e degli alleati vicini.",
       "Collegamento elementale fornisce a tutti gli alleati Oscurità 15% Attacco e 15% Difesa per 6 turni. Questo effetto non può essere annullato."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Infligge il 300% di danni a tutti i nemici.\n[*]Infligge il 15% di danni aggiuntivi per ogni scudo Fuoco sul campo di battaglia, fino a un 420% massimo di danni totali.",
+      "Infligge il 320% di danni a tutti i nemici.\n[*]Infligge il 10% di danni aggiuntivi per ogni scudo Fuoco sul campo di battaglia, fino a un 400% massimo di danni totali.",
       "Tutti i nemici non possono rianimare i loro alleati o se stessi per 4 turni.",
       "Tutti i nemici sono immuni dalle nuove magie benefiche degli effetti di stato per 4 turni."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Infligge 490% di danni ai nemici nella parte esterna della formazione. Se c'è un solo nemico, i danni raddoppiano.",
+      "Infligge 500% di danni ai nemici nella parte esterna della formazione. Se c'è un solo nemico, i danni raddoppiano.",
       "Selvaggio: per 4 turni, i nemici ai confini della formazione nemica subiscono[#Dynamic] 211 [#]o[#Dynamic] 633 [#]danni da sanguinamento a ogni turno. (Selvaggio aggiunge una probabilità a ogni turno che questo effetto sia più potente.\n[*] L'effetto Selvaggio ha una probabilità del 50% di infliggere il 200% di danni extra in quel turno. Quando infligge danni extra, l'effetto riduce anche gli HP max dei nemici ed è più forte contro la Salute potenziata.)",
       "I nemici ai confini della formazione nemica resistono alla guarigione e subiscono 250 danni per ogni guarigione a cui hanno resistito per 4 turni."
      ]

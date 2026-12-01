@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Odwołuje wszystkie wzmocnienia wrogów.",
-      "Zadaje 400% obrażeń wszystkim wrogom.\n[*]Zadaje dodatkowe 15% obrażeń za każdy zdjęty efekt ze statusu, łącznie do 550% obrażeń.",
-      "Wszyscy wrogowie zostają obłożeni astralną kulą.\n[*]Gdy posiadacz jest pod wpływem astralnej kuli, nie może otrzymywać nowych efektów ze statusu.\n[*] Astralne kule wybuchają po 3 turach, zadając posiadaczowi 500 pkt. obrażeń.\n[*] Jeśli astralna kula zostanie oczyszczona, posiadacz otrzymuje Rezonowanie na okres 3 tur. Rezonowanie co turę zadaje wrogowi pod wpływem[#Dynamic] 617 [#]pkt. obrażeń i[#Dynamic] 308 [#]pkt. obrażeń pobliskim wrogom. (Astralna kula zostaje zastąpiona nową i wybucha. Efekt może wydarzyć się maksymalnie 2 razy na turę.)"
+      "Zadaje 450% obrażeń wszystkim wrogom.\n[*]Zadaje dodatkowe 10% obrażeń za każdy zdjęty efekt ze statusu, łącznie do 550% obrażeń.",
+      "Wszyscy wrogowie zostają obłożeni astralną kulą.\n[*]Gdy posiadacz jest pod wpływem astralnej kuli, nie może otrzymywać nowych efektów ze statusu.\n[*] Astralne kule wybuchają po 3 turach, zadając posiadaczowi 500 pkt. obrażeń.\n[*] Jeśli astralna kula zostanie oczyszczona, posiadacz otrzymuje Rezonowanie na okres 3 tur. Rezonowanie co turę zadaje wrogowi pod wpływem[#Dynamic] 485 [#]pkt. obrażeń i[#Dynamic] 242 [#]pkt. obrażeń pobliskim wrogom. (Astralna kula zostaje zastąpiona nową i wybucha. Efekt może wydarzyć się maksymalnie 2 razy na turę.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Wszyscy sojusznicy otrzymują 35% do obrony przez 3 tur(y).",
       "[*]Co najmniej 50% PŻ:",
       "[**]Wszyscy sojusznicy otrzymują 55% do obrony przez 3 tur(y).",
-      "[**]Podczas następnych 3 tur wszyscy sojusznicy otrzymują 5% many na końcu tury.",
+      "[**]Wszyscy sojusznicy otrzymują 35% regeneracji many przez 3 tur(y).",
       "[*]Poniżej 50% PŻ:",
       "[**]Wszyscy sojusznicy regenerują 900 PŻ przez 3 tur(y).",
       "[**]Wszyscy sojusznicy otrzymują 55% do obrony przez 3 tur(y).",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Zadaje 600% obrażeń celowi.",
+      "Zadaje 565% obrażeń celowi.",
       "Atak pomija efekty obronne. (Obejmuje to także kontrataki.)",
-      "Cel otrzymuje[#Dynamic] 760 [#]pkt. obrażeń od krwawienia przez 4 tur(y).",
-      "Bohater regeneruje 1300 PŻ przez 4 tur(y).",
-      "Jeśli rzucający zostanie pokonany w trakcie kolejnych 4 tur, zostanie wskrzeszony na początku kolejnej tury z 45% zdrowia. W razie pokonania rzucającego wszystkie efekty statusu i kumulacji zostaną anulowane.",
-      "Zadaje dodatkowe obrażenia przeciwko naturze."
+      "Cel otrzymuje[#Dynamic] 948 [#]pkt. obrażeń od krwawienia przez 4 tur(y).",
+      "Cel otrzymuje -34% więcej do obrony przeciwko ogniowi przez 4 tur(y).",
+      "Jeśli rzucający zostanie pokonany w trakcie kolejnych 4 tur, zostanie wskrzeszony na początku kolejnej tury z 45% zdrowia. W razie pokonania rzucającego wszystkie efekty statusu i kumulacji zostaną anulowane."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Wykorzenia osłabienia ze wszystkich sojuszników.\n[*]Wykorzenienie bezpiecznie usuwa z każdego celu do 2 dolegliwości ze statusu, kumulacji negatywnych lub efektów suszy. Obejmuje to nieoczyszczalne dolegliwości ze statusu oraz efekty tańca.\n[*]Rzucający zyskuje 7% wzmocnionego zdrowia za każdy usunięty efekt. Wzmocnione zdrowie może przekroczyć maks. PŻ.\n[*]Bezpieczne oczyszczenie pomija efekty drugorzędne, takie jak obrażenia przy usunięciu nakładane przez usuniętą dolegliwość ze statusu. Efekty zewnętrzne, takie jak umiejętności pasywne i efekty rodziny wciąż mogą zostać aktywowane.\n[*]W pierwszej kolejności usuwane są efekty suszy. W przypadku pozostałych efektów najpierw usuwany jest ostatni efekt.",
       "Wszyscy sojusznicy otrzymują 30% więcej każdej regeneracji zdrowia przez 4 tur(y).",
-      "Wszyscy sojusznicy poza rzucającym otrzymują 45% szansy na uniknięcie zdolności specjalnych przez 4 tur(y). Każdy unik zwiększa zdrowie o 450. Wzmocnione zdrowie może przekroczyć maksymalną liczbę PŻ."
+      "Wszyscy sojusznicy poza rzucającym otrzymują 45% szansy na uniknięcie zdolności specjalnych przez 4 tur(y). Każdy unik zwiększa zdrowie o 500. Wzmocnione zdrowie może przekroczyć maksymalną liczbę PŻ."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Wszyscy sojusznicy regenerują 1400 wzmocnionego zdrowia przez 5 tur(y). Wzmocnione zdrowie może przekroczyć maks. liczbę PŻ.",
+      "Wszyscy sojusznicy regenerują 1500 PŻ przez 5 tur(y).",
       "Bohater i pobliscy sojusznicy stają się odporni na nowe dolegliwości ze statusu przez 5 tur(y). Efekt nie może być odwołany czarami.",
-      "Bohater i pobliscy sojusznicy otrzymują 94% do obrony przeciwko światłości przez 5 tur(y).",
+      "Bohater i pobliscy sojusznicy otrzymują 40% do obrony przeciwko światłości przez 5 tur(y).",
       "Oczyszcza status rzucającego i pobliskich sojuszników z dolegliwości.",
       "Spoiwo żywiołów daje wszystkim sojusznikom mroku 15% do ataku i 15% do obrony przez 6 tur(y). Efekt nie może być odwołany czarami."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Zadaje 300% obrażeń wszystkim wrogom.\n[*] Zadaje dodatkowo 15% obrażeń za każdą tarczę ognia na planszy, maksymalnie do 420% obrażeń łącznych.",
+      "Zadaje 320% obrażeń wszystkim wrogom.\n[*] Zadaje dodatkowo 10% obrażeń za każdą tarczę ognia na planszy, maksymalnie do 400% obrażeń łącznych.",
       "Wszyscy przeciwnicy nie mogą wskrzesić swoich sojuszników lub samych siebie przez 4 tur(y).",
       "Wszyscy wrogowie są odporni na nowe wzmocnienia ze statusu przez 4 tur(y)."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Zadaje 490% obrażeń wrogom na skraju formacji przeciwnika. Jeśli został tylko jeden wróg, obrażenia są podwajane.",
+      "Zadaje 500% obrażeń wrogom na skraju formacji przeciwnika. Jeśli został tylko jeden wróg, obrażenia są podwajane.",
       "Dzicz: przez okres 4 tur wrogowie na skrajach formacji przeciwnika otrzymują[#Dynamic] 211 [#]lub[#Dynamic] 633 [#]pkt obrażeń od krwawienia w każdej turze. (Dzicz co turę zapewnia szansę, że ten efekt będzie potężniejszy.\n[*]Ten efekt Dziczy ma 50% szans na zadanie 200% dodatkowych obrażeń w tej turze. Po zadaniu dodatkowych obrażeń efekt zmniejsza również maksymalne zdrowie wrogów i jest silniejszy przeciwko wzmocnionemu zdrowiu.)",
       "Wrogowie na skrajach formacji wroga są odporni na leczenie i otrzymują 250 pkt. obrażeń za każdy przypadek odpartego leczenia przez 4 tur(y)."
      ]

@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Retire les bonus de tous les ennemis.",
-      "Inflige 400% de dégâts à tous les ennemis.\n[*]Inflige 15% de dégâts supplémentaires par effet retiré, avec un maximum de 550%.",
-      "Tous les ennemis sont sous l'effet de l'Orbe astral.\n[*]Tant que l'Orbe astral est présent, son possesseur ne peut pas obtenir de nouveaux bonus.\n[*] Les Orbes astraux explosent au bout de 3 tours, infligeant 500 points de dégâts à leur possesseur.\n[*] Si l'effet de l'Orbe astral est purifié, le possesseur reçoit Résonance pendant 3 tours. Chaque tour, Résonance inflige[#Dynamic] 617 [#]points de dégâts à l'ennemi affecté, et[#Dynamic] 308 [#]points de dégâts aux ennemis proches. (Si un Orbe astral est remplacé par un nouvel Orbe astral, il explose. Cela peut se produire jusqu'à 2 fois par tour.)"
+      "Inflige 450% de dégâts à tous les ennemis.\n[*]Inflige 10% de dégâts supplémentaires par effet retiré, avec un maximum de 550%.",
+      "Tous les ennemis sont sous l'effet de l'Orbe astral.\n[*]Tant que l'Orbe astral est présent, son possesseur ne peut pas obtenir de nouveaux bonus.\n[*] Les Orbes astraux explosent au bout de 3 tours, infligeant 500 points de dégâts à leur possesseur.\n[*] Si l'effet de l'Orbe astral est purifié, le possesseur reçoit Résonance pendant 3 tours. Chaque tour, Résonance inflige[#Dynamic] 485 [#]points de dégâts à l'ennemi affecté, et[#Dynamic] 242 [#]points de dégâts aux ennemis proches. (Si un Orbe astral est remplacé par un nouvel Orbe astral, il explose. Cela peut se produire jusqu'à 2 fois par tour.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Tous les alliés reçoivent 35% de défense pour 3 tours.",
       "[*]PV supérieurs ou égaux à 50%:",
       "[**]Tous les alliés reçoivent 55% de défense pour 3 tours.",
-      "[**]Pendant les 3 tours suivants, tous les alliés reçoivent 5% de mana à la fin du tour.",
+      "[**]Tous les alliés reçoivent 35% de génération de mana pour 3 tours.",
       "[*]PV inférieurs 50%:",
       "[**]Tous les alliés récupèrent 900 PV sur 3 tours.",
       "[**]Tous les alliés reçoivent 55% de défense pour 3 tours.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Inflige 600% de dégâts à la cible.",
+      "Inflige 565% de dégâts à la cible.",
       "L'attaque contourne les bonus défensifs. (Les contre-attaques sont également concernées.)",
-      "La cible reçoit[#Dynamic] 760 [#]points de dégâts des saignement sur 4 tours.",
-      "Le lanceur récupère 1300 PV sur 4 tours.",
-      "Si le lanceur est vaincu durant les prochains 4 tours, il sera ressuscité au début de son prochain tour avec 45% de santé. Tous les effets appliqués et cumuls sont retirés lorsque le lanceur est vaincu.",
-      "Inflige des dégâts supplémentaires contre la nature."
+      "La cible reçoit[#Dynamic] 948 [#]points de dégâts des saignement sur 4 tours.",
+      "La cible reçoit -34% de défense contre le feu pour 4 tours.",
+      "Si le lanceur est vaincu durant les prochains 4 tours, il sera ressuscité au début de son prochain tour avec 45% de santé. Tous les effets appliqués et cumuls sont retirés lorsque le lanceur est vaincu."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Déracine les malus de tous les alliés.\n[*]Le déracinement supprime de façon sûre 2 effets et cumuls négatifs ou effets de flétrissement pour chaque cible. Les effets négatifs non dissipables et les effets de danse sont également concernés.\n[*]La santé du lanceur est boostée de 7% pour chaque effet supprimé. Le maximum de PV peut être dépassé.\n[*]La purification sûre contourne les effets secondaires comme les dégâts lors de la suppression. Les effets externes comme les compétences passives et les effets de famille peuvent toujours s'activer.\n[*]Les effets de flétrissement sont supprimés en premier. Les autres effets sont ensuite supprimés en commençant par le plus récent.",
       "Les soins reçus par tous les alliés augmentent de 30% pendant 4 tours.",
-      "Tous les alliés à l'exception du lanceur ont 45% de chances d'esquiver les compétences spéciales pendant 4 tours. Chaque esquive booste la santé de 450. Le maximum de PV peut être dépassé."
+      "Tous les alliés à l'exception du lanceur ont 45% de chances d'esquiver les compétences spéciales pendant 4 tours. Chaque esquive booste la santé de 500. Le maximum de PV peut être dépassé."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "La santé de tous les alliés est boostée de 1400 sur 5 tours. Le maximum de PV peut être dépassé.",
+      "Tous les alliés récupèrent 1500 PV sur 5 tours.",
       "Le lanceur et les alliés à proximité sont immunisés contre les nouveaux effets négatifs pour 5 tours. Cet effet ne peut pas être dissipé.",
-      "Le lanceur et les alliés à proximité reçoivent 94% de défense contre Sacré pour 5 tours.",
+      "Le lanceur et les alliés à proximité reçoivent 40% de défense contre Sacré pour 5 tours.",
       "Purifie les effets négatifs du lanceur et des alliés à proximité.",
       "Lien élémentaire donne à tous les alliés Sombres 15% d'attaque et 15% de défense pour 6 tours. Cet effet ne peut pas être dissipé."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Inflige 300% de dégâts à tous les ennemis.\n[*]Inflige 15% de dégâts supplémentaires pour chaque bouclier de type Feu sur le plateau, jusqu'à un total 420% de dégâts.",
+      "Inflige 320% de dégâts à tous les ennemis.\n[*]Inflige 10% de dégâts supplémentaires pour chaque bouclier de type Feu sur le plateau, jusqu'à un total 400% de dégâts.",
       "Tous les ennemis ne peuvent ressusciter leurs alliés ou eux-mêmes pendant 4 tours.",
       "Les ennemis ne peuvent pas recevoir de nouveaux bonus d'effets appliqués pendant 4 tours."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Inflige 490% de dégâts aux ennemis sur les bords de la formation ennemie. S'il n'y a qu'un seul ennemi, les dégâts sont doublés.",
+      "Inflige 500% de dégâts aux ennemis sur les bords de la formation ennemie. S'il n'y a qu'un seul ennemi, les dégâts sont doublés.",
       "Sauvage: pendant 4 tours, les ennemis sur les bords de leur formation subissent[#Dynamic] 211 [#]ou[#Dynamic] 633 [#]points de dégâts de saignement à chaque tour. (Sauvage augmente chaque tour les chances que cet effet soit plus puissant.\n[*]Cet effet Sauvage a 50% de chances d'infliger 200% de dégâts supplémentaires pendant ce tour. Lorsque des dégâts supplémentaires sont infligés, l'effet réduit également la santé maximum des ennemis et est plus puissant contre la santé boostée.)",
       "Les ennemis sur les bords de leur formation résistent aux soins et subissent 250 points de dégâts pour chaque soin auquel ils résistent pendant 4 tours."
      ]

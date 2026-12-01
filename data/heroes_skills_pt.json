@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Dissipa os reforços de todos os inimigos.",
-      "Causa 400% de dano a todos os inimigos.\n[*] Causa mais 15% de dano por efeito de status removido, até o limite de 550% de dano no total.",
-      "Todos os inimigos recebem um Orbe Astral.\n[*] Enquanto tem Orbe Astral, o dono não ganha novos reforços de efeito de status.\n[*] Os Orbes Astrais explodem em 3 turnos, causando 500 de dano ao dono.\n[*] Quando o Orbe Astral é expurgado, o dono recebe Ressonância por 3 turnos. A cada turno, Ressonância causa[#Dynamic] 617 [#]de dano ao inimigo afetado e[#Dynamic] 308 [#]de dano adicional aos inimigos próximos. (Quando substituído por um novo, o Orbe Astral explode. Este efeito pode acontecer até 2 vezes por turno.)"
+      "Causa 450% de dano a todos os inimigos.\n[*] Causa mais 10% de dano por efeito de status removido, até o limite de 550% de dano no total.",
+      "Todos os inimigos recebem um Orbe Astral.\n[*] Enquanto tem Orbe Astral, o dono não ganha novos reforços de efeito de status.\n[*] Os Orbes Astrais explodem em 3 turnos, causando 500 de dano ao dono.\n[*] Quando o Orbe Astral é expurgado, o dono recebe Ressonância por 3 turnos. A cada turno, Ressonância causa[#Dynamic] 485 [#]de dano ao inimigo afetado e[#Dynamic] 242 [#]de dano adicional aos inimigos próximos. (Quando substituído por um novo, o Orbe Astral explode. Este efeito pode acontecer até 2 vezes por turno.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Todos os aliados ganham 35% de defesa por 3 turnos.",
       "[*] 50% ou mais de PV:",
       "[**]Todos os aliados ganham 55% de defesa por 3 turnos.",
-      "[**]Durante os 3 turnos seguintes, todos os aliados recebem 5% de mana ao fim do turno.",
+      "[**]Todos os aliados ganham 35% de geração de mana por 3 turnos.",
       "[*]Menos de 50% de PV:",
       "[**]Todos os aliados regeneram 900 PV por 3 turnos.",
       "[**]Todos os aliados ganham 55% de defesa por 3 turnos.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Causa 600% de dano ao alvo.",
+      "Causa 565% de dano ao alvo.",
       "O ataque ignora reforços defensivos. (Inclui contra-ataques.)",
-      "O alvo recebe[#Dynamic] 760 [#]de dano de Sangramento por 4 turnos.",
-      "O invocador recupera 1300 PV por 4 turnos.",
-      "Se derrotado durante os próximos 4 turnos, o invocador ressuscita no começo do turno seguinte com 45% de vida. Todos os efeitos de status e acumulações são removidos quando o invocador é derrotado.",
-      "Causa dano extra contra Natureza."
+      "O alvo recebe[#Dynamic] 948 [#]de dano de Sangramento por 4 turnos.",
+      "O alvo recebe -34% de defesa contra Fogo por 4 turnos.",
+      "Se derrotado durante os próximos 4 turnos, o invocador ressuscita no começo do turno seguinte com 45% de vida. Todos os efeitos de status e acumulações são removidos quando o invocador é derrotado."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Extrai males de todos os aliados.\n[*]Extração remove com segurança 2 males de status, acumulações negativas ou efeitos Atrofia de cada alvo. Isso inclui efeitos de dança e males de status inexpurgáveis.\n[*] O invocador recebe 7% de vida reforçada por cada efeito removido. A vida reforçada pode exceder o limite de PV.\n[*] O expurgo seguro ignora os efeitos secundários, como dano ao remover, do mal de status removido. Efeitos externos, como efeitos passivos e de família, ainda podem ser ativados.\n[*] Os efeitos Atrofia são removidos primeiro. Entre outros efeitos, o mais recente é removido primeiro.",
       "Todos os aliados recebem 30% mais cura por 4 turnos.",
-      "Todos os aliados exceto o invocador recebem 45% de chance de se esquivar de habilidades especiais por 4 turnos. Cada desvio aumenta a vida em 450. A vida reforçada pode exceder o limite de PV."
+      "Todos os aliados exceto o invocador recebem 45% de chance de se esquivar de habilidades especiais por 4 turnos. Cada desvio aumenta a vida em 500. A vida reforçada pode exceder o limite de PV."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Todos os aliados recuperam 1400 de vida reforçada ao longo de 5 turnos. A vida reforçada pode exceder o limite de PV.",
+      "Todos os aliados regeneram 1500 PV por 5 turnos.",
       "O invocador e os aliados próximos ficam imunes a novos males de status por 5 turnos. Este efeito não pode ser dissipado.",
-      "O invocador e os aliados próximos ganham 94% de defesa contra Luz por 5 turnos.",
+      "O invocador e os aliados próximos ganham 40% de defesa contra Luz por 5 turnos.",
       "Expurga os males de status do invocador e dos aliados próximos.",
       "Vinculo elemental dá a todos os aliados de trevas 15% de ataque e 15% de defesa por 6 turnos. Este efeito não pode ser dissipado."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Causa 300% de dano a todos os inimigos.\n[*] Causa dano adicional de 15% por cada escudo de Fogo no tabuleiro, até o limite de 420% de dano no total.",
+      "Causa 320% de dano a todos os inimigos.\n[*] Causa dano adicional de 10% por cada escudo de Fogo no tabuleiro, até o limite de 400% de dano no total.",
       "Nenhum inimigo pode reviver aliados ou a si mesmo por 4 turnos.",
       "Todos os inimigos ficam imunes a novos reforços de efeito de status por 4 turnos."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Causa 490% de dano aos inimigos nas bordas da formação inimiga. Quando só há um inimigo, o dano é duplicado.",
+      "Causa 500% de dano aos inimigos nas bordas da formação inimiga. Quando só há um inimigo, o dano é duplicado.",
       "Selvagem: por 4 turnos, os inimigos nas bordas da formação recebem[#Dynamic] 211 [#]ou[#Dynamic] 633 [#]de dano de sangramento a cada turno. (A cada turno, Selvagem tem a chance de tornar o efeito mais poderoso.\n[*] Este efeito Selvagem tem 50% de chance de causar 200% de dano adicional nesse turno. Ao causar dano adicional, o efeito também reduz o limite de vida dos inimigos e é mais forte contra vida reforçada.)",
       "Os inimigos nas laterais da formação inimiga resistem à cura e recebem 250 de dano por cada cura resistida durante 4 turnos."
      ]

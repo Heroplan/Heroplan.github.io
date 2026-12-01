@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Tar bort bonusar från alla fiender.",
-      "Gör 400% skada mot alla fiender.\n[*]Gör ytterligare 15% skada per borttagen statuseffekt upp till 550% skada totalt.",
-      "Alla fiender drabbas av ett stjärnklot.\n[*]Den som är drabbad av stjärnklot kan inte få nya positiva statuseffekter.\n[*] Stjärnklot exploderar efter 3 rundor och gör 500 skada på den drabbade.\n[*] Om stjärnklotet rensas får ägaren resonans i 3 rundor. Varje runda gör resonans[#Dynamic] 617 [#]skada mot den drabbade fienden och[#Dynamic] 308 [#]skada mot fiender i närheten. (Om ett stjärnklot ersätts av ett annat sprängs det. Effekten kan ske upp till 2 gånger per runda.)"
+      "Gör 450% skada mot alla fiender.\n[*]Gör ytterligare 10% skada per borttagen statuseffekt upp till 550% skada totalt.",
+      "Alla fiender drabbas av ett stjärnklot.\n[*]Den som är drabbad av stjärnklot kan inte få nya positiva statuseffekter.\n[*] Stjärnklot exploderar efter 3 rundor och gör 500 skada på den drabbade.\n[*] Om stjärnklotet rensas får ägaren resonans i 3 rundor. Varje runda gör resonans[#Dynamic] 485 [#]skada mot den drabbade fienden och[#Dynamic] 242 [#]skada mot fiender i närheten. (Om ett stjärnklot ersätts av ett annat sprängs det. Effekten kan ske upp till 2 gånger per runda.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Alla allierade får 35% försvar i 3 rundor.",
       "[*]Över eller lika med 50% HP:",
       "[**]Alla allierade får 55% försvar i 3 rundor.",
-      "[**]De kommande 3 rundorna får alla allierade 5% mana i slutet av sin runda.",
+      "[**]Alla allierade genererar 35% mana i 3 rundor.",
       "[*]Under 50% HP:",
       "[**]Alla allierade återfår 900 hälsa under 3 rundor.",
       "[**]Alla allierade får 55% försvar i 3 rundor.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Skadar målet med 600%.",
+      "Skadar målet med 565%.",
       "Attacken passerar försvarsbonusar. (Det inkluderar motattacker)",
-      "Målet får[#Dynamic] 760 [#]blödningsskada under 4 rundor.",
-      "Anfallaren återfår 1300 hälsa under 4 rundor.",
-      "Om användaren dör under de följande 4 rundorna återupplivas användaren i början av nästkommande runda med 45% hälsa. Alla statuseffekter och staplar tas bort när användaren besegras.",
-      "Gör extra skada mot natur."
+      "Målet får[#Dynamic] 948 [#]blödningsskada under 4 rundor.",
+      "Målet får -34% försvar mot eld under 4 rundor.",
+      "Om användaren dör under de följande 4 rundorna återupplivas användaren i början av nästkommande runda med 45% hälsa. Alla statuseffekter och staplar tas bort när användaren besegras."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Rycker upp negativa statuseffekter från alla allierade.\n[*]Uppryckning tar säkert bort 2 negativa statuseffekter, negativa staplar och vittringseffekter från varje mål. Det här gäller även negativa statuseffekter som inte kan rensas och danseffekter.\n[*]Användaren får 7% ökad hälsa per effekt som tas bort. Ökad hälsa kan överskrida maxhälsan.\n[*]Säker rensning aktiverar inte sekundära effekter, som skada vid borttagning, hos de borttagna negativa statuseffekterna. Externa effekter som passiva förmågor och familjeeffekter kan fortfarande aktiveras.\n[*]Vittringseffekter tas bort först. För andra effekter tas de bort i turordning, med den senaste först.",
       "Alla allierade får 30% ökat helande i 4 rundor.",
-      "Alla allierade utom användaren får 45% chans att undvika specialförmågor i 4 rundor. Varje undvikning ökar hälsan med 450. Hälsan kan komma att överstiga maxhälsan."
+      "Alla allierade utom användaren får 45% chans att undvika specialförmågor i 4 rundor. Varje undvikning ökar hälsan med 500. Hälsan kan komma att överstiga maxhälsan."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Alla allierade regenererar 1400 ökad hälsa i 5 rundor. Hälsan kan komma att överstiga maxhälsan.",
+      "Alla allierade återfår 1500 hälsa under 5 rundor.",
       "Anfallaren och allierade i närheten är immuna mot nya negativa statuseffekter under 5 rundor. Denna effekt kan ej avbrytas.",
-      "Anfallaren och allierade i närheten får 94% försvar mot heligt i 5 rundor.",
+      "Anfallaren och allierade i närheten får 40% försvar mot heligt i 5 rundor.",
       "Renar negativa statuseffekter från användaren och allierade i närheten.",
       "Elementlänk ger alla mörkerallierade 15% attack och 15% försvar under 6 rundor. Denna effekt kan ej avbrytas."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Gör 300% skada mot alla fiender.\n[*]Gör ytterligare 15% skada för varje eldsköld på brädet, upp till totalt 420% skada.",
+      "Gör 320% skada mot alla fiender.\n[*]Gör ytterligare 10% skada för varje eldsköld på brädet, upp till totalt 400% skada.",
       "Fienderna kan inte återuppliva sina allierade eller sig själva i 4 rundor.",
       "Alla fiender är immuna mot nya bonusar med statuseffekter under 4 rundor."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Gör 490% skada mot fiender vid kanten av fiendeformationen. Om det bara finns en fiende så dubblas skadan.",
+      "Gör 500% skada mot fiender vid kanten av fiendeformationen. Om det bara finns en fiende så dubblas skadan.",
       "Vild: Fiender i ytterkanten av fiendeformationen tar[#Dynamic] 211 [#]eller[#Dynamic] 633 [#]blödningsskada varje runda i 4 rundor. (Vild ger chansen att den här effekten blir mäktigare varje runda.\n[*]Den här vilda effekten har 50% chans att göra 200% extra skada den rundan. När extra skada görs minskar effekten även fienders maxhälsa och är starkare mot ökad hälsa.)",
       "Fienderna i fiendeformationens utkant står emot läkning och tar 250 skada för varje läkning de motstår under 4 rundor."
      ]

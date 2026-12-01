@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Descarta las bendiciones de todos los enemigos.",
-      "Causa un 400% de daño a todos los enemigos.\n[*] Causa un 15% de daño adicional por efecto de estado eliminado, hasta un 550% de daño en total.",
-      "Todos los enemigos reciben un orbe astral.\n[*] Con un orbe astral, no se pueden obtener nuevas bendiciones de estado.\n[*] Los orbes astrales explotan pasados 3 turnos e infligen 500 de daño a su portador.\n[*] Si el orbe astral se purifica, su portador recibe resonancia durante 3 turnos. Cada turno, la resonancia inflige[#Dynamic] 617 [#]de daño al enemigo afectado y[#Dynamic] 308 [#]de daño adicional a los enemigos cercanos. (Si un orbe astral se reemplaza por otro, explota. Este efecto puede ocurrir hasta 2 veces por turno.)"
+      "Causa un 450% de daño a todos los enemigos.\n[*] Causa un 10% de daño adicional por efecto de estado eliminado, hasta un 550% de daño en total.",
+      "Todos los enemigos reciben un orbe astral.\n[*] Con un orbe astral, no se pueden obtener nuevas bendiciones de estado.\n[*] Los orbes astrales explotan pasados 3 turnos e infligen 500 de daño a su portador.\n[*] Si el orbe astral se purifica, su portador recibe resonancia durante 3 turnos. Cada turno, la resonancia inflige[#Dynamic] 485 [#]de daño al enemigo afectado y[#Dynamic] 242 [#]de daño adicional a los enemigos cercanos. (Si un orbe astral se reemplaza por otro, explota. Este efecto puede ocurrir hasta 2 veces por turno.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Todos los aliados reciben un 35% de defensa durante 3 turnos.",
       "[*]VIT al 50% o más:",
       "[**]Todos los aliados reciben un 55% de defensa durante 3 turnos.",
-      "[**]Durante los siguientes 3 turnos, todos los aliados reciben un 5% de maná al final del turno.",
+      "[**]Todos los aliados obtienen un 35% de regeneración de maná durante 3 turnos.",
       "[*]Menos del 50% de VIT:",
       "[**]Todos los aliados recuperan 900 VIT durante 3 turnos.",
       "[**]Todos los aliados reciben un 55% de defensa durante 3 turnos.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Causa un 600% de daño al objetivo.",
+      "Causa un 565% de daño al objetivo.",
       "El ataque ignora las bendiciones de defensa. (Esto incluye los contraataques.)",
-      "El objetivo recibe[#Dynamic] 760 [#]de daño de sangrado durante 4 turnos.",
-      "El héroe recupera 1300 VIT durante 4 turnos.",
-      "Si el héroe cae derrotado durante los siguientes 4 turnos, resucita al principio de su siguiente turno con un 45% de vitalidad. Todos los efectos de estado y acumulaciones se eliminan cuando el héroe cae derrotado.",
-      "Causa daño adicional contra naturaleza."
+      "El objetivo recibe[#Dynamic] 948 [#]de daño de sangrado durante 4 turnos.",
+      "El objetivo obtiene un -34% de defensa contra fuego durante 4 turnos.",
+      "Si el héroe cae derrotado durante los siguientes 4 turnos, resucita al principio de su siguiente turno con un 45% de vitalidad. Todos los efectos de estado y acumulaciones se eliminan cuando el héroe cae derrotado."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Arranca de raíz las mermas de todos los aliados.\n[*]Arrancar de raíz elimina de forma segura hasta 2 estados alterados, acumulaciones negativas o efectos de merma de cada objetivo. Se incluyen los estados alterados impurificables y los efectos de danza.\n[*] La vitalidad del héroe se potencia un 7% por cada efecto eliminado. La vitalidad potenciada puede exceder la VIT máxima.\n[*] La purificación segura ignora los efectos secundarios (por ejemplo, el daño con la eliminación) de los estados alterados eliminados. Pueden activarse efectos externos, como habilidades pasivas y efectos de familia.\n[*] Los efectos de merma se eliminan primero. En el caso de los demás efectos, se elimina primero el último aplicado.",
       "Todos los aliados obtienen un aumento de un 30% en cualquier curación recibida durante 4 turnos.",
-      "Todos los aliados, salvo el héroe, consiguen un 45% de probabilidad de esquivar habilidades especiales durante 4 turnos. Cada vez que se esquiva, la vitalidad se potencia en 450. La vitalidad potenciada puede exceder la VIT máxima."
+      "Todos los aliados, salvo el héroe, consiguen un 45% de probabilidad de esquivar habilidades especiales durante 4 turnos. Cada vez que se esquiva, la vitalidad se potencia en 500. La vitalidad potenciada puede exceder la VIT máxima."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Todos los aliados regeneran 1400 de vitalidad potenciada durante 5 turnos. La vitalidad potenciada puede exceder la VIT máxima.",
+      "Todos los aliados recuperan 1500 VIT durante 5 turnos.",
       "El héroe y los aliados cercanos son inmunes a los nuevos estados alterados durante 5 turnos. Este efecto no se puede descartar.",
-      "El héroe y los aliados cercanos reciben un 94% de defensa contra sagrado durante 5 turnos.",
+      "El héroe y los aliados cercanos reciben un 40% de defensa contra sagrado durante 5 turnos.",
       "Purifica los estados alterados del héroe y de los aliados cercanos.",
       "El enlace de elemento proporciona a todos los aliados de oscuridad un 15% de ataque y 15% de defensa durante 6 turnos. Este efecto no se puede descartar."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Causa un 300% de daño a todos los enemigos.\n[*] Causa un 15% de daño adicional por cada escudo de fuego en el tablero, hasta un 420% de daño en total.",
+      "Causa un 320% de daño a todos los enemigos.\n[*] Causa un 10% de daño adicional por cada escudo de fuego en el tablero, hasta un 400% de daño en total.",
       "Ningún enemigo puede resucitar ni hacer que lo hagan sus aliados durante 4 turnos.",
       "Todos los enemigos son inmunes a las nuevas bendiciones de estado durante 4 turnos."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Causa un 490% de daño a los enemigos en los márgenes de la formación enemiga. Si solo queda un enemigo, el daño se duplica.",
+      "Causa un 500% de daño a los enemigos en los márgenes de la formación enemiga. Si solo queda un enemigo, el daño se duplica.",
       "Salvaje: Durante 4 turnos, los enemigos en los márgenes de la formación enemiga reciben[#Dynamic] 211 [#]o[#Dynamic] 633 [#]de daño de sangrado cada turno. (Salvaje hace que tengas una probabilidad cada turno de que el efecto sea más poderoso.\n[*] Este efecto salvaje tiene un 50% de probabilidad de infligir un 200% de daño extra ese turno. Cuando se inflige daño extra, el efecto también reduce la vitalidad máxima de los enemigos y es más potente contra la vitalidad potenciada.)",
       "Los enemigos en los márgenes de la formación enemiga resisten la curación y reciben 250 de daño por cada curación resistida durante 4 turnos."
      ]

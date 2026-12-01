@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-01 09:21:58",
+    "generatedAt": "2026-12-01 13:53:02",
     "poolCount": 55
   },
   "pools": {
@@ -3332,20 +3332,8 @@
         "referenceDate": "2024-11-05 07:00:00"
       },
       {
-        "enabled": true,
-        "lotteryEntries": [
-          {
-            "productId": "lottery_season_season6",
-            "id": "lottery_s6_test",
-            "startDate": "2028-10-14 07:00:00",
-            "endDate": "2028-10-18 07:00:00",
-            "featuredHeroes": [
-              "s6_asbolus",
-              "s6_aphrodite",
-              "s6_dionysos"
-            ]
-          }
-        ],
+        "enabled": false,
+        "lotteryEntries": [],
         "season": "Season6",
         "seasonHeroesRotation": [
           {
@@ -9183,6 +9171,12 @@
         "type": "MonthlyHero",
         "startTime": "2026-12-01 07:00:00",
         "endTime": "2027-01-01 06:59:00"
+      },
+      {
+        "id": "SecretSummonTitanPartMimicYellow",
+        "type": "MysteryHero",
+        "startTime": "2026-12-02 07:00:00",
+        "endTime": "2026-12-03 07:00:00"
       },
       {
         "id": "MonthlyHeroJanuary2027",

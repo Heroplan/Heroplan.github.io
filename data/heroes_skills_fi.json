@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Häivyttää tehosteet kaikilta vihollisilta.",
-      "Tuottaa 400% vauriota kaikille vihollisille.\n[*]Tuottaa 15% lisävauriota jokaisesta poistetusta tilaefektistä. Yhteisvaurio on enintään 550%.",
-      "Kaikista vihollisista tulee astraalipallon piinaamia.\n[*]Astraalipallon piinaama omistaja ei voi saada uusia tilaefektitehosteita.\n[*] Astraalipallot räjähtävät 3 vuoron jälkeen tuottaen 500 vauriota omistajalleen.\n[*] Jos astraalipallo puhdistetaan, omistaja saa resonanssin 3 vuoron ajaksi. Resonanssi tuottaa joka vuorolla[#Dynamic] 617 [#]vauriota vaikutuksen alaiselle viholliselle ja[#Dynamic] 308 [#]vauriota lähellä oleville vihollisille. (Jos astraalipallo korvautuu uudella astraalipallolla, se räjähtää. Näin voi tapahtua enintään 2 kertaa vuorossa.)"
+      "Tuottaa 450% vauriota kaikille vihollisille.\n[*]Tuottaa 10% lisävauriota jokaisesta poistetusta tilaefektistä. Yhteisvaurio on enintään 550%.",
+      "Kaikista vihollisista tulee astraalipallon piinaamia.\n[*]Astraalipallon piinaama omistaja ei voi saada uusia tilaefektitehosteita.\n[*] Astraalipallot räjähtävät 3 vuoron jälkeen tuottaen 500 vauriota omistajalleen.\n[*] Jos astraalipallo puhdistetaan, omistaja saa resonanssin 3 vuoron ajaksi. Resonanssi tuottaa joka vuorolla[#Dynamic] 485 [#]vauriota vaikutuksen alaiselle viholliselle ja[#Dynamic] 242 [#]vauriota lähellä oleville vihollisille. (Jos astraalipallo korvautuu uudella astraalipallolla, se räjähtää. Näin voi tapahtua enintään 2 kertaa vuorossa.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]Kaikki liittolaiset saavat 35% puolustusta 3 vuoron ajaksi.",
       "[*]Vähintään 50% terveyttä:",
       "[**]Kaikki liittolaiset saavat 55% puolustusta 3 vuoron ajaksi.",
-      "[**]Kaikki liittolaiset saavat 5% manaa vuoron lopussa 3 vuoron ajan.",
+      "[**]Kaikki liittolaiset saavat 35% manatuotantoa 3 vuoron ajaksi.",
       "[*]Alle 50% terveyttä:",
       "[**]Kaikki liittolaiset saavat 900 terveyspistettä 3 vuoron aikana.",
       "[**]Kaikki liittolaiset saavat 55% puolustusta 3 vuoron ajaksi.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Tuottaa 600% vauriota kohteelle.",
+      "Tuottaa 565% vauriota kohteelle.",
       "Hyökkäys ohittaa puolustustehosteet. (Koskee myös vastahyökkäyksiä.)",
-      "Kohde kärsii[#Dynamic] 760 [#]verenvuotovauriota 4 vuoron aikana.",
-      "Loitsija saa 1300 terveyspistettä 4 vuoron aikana.",
-      "Jos loitsija kukistuu seuraavan 4 vuoron aikana, hän palaa kuolleista seuraavan vuoronsa alussa ja hänellä on 45% terveyttä. Kaikki tilaefektit ja kasaumat poistuvat loitsijan kukistuessa.",
-      "Tuottaa lisävauriota luontoa vastaan."
+      "Kohde kärsii[#Dynamic] 948 [#]verenvuotovauriota 4 vuoron aikana.",
+      "Kohde saa -34% puolustusta tulta vastaan 4 vuoron ajaksi.",
+      "Jos loitsija kukistuu seuraavan 4 vuoron aikana, hän palaa kuolleista seuraavan vuoronsa alussa ja hänellä on 45% terveyttä. Kaikki tilaefektit ja kasaumat poistuvat loitsijan kukistuessa."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Kitkee vaivat kaikilta liittolaisilta.\n[*]Kitkentä poistaa kultakin kohteelta turvallisesti 2 vaivaa, negatiivista kasaumaa tai näivetysefektiä. Tämä koskee myös vaivoja, joita ei voi puhdistaa, sekä tanssitilaefektejä.\n[*]Loitsija saa 7% tehostettua terveyttä jokaisesta poistetusta efektistä. Tehostettu terveys voi ylittää maksimiterveyden.\n[*]Turvallinen puhdistus ohittaa poistettujen vaivojen toissijaiset efektit, kuten poistosta johtuvan vaurion. Ulkoiset efektit, kuten passiiviset taidot ja perhevaikutukset, voivat silti aktivoitua.\n[*]Näivetysefektit poistetaan ensin. Muista efekteistä uusin poistetaan ensin.",
       "Kaikki liittolaiset saavat 30% tehokkaampaa parannusta 4 vuoron ajan.",
-      "Kaikki liittolaiset loitsijaa lukuun ottamatta saavat 45%:n mahdollisuuden väistää erikoistaitoja 4 vuoron ajaksi. Jokainen väistö tehostaa terveyttä 450 terveyspisteellä. Tehostettu terveys voi ylittää maksimiterveyden."
+      "Kaikki liittolaiset loitsijaa lukuun ottamatta saavat 45%:n mahdollisuuden väistää erikoistaitoja 4 vuoron ajaksi. Jokainen väistö tehostaa terveyttä 500 terveyspisteellä. Tehostettu terveys voi ylittää maksimiterveyden."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "Kaikki liittolaiset saavat 1400 tehostettua terveyttä 5 vuoron aikana. Tehostettu terveys voi ylittää maksimiterveyden.",
+      "Kaikki liittolaiset saavat 1500 terveyspistettä 5 vuoron aikana.",
       "Loitsija ja lähellä olevat liittolaiset ovat immuuneja uusille vaivoille 5 vuoron ajan. Vaikutusta ei voi häivyttää.",
-      "Loitsija ja lähellä olevat liittolaiset saavat 94% puolustusta pyhää vastaan 5 vuoron ajaksi.",
+      "Loitsija ja lähellä olevat liittolaiset saavat 40% puolustusta pyhää vastaan 5 vuoron ajaksi.",
       "Puhdistaa vaivat loitsijalta ja lähellä olevilta liittolaisilta.",
       "Elementtiyhteys antaa kaikille pimeyden liittolaisille 15% hyökkäystä ja 15% puolustusta 6 vuoron ajaksi. Vaikutusta ei voi häivyttää."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Tuottaa 300% vauriota kaikille vihollisille.\n[*] Tuottaa 15% lisävauriota jokaisesta laudalla olevasta tulikilvestä. Yhteisvaurio on enintään 420%.",
+      "Tuottaa 320% vauriota kaikille vihollisille.\n[*] Tuottaa 10% lisävauriota jokaisesta laudalla olevasta tulikilvestä. Yhteisvaurio on enintään 400%.",
       "Viholliset eivät voi elvyttää liittolaisiaan tai itseään 4 vuoron aikana.",
       "Kaikki viholliset ovat immuuneja uusille tilaefektien tehosteille 4 vuoron ajan."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Tuottaa 490% vauriota vihollismuodostelman ulkoreunoilla oleville vihollisille. Jos vihollisia on vain yksi, vaurio tuplaantuu.",
+      "Tuottaa 500% vauriota vihollismuodostelman ulkoreunoilla oleville vihollisille. Jos vihollisia on vain yksi, vaurio tuplaantuu.",
       "Jokeri: Vihollisryhmän laidoilla olevat viholliset kärsivät[#Dynamic] 211 [#]tai[#Dynamic] 633 [#]verenvuotovauriota joka vuorolla 4 vuoron ajan. (Jokeri antaa joka vuorolla mahdollisuuden, että tästä efektistä tulee voimakkaampi.\n[*]Tällä jokeriefektillä on 50%:n mahdollisuus tuottaa 200% lisävauriota sillä vuorolla. Kun lisävauriota tuotetaan, efekti vähentää myös vihollisten maksimiterveyttä ja on vahvempi tehostettua terveyttä vastaan.)",
       "Vihollisryhmän laidoilla olevat viholliset vastustavat parannusta ja kärsivät 250 vauriota kutakin vastustettua parannusta kohti 4 vuoron ajan."
      ]

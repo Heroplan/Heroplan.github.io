@@ -242,8 +242,8 @@
      "id": "astral_reckoning",
      "lines": [
       "Dispels buffs from all enemies.",
-      "Deals 400% damage to all enemies.\n[*]Deals additional 15% damage per removed status effect, up to 550% damage in total.",
-      "All enemies become afflicted with an Astral Orb.\n[*]While afflicted with the Astral Orb, the owner can't gain new status effect buffs.\n[*] Astral Orbs explode in 3 turns dealing 500 damage to their owner.\n[*] If the Astral Orb is cleansed, the owner receives Resonance for 3 turns. Each turn, Resonance deals[#Dynamic] 617 [#]damage to the afflicted enemy and[#Dynamic] 308 [#]damage to nearby enemies. (If an Astral Orb is replaced by a new Astral Orb, it explodes. This effect can happen up to 2 times per turn.)"
+      "Deals 450% damage to all enemies.\n[*]Deals additional 10% damage per removed status effect, up to 550% damage in total.",
+      "All enemies become afflicted with an Astral Orb.\n[*]While afflicted with the Astral Orb, the owner can't gain new status effect buffs.\n[*] Astral Orbs explode in 3 turns dealing 500 damage to their owner.\n[*] If the Astral Orb is cleansed, the owner receives Resonance for 3 turns. Each turn, Resonance deals[#Dynamic] 485 [#]damage to the afflicted enemy and[#Dynamic] 242 [#]damage to nearby enemies. (If an Astral Orb is replaced by a new Astral Orb, it explodes. This effect can happen up to 2 times per turn.)"
      ]
     }
    ]
@@ -8170,7 +8170,7 @@
       "[**]All allies get 35% defense for 3 turns.",
       "[*]Above or equal to 50% HP:",
       "[**]All allies get 55% defense for 3 turns.",
-      "[**]For the next 3 turns, all allies receive 5% mana at the end of the turn.",
+      "[**]All allies get 35% mana generation for 3 turns.",
       "[*]Below 50% HP:",
       "[**]All allies regenerate 900 HP over 3 turns.",
       "[**]All allies get 55% defense for 3 turns.",
@@ -45691,12 +45691,11 @@
     {
      "id": "toontastic_claw",
      "lines": [
-      "Deals 600% damage to the target.",
+      "Deals 565% damage to the target.",
       "The attack bypasses defensive buffs. (This includes counterattacks.)",
-      "The target receives[#Dynamic] 760 [#]Bleed damage over 4 turns.",
-      "The caster regenerates 1300 HP over 4 turns.",
-      "If the caster is defeated during the next 4 turns, they are resurrected in the beginning of their next turn with 45% health. All status effects and stacks are removed when the caster is defeated.",
-      "Deals extra damage against Nature."
+      "The target receives[#Dynamic] 948 [#]Bleed damage over 4 turns.",
+      "The target gets -34% defense against Fire for 4 turns.",
+      "If the caster is defeated during the next 4 turns, they are resurrected in the beginning of their next turn with 45% health. All status effects and stacks are removed when the caster is defeated."
      ]
     }
    ]
@@ -57979,7 +57978,7 @@
      "lines": [
       "Uproots debuffs from all allies.\n[*]Uproot safely removes 2 status ailments, negative Stacks or Wither effects from each target. This includes uncleansable status ailments and dance effects.\n[*]The caster receives 7% boosted health for each effect removed. Boosted health can exceed max HP.\n[*]Safe cleanse bypasses secondary effects, such as damage on removal, from the removed status ailment. External effects such as passive skills and family effects can still activate.\n[*]Wither effects are removed first. Other effects, the latest is removed first.",
       "All allies get 30% increase for any healing received for 4 turns.",
-      "All allies except the caster get 45% chance to dodge Special Skills for 4 turns. Each dodge boosts health by 450. Boosted health can exceed max HP."
+      "All allies except the caster get 45% chance to dodge Special Skills for 4 turns. Each dodge boosts health by 500. Boosted health can exceed max HP."
      ]
     }
    ]
@@ -60307,9 +60306,9 @@
     {
      "id": "toonshield",
      "lines": [
-      "All allies regenerate 1400 boosted health over 5 turns. Boosted health can exceed max HP.",
+      "All allies regenerate 1500 HP over 5 turns.",
       "The caster and nearby allies are immune to new status ailments for 5 turns. This effect can't be dispelled.",
-      "The caster and nearby allies get 94% defense against Holy for 5 turns.",
+      "The caster and nearby allies get 40% defense against Holy for 5 turns.",
       "Cleanses status ailments from the caster and nearby allies.",
       "Element Link gives all Dark allies 15% attack and 15% defense for 6 turns. This effect can't be dispelled."
      ]
@@ -61772,7 +61771,7 @@
     {
      "id": "primordial_entropy",
      "lines": [
-      "Deals 300% damage to all enemies.\n[*]Deals additional 15% damage per each Fire shield on the board, up to 420% damage in total.",
+      "Deals 320% damage to all enemies.\n[*]Deals additional 10% damage per each Fire shield on the board, up to 400% damage in total.",
       "All enemies can't revive their allies or themselves for 4 turns.",
       "All enemies are immune to new status effect buffs for 4 turns."
      ]
@@ -62648,7 +62647,7 @@
     {
      "id": "obsidian_twig",
      "lines": [
-      "Deals 490% damage to the enemies on the edges of the enemy formation. If there is only one enemy, the damage is doubled.",
+      "Deals 500% damage to the enemies on the edges of the enemy formation. If there is only one enemy, the damage is doubled.",
       "Wild: For 4 turns, the enemies on the edges of the enemy formation receive[#Dynamic] 211 [#]or[#Dynamic] 633 [#]Bleed damage each turn. (Wild adds a chance each turn for this effect to be more powerful.\n[*]This Wild effect has a 50% chance to deal 200% extra damage that turn. When extra damage is dealt, the effect also reduces enemies' max health and is stronger against boosted health.)",
       "The enemies on the edges of the enemy formation resist healing and receive 250 damage per each resisted healing for 4 turns."
      ]

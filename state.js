@@ -23,6 +23,12 @@ const state = {
         return Math.min(140, Math.max(80, raw));
     })(),
 
+    // 官方 `characterBalanceUpdateEvents` 当前是否启用；由 `characters.json`
+    // 的 `__balanceUpdate` 元数据在 loadData 时写入（角色属性数据更新时生成）。
+    // 未启用时不渲染任何“平衡数据”入口/开关，也不请求 characters_balanced.json。
+    balanceEnabled: false,
+    // 当前官方激活集（Set<string>）；null = 无逐英雄清单信息（兼容旧档）
+    balanceActiveIds: null,
     // --- 临时筛选状态 ---
     temporaryFavorites: null, // 用于临时存储分享链接中的收藏列表
     temporaryOwnedHeroes: null, // 「打开游戏英雄列表」：存档里已拥有的规范 heroId 集合（Set<string> 或 null）

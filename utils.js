@@ -327,6 +327,12 @@ function getSkillTagsForHero(hero) {
  * @returns {{effects?:Array,passiveSkills?:Array,familyBonus?:Array}|null} 无平衡数据返回 null
  */
 function balancedFieldsFrom(balSkills, hid) {
+    // 官方未启用，或该英雄不在当前激活集 ⇒ 不生成任何平衡字段：
+    // 详情页不会出现按钮，列表也不会列出这个英雄。
+    if (typeof state !== 'undefined') {
+        if (!state.balanceEnabled) return null;
+        if (state.balanceActiveIds && !state.balanceActiveIds.has(hid)) return null;
+    }
     const b = balSkills && balSkills[hid] && balSkills[hid][0];
     if (!b) return null;
     const out = {};
@@ -338,6 +344,17 @@ function balancedFieldsFrom(balSkills, hid) {
     //   这类英雄在档里只有 `stats` 一节 ⇒ 是"要不要在属性区显示按钮"的判据。
     if ('stats' in b) out.stats = b.stats;
     return Object.keys(out).length ? out : null;
+}
+
+/**
+ * 官方启用平衡数据时，详情页默认按平衡版显示：
+ * 把该英雄 `_balanced` 里存在的节全部置开；已有关闭状态（用户手动点过）保持不变。
+ */
+function defaultBalancedSections(hero) {
+    const b = hero && hero._balanced;
+    if (!b) return;
+    const on = hero._balancedOn || (hero._balancedOn = {});
+    Object.keys(b).forEach(k => { if (on[k] === undefined) on[k] = true; });
 }
 
 /**
@@ -439,9 +456,10 @@ async function _reloadLanguageDataAllAtOnce(lang) {
     if (!res.ok) throw new Error('heroes_skills HTTP ' + res.status);
     const skills = await res.json();
     // 平衡数据档：与常规档**同步重载**（否则切语言后按钮切换的还是旧语言的平衡文本）。
-    // ⚠ 该档可能不存在 ⇒ 缺失时降级为 null，不算失败。
-    const balRes = await fetch(av('data/heroes_skills_balanced_' + lang + '.json'))
-        .catch(() => null);
+    // ⚠ 该档可能不存在 ⇒ 缺失时降级为 null，不算失败；官方未启用时也不请求。
+    const balRes = state.balanceEnabled
+        ? await fetch(av('data/heroes_skills_balanced_' + lang + '.json')).catch(() => null)
+        : null;
     const balSkills = (balRes && balRes.ok) ? await balRes.json() : null;
 
     const familyValues = {};
@@ -477,6 +495,7 @@ async function _reloadLanguageDataAllAtOnce(lang) {
             attack: hero.attack, defense: hero.defense, health: hero.health,
             power: hero.power, lb1: hero.lb1, lb2: hero.lb2
         };
+        defaultBalancedSections(hero);
         if (typeof applyBalancedSections === 'function') applyBalancedSections(hero);
         if (hero.family != null && !(hero.family in familyValues)) {
             familyValues[hero.family] = Lang.t('family', hero.family);
@@ -833,8 +852,6 @@ async function loadData(lang) {
             fetch(av('data/source_info.json')),
             fetch(av('langs_json/heroes_name_en.json')).catch(() => null),
             fetch(av('data/costume_bonuses.json')).catch(() => null),
-            // 平衡版角色定义（第二表完整定义，`heroes` 按 id 键）：切三围时按**完整定义**算，允许缺失。
-            fetch(av('data/characters_balanced.json')).catch(() => null),
             // 动态伤害的 (分子,分母,回合) 参数表（语言无关）；允许缺失 ⇒ 退回比例式
             fetch(av('data/heroes_dynamic.json')).catch(() => null),
             // 平衡正文那批数值的同款参数表；允许缺失
@@ -858,18 +875,30 @@ async function loadData(lang) {
         _skillsHydrated = false;
         _skillsEnsure = null;           // memo 与新档同生命周期（见上面的声明处注释）
 
-        const [orderRes, charsRes, typesRes, srcRes, enNameRes, costumeRes, charBalRes, dynRes, dynBalRes, iconMapRes] = await dataReady;
+        const [orderRes, charsRes, typesRes, srcRes, enNameRes, costumeRes, dynRes, dynBalRes, iconMapRes] = await dataReady;
         const orderDoc = await orderRes.json();
         const charsDoc = await charsRes.json();
         const typesDoc = await typesRes.json();
+        // 官方平衡更新总开关：角色属性档（启动时必读）里的 `__balanceUpdate` 即权威状态。
+        // 未启用时**完全不请求** characters_balanced.json，省掉这次额外读取。
+        const _balUpdate = (charsDoc && charsDoc.__balanceUpdate) || {};
+        state.balanceEnabled = _balUpdate.enabled === true && _balUpdate.activeEntryFound === true;
+        state.balanceActiveIds = Array.isArray(_balUpdate.activeBalancedHeroIds)
+            ? new Set(_balUpdate.activeBalancedHeroIds.filter(x => typeof x === 'string'))
+            : null;
+        if (!state.balanceEnabled) state.temporaryBalancedHeroes = false;
+        // 平衡版角色定义（第二表完整定义，`heroes` 按 id 键）：只有启用时才值得读。
+        let charBal = null;
+        if (state.balanceEnabled) {
+            const charBalRes = await fetch(av('data/characters_balanced.json')).catch(() => null);
+            charBal = (charBalRes && charBalRes.ok) ? await charBalRes.json() : null;
+        }
         const srcDoc = await srcRes.json();
         const skills = {};              // 正文延后由 hydrateSkills 补齐
         const enNames = enNameRes ? await enNameRes.json() : {};   // 供 `hero.english_name` 用
         const costumeBonuses = costumeRes ? await costumeRes.json() : {};
         // ⚠ 404 不会 reject（fetch 只在网络错误时 reject）⇒ 必须看 `.ok`，否则会把错误页当 JSON 解析而抛错
         const balSkills = null;         // 平衡正文同样延后补齐
-        // 平衡版角色定义（第二表完整定义，`heroes` 按 id 键）—— 切三围时按**完整定义**算，不必拼差异字段
-        const charBal = (charBalRes && charBalRes.ok) ? await charBalRes.json() : null;
         HERO_DYNAMIC_PARAMS = (dynRes && dynRes.ok) ? await dynRes.json() : null;
         HERO_DYNAMIC_PARAMS_BALANCED = (dynBalRes && dynBalRes.ok) ? await dynBalRes.json() : null;
         if (iconMapRes && iconMapRes.ok) {
@@ -1043,6 +1072,9 @@ async function loadData(lang) {
                 attack: hero.attack, defense: hero.defense, health: hero.health,
                 power: hero.power, lb1: hero.lb1, lb2: hero.lb2
             };
+            // 官方启用平衡数据时，详情页默认展示平衡版；关闭状态由用户点击切换。
+            defaultBalancedSections(hero);
+            if (hero._balanced && typeof applyBalancedSections === 'function') applyBalancedSections(hero);
             list.push(hero);
             if (!(hero.family in familyValues)) familyValues[hero.family] = Lang.t('family', hero.family);
         });
@@ -1113,6 +1145,9 @@ function hydrateSkills(skills, balSkills) {
             attack: hero.attack, defense: hero.defense, health: hero.health,
             power: hero.power, lb1: hero.lb1, lb2: hero.lb2
         };
+        // 正文补齐后若该英雄有官方平衡数据，默认切成平衡版（详情页默认展示平衡数据）。
+        defaultBalancedSections(hero);
+        if (hero._balanced && typeof applyBalancedSections === 'function') applyBalancedSections(hero);
         // DoT 缓存依赖 `hero.effects`（技能正文）：正文补齐/换语言后旧缓存作废。
         // 不在此批量重算 —— 点开该英雄时 renderDetailsInModal 按需算（含正打开的弹窗重渲染）。
         if (hero.dynamicDoTEffects) hero.dynamicDoTEffects = undefined;
@@ -1127,7 +1162,11 @@ function startSkillsFetch(priority) {
     if (_skillsPromise || _skillsHydrated || !_skillsLang) return;
     const opt = priority ? { priority } : undefined;
     _skillsPromise = fetch(av('data/heroes_skills_' + _skillsLang + '.json'), opt);
-    _balSkillsPromise = fetch(av('data/heroes_skills_balanced_' + _skillsLang + '.json'), opt).catch(() => null);
+    // 官方未启用平衡更新时，不拉平衡正文档：既省带宽，也确保 `_balanced` 为空，
+    // 详情页不会出现可切换的“平衡数据”按钮。
+    _balSkillsPromise = state.balanceEnabled
+        ? fetch(av('data/heroes_skills_balanced_' + _skillsLang + '.json'), opt).catch(() => null)
+        : Promise.resolve(null);
 }
 
 /**

@@ -783,7 +783,8 @@ function updateResultsHeader() {
         // --- 查看平衡数据英雄（带图标，调用筛选页面那颗同名按钮）---
         // 与「查看最新」同进同出：**有任何筛选（即页头出现「重置」tag）就不显示**，取消筛选后自动恢复；
         // 且只在主列表页出现（非列表视图由 style.css 里 `#view-balance-heroes-btn` 的规则隐藏）。
-        if (!filtersAreActive) {
+        // 官方 `characterBalanceUpdateEvents` 未启用时整条入口不渲染。
+        if (!filtersAreActive && state.balanceEnabled) {
             const balanceBtn = document.createElement('span');
             balanceBtn.id = 'view-balance-heroes-btn';
             balanceBtn.className = 'reset-tag';

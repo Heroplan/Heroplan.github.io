@@ -191,6 +191,8 @@ function toggleBalancedData(hero, section) {
  * ⚠ 只改魔力速度/元素/稀有度等的英雄，三围算出来是一样的 ⇒ 属性区不给按钮（点了没可见变化）。
  */
 function hasBalancedBaseStats(hero) {
+    // 官方平衡更新未启用时，属性区也不提供平衡切换。
+    if (typeof state === 'undefined' || !state.balanceEnabled) return false;
     // ① 差异档里直接带三围字段
     const b = hero && hero._balanced && hero._balanced.stats;
     if (b && ('baseAttack' in b || 'baseDefense' in b || 'baseHealth' in b)) return true;
@@ -205,12 +207,16 @@ function hasBalancedBaseStats(hero) {
 
 /** 某节标题旁的「切换平衡数据」按钮 HTML；该节无平衡数据则返回空串。 */
 function balancedToggleHTML(hero, section) {
+    // 官方平衡更新未启用时，详情页也不出现任何平衡切换按钮。
+    if (typeof state === 'undefined' || !state.balanceEnabled) return '';
     const b = hero && hero._balanced;
     if (!b || !(section in b)) return '';
     if (section === 'stats' && !hasBalancedBaseStats(hero)) return '';
     const on = !!(hero._balancedOn && hero._balancedOn[section]);
     const d = (typeof i18n !== 'undefined') ? (i18n[state.currentLang] || {}) : {};
-    const label = on ? (d.balancedRestore || 'Restore Default') : (d.balancedToggle || 'Balanced Data');
+    // 官方启用时默认展示平衡版：on=true ⇒「显示默认数据」；点回默认后 ⇒「恢复平衡数据」
+    const label = on ? (d.balancedShowDefault || 'Show Default Data')
+        : (d.balancedRestoreBalanced || 'Restore Balanced Data');
     return ' <span class="balanced-toggle reset-tag" id="toggle-balanced-btn-' + section
         + '" data-section="' + section + '" title="' + label + '">' + label + '</span>';
 }

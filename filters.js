@@ -1077,7 +1077,7 @@ function applyFiltersAndRender() {
         }
 
         // --- 「查看平衡数据英雄」：只保留**存在平衡数据**的英雄（`hero._balanced` 非空）---
-        if (state.temporaryBalancedHeroes && !hero._balanced) return false;
+        if (state.balanceEnabled && state.temporaryBalancedHeroes && !hero._balanced) return false;
 
         // --- 统一处理临时日期和英雄学院筛选 ---
         if (state.temporaryDateFilter || state.temporaryAcademyFilter) {

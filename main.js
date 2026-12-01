@@ -135,10 +135,24 @@ function loadFilterCollapseStates() {
 }
 
 /**
+ * 官方平衡更新入口显隐：只在 `state.balanceEnabled` 时显示高级筛选页的「平衡数据英雄」。
+ * 表格页头按钮由 ui.js::updateResultsHeader 直接按同一状态决定是否创建。
+ */
+function syncBalanceFeatureVisibility() {
+    const enabled = !!(state && state.balanceEnabled);
+    const filterBtn = document.getElementById('filter-balance-heroes-btn');
+    if (filterBtn) {
+        const row = filterBtn.closest('.filter-item');
+        if (row) row.style.display = enabled ? '' : 'none';
+    }
+    const viewBtn = document.getElementById('view-balance-heroes-btn');
+    if (viewBtn && !enabled) viewBtn.remove();
+}
+
+/**
  * 初始化应用程序的核心函数。
  */
 async function initializeApp() {
-
     // ▼▼▼ 根据HTML中的全局开关，统一设置日志功能 ▼▼▼
     // 检查在 index.html 中定义的全局开关是否存在并且为 false
     if (window.ENABLE_DEBUG_LOGGING === false) {
@@ -149,6 +163,9 @@ async function initializeApp() {
         toggleConsoleLogging(true);
         // console.log("调试日志已开启。如需关闭，请修改 index.html 中的全局开关。");
     }
+
+    // 首屏先把平衡入口按“未启用”隐藏；loadData 拿到官方状态后再按实际值放开。
+    syncBalanceFeatureVisibility();
 
     // --- 防止因模态框导致页面滚动条消失而引起的布局跳动 ---
     const observer = new MutationObserver((mutationsList) => {
@@ -391,6 +408,9 @@ async function initializeApp() {
         }
         return;
     }
+    // 官方 `characterBalanceUpdateEvents` 状态已由 loadData 写入；
+    // 此时再同步一次，决定高级筛选页的平衡入口是否出现。
+    syncBalanceFeatureVisibility();
 
 
     // 2.5 i18n 已随 loadData 载入 ⇒ 再套一次文案（首次调用只设了 state.currentLang）
@@ -922,8 +942,10 @@ function addEventListeners() {
         _prefetchedLangs.add(lang);
         const urls = Lang.TABLES.map(t => 'langs_json/' + t + '_' + lang + '.json');
         urls.push('langs_json/i18n_' + lang + '.json',
-            'data/heroes_skills_' + lang + '.json',
-            'data/heroes_skills_balanced_' + lang + '.json');
+            'data/heroes_skills_' + lang + '.json');
+        if (state.balanceEnabled) {
+            urls.push('data/heroes_skills_balanced_' + lang + '.json');
+        }
         urls.forEach(u => { fetch(av(u), { priority: 'low' }).catch(() => { }); });
     }
     let _prefetchTimer = null;

@@ -3598,11 +3598,12 @@ function renderDetailsInModal(hero, context = {}) {
                             'knight': 'knights',
                             'fable': 'fables',
                             'shady_scoundrels': 'scoundrel',
+                            'gridiron': 'american_football',
                         };
 
                         const srcKey = String(hero.sourceId || '').toLowerCase();
 
-                        if (hero.family && (hero.family.includes('hotm') || hero.family === 'mystery')) {
+                        if (hero.family && (hero.family.includes('hotm'))) {
                             return colorKey + "_alt";
                         } else if (srcKey === 'season2') {
                             if (hero.family === 'japanese') {

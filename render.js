@@ -234,7 +234,7 @@ var _vtRafPending = false;
 
 // 卡片视图：按“行窗口”虚拟化，避免 2000+ 张头像卡一次性建 DOM。
 var _cardHeroes = null;
-var _cardLayout = { cols: 5, cardW: 0, cardH: 150, gap: 6, padX: 6 };
+var _cardLayout = { cols: 5, cardW: 0, cardH: 150, gap: 6, padX: 6, width: 0 };
 var _cardRange = null;
 var _cardNodes = new Map();      // index → 已建卡片节点；滚动只增删边界，不重建整个窗口
 var _cardScrollBound = false;
@@ -601,7 +601,8 @@ function computeHeroCardLayout() {
     const cardW = Math.max(1, (contentW - gap * (cols - 1)) / cols);
     // 卡片使用 166:225 的头像原图比例，文字底框叠在头像下半部，不再额外占高度。
     const cardH = Math.max(1, (cardW - 4) * 225 / 166 + 4);
-    return { cols, cardW, cardH, gap, padX, zoom };
+    // width 一并带出：卡片区宽度变化时（根滚动条出现/消失）据此判断是否要重排。
+    return { cols, cardW, cardH, gap, padX, zoom, width };
 }
 
 function applyHeroCardLayout(layout) {
@@ -854,6 +855,7 @@ function renderCards(heroes) {
     _cardHeroes = heroes;
     _cardLayout = computeHeroCardLayout();
     applyHeroCardLayout(_cardLayout);
+    ensureHeroCardResizeObserver();
     if (wrapper) wrapper.scrollTop = 0;
     heroCardPaint(true);
     if (!_cardScrollBound && wrapper) {
@@ -866,6 +868,7 @@ function renderCards(heroes) {
 function heroCardLayoutEqual(a, b) {
     if (!a || !b) return false;
     return a.cols === b.cols &&
+        Math.abs((a.width || 0) - (b.width || 0)) < 0.01 &&
         Math.abs(a.cardW - b.cardW) < 0.01 &&
         Math.abs(a.cardH - b.cardH) < 0.01 &&
         a.gap === b.gap &&
@@ -883,6 +886,27 @@ function refreshHeroCardLayout() {
     // 手机浏览器工具栏收起时只改变视口高度，卡片宽度、列数和总滚动高度都不变；
     // 这时只增量补边界卡，绝不能整窗清空重建，否则会闪一下再跳。
     heroCardPaint(!same);
+}
+
+/**
+ * 盯住卡片区自身宽度，宽度真的变了才重算布局。
+ * window 的 resize 只在“滚动条消失”时触发（例如打开详情弹窗给 body 加 overflow:hidden
+ * 后根滚动条让出的 15~17px），"滚动条回来"那一下不触发；只靠 resize 会让卡片保持按
+ * 更宽的宽度排版，关闭弹窗后被结果区自己的竖向滚动条压住最右一列。这里两个方向都能回退。
+ */
+var _cardResizeObserver = null;
+function ensureHeroCardResizeObserver() {
+    if (_cardResizeObserver || typeof ResizeObserver !== 'function') return;
+    const view = uiElements.heroCardView;
+    if (!view) return;
+    _cardResizeObserver = new ResizeObserver(() => {
+        if (state.listViewMode !== 'cards' || !_cardHeroes) return;
+        const width = view.clientWidth;
+        if (width < 1) return;                                   // 视图隐藏（display:none）时不重算
+        if (Math.abs(width - (_cardLayout.width || 0)) < 0.5) return;
+        refreshHeroCardLayout();
+    });
+    _cardResizeObserver.observe(view);
 }
 
 // ── 虚拟滚动：只渲染可见窗口，上下用 spacer 行撑起总滚动高度（行高 uniform）──

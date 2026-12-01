@@ -3696,3 +3696,13 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
     }
   }
 }
+
+/* ==================== 根滚动条常驻槽位（2026-12-01） ====================
+   详情/筛选等弹窗打开时，body 会加 .modal-open{overflow:hidden}，根滚动条随之消失，
+   页面可用宽度瞬间多出 15~17px：卡片视图按变宽后的尺寸重排，关闭弹窗时根滚动条回来
+   却没有对应的 resize 事件，卡片保持偏宽，最右一列会被结果区自己的竖向滚动条压住。
+   在根元素常驻滚动条槽位，让弹窗开合前后布局宽度完全一致（结果区 #results-wrapper
+   本来就有 scrollbar-gutter:stable，这里补的是页面根）。 */
+html{
+  scrollbar-gutter:stable;
+}

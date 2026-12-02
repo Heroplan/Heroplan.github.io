@@ -15,7 +15,7 @@
          ⚠ 别再往这里加档：preload 默认 High，加多了会挤掉 defer 脚本链（Low）的带宽，
          脚本链晚到 ⇒ 启动反而更慢（语言表/小数据档预载均实测零和或负收益）。
          其余数据档由 utils.js::loadData 与语言表并行发起。 -->
-    <script src="./asset_ver.js?v=20261201u"></script>
+    <script src="./asset_ver.js?v=20261202a"></script>
     <script>
         (function () {
             if (!window.AV) return;
@@ -413,7 +413,7 @@
     </script>
     <!-- 一律使用系统字体（见 style.css 的 font-family 栈）；跨源 Web 字体渲染阻塞且 font swap 造成 CLS，勿引入。 -->
     <link rel="stylesheet" href="theme.css?v=20261201a">
-    <link rel="stylesheet" href="style.css?v=20261201d">
+    <link rel="stylesheet" href="style.css?v=20261202b">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPVF61FMD9"></script>
     <script>
@@ -795,14 +795,14 @@
                     <div class="chat-simulator-container">
                         <div class="chat-mobile-tabs" role="tablist">
                             <button class="tab-button active" data-chat-panel="chat-panel-io"
-                                data-lang-key="chatPanelTitleIO" role="tab" aria-selected="true">输入与预览</button>
+                                data-lang-key="chatPanelTitleIO" role="tab" aria-selected="true">预览</button>
                             <button class="tab-button" data-chat-panel="chat-panel-colors"
-                                data-lang-key="chatPanelTitleColors" role="tab" aria-selected="false">选择颜色</button>
+                                data-lang-key="chatPanelTitleColors" role="tab" aria-selected="false">颜色</button>
                             <button class="tab-button" data-chat-panel="chat-panel-emojis"
-                                data-lang-key="chatPanelTitleEmojis" role="tab" aria-selected="false">选择表情</button>
+                                data-lang-key="chatPanelTitleEmojis" role="tab" aria-selected="false">表情</button>
                         </div>
                         <div class="chat-simulator-panel chat-panel-io active">
-                            <h3 data-lang-key="chatPanelTitleIO">输入与预览</h3>
+                            <h3 data-lang-key="chatPanelTitleIO">预览</h3>
                             <div id="chat-simulator-preview-wrapper">
                                 <div id="chat-simulator-preview"></div>
                             </div>
@@ -813,7 +813,7 @@
                         </div>
 
                         <div class="chat-simulator-panel chat-panel-colors">
-                            <h3 data-lang-key="chatPanelTitleColors">选择颜色<button
+                            <h3 data-lang-key="chatPanelTitleColors">颜色<button
                                     class="panel-toggle-btn expanded">▼</button></h3>
                             <div class="panel-content">
                                 <div id="custom-color-picker">
@@ -843,7 +843,7 @@
                         </div>
 
                         <div class="chat-simulator-panel chat-panel-emojis">
-                            <h3 data-lang-key="chatPanelTitleEmojis">选择表情<button
+                            <h3 data-lang-key="chatPanelTitleEmojis">表情<button
                                     class="panel-toggle-btn expanded">▼</button></h3>
                             <div class="panel-content">
                                 <div id="emoji-grid">
@@ -913,72 +913,7 @@
                             <label for="passives-input" data-lang-key="passiveSkillLabel">被动技能文本:</label>
                             <input type="text" id="passives-input" placeholder="" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
                         </div>
-                        <div class="advanced-toggle-grid">
-                        <div class="filter-item toggle-item">
-                            <label for="enable-skill-quick-search-checkbox" data-lang-key="enableSkillQuickSearchLabel">一键搜索技能词条</label>
-                            <div class="input-with-help">
-                                <div class="checkbox-container" style="flex-grow:1;">
-                                    <input type="checkbox" id="enable-skill-quick-search-checkbox" checked>
-                                    <label for="enable-skill-quick-search-checkbox" class="checkbox-label"
-                                        data-lang-key="enableSkillQuickSearchToggle">启用</label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="filter-item toggle-item">
-                            <label for="highlight-skill-terms-checkbox" data-lang-key="highlightSkillTermsLabel">高亮技能词条</label>
-                            <div class="input-with-help">
-                                <div class="checkbox-container" style="flex-grow:1;">
-                                    <input type="checkbox" id="highlight-skill-terms-checkbox" checked>
-                                    <label for="highlight-skill-terms-checkbox" class="checkbox-label"
-                                        data-lang-key="highlightSkillTermsToggle">启用</label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="filter-item toggle-item">
-                            <label for="show-skill-types-in-details-checkbox" data-lang-key="showSkillTypesInDetailsLabel">详情页显示技能类别</label>
-                            <div class="input-with-help">
-                                <div class="checkbox-container">
-                                    <input type="checkbox" id="show-skill-types-in-details-checkbox" checked>
-                                    <label for="show-skill-types-in-details-checkbox" class="checkbox-label"
-                                        data-lang-key="showSkillTypesToggle">启用</label>
-                                </div>
-                            </div>
-                        </div>
                         
-                        <div class="filter-item toggle-item">
-                            <label for="show-skill-types-in-team-checkbox" data-lang-key="showSkillTypesInTeamLabel">队伍模拟器显示技能类别</label>
-                            <div class="input-with-help">
-                                <div class="checkbox-container">
-                                    <input type="checkbox" id="show-skill-types-in-team-checkbox" checked>
-                                    <label for="show-skill-types-in-team-checkbox" class="checkbox-label"
-                                        data-lang-key="showSkillTypesToggle">启用</label>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="filter-item toggle-item">
-                            <label for="show-event-name-checkbox" data-lang-key="showEventNameLabel">显示活动名称</label>
-                            <div class="input-with-help">
-                                <div class="checkbox-container">
-                                    <input type="checkbox" id="show-event-name-checkbox" checked>
-                                    <label for="show-event-name-checkbox" class="checkbox-label"
-                                        data-lang-key="showSkillTypesToggle">启用</label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="filter-item toggle-item">
-                            <label for="show-circle-ray-checkbox" data-lang-key="showCircleRayLabel">英雄立绘中显示元素光效</label>
-                            <div class="input-with-help">
-                                <div class="checkbox-container">
-                                    <input type="checkbox" id="show-circle-ray-checkbox" checked>
-                                    <label for="show-circle-ray-checkbox" class="checkbox-label"
-                                        data-lang-key="showCircleRayToggle">启用</label>
-                                </div>
-                            </div>
-                        </div>
-                        </div>
 
                         <div
                             style="border-top: 1px dashed var(--md-sys-color-outline); margin-top: 1rem; padding-top: 1rem;">
@@ -996,7 +931,7 @@
                                 <div class="filter-item">
                                     <label>
                                         <img id="hero-academy-icon" src="imgs/event/academy10.webp" class="event-icon" alt="Hero Academy" />
-                                        <span data-lang-key="heroAcademyEventLabel">英雄学院列表:</span>
+                                        <span data-lang-key="heroAcademyEventLabel">英雄学院 10:</span>
                                     </label>
                                     <div class="input-with-right-button">
                                         <span id="hero-academy-date-display" class="date-display-box"></span>
@@ -1041,67 +976,6 @@
                             </div>
                         </div>
 
-                        <div
-                            style="border-top: 1px dashed var(--md-sys-color-outline); margin-top: 1rem; padding-top: 1rem;">
-                            <div class="default-stat-selectors">
-                                <div class="details-selector-item">
-                                    <label for="default-limit-break-select"
-                                        data-lang-key="limitBreakSetting">界限突破设置</label>
-                                    <select id="default-limit-break-select">
-                                        <option value="none" data-lang-key="noLimitBreak">无界限突破</option>
-                                        <option value="lb1" data-lang-key="lb1">界限突破1</option>
-                                        <option value="lb2" data-lang-key="lb2">界限突破2</option>
-                                    </select>
-                                </div>
-                                <div class="details-selector-item">
-                                    <label for="default-talent-select" data-lang-key="talentSetting">天赋设置</label>
-                                    <select id="default-talent-select">
-                                        <option value="none" data-lang-key="noTalent">无天赋</option>
-                                        <option value="talent20" data-lang-key="talent20">20天赋</option>
-                                        <option value="talent25" data-lang-key="talent25">25天赋</option>
-                                    </select>
-                                </div>
-                                <div class="details-selector-item">
-                                    <label for="default-talent-strategy-select"
-                                        data-lang-key="prioritySetting">天赋优先级</label>
-                                    <select id="default-talent-strategy-select">
-                                        <option value="atk-def-hp" data-lang-key="attackPriority"></option>
-                                        <option value="atk-hp-def" data-lang-key="attackPriority2"></option>
-                                        <option value="def-hp-atk" data-lang-key="defensePriority"></option>
-                                        <option value="def-atk-hp" data-lang-key="defensePriority2"></option>
-                                        <option value="hp-def-atk" data-lang-key="healthPriority"></option>
-                                        <option value="hp-atk-def" data-lang-key="healthPriority2"></option>
-                                    </select>
-                                </div>
-                                <div class="toggle-bottom-row">
-                                <div class="details-selector-item toggle-item">
-                                    <div class="toggle-label-row">
-                                        <label for="default-mana-priority-checkbox"
-                                            data-lang-key="manaPriorityLabel">法力加成优先</label>
-                                        <button id="lb-talent-help-btn" class="help-btn" type="button">?</button>
-                                    </div>
-                                    <div class="input-with-help">
-                                        <div class="checkbox-container" style="flex-grow:1;">
-                                            <input type="checkbox" id="default-mana-priority-checkbox">
-                                            <label for="default-mana-priority-checkbox" class="checkbox-label"
-                                                data-lang-key="manaPriorityToggle">优先选择</label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="details-selector-item toggle-item">
-                                    <label for="show-lb-talent-details-checkbox"
-                                        data-lang-key="showLbTalentDetailsLabel">详情页显示属性加成设置</label>
-                                    <div class="input-with-help">
-                                        <div class="checkbox-container" style="flex-grow:1;">
-                                            <input type="checkbox" id="show-lb-talent-details-checkbox" checked>
-                                            <label for="show-lb-talent-details-checkbox" class="checkbox-label"
-                                                data-lang-key="showLbTalentDetailsToggle">显示</label>
-                                        </div>
-                                    </div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
 
                         <div class="stat-filter-grid">
                             <div class="filter-item-compact stat-range-item">
@@ -1160,6 +1034,145 @@
                     </div>
                 </div>
 
+                <div class="filter-card filter-card-advanced-settings">
+                    <div class="filter-header" id="advanced-settings-header">
+                        <div class="filter-title-container">
+                            <h2 data-lang-key="advancedSettings">高级设置</h2>
+                        </div>
+                        <button class="toggle-button" data-target="advanced-settings-content">▼</button>
+                    </div>
+                    <div id="advanced-settings-content" class="filter-content">
+                        <div class="advanced-toggle-grid">
+                            <div class="filter-item toggle-item">
+                                <label for="enable-skill-quick-search-checkbox"
+                                    data-lang-key="enableSkillQuickSearchLabel">一键搜索技能词条</label>
+                                <div class="input-with-help">
+                                    <div class="checkbox-container" style="flex-grow:1;">
+                                        <input type="checkbox" id="enable-skill-quick-search-checkbox" checked>
+                                        <label for="enable-skill-quick-search-checkbox" class="checkbox-label"
+                                            data-lang-key="enableSkillQuickSearchToggle">启用</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item toggle-item">
+                                <label for="highlight-skill-terms-checkbox"
+                                    data-lang-key="highlightSkillTermsLabel">高亮技能词条</label>
+                                <div class="input-with-help">
+                                    <div class="checkbox-container" style="flex-grow:1;">
+                                        <input type="checkbox" id="highlight-skill-terms-checkbox" checked>
+                                        <label for="highlight-skill-terms-checkbox" class="checkbox-label"
+                                            data-lang-key="highlightSkillTermsToggle">启用</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item toggle-item">
+                                <label for="show-skill-types-in-details-checkbox"
+                                    data-lang-key="showSkillTypesInDetailsLabel">详情页显示技能类别</label>
+                                <div class="input-with-help">
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="show-skill-types-in-details-checkbox" checked>
+                                        <label for="show-skill-types-in-details-checkbox" class="checkbox-label"
+                                            data-lang-key="showSkillTypesToggle">启用</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item toggle-item">
+                                <label for="show-skill-types-in-team-checkbox"
+                                    data-lang-key="showSkillTypesInTeamLabel">队伍模拟器显示技能类别</label>
+                                <div class="input-with-help">
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="show-skill-types-in-team-checkbox" checked>
+                                        <label for="show-skill-types-in-team-checkbox" class="checkbox-label"
+                                            data-lang-key="showSkillTypesToggle">启用</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item toggle-item">
+                                <label for="show-event-name-checkbox"
+                                    data-lang-key="showEventNameLabel">显示活动名称</label>
+                                <div class="input-with-help">
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="show-event-name-checkbox" checked>
+                                        <label for="show-event-name-checkbox" class="checkbox-label"
+                                            data-lang-key="showSkillTypesToggle">启用</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item toggle-item">
+                                <label for="show-circle-ray-checkbox"
+                                    data-lang-key="showCircleRayLabel">英雄立绘中显示元素光效</label>
+                                <div class="input-with-help">
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="show-circle-ray-checkbox" checked>
+                                        <label for="show-circle-ray-checkbox" class="checkbox-label"
+                                            data-lang-key="showCircleRayToggle">启用</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="advanced-settings-defaults">
+                            <div class="default-stat-selectors">
+                                <div class="details-selector-item">
+                                    <label for="default-limit-break-select"
+                                        data-lang-key="limitBreakSetting">界限突破设置</label>
+                                    <select id="default-limit-break-select">
+                                        <option value="none" data-lang-key="noLimitBreak">无界限突破</option>
+                                        <option value="lb1" data-lang-key="lb1">界限突破1</option>
+                                        <option value="lb2" data-lang-key="lb2">界限突破2</option>
+                                    </select>
+                                </div>
+                                <div class="details-selector-item">
+                                    <label for="default-talent-select"
+                                        data-lang-key="talentSetting">天赋设置</label>
+                                    <select id="default-talent-select">
+                                        <option value="none" data-lang-key="noTalent">无天赋</option>
+                                        <option value="talent20" data-lang-key="talent20">20天赋</option>
+                                        <option value="talent25" data-lang-key="talent25">25天赋</option>
+                                    </select>
+                                </div>
+                                <div class="details-selector-item">
+                                    <label for="default-talent-strategy-select"
+                                        data-lang-key="prioritySetting">天赋优先级</label>
+                                    <select id="default-talent-strategy-select">
+                                        <option value="atk-def-hp" data-lang-key="attackPriority"></option>
+                                        <option value="atk-hp-def" data-lang-key="attackPriority2"></option>
+                                        <option value="def-hp-atk" data-lang-key="defensePriority"></option>
+                                        <option value="def-atk-hp" data-lang-key="defensePriority2"></option>
+                                        <option value="hp-def-atk" data-lang-key="healthPriority"></option>
+                                        <option value="hp-atk-def" data-lang-key="healthPriority2"></option>
+                                    </select>
+                                </div>
+                                <div class="toggle-bottom-row">
+                                    <div class="details-selector-item toggle-item">
+                                        <div class="toggle-label-row">
+                                            <label for="default-mana-priority-checkbox"
+                                                data-lang-key="manaPriorityLabel">法力加成优先</label>
+                                            <button id="lb-talent-help-btn" class="help-btn" type="button">?</button>
+                                        </div>
+                                        <div class="input-with-help">
+                                            <div class="checkbox-container" style="flex-grow:1;">
+                                                <input type="checkbox" id="default-mana-priority-checkbox">
+                                                <label for="default-mana-priority-checkbox" class="checkbox-label"
+                                                    data-lang-key="manaPriorityToggle">优先选择</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="details-selector-item toggle-item">
+                                        <label for="show-lb-talent-details-checkbox"
+                                            data-lang-key="showLbTalentDetailsLabel">详情页显示属性加成设置</label>
+                                        <div class="input-with-help">
+                                            <div class="checkbox-container" style="flex-grow:1;">
+                                                <input type="checkbox" id="show-lb-talent-details-checkbox" checked>
+                                                <label for="show-lb-talent-details-checkbox" class="checkbox-label"
+                                                    data-lang-key="showLbTalentDetailsToggle">显示</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="filter-actions">
@@ -1234,9 +1247,9 @@
     <script src="./utils.js?v=20261201h" defer></script>
     <script src="./state.js?v=20261201f" defer></script>
     <script src="./theme-config.js?v=20261201a" defer></script>
-    <script src="./ui.js?v=20261201c" defer></script>
+    <script src="./ui.js?v=20261202b" defer></script>
     <script src="./filters.js?v=20261201c" defer></script>
-    <script src="./render.js?v=20261201j" defer></script>
+    <script src="./render.js?v=20261202b" defer></script>
     <script src="./special-views.js?v=20261201a" defer></script>
     <!-- 视图脚本懒加载（抽奖/队伍/聊天）：type 为非 JS MIME ⇒ 浏览器只当数据块存着，
          不下载也不执行；首次打开对应视图时 special-views.js::ensureViewScripts 按这里的

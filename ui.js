@@ -1033,3 +1033,346 @@ function closeHeroPortraitModal() {
         history.back();
     }
 }
+
+/* ===== 紧凑控件文本自适应 =====
+ * 筛选弹窗、快捷筛选栏、详情页设置面板、聊天/抽奖/队伍等特殊视图里，
+ * 固定宽度的按钮 / 标签 / 下拉触发器在长语言下会折成 2~3 行，把整行撑高。
+ * 这里按元素实际可用宽度反算字号：优先单行；缩到下限仍放不下时，
+ * 最多允许 N 行并做 balance 断行，避免继续撑高。
+ *
+ * 只处理下面 RULES 命中的“控件文本”，不碰正文段落、表格单元格，
+ * 也不碰详情页名字/称号（那三个元素由 render.js 的 fitTitleBlock 单独处理）。
+ * 每次重算前先清空内联 font-size，因此断点/主题/语言切换后都会按当前 CSS 重新取基准字号。
+ */
+(function () {
+    if (window.__uiFitTextInstalled) return;
+    window.__uiFitTextInstalled = true;
+
+    // lines: 允许的最大行数（1 = 必须单行）；min: 最小字号（px）；clip: 单行仍放不下时裁切。
+    var RULES = [
+        // —— 筛选弹窗 ——
+        { sel: '#filters-modal-title', min: 15, lines: 1 },
+        { sel: '#filters-modal .filter-header h2', min: 12, lines: 1 },
+        { sel: '#filters-modal .filter-item:not(.toggle-item) > label', min: 11.5, lines: 1, skipImage: true },
+        { sel: '#filters-modal .toggle-item > label', min: 10.6, lines: 2 },
+        { sel: '#filters-modal .details-selector-item > label', min: 10.6, lines: 2 },
+        { sel: '#filters-modal .filter-button', min: 10, lines: 2 },
+        { sel: '#filters-modal .stat-range-title', min: 10.5, lines: 1 },
+        { sel: '#filters-modal .stat-range-caption', min: 9.5, lines: 1 },
+        { sel: '#filters-modal .md3-select-trigger', min: 10.2, lines: 1, clip: true },
+        { sel: '#filters-modal .filter-actions .action-button', min: 10.8, lines: 2 },
+        // —— 列表上方便捷筛选 ——
+        { sel: '#quick-search-bar .quick-filter-button', min: 10.2, lines: 1 },
+        { sel: '#quick-search-bar label', min: 10.5, lines: 1 },
+        // —— 详情页设置面板（桌面右栏 / 移动端折叠区） ——
+        { sel: '#modal .cy-panel-head .uniform-style', min: 12, lines: 2 },
+        { sel: '#modal .modal-talent-settings-grid .details-selector-item > label', min: 10.2, lines: 2 },
+        { sel: '#modal .modal-talent-settings-grid .details-toggle-item > label', min: 10.2, lines: 2 },
+        { sel: '#modal .modal-talent-settings-grid .checkbox-label', min: 9.5, lines: 1, skipImage: true },
+        { sel: '#modal .modal-talent-settings-grid .md3-select-trigger', min: 9.8, lines: 1, clip: true },
+        // —— 特殊视图：聊天模拟器 / 抽奖 / 队伍 ——
+        // group: 同一排标签统一取组内最小字号，避免“一个 11px、一个 16px”的参差。
+        { sel: '#chat-simulator-view .chat-mobile-tabs .tab-button', min: 12.5, lines: 2, group: '.chat-mobile-tabs' },
+        { sel: '#chat-simulator-view .chat-simulator-panel h3', min: 11, lines: 1 },
+        { sel: '#chat-simulator-view .action-button', min: 10.5, lines: 1 },
+        { sel: '#lottery-simulator-wrapper .tab-button', min: 11.5, lines: 2, group: '.lottery-mobile-tabs' },
+        { sel: '#saved-teams-panel .tab-button', min: 10.5, lines: 1 },
+        { sel: '#saved-teams-panel .action-button', min: 10.5, lines: 1 }
+    ];
+
+    function px(v) {
+        var n = parseFloat(v);
+        return isFinite(n) ? n : 0;
+    }
+
+    function textWidth(el) {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var rects = range.getClientRects();
+        var left = Infinity, right = -Infinity;
+        for (var i = 0; i < rects.length; i++) {
+            var r = rects[i];
+            if (r.width < 0.5) continue;
+            if (r.left < left) left = r.left;
+            if (r.right > right) right = r.right;
+        }
+        return right > left ? right - left : 0;
+    }
+
+    // 用 Range 每行的 top 去重来数行：inline-flex / display:table 上比 clientHeight 可靠。
+    function lineCount(el) {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var rects = range.getClientRects();
+        var tops = [];
+        for (var i = 0; i < rects.length; i++) {
+            var r = rects[i];
+            if (r.width < 0.5 || r.height < 0.5) continue;
+            var top = Math.round(r.top);
+            var seen = false;
+            for (var j = 0; j < tops.length; j++) {
+                if (Math.abs(tops[j] - top) < 3) { seen = true; break; }
+            }
+            if (!seen) tops.push(top);
+        }
+        return tops.length || 1;
+    }
+
+    function resetStyle(el) {
+        el.style.fontSize = '';
+        el.style.whiteSpace = '';
+        el.style.textWrap = '';
+        el.style.overflow = '';
+        el.style.textOverflow = '';
+    }
+
+    // 设置完最终字号后再按“当下真实宽度”验一次行数。二分过程中元素的宽度
+    // 可能还在随弹窗/页签过渡变化，这一步专门兜住“刚设完就多出一行”的情况。
+    function settleLines(el, rule) {
+        var floor = rule.floor || Math.max(9.5, rule.min - 2.2);
+        for (var guard = 0; guard < 16; guard++) {
+            if (lineCount(el) <= rule.lines) return;
+            var fs = px(getComputedStyle(el).fontSize);
+            if (fs <= floor + 0.01) return;
+            el.style.fontSize = Math.max(floor, fs - 0.25).toFixed(2) + 'px';
+        }
+    }
+
+    function fitOne(el, rule) {
+        // 不少按钮带 transition:all，改字号会动画过渡，导致测量读到中间值；
+        // 测量期间先关掉过渡，结束强制回流后再恢复。
+        var prevTransition = el.style.transition;
+        el.style.transition = 'none';
+        try {
+            fitOneInner(el, rule);
+        } finally {
+            void el.offsetWidth;
+            el.style.transition = prevTransition;
+        }
+    }
+
+    function fitOneInner(el, rule) {
+        // 隐藏（折叠面板 / 未打开的 dialog）时量不到宽度，等显示后由观察器再算。
+        if (!el.getClientRects().length) return;
+        var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        if (el.querySelector('br')) return;                 // 手写换行不参与
+        if (rule.skipImage && el.querySelector('img')) return;
+        if (el.closest('.hero-title-block')) return;        // 名字/称号有自己的 fitTitleBlock
+
+        resetStyle(el);
+        var cs = getComputedStyle(el);
+        var base = px(cs.fontSize);
+        var avail = el.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight)
+            - px(cs.borderLeftWidth) - px(cs.borderRightWidth);
+        if (base < 1 || avail < 12) return;
+
+        // 先强制单行测量真实文本宽度；折行状态下 Range 量到的是“折行后的并集宽度”。
+        el.style.whiteSpace = 'nowrap';
+        var tw = textWidth(el);
+        if (tw <= avail + 0.6) {                            // 原字号就放得下，保持不动
+            el.style.whiteSpace = '';
+            return;
+        }
+
+        var fitted = base * (avail - 0.6) / tw;
+        if (fitted >= rule.min) {
+            var target = Math.max(rule.min, Math.min(base, fitted));
+            el.style.fontSize = target.toFixed(2) + 'px';
+            // 线性估算会有 1px 级误差，按实际宽度再收一次，避免 nowrap 溢出被裁掉。
+            var tw2 = textWidth(el);
+            if (tw2 <= avail + 0.6) return;
+            var target2 = target * (avail - 0.6) / tw2;
+            if (target2 >= rule.min) {
+                el.style.fontSize = target2.toFixed(2) + 'px';
+                if (textWidth(el) <= avail + 1.2) return;
+            }
+            // 收不下去就交给下面的多行/裁切分支处理。
+        }
+
+        if (rule.lines > 1) {
+            // 单行缩到下限也不够：允许 N 行。先看下限能否放下：
+            // 放得下就从下限往上二分找“仍不超过 N 行”的最大字号（别白白停在最小字号）；
+            // 放不下再向下压到能放下为止。
+            el.style.whiteSpace = '';
+            el.style.textWrap = 'balance';
+            el.style.fontSize = rule.min.toFixed(2) + 'px';
+            if (lineCount(el) > rule.lines) {
+                var lo = rule.floor || Math.max(9.5, rule.min - 2.2), hi = rule.min;
+                for (var i = 0; i < 7; i++) {
+                    var mid = (lo + hi) / 2;
+                    el.style.fontSize = mid.toFixed(2) + 'px';
+                    if (lineCount(el) <= rule.lines) lo = mid; else hi = mid;
+                }
+                el.style.fontSize = lo.toFixed(2) + 'px';
+            } else {
+                var lo2 = rule.min, hi2 = base;
+                el.style.fontSize = hi2.toFixed(2) + 'px';
+                if (lineCount(el) <= rule.lines) return;
+                for (var k = 0; k < 7; k++) {
+                    var mid2 = (lo2 + hi2) / 2;
+                    el.style.fontSize = mid2.toFixed(2) + 'px';
+                    if (lineCount(el) <= rule.lines) lo2 = mid2; else hi2 = mid2;
+                }
+                el.style.fontSize = lo2.toFixed(2) + 'px';
+            }
+            settleLines(el, rule);
+            return;
+        }
+
+        // 必须单行且已到下限：裁切（下拉触发器这类不能用换行撑高）。
+        el.style.fontSize = rule.min.toFixed(2) + 'px';
+        if (rule.clip) {
+            el.style.overflow = 'hidden';
+            el.style.textOverflow = 'ellipsis';
+            // 被裁掉的值至少还能在悬停时看全（移动端靠点开下拉看）。
+            if (!el.getAttribute('title')) el.setAttribute('title', text);
+        }
+    }
+
+    // 同一组标签（如聊天页三个 tab）统一字号：取组内最小，允许组内长文案折到 2 行。
+    // 关键：统一后再按“最终实际宽度”逐级校验一次。窄屏（尤其 320px）下弹窗/页签
+    // 的宽度在过渡结束后还会再收 3~5px，若只按过渡中的宽度算，就会出现
+    // “字号 15.48px、实际 3 行、整排被撑到 81px”的假命中。
+    function unifyGroup(rule) {
+        var list = document.querySelectorAll(rule.sel);
+        var els = [];
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].getClientRects().length) els.push(list[i]);
+        }
+        if (els.length < 2) return;
+        var min = Infinity;
+        els.forEach(function (el) {
+            var fs = px(getComputedStyle(el).fontSize);
+            if (fs < min) min = fs;
+        });
+        if (!isFinite(min)) return;
+
+        var floor = Math.max(9.5, rule.min - 2.2);
+        var target = Math.max(floor, min);
+        var apply = function (fs) {
+            els.forEach(function (el) {
+                var t = el.style.transition;
+                el.style.transition = 'none';
+                el.style.fontSize = fs.toFixed(2) + 'px';
+                el.style.whiteSpace = 'normal';
+                el.style.textWrap = 'balance';
+                void el.offsetWidth;
+                el.style.transition = t;
+            });
+        };
+        apply(target);
+        // 统一字号后若仍有 tab 超过允许行数，整组一起降，保持“同一排字号一致”。
+        for (var guard = 0; guard < 24 && target > floor; guard++) {
+            var over = false;
+            for (var j = 0; j < els.length; j++) {
+                if (lineCount(els[j]) > rule.lines) { over = true; break; }
+            }
+            if (!over) break;
+            target = Math.max(floor, target - 0.2);
+            apply(target);
+        }
+    }
+
+    function run() {
+        var done = new WeakSet();
+        for (var i = 0; i < RULES.length; i++) {
+            var rule = RULES[i];
+            var list;
+            try { list = document.querySelectorAll(rule.sel); } catch (e) { continue; }
+            for (var j = 0; j < list.length; j++) {
+                var el = list[j];
+                if (done.has(el)) continue;
+                done.add(el);
+                try { fitOne(el, rule); } catch (e) { /* 单个元素失败不影响其它 */ }
+            }
+        }
+        for (var k = 0; k < RULES.length; k++) {
+            if (RULES[k].group) {
+                try { unifyGroup(RULES[k]); } catch (e) { /* 忽略 */ }
+            }
+        }
+        observeTargets();
+    }
+
+    // 元素宽度只要真正变了（弹窗打开后内容区收窄、滚动条出现、断点切换），
+    // 就再算一次；只监听宽度、忽略字号变化引起的高度变化，避免自激循环。
+    var resizeObserver = null;
+    if (window.ResizeObserver) {
+        resizeObserver = new ResizeObserver(function (entries) {
+            var dirty = false;
+            for (var i = 0; i < entries.length; i++) {
+                var w = entries[i].contentRect.width;
+                var last = entries[i].target.__uiFitWidth;
+                if (last == null || Math.abs(last - w) > 0.6) {
+                    entries[i].target.__uiFitWidth = w;
+                    dirty = true;
+                }
+            }
+            if (dirty) schedule();
+        });
+    }
+
+    function observeTargets() {
+        if (!resizeObserver) return;
+        for (var i = 0; i < RULES.length; i++) {
+            var list;
+            try { list = document.querySelectorAll(RULES[i].sel); } catch (e) { continue; }
+            for (var j = 0; j < list.length; j++) {
+                if (list[j].__uiFitObserved) continue;
+                list[j].__uiFitObserved = true;
+                resizeObserver.observe(list[j]);
+            }
+        }
+    }
+
+    var scheduled = false;
+    var lateTimer = null;
+    var lateTimer2 = null;
+    function schedule() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(function () {
+            scheduled = false;
+            run();
+        });
+        // 弹窗打开/收起有过渡，rAF 这一帧里底部按钮可能还没布局出宽度；
+        // 再补两次延迟重算（频繁调度时只保留最后一次）：
+        // 320ms 处理底部按钮，800ms 兜住“过渡结束后内容区又收窄几像素”。
+        if (lateTimer) clearTimeout(lateTimer);
+        lateTimer = setTimeout(run, 320);
+        if (lateTimer2) clearTimeout(lateTimer2);
+        lateTimer2 = setTimeout(run, 800);
+    }
+
+    // 只观察承载这些控件的容器，避免表格滚动/虚拟列表频繁触发。
+    var ROOTS = [
+        '#filters-modal', '#quick-search-bar', '#modal',
+        '#chat-simulator-view', '#lottery-simulator-wrapper', '#team-simulator-wrapper',
+        '#wanted-mission-view', '#farming-guide-view'
+    ];
+    var childObserver = new MutationObserver(schedule);
+    var attrObserver = new MutationObserver(schedule);
+    ROOTS.forEach(function (sel) {
+        var el = document.querySelector(sel);
+        if (!el) return;
+        childObserver.observe(el, { childList: true, subtree: true, characterData: true });
+        // 只盯容器自身的 class/style（hidden 切换），不盯内部，避免动画类名刷屏。
+        attrObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        if (resizeObserver) resizeObserver.observe(el);
+    });
+
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('orientationchange', schedule, { passive: true });
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest &&
+            e.target.closest('#open-filters-btn, #filters-modal .toggle-button, #filters-modal .filter-header, #modal .cy-panel-head, #modal .filter-header, #chat-simulator-view .tab-button')) {
+            schedule();
+        }
+    }, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    window.addEventListener('load', schedule);
+    // 调试/手动兜底：控制台可 __uiFitText() 立刻重算一次。
+    window.__uiFitText = schedule;
+    schedule();
+})();

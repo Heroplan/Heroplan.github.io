@@ -4115,6 +4115,173 @@ function getColorFilterForHero(color) {
     row.classList.toggle('is-wrapped', wrapped);
   }
 
+  /* ── 名字 / 称号自适应字号 ────────────────────────────────────────
+     身份卡宽度是固定的：桌面左栏 264px、手机名字列约 170px。
+     德语、西语、印尼语等长名字与长称号在固定字号下会折成 2–4 行，
+     把整张身份卡撑高，头像和核心属性跟着往下掉。
+     这里按元素实际可用宽度定字号，而不是按视口统一缩放：
+       ① 先试单行：放不下就按「可用宽度 / 文字宽度」等比缩字号；
+       ② 缩到规则下限仍放不下：名字允许两行（保持下限字号），
+          称号 / 英文名改成两行均衡断行，再按两行宽度重算字号。
+     字号写成内联样式；容器宽度变化时先清空内联字号，回到 CSS 原字号重算。 */
+  var TITLE_FIT_RULES = [
+    { sel: '.hero-main-name',    min: 12.0, floor: 11.0, maxLines: 1 },
+    { sel: '.hero-english-name', min: 9.6,  floor: 8.8,  maxLines: 2 },
+    { sel: '.hero-fancy-name',   min: 10.6, floor: 9.2,  maxLines: 2 }
+  ];
+
+  function pxNum(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+
+  /* 元素自身的左右内边距 + 边框（em 内边距会随字号变，每次都要重算） */
+  function chromeX(el) {
+    var cs = getComputedStyle(el);
+    return pxNum(cs.paddingLeft) + pxNum(cs.paddingRight) +
+           pxNum(cs.borderLeftWidth) + pxNum(cs.borderRightWidth);
+  }
+
+  /* Range 量的是文字本身，不受 max-width 截断影响 */
+  function textWidth(el) {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    return r.getBoundingClientRect().width;
+  }
+
+  /* 实际渲染行数：临时去掉 min-height，用内容高度 / 行高算。
+     （Range.getClientRects 在 inline-flex / table 元素上分行不可靠，不能拿来判行数） */
+  function lineCount(el) {
+    var cs = getComputedStyle(el);
+    var lh = pxNum(cs.lineHeight);
+    if (!lh) lh = pxNum(cs.fontSize) * 1.2;
+    var prev = el.style.minHeight;
+    el.style.minHeight = '0px';
+    var h = el.getBoundingClientRect().height -
+            (pxNum(cs.paddingTop) + pxNum(cs.paddingBottom) +
+             pxNum(cs.borderTopWidth) + pxNum(cs.borderBottomWidth));
+    el.style.minHeight = prev;
+    return Math.max(1, Math.round(h / lh));
+  }
+
+  /* 单行模式：返回 true = 单行放得下（字号可能已经缩小） */
+  function fitOneLine(el, blockW, rule, capPx) {
+    el.style.whiteSpace = 'nowrap';
+    el.style.fontSize = '';
+    var base = pxNum(getComputedStyle(el).fontSize) || 16;
+    if (capPx && capPx < base) base = capPx;
+    el.style.fontSize = base + 'px';
+    var size = base;
+    var avail = blockW - chromeX(el);
+    var w = textWidth(el);
+    if (w <= avail) return true;
+
+    for (var i = 0; i < 8; i++) {
+      var next = size * avail / w * 0.98;
+      if (next > size - 0.05) next = size - 0.05;   /* 必须收敛，避免原地打转 */
+      size = Math.max(rule.min, next);
+      el.style.fontSize = size + 'px';
+      avail = blockW - chromeX(el);
+      w = textWidth(el);
+      if (w <= avail) return true;
+      if (size <= rule.min + 0.05) return false;
+    }
+    return false;
+  }
+
+  /* 两行模式：total 是单行时的文字总宽。先按总宽估一个字号并收敛到 ≤ maxLines，
+     再二分往上找「仍不超过 maxLines 的最大字号」——按总宽估算偏保守（断词会浪费行尾空间），
+     不往上找会把长称号缩得比实际需要更小。 */
+  function fitTwoLines(el, blockW, rule, total, capPx) {
+    el.style.whiteSpace = 'normal';
+    el.style.fontSize = '';
+    var base = pxNum(getComputedStyle(el).fontSize) || 16;
+    if (capPx && capPx < base) base = capPx;
+    var avail = blockW - chromeX(el);
+    var size = base;
+    if (total > avail * rule.maxLines) {
+      size = Math.max(rule.floor, Math.min(base, base * (avail * rule.maxLines * 0.97) / total));
+    }
+    el.style.fontSize = size + 'px';
+
+    for (var i = 0; i < 6; i++) {
+      var lines = lineCount(el);
+      if (lines <= rule.maxLines) break;
+      if (size <= rule.floor + 0.05) return;
+      /* 按「实际行数 / 目标行数」缩，比固定百分比收敛快 */
+      size = Math.max(rule.floor, size * (rule.maxLines / lines) * 0.99);
+      el.style.fontSize = size + 'px';
+    }
+    if (lineCount(el) > rule.maxLines) return;
+
+    var lo = size, hi = base;
+    for (var k = 0; k < 6 && hi - lo > 0.15; k++) {
+      var mid = (lo + hi) / 2;
+      el.style.fontSize = mid + 'px';
+      if (lineCount(el) <= rule.maxLines) lo = mid; else hi = mid;
+    }
+    el.style.fontSize = lo + 'px';
+  }
+
+  function fitTitleBlock(scope) {
+    var block = scope && scope.querySelector ? scope.querySelector('.hero-title-block') : null;
+    if (!block) return;
+    var blockW = block.clientWidth;
+    if (blockW < 80) return;              /* 弹窗未展开 / 隐藏，等下一次重排 */
+
+    var nameSize = 0;
+    TITLE_FIT_RULES.forEach(function (rule) {
+      var el = block.querySelector(rule.sel);
+      if (!el) return;
+      if (!(el.textContent || '').trim()) return;
+
+      /* 主名字被缩小后，英文名与称号跟着收一点，否则会出现「称号比主名字还大」的倒挂 */
+      var capPx = 0;
+      if (nameSize) {
+        if (rule.sel === '.hero-english-name') capPx = nameSize * 0.85;
+        else if (rule.sel === '.hero-fancy-name') capPx = nameSize * 0.92;
+      }
+
+      /* 回到 CSS 原字号 + 单行，重新量（white-space 用内联，避开 .skill-type-tag 的 normal） */
+      el.classList.remove('fit-nowrap', 'fit-wrap2');
+      el.style.fontSize = '';
+      el.style.whiteSpace = '';
+      el.style.minHeight = '';
+
+      if (fitOneLine(el, blockW, rule, capPx)) {
+        el.classList.add('fit-nowrap');
+      } else {
+        /* 单行缩到下限仍放不下：此时 white-space 仍是 nowrap，先量文字总宽 */
+        var total = textWidth(el);
+        el.classList.add('fit-wrap2');
+        if (rule.maxLines === 1) {
+          el.style.whiteSpace = 'normal';
+          el.style.fontSize = rule.min + 'px';
+        } else {
+          fitTwoLines(el, blockW, rule, total, capPx);
+        }
+      }
+
+      if (rule.sel === '.hero-main-name') {
+        nameSize = pxNum(getComputedStyle(el).fontSize);
+      }
+    });
+  }
+
+  /* 身份卡宽度变化（窗口缩放 / 侧栏滚动条出现）时重算，只认宽度变化 */
+  var titleRO = null;
+  function watchTitleBlock(shell) {
+    if (typeof ResizeObserver === 'undefined' || !shell) return;
+    var block = shell.querySelector('.hero-title-block');
+    if (!block) return;
+    if (titleRO) titleRO.disconnect();
+    var lastW = Math.round(block.clientWidth);
+    titleRO = new ResizeObserver(function () {
+      var w = Math.round(block.clientWidth);
+      if (!w || Math.abs(w - lastW) < 1) return;
+      lastW = w;
+      fitTitleBlock(shell);
+    });
+    titleRO.observe(block);
+  }
+
   /* ── 主重排 ── */
   function transform(mc) {
     if (!mc || mc.querySelector('.cy-shell')) return;
@@ -4296,6 +4463,10 @@ function getColorFilterForHero(color) {
       });
     }
 
+    /* 名字 / 称号按身份卡实际宽度定字号（长语言不折行撑高卡片） */
+    fitTitleBlock(shell);
+    watchTitleBlock(shell);
+
     /* 天赋树连接线：容器尺寸变了才会重算，推一把 */
     requestAnimationFrame(function () {
       window.dispatchEvent(new Event('resize'));
@@ -4328,7 +4499,7 @@ function getColorFilterForHero(color) {
     var modal = document.getElementById(MODAL_ID);
     if (modal) modal.classList.add('detail-sheet');
     new MutationObserver(tick).observe(mc, { childList: true });
-    /* 宽度变化后重新判断「一行 / 折行」（导航按钮 + 元信息条） */
+    /* 宽度变化后重新判断「一行 / 折行」（导航按钮 + 元信息条 + 名字块字号） */
     var rzTimer = null;
     window.addEventListener('resize', function () {
       clearTimeout(rzTimer);
@@ -4336,8 +4507,18 @@ function getColorFilterForHero(color) {
         var m = document.getElementById(MODAL_ID);
         if (!m) return;
         m.querySelectorAll('.scroll-to-section-btns, .details-info-line').forEach(checkWrap);
+        var shell = m.querySelector('.cy-shell');
+        if (shell) fitTitleBlock(shell);
       }, 120);
     });
+    /* 字体就绪后字宽可能变（现在站点没有 @font-face，留作兜底） */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var m = document.getElementById(MODAL_ID);
+        var shell = m && m.querySelector('.cy-shell');
+        if (shell) fitTitleBlock(shell);
+      });
+    }
     tick();
   }
 

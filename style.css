@@ -829,7 +829,7 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
 }
 
 /* ==== 8 个开关统一为 Android / MD3 开关按钮 ==== */
-/* 顶部 6 个设置：桌面两列，窄屏单列 */
+/* 顶部 6 个设置：大桌面三列、平板/小桌面两列、手机单列 */
 .advanced-toggle-grid{
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -837,8 +837,14 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
   margin:0 0 .7rem;
   grid-column:1 / -1;
 }
-@media (min-width:1024px){
-  .advanced-toggle-grid{
+@media (min-width:1280px){
+  #filters-modal .filter-card-advanced-settings .advanced-toggle-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:1rem;
+  }
+}
+@media (min-width:700px) and (max-width:1279px){
+  #filters-modal .filter-card-advanced-settings .advanced-toggle-grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
     column-gap:1rem;
   }
@@ -1291,6 +1297,17 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
   width:100%;
   min-width:0;
   padding-inline:10px;
+}
+
+/* 桌面/平板底部六键：两列会把按钮拉得跟整张弹窗一样宽，改成三列并限制总宽。
+   手机端仍保持两列，避免 320px 下按钮文字被压得太碎。 */
+@media (min-width:700px){
+  #filters-modal .filter-actions{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    max-width:780px;
+    margin-left:auto;
+    margin-right:auto;
+  }
 }
 
 /* ==== MD3 统一交互态（2026-11-23） ====
@@ -1755,6 +1772,14 @@ html[dir="rtl"] #filters-modal .checkbox-container input[type="checkbox"]:checke
     display:flex;
     flex-direction:column;
     gap:0.75rem;
+  }
+}
+
+/* 769–1359px：固定 3 列会把“攻击 > 防御 > 生命”这类最长下拉值挤成省略号。
+   改成最小 205px 自动排布：900 附近单列，1024–1280 两列，1440 才回到三列。 */
+@media (min-width: 769px) and (max-width: 1359px){
+  #filters-modal .default-stat-selectors{
+    grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
   }
 }
 
@@ -2813,6 +2838,25 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
 #modal.detail-sheet .cy-rail .hero-fancy-name{font-size:1.2rem;font-weight:500;line-height:1.25;
   margin:.5rem auto 0;padding:.16em .85em;border-radius:999px;width:fit-content;
   background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-primary)}
+/* 名字块自适应字号：字号由 detail-compact 按可用宽度写内联 font-size，
+   这里只提供「单行 / 两行均衡」两种断行方式与宽度兜底。
+   桌面左栏 264px、手机名字列约 170px，长语言（德/西/印尼语）不缩字号会折 2–4 行。 */
+#modal .hero-title-block{min-width:0;max-width:100%}
+#modal .hero-title-block>.hero-main-name,
+#modal .hero-title-block>.hero-english-name,
+#modal .hero-title-block>.hero-fancy-name{max-width:100%}
+/* 名字同时是 skill-type-tag 按钮，自带 white-space:normal / overflow-wrap:anywhere（1,3,0）；
+   这里用同级或更高特异度压住它，避免断行策略被按钮样式顶掉、长单词被从中间劈开 */
+#modal .hero-title-block>.hero-main-name.skill-type-tag,
+#modal .hero-title-block>.hero-english-name,
+#modal .hero-title-block>.hero-fancy-name{overflow-wrap:break-word}
+#modal .hero-title-block .hero-main-name.skill-type-tag.fit-nowrap,
+#modal .hero-title-block .hero-english-name.fit-nowrap,
+#modal .hero-title-block .hero-fancy-name.fit-nowrap{white-space:nowrap}
+#modal .hero-title-block .hero-main-name.skill-type-tag.fit-wrap2,
+#modal .hero-title-block .hero-english-name.fit-wrap2,
+#modal .hero-title-block .hero-fancy-name.fit-wrap2{white-space:normal;text-wrap:balance}
+#modal .hero-title-block .hero-fancy-name.fit-wrap2{display:block;text-align:center}
 #modal.detail-sheet .cy-rail .hero-avatar-container-modal{max-width:200px;margin:0 auto;cursor:pointer;container-type:inline-size}
 /* 头像叠加元素按原设计等比缩放（原稿：30px 图标 / 200px 头像 = 15cqw） */
 #modal.detail-sheet .cy-rail .hero-avatar-star{width:15cqw;height:15cqw}
@@ -3607,20 +3651,62 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   #filters-modal .filters-modal-header{margin:0 -1rem;padding:1rem 1rem}
 }
 
-/* —— 平板/桌面是两栏（标准筛选 | 高级筛选），两张卡片同底色、只靠 16px 空隙分隔，
-      控件一多就看不出边界。在空隙正中插一条竖线，宽度 1px、高度跟随较高的那张卡片。 —— */
+/* —— 平板/桌面改成「标准筛选 | 高级筛选」两栏，第三张“高级设置”卡片独占下一行。
+      这样高级筛选保留原来的筛选条件，6 个开关和默认设置集中到整行的可折叠分区里。 —— */
 @media (min-width:769px){
   #filters-modal .filters-grid{
+    display:grid;
+    grid-template-columns:minmax(0,40%) minmax(0,1fr);
     column-gap:12px;
+    row-gap:1rem;
+    align-items:start;
   }
-  #filters-modal .filters-grid > .filter-card:first-child{order:0}
-  #filters-modal .filters-grid > .filter-card:not(:first-child){order:2}
-  #filters-modal .filters-grid::before{
-    content:"";
-    order:1;                       /* 夹在两张卡片中间 */
-    flex:0 0 1px;
-    align-self:stretch;
-    background:var(--md-sys-color-outline);
+  #filters-modal .filters-grid > .filter-card:first-child{grid-column:1;grid-row:1}
+  #filters-modal .filters-grid > .filter-card:nth-child(2){grid-column:2;grid-row:1}
+  #filters-modal .filters-grid > .filter-card:nth-child(3){grid-column:1 / -1;grid-row:2}
+  #filters-modal .filters-grid::before{content:none}
+
+  /* 标准/高级筛选在桌面端保持常开；“高级设置”允许单独折叠。 */
+  #filters-modal #advanced-settings-header{cursor:pointer}
+  #filters-modal #advanced-settings-header .toggle-button{display:block}
+  #filters-modal #advanced-settings-content.collapsed{
+    max-height:0;
+    opacity:0;
+    padding-top:0;
+    padding-bottom:0;
+    visibility:hidden;
+  }
+}
+
+/* “高级设置”整行卡片：桌面三列开关、平板两列、手机单列。 */
+#filters-modal .advanced-settings-defaults{
+  border-top:1px dashed var(--md-sys-color-outline);
+  margin-top:1rem;
+  padding-top:1rem;
+}
+#filters-modal .filter-card-advanced-settings .default-stat-selectors{
+  grid-template-columns:1fr;
+}
+@media (min-width:700px){
+  #filters-modal .filter-card-advanced-settings .default-stat-selectors{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #filters-modal .filter-card-advanced-settings .default-stat-selectors > .toggle-bottom-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.75rem;
+    align-items:flex-start;
+  }
+}
+/* 两列设置时，只有第三项“天赋优先级”会单独落在下一行，让它占满整行，避免右侧留空洞。 */
+@media (min-width:700px) and (max-width:1023px){
+  #filters-modal .filter-card-advanced-settings .default-stat-selectors > .details-selector-item:nth-child(3){
+    grid-column:1 / -1;
+  }
+}
+@media (min-width:1024px){
+  #filters-modal .filter-card-advanced-settings .default-stat-selectors{
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
 }
 

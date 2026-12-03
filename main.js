@@ -610,13 +610,20 @@ async function initializeApp() {
     //     用户抢先开详情/抽奖时，各自入口的 ensure 会立即按默认优先级发起，不受这里限制。
     //     仅在相关筛选已有输入时才重渲染，避免无谓的长任务。
     //     ⚠ 把这个 promise 留在 `skillsReady` 里给下面 `?hero=` 深链接用（等补齐再开弹窗）。
+    //
+    //     ⚠ **慢网/省流量不后台预取**（2026-12-03）：英雄最多的语言（ru/ar/ja）技能档 3.5~4.3MB，
+    //     1.6Mbps 下要下十几秒；落地时 `JSON.parse` + `hydrateSkills` 是 **1s 级**长任务
+    //     （探针在 /ru/ 实测：点英雄→骨架首帧 1178ms；不预取时 44ms）⇒ 正好压在用户第一次点英雄的那一刻，
+    //     就是 CrUX 里 INP > 500ms 的来源。慢网下这段下载/解析本来也追不上用户操作，
+    //     不如等真打开详情时由 `openDetailsModal` 按默认优先级发起（骨架先行，不白屏）。
+    //     `?hero=` 深链接例外：用户明确在等这只英雄，照旧预取。
     let skillsReady = Promise.resolve();
     if (typeof ensureSkillsLoaded === 'function') {
         skillsReady = new Promise(resolve => {
-            const run = () => Promise.all([
-                ensureSkillsLoaded('low'),
-                (typeof ensureDeferredTables === 'function') ? ensureDeferredTables('low') : Promise.resolve(false)
-            ]).then(([ok]) => {
+            const runDeferredTables = () => (typeof ensureDeferredTables === 'function')
+                ? ensureDeferredTables('low')
+                : Promise.resolve(false);
+            const finish = ok => {
                 if (ok) {
                     const fi = uiElements.filterInputs || {};
                     const needRerender =
@@ -625,9 +632,24 @@ async function initializeApp() {
                     if (needRerender) applyFiltersAndRender();
                 }
                 resolve();
-            });
-            if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 2000 });
-            else setTimeout(run, 300);
+            };
+            const run = () => Promise.all([ensureSkillsLoaded('low'), runDeferredTables()])
+                .then(([ok]) => finish(ok));
+            const netConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const netDownlink = netConn && typeof netConn.downlink === 'number' ? netConn.downlink : null;
+            // downlink 是估算值（1.6Mbps 限速下 Chrome 报 1.55 / 有效类型仍是 4g）⇒ 以数值为准。
+            const slowNet = !!netConn && (netConn.saveData || (netDownlink !== null && netDownlink > 0 && netDownlink < 4));
+            if (slowNet && !heroFromUrl) {
+                // 大技能档不预取（那是 1s 级长任务的来源）；但延后**小词表**仍要补，
+                // 否则表格「特殊技能」列会一直显示 ID 回退值（skill_name 未到）。
+                const runDeferredOnly = () => runDeferredTables().then(() => finish(false));
+                if (window.requestIdleCallback) requestIdleCallback(runDeferredOnly, { timeout: 2000 });
+                else setTimeout(runDeferredOnly, 300);
+            } else if (window.requestIdleCallback) {
+                requestIdleCallback(run, { timeout: 2000 });
+            } else {
+                setTimeout(run, 300);
+            }
         });
     }
 

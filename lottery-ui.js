@@ -44,6 +44,15 @@
         if (el && state.currentSummonData) el.innerHTML = esc(getPoolDisplayName(state.currentSummonData));
     }
 
+    /** 奖池列表封面右上角的资源图标；没有配置的池返回空串。 */
+    function getPoolIcon(poolConfig) {
+        if (!poolConfig) return '';
+        const iconMap = (displayMeta && displayMeta.titleIcons) || {};
+        const key = resolvePoolTitleKey(poolConfig, iconMap);
+        const file = key && iconMap[key];
+        return file ? 'imgs/coins/' + String(file).replace(/\.webp$/i, '') + '.webp' : '';
+    }
+
     function refreshLotteryTranslations() {
         const apply = () => {
             lotteryTitleDict = (typeof Lang !== 'undefined' && Lang.get('lottery_title')) || {};
@@ -138,23 +147,24 @@
     // 官方产品 id 带年份后缀（_2026），而标题字典键用不带年份的 id / 类型+活动档。
     // 主键 miss 时按通用规则回落：① 去掉 trailing _YYYY；② <productType小写>_<associatedEvent>；
     // ③ 变体键 <productType小写>_<id事件段>（个别季节至尊池用此形式，按 id 后缀逐段匹配）。
-    function resolvePoolTitleKey(poolConfig) {
+    function resolvePoolTitleKey(poolConfig, dictionary) {
+        const dict = dictionary || lotteryTitleDict;
         const primary = getPoolTitleKey(poolConfig);
         if (!primary) return '';
-        if (lotteryTitleDict[primary]) return primary;
+        if (dict[primary]) return primary;
         const tail = primary.slice('lottery.title.'.length);
         const stripped = tail.replace(/_\d{4}$/, '');
-        if (stripped !== tail && lotteryTitleDict['lottery.title.' + stripped]) return 'lottery.title.' + stripped;
+        if (stripped !== tail && dict['lottery.title.' + stripped]) return 'lottery.title.' + stripped;
         const pt = String(poolConfig.productType).toLowerCase();
         const ev = poolConfig.associatedEvent;
         if (ev) {
             const alt = 'lottery.title.' + pt + '_' + String(ev).toLowerCase();
-            if (lotteryTitleDict[alt]) return alt;
+            if (dict[alt]) return alt;
         }
         const segs = String(poolConfig.id).toLowerCase().replace(/^lottery_/, '').replace(/_\d{4}$/, '').split('_');
         for (let i = 0; i < segs.length; i++) {
             const cand = 'lottery.title.' + pt + '_' + segs.slice(i).join('_');
-            if (lotteryTitleDict[cand]) return cand;
+            if (dict[cand]) return cand;
         }
         return primary;
     }
@@ -425,6 +435,8 @@
         const urls = [];
         if (pool.banner) urls.push('imgs/lottery/banner/' + pool.banner + '.webp');
         if (pool.lotterybg) urls.push('imgs/lottery/lotterybg/' + pool.lotterybg + '.webp');
+        const icon = getPoolIcon(pool);
+        if (icon) urls.push(icon);
         urls.forEach(u => {
             if (_poolImgPreloaded.has(u)) return;
             _poolImgPreloaded.add(u);
@@ -456,6 +468,16 @@
                 li.innerHTML = displayName;
             } else {
                 li.innerHTML = displayName + ' (No Banner)';
+            }
+            const icon = getPoolIcon(pool);
+            if (icon) {
+                const iconImg = document.createElement('img');
+                iconImg.className = 'lottery-activity-resource-icon';
+                iconImg.src = icon;
+                iconImg.alt = '';
+                iconImg.loading = 'lazy';
+                iconImg.decoding = 'async';
+                li.appendChild(iconImg);
             }
             li.addEventListener('click', () => handleActivityClick(pool.id));
             li.addEventListener('pointerenter', () => preloadPoolImages(pool, 'low'), { once: true });
@@ -576,7 +598,7 @@
                     w3kButton.id = 'w3k-limited-pool-btn';
                     w3kButton.className = 'theme-toggle-btn';
                     w3kButton.title = (i18n[state.currentLang] || {}).w3kLimitedPoolTitle;
-                    w3kButton.innerHTML = `<img loading="lazy" src="imgs/coins/red_lucky.webp" decoding="async" style="width: 28px; height: 28px;">`;
+                    w3kButton.innerHTML = `<img loading="lazy" src="imgs/coins/red_lucky_coin.webp" decoding="async" style="width: 28px; height: 28px;">`;
                     w3kButton.style.marginTop = '1px';
                     w3kButton.addEventListener('click', () => {
                         showSummaryModal(heroesToShow.map(hero => ({ hero, bucket: 'w3k_limited' })));

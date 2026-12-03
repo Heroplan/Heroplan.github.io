@@ -946,6 +946,7 @@ function showSoulExchangeModal() {
                     summaryModal.close();
                     summaryModal.classList.add('hidden');
                     openDetailsModal(targetHero, {
+                        restoreLowerImmediately: true,
                         onClose: () => {
                             summaryModal.classList.remove('hidden');
                             cancelModalClose(summaryModal);

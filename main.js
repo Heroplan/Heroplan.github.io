@@ -830,8 +830,10 @@ function loadStaticCollapseStates() {
  * 淡出期间点不到下层表格），淡出结束才真正 close()+hidden。
  * 直接 close() 会立即解除模态：CSS 退场的 0.25s 里外部可点；且 .hidden 的 visibility:hidden
  * 会被 .overlays-visible{visibility:visible} 覆盖 ⇒ 框和底色已消失而星星/被动图标残留。
+ *
+ * @param {number} [delay=280] 淡出时长；堆叠弹窗需要立刻恢复下层时传 0。
  */
-function closeModalAnimated(dialog, after) {
+function closeModalAnimated(dialog, after, delay = 280) {
     if (dialog._closeTimer) return;
     if (!dialog.open || dialog.classList.contains('hidden')) {
         if (dialog.open) dialog.close();
@@ -847,7 +849,7 @@ function closeModalAnimated(dialog, after) {
         dialog.close();
         dialog.classList.add('hidden');
         if (after) after();
-    }, 280);
+    }, delay);
 }
 
 function cancelModalClose(dialog) {
@@ -1723,7 +1725,10 @@ function handlePopState(event) {
         // --- 特殊情况：处理堆叠式模态框（例如，在抽奖结果上打开英雄详情）---
         if (modalType === 'details' && state.modalContext && typeof state.modalContext.onClose === 'function') {
             const onClose = state.modalContext.onClose;
-            closeModalAnimated(uiElements.modal, onClose); // 淡出结束再恢复下层模态框
+            // 魂魄交易列表 → 详情 → 关闭：下层列表要立即回来。
+            // 这里等 280ms 淡出再恢复，会先露出一段背景页，主观上就是“卡了一下”。
+            const restoreDelay = state.modalContext.restoreLowerImmediately ? 0 : 280;
+            closeModalAnimated(uiElements.modal, onClose, restoreDelay); // 淡出结束再恢复下层模态框
             return; // `onClose` 已处理状态，直接返回
         }
 

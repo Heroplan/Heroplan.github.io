@@ -3792,3 +3792,7 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
 html{
   scrollbar-gutter:stable;
 }
+
+/* 活动名称列表：奖池封面右上角资源图标 */
+#lottery-activity-list li{position:relative}
+.lottery-activity-resource-icon{position:absolute;top:4px;right:4px;width:24px;height:24px;object-fit:contain;pointer-events:none;z-index:2;filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px rgba(0,0,0,.9))}

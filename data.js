@@ -40,7 +40,7 @@ const redeemcodes = [
                 "num": 3
             },
             {
-                "img": "imgs/coins/s1.webp",
+                "img": "imgs/coins/elite_hero.webp",
                 "num": 1
             },
             {
@@ -108,23 +108,23 @@ var originToFamiliesMap = {};
 
 // source 规范 ID → 起源图标文件名（键集 = data/source_info.json 的 source）
 const sourceIconMap = {
-    "musketeer": "alliance_quest.webp",
-    "lunaryear": "s1.webp", "beowulf": "challenge.webp", "moth": "alliance_quest.webp",
-    "beachparty": "s1.webp", "kalevala": "s1.webp",
-    "ninja": "tower.webp", "morlovia": "s1.webp", "halloween2025": "halloween_resource.webp",
-    "kingdom": "mercenary_war.webp", "superelemental": "elemental.webp",
-    "magic": "tower.webp", "styx": "tower.webp", "christmas": "s1.webp",
-    "springvale": "s1.webp",
-    "gargoyle": "challenge.webp", "season1": "s1.webp", "season2": "s2.webp",
-    "season5": "s5.webp", "shadow": "shadow.webp", "covenant": "covenant.webp",
-    "owltower": "tower.webp", "knights": "alliance_quest.webp", "untoldtales1": "untoldtales.webp", "untoldtales2": "untoldtales.webp",
-    "season3": "s3.webp", "season4": "s4.webp",
-    "solstice": "diamond.webp", "carnivalofgods": "challenge.webp", "hotm": "hotm.webp",
-    "love": "s1.webp", "goblinvillage": "goblin.webp", "secretsummon": "lucky.webp",
-    "astral": "astralelves.webp",
-    "wilderness": "wilderness.webp",
-    "tavernoflegends": "hotm.webp", "tavernoflegendssecret": "hotm.webp", "birthday": "diamond.webp", "blackfriday": "diamond.webp",
-    "harvest": "diamond.webp", "monsterisland": "monster_angular.webp", "opera": "challenge.webp", "challengefestival1": "challenge.webp", "challengefestival2": "challenge.webp", "costume": "costume_key.webp", "mimic": "bazaar.webp", "temple": "temple.webp", "titanhunter": "diamond.webp", "farmland": "challenge.webp", "lunarnewyear2026": "fortune_spirit_resource.webp", "beachparty2026": "beachparty_resource.webp", "christmas2026": "christmas_resource.webp", "season6": "s6.webp",
+    "musketeer": "alliance_quest_coin.webp",
+    "lunaryear": "elite_hero.webp", "beowulf": "challenge_coin.webp", "moth": "alliance_quest_coin.webp",
+    "beachparty": "elite_hero.webp", "kalevala": "elite_hero.webp",
+    "ninja": "tower_coin.webp", "morlovia": "elite_hero.webp", "halloween2025": "lottery_halloween_resource.webp",
+    "kingdom": "mercenary_war_coin.webp", "superelemental": "elemental_coin.webp",
+    "magic": "tower_coin.webp", "styx": "tower_coin.webp", "christmas": "elite_hero.webp",
+    "springvale": "elite_hero.webp",
+    "gargoyle": "challenge_coin.webp", "season1": "elite_hero.webp", "season2": "atlantis_coin.webp",
+    "season5": "dunes_coin.webp", "shadow": "shadow_coin.webp", "covenant": "covenant_coin.webp",
+    "owltower": "tower_coin.webp", "knights": "alliance_quest_coin.webp", "untoldtales1": "coin_untold_tales.webp", "untoldtales2": "coin_untold_tales.webp",
+    "season3": "valhalla_coin.webp", "season4": "underwild_coin.webp",
+    "solstice": "symbol_gem.webp", "carnivalofgods": "challenge_coin.webp", "hotm": "hotm_coin.webp",
+    "love": "elite_hero.webp", "goblinvillage": "goblin_coin.webp", "secretsummon": "offericon_triple_blacksummon2021.webp",
+    "astral": "astralelves_coin.webp",
+    "wilderness": "wilderness_coin.webp",
+    "tavernoflegends": "hotm_coin.webp", "tavernoflegendssecret": "hotm_coin.webp", "birthday": "symbol_gem.webp", "blackfriday": "symbol_gem.webp",
+    "harvest": "symbol_gem.webp", "monsterisland": "monster_coin_angular.webp", "opera": "challenge_coin.webp", "challengefestival1": "challenge_coin.webp", "challengefestival2": "challenge_coin.webp", "costume": "costume_key.webp", "mimic": "bazaar_coin.webp", "temple": "temple_coin.webp", "titanhunter": "symbol_gem.webp", "farmland": "challenge_coin.webp", "lunarnewyear2026": "lottery_fortune_spirit_resource.webp", "beachparty2026": "lottery_beachparty_resource.webp", "christmas2026": "lottery_christmas_resource.webp", "season6": "squire_coin.webp",
 };
 
 // --- 游戏内数据 ---

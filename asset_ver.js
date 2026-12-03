@@ -1,13 +1,13 @@
 /* 自动生成，勿手改：每个 JSON 数据档的内容哈希。取数 URL 由 utils.js::av() 读这张表。 */
 window.AV = {
   "data/PassiveSkillIconCollection.json": "2bc3afe4",
-  "data/characters.json": "06c415b3",
+  "data/characters.json": "4c911a50",
   "data/characters_balanced.json": "b2679aab",
   "data/costume_bonuses.json": "4c2aa14e",
   "data/hero_order.json": "2286e658",
   "data/heroes_dynamic.json": "444b44db",
   "data/heroes_dynamic_balanced.json": "c443b04d",
-  "data/heroes_skill_types.json": "4c71b152",
+  "data/heroes_skill_types.json": "b6c271ea",
   "data/heroes_skills_ar.json": "94c8ce1a",
   "data/heroes_skills_balanced_ar.json": "c443b04d",
   "data/heroes_skills_balanced_cn.json": "c443b04d",
@@ -48,7 +48,7 @@ window.AV = {
   "data/heroes_skills_sv.json": "a6f590d6",
   "data/heroes_skills_tc.json": "83dc17b3",
   "data/heroes_skills_tr.json": "78f3efe1",
-  "data/sort_order.json": "08615af2",
+  "data/sort_order.json": "a7bc7cdf",
   "data/source_info.json": "c13583df",
   "langs_json/aether_power_ar.json": "91d1573a",
   "langs_json/aether_power_cn.json": "951fff3a",
@@ -370,6 +370,6 @@ window.AV = {
   "langs_json/speed_sv.json": "c8673021",
   "langs_json/speed_tc.json": "875803d7",
   "langs_json/speed_tr.json": "98bfbc0d",
-  "lottery_display.json": "feaa1fb7",
-  "lottery_official.json": "6e3c711a",
+  "lottery_display.json": "2d5cd53c",
+  "lottery_official.json": "06b2d13e",
 };

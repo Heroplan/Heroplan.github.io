@@ -466,6 +466,16 @@ async function initializeApp() {
     const initialTalentDisabled = uiElements.filterInputs.defaultTalentSelect.value === 'none';
     uiElements.filterInputs.defaultTalentStrategySelect.disabled = initialTalentDisabled;
     uiElements.filterInputs.defaultManaPriorityCheckbox.disabled = initialTalentDisabled;
+    // 原生 select 的 .value 是程序化赋值，不会触发 change；自定义 MD3 下拉的可见文字
+    // 只会在 change / 选项变化时 sync。慢网下这段 Cookie 恢复晚于下拉初始化，会让触发器
+    // 停留在第一项“无”。恢复后显式通知一次，保证首次打开就显示 Cookie 中的值。
+    [
+        uiElements.filterInputs.defaultLimitBreakSelect,
+        uiElements.filterInputs.defaultTalentSelect,
+        uiElements.filterInputs.defaultTalentStrategySelect
+    ].forEach(select => {
+        if (select) select.dispatchEvent(new Event('md3-select-refresh'));
+    });
     // 加载静态元素的折叠状态
     loadStaticCollapseStates();
     loadFilterCollapseStates();
@@ -2392,6 +2402,9 @@ function decodeFavoritesFromBinary(binaryStr) {
       sync();
       if (isOpen) { rebuild(); place(); }
     });
+    // 程序化赋值（如首次从 Cookie 恢复默认设置）不会触发 change；
+    // 由调用方派发此事件，让可见触发器立即跟上原生 select 的当前值。
+    select.addEventListener('md3-select-refresh', sync);
 
     if (typeof MutationObserver === 'function') {
       new MutationObserver(function () {

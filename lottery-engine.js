@@ -157,6 +157,23 @@
 
   // ---------- 过滤链 ----------
   function heroTag(h) { return enumVal(ExclusiveTag, h.summonExclusiveTag, 0); }
+
+  // 官方 CostumeSummonProductDefinition.Init（0x2A44ED0）：服装召唤产品不序列化专属标签，
+  // 而是按 sourceProductId（为空时用 id）是否以 lottery.costumeSummonId / costume2SummonId
+  // 开头推导 Wardrobe1 / Wardrobe2。站点导出的产品档没有该字段，必须在这里补齐；
+  // 否则 Exclusive 桶会把所有服装按 None 过滤掉，只剩本体英雄。
+  function resolveCostumeSummonTag(product, lottery) {
+    if (!product) return product;
+    const key = String(product.sourceProductId || product.id || "");
+    let tag = null;
+    if (lottery && lottery.costumeSummonId && key.indexOf(lottery.costumeSummonId) === 0) {
+      tag = "Wardrobe1";
+    } else if (lottery && lottery.costume2SummonId && key.indexOf(lottery.costume2SummonId) === 0) {
+      tag = "Wardrobe2";
+    }
+    if (!tag) return product;
+    return Object.assign({}, product, { summonExclusiveTag: tag });
+  }
   function isTrainer(h) { return h.trainerType != null && h.trainerType !== "None"; }
   function isSecretOrDefaultRider(h) { return !!h.isSecret || !!h.isDefaultRider; }
 
@@ -280,25 +297,39 @@
     for (const e of entries || []) if (scheduleActive(e, time)) return e;
     return null;
   }
-  // 瘦身数据兜底：无严格活跃条目时取"匹配的最新项"（过去7天最晚→未来30天最早→所有过去最晚），
-  // 与旧站 choose_best_candidate 同口径，保证当期池在窗口刚结束时仍可解析。
+  // 瘦身数据兜底：无严格活跃条目时取“过去7天最晚 → 最早未来 → 所有过去最晚”。
+  // 未来档不再限制 30 天：否则超过窗口的下一条活动/池会解析为空，
+  // 其未来英雄会被按当前时间过滤掉（如 2027-01-11 的农历活动）。
   function chooseBestEntry(entries, time) {
-    let past7 = null, fut30 = null, allPast = null;
+    let past7 = null, nextFuture = null, allPast = null;
     for (const e of entries || []) {
       const s = parseTime(e.startDate != null ? e.startDate : e.startTime);
       if (s == null) continue;
       if (s <= time) {
         if (!allPast || s > allPast.s) allPast = { s, e };
         if (time - s <= 7 * DAY && (!past7 || s > past7.s)) past7 = { s, e };
-      } else if (s - time <= 30 * DAY && (!fut30 || s < fut30.s)) {
-        fut30 = { s, e };
+      } else if (!nextFuture || s < nextFuture.s) {
+        nextFuture = { s, e };
       }
     }
-    const pick = past7 || fut30 || allPast;
+    const pick = past7 || nextFuture || allPast;
     return pick ? pick.e : null;
   }
   function activeEntry(entries, time) {
     return firstActiveEntry(entries, time) || chooseBestEntry(entries, time);
+  }
+  // 事件池（EpicHeroSummon / Tower / Alliance / Challenge）没有“过去条目”时，
+  // 允许直接预览**最早的下一条未来事件**：否则超过 chooseBestEntry 的 30 天前瞻窗
+  // （例如 2027-01-11 的农历新年，当前仍在 39 天后）会被判为无档期，精选英雄整批不显示。
+  // buildContext 会以该条目的 startDate 作为 effectiveTime，未来英雄的
+  // canBeReceivedDate 才会放行。
+  function nextFutureEntry(entries, time) {
+    let pick = null;
+    for (const e of entries || []) {
+      const s = parseTime(e.startDate != null ? e.startDate : e.startTime);
+      if (s != null && s > time && (!pick || s < pick.s)) pick = { s, e };
+    }
+    return pick ? pick.e : null;
   }
   function getActiveLotteryEvent(events, eventId, time) {
     if (!eventId) return null;
@@ -312,7 +343,7 @@
     ];
     const matches = [];
     for (const list of pools) for (const e of list) if (e.id === eventId) matches.push(e);
-    return firstActiveEntry(matches, time) || chooseBestEntry(matches, time);
+    return firstActiveEntry(matches, time) || chooseBestEntry(matches, time) || nextFutureEntry(matches, time);
   }
 
   // ---------- 引擎 ----------
@@ -377,6 +408,21 @@
     return -1;
   };
 
+  // 季节至尊池本身没有 associatedEvent；它和活动池通过
+  // EpicHeroSummon.premiumSummonProductId 成对出现。按这条反向引用找回活动档期，
+  // 让至尊池也以活动开始日期作为 effectiveTime（可见精选＝当期可抽）。
+  Engine.prototype.getSeasonalPremiumEventEntry = function (product, time) {
+    const targetId = product._bulkOf || product.id;
+    for (const pid in this.pools) {
+      const p = this.pools[pid];
+      if (!p || p.productType !== "EpicHeroSummon" || !p.associatedEvent) continue;
+      if (p.premiumSummonProductId !== targetId) continue;
+      const ev = getActiveLotteryEvent(this.events, p.associatedEvent, time);
+      if (ev) return ev;
+    }
+    return null;
+  };
+
   // GetActiveLottery 按 productType 分派 → 当期条目
   Engine.prototype.getActiveLottery = function (product, time) {
     const pt = product.productType;
@@ -385,6 +431,10 @@
     if (eventTypes.indexOf(pt) >= 0) {
       const ev = getActiveLotteryEvent(this.events, product.associatedEvent, time);
       return ev ? { entry: ev, kind: "event" } : null;
+    }
+    if (pt === "SeasonalPremiumSummon") {
+      const ev = this.getSeasonalPremiumEventEntry(product, time);
+      if (ev) return { entry: ev, kind: "seasonalPremiumEvent" };
     }
     if (pt === "MapSeasonSummon") {
       const season = product.associatedSeason;
@@ -560,7 +610,7 @@
     const monthlyEvent = getActiveUniqueEvent(this.events, effectiveTime, EventType.MonthlyHero);
     const excludedOrigin = monthlyEvent ? monthlyEvent.excludedOrigin : null;
     const iec = this.getIec(product);
-    const sourceProduct = product.sourceProductId ? this.getProduct(product.sourceProductId) : product;
+    const sourceProduct = resolveCostumeSummonTag(product.sourceProductId ? this.getProduct(product.sourceProductId) : product, this.lottery);
     const gameMode = product.productType === "EpicDragonSummon" ? GameMode.Dragon : GameMode.Classic;
     return {
       poolId, product, active, entry, time, effectiveTime, expectedFeatured, advertised,

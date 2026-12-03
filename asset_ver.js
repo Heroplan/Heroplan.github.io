@@ -37,7 +37,7 @@ window.AV = {
   "data/heroes_skills_fi.json": "2755eb99",
   "data/heroes_skills_fr.json": "7362cae9",
   "data/heroes_skills_id.json": "2e1f922d",
-  "data/heroes_skills_it.json": "885a674b",
+  "data/heroes_skills_it.json": "04bd3eeb",
   "data/heroes_skills_ja.json": "bcb9dd1e",
   "data/heroes_skills_ko.json": "a39d951b",
   "data/heroes_skills_nl.json": "5da07d8c",

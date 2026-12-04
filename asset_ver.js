@@ -1,9 +1,9 @@
 /* 自动生成，勿手改：每个 JSON 数据档的内容哈希。取数 URL 由 utils.js::av() 读这张表。 */
 window.AV = {
   "data/PassiveSkillIconCollection.json": "2bc3afe4",
-  "data/characters.json": "adfa977a",
+  "data/characters.json": "554d1b93",
   "data/characters_balanced.json": "b2679aab",
-  "data/costume_bonuses.json": "4c2aa14e",
+  "data/costume_bonuses.json": "3e74562f",
   "data/hero_order.json": "2286e658",
   "data/heroes_dynamic.json": "444b44db",
   "data/heroes_dynamic_balanced.json": "c443b04d",

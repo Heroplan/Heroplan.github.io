@@ -1,7 +1,7 @@
 /* 自动生成，勿手改：每个 JSON 数据档的内容哈希。取数 URL 由 utils.js::av() 读这张表。 */
 window.AV = {
   "data/PassiveSkillIconCollection.json": "2bc3afe4",
-  "data/characters.json": "4c911a50",
+  "data/characters.json": "adfa977a",
   "data/characters_balanced.json": "b2679aab",
   "data/costume_bonuses.json": "4c2aa14e",
   "data/hero_order.json": "2286e658",
@@ -371,5 +371,5 @@ window.AV = {
   "langs_json/speed_tc.json": "875803d7",
   "langs_json/speed_tr.json": "98bfbc0d",
   "lottery_display.json": "2d5cd53c",
-  "lottery_official.json": "fa9db360",
+  "lottery_official.json": "7aaa356c",
 };

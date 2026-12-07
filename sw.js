@@ -1,15 +1,32 @@
-/* 图片长缓存 Service Worker。
-   策略：/imgs/ 走 CacheStorage cache-first；site_ver.json 是部署版本门——
-   按 **imgs 的一级子目录**各自记版本号：某目录的图变了 ⇒ 只有该目录的版本号变 ⇒
-   该目录下的图各做一次条件复验（ETag/Last-Modified，304 不重下，200 才换字节）；
-   其余目录版本没变 ⇒ 命中即返回（零网络、跨会话长期有效）。
-   兼容旧格式 `{"v":"<ts>"}`：那时一个全局版本统管全部图片。
-   只接管 /imgs/ 的 GET；HTML/JS/JSON 一律不碰（它们各有 ?v= 戳 / av() 内容哈希）。 */
+/* 图片长缓存 Service Worker：/imgs/ 走 cache-first，命中即出图，版本门只在后台对齐。
+   - 只接管同源 /imgs/ 的 GET（跳过 Range）；HTML/JS/JSON 不碰（它们各有 ?v= 戳 / av() 内容哈希）。
+   - site_ver.json 按 imgs 一级子目录记版本号：版本明确且与缓存不一致时，本次请求等一次条件复验；
+     其余情况先出图，探针落地后再在后台补复验。
+   - 缓存名与 meta 格式固定：hp-img-v1 存 body，hp-img-meta-v1 存 {v, etag, lm}。
+   背景、取舍和实测数据见 HANDOFF §24.27。 */
 const IMG_CACHE = 'hp-img-v1';
 const META_CACHE = 'hp-img-meta-v1';
 
+const PROBE_TIMEOUT = 1500;                 // 探针超时：超过即按"版本未知"处理，继续用缓存
+const PROBE_TTL = 10 * 1000;                // 版本号 / 失败记录的有效期，避免每张图各探一次
+const MAX_STORE_BYTES = 1024 * 1024;        // 超过 1MB 的图不入库，避免少数大图挤占配额
+const MAX_BG = 6;                           // 后台复验并发上限
+const BG_GAP = 30 * 1000;                   // 同一张图两次后台复验的最短间隔
+
 let verState = null;    // {mode:'dirs', map:{...}, max} | {mode:'global', v} | null
+let verAt = 0;          // 上次成功取到版本的时间
+let verTriedAt = 0;     // 上次发起探针的时间（失败也记）
 let verPromise = null;
+
+let imgCacheP = null;   // caches.open 只做一次，后续复用同一个 promise
+let metaCacheP = null;
+const openImg = () => (imgCacheP || (imgCacheP = caches.open(IMG_CACHE).catch(e => { imgCacheP = null; throw e; })));
+const openMeta = () => (metaCacheP || (metaCacheP = caches.open(META_CACHE).catch(e => { metaCacheP = null; throw e; })));
+
+const bgJobs = new Map();   // key -> Promise，同一张图的后台复验只跑一份
+const bgQueue = [];
+let bgActive = 0;
+const bgAt = new Map();     // key -> 上次后台复验时间
 
 function normalizeVer(j) {
     if (!j || typeof j !== 'object') return null;
@@ -20,11 +37,32 @@ function normalizeVer(j) {
     return null;
 }
 
-function probeVersion() {
-    verPromise = fetch('site_ver.json', { cache: 'no-store' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(j => { verState = normalizeVer(j); return verState; })
-        .catch(() => verState);
+/* force=true 用于整页导航；非 force 走 TTL 复用（成功与失败都算），避免图片请求各自去探。
+   失败/超时保留上一次的版本号。 */
+function probeVersion(force) {
+    if (verPromise) return verPromise;
+    if (!force) {
+        if (verState && Date.now() - verAt < PROBE_TTL) return Promise.resolve(verState);
+        if (Date.now() - verTriedAt < PROBE_TTL) return Promise.resolve(verState);
+    }
+    verTriedAt = Date.now();
+    verPromise = (async () => {
+        const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctl ? setTimeout(() => ctl.abort(), PROBE_TIMEOUT) : null;
+        try {
+            const r = await fetch('site_ver.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+            if (r.ok) {
+                const j = normalizeVer(await r.json());
+                if (j) { verState = j; verAt = Date.now(); }
+            }
+        } catch (err) {
+            /* 超时/离线：沿用旧版本号；从未成功过则为 null，调用方按"版本未知"处理 */
+        } finally {
+            if (timer) clearTimeout(timer);
+            verPromise = null;
+        }
+        return verState;
+    })();
     return verPromise;
 }
 
@@ -34,11 +72,96 @@ function dirOf(pathname) {
     return seg.length > 2 ? seg[0] + '/' + seg[1] + '/' : 'imgs/';
 }
 
-/* 这张图按哪个版本号判断"新鲜" */
+/* 这张图按哪个版本号判断"新鲜"；版本未知返回 null */
 function verFor(pathname) {
     if (!verState) return null;
     if (verState.mode === 'global') return verState.v;
     return verState.map[dirOf(pathname)] || verState.map['imgs/'] || verState.max || null;
+}
+
+function putMeta(key, meta) {
+    return openMeta().then(c => c.put(key, new Response(JSON.stringify(meta), {
+        headers: { 'Content-Type': 'application/json' }
+    })));
+}
+
+async function readMeta(key) {
+    try {
+        const m = await (await openMeta()).match(key);
+        return m ? await m.json() : null;
+    } catch (err) { return null; }
+}
+
+/* body 进 IMG_CACHE，ETag/Last-Modified/版本进 META_CACHE；失败静默，不影响出图 */
+async function storeResponse(key, res) {
+    try {
+        const len = Number(res.headers.get('content-length') || 0);
+        if (len > MAX_STORE_BYTES) return;
+        await (await openImg()).put(key, res);
+        await putMeta(key, {
+            v: verFor(new URL(key).pathname),
+            etag: res.headers.get('ETag'),
+            lm: res.headers.get('Last-Modified')
+        });
+    } catch (err) { /* 配额满/写失败：本次不入库 */ }
+}
+
+/* 条件复验：304 只更新 meta，200 才换字节；网络异常退回已缓存的那份。
+   bg=true 表示后台复验（响应没人用）：304 时不补全量。 */
+async function revalidate(key, meta, hit, bg) {
+    const headers = {};
+    if (meta && meta.etag) headers['If-None-Match'] = meta.etag;
+    if (meta && meta.lm) headers['If-Modified-Since'] = meta.lm;
+    let res;
+    try {
+        // cache:'reload'：条件头必须到服务器，不能被浏览器 HTTP 缓存截答
+        res = await fetch(key, { headers, cache: 'reload' });
+    } catch (err) {
+        if (hit) return hit;
+        throw err;
+    }
+    const ver = verFor(new URL(key).pathname);
+    if (res.status === 304) {
+        if (meta) await putMeta(key, Object.assign({}, meta, { v: ver }));
+        if (hit) return hit;
+        if (bg) return null;
+        res = await fetch(key, { cache: 'reload' });   // body 已被配额清掉：补全量
+    }
+    if (res.ok && res.status === 200 && res.type === 'basic') await storeResponse(key, res.clone());
+    return res;
+}
+
+/* 后台任务调度：并发上限 + 同 key 去重 + 同 key 最短间隔 */
+function scheduleBg(key, fn) {
+    if (bgJobs.has(key)) return bgJobs.get(key);
+    if (Date.now() - (bgAt.get(key) || 0) < BG_GAP) return Promise.resolve(null);
+    bgAt.set(key, Date.now());
+
+    const job = new Promise(resolve => {
+        const start = () => {
+            bgActive++;
+            Promise.resolve().then(fn).catch(() => {}).then(v => {
+                bgActive--;
+                bgJobs.delete(key);
+                const next = bgQueue.shift();
+                if (next) next();
+                resolve(v);
+            });
+        };
+        if (bgActive < MAX_BG) start(); else bgQueue.push(start);
+    });
+    bgJobs.set(key, job);
+    return job;
+}
+
+/* 命中后调用：等本次导航的探针落地，版本确实变了才在后台补一次复验 */
+function ensureFresh(key, meta) {
+    return probeVersion(false).then(() => {
+        const ver = verFor(new URL(key).pathname);
+        if (ver === null) return null;
+        if (meta && meta.v === ver) return null;
+        return scheduleBg(key, () => revalidate(key, meta, null, true));
+    });
 }
 
 self.addEventListener('install', () => { self.skipWaiting(); });
@@ -59,54 +182,46 @@ self.addEventListener('fetch', e => {
     if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
-    // 每次整页导航探一次版本（no-store 绕过 Pages 的 max-age=600）；站内无刷新切换不探。
-    if (req.mode === 'navigate') { probeVersion(); return; }
+    // 导航：后台预热版本，不挡导航
+    if (req.mode === 'navigate') { e.waitUntil(probeVersion(true)); return; }
     if (!url.pathname.startsWith('/imgs/')) return;
     if (req.headers.has('range')) return;
-    e.respondWith(handleImage(req.url));
+
+    // 入库等后台活交给 waitUntil，先把响应还给页面
+    let release;
+    const bg = new Promise(r => { release = r; });
+    e.respondWith(handleImage(req, release));
+    e.waitUntil(bg);
 });
 
-async function handleImage(key) {
-    await (verPromise || probeVersion());
-    const ver = verFor(new URL(key).pathname);
-    const cache = await caches.open(IMG_CACHE);
-    const metaCache = await caches.open(META_CACHE);
-    const metaRes = await metaCache.match(key);
-    const meta = metaRes ? await metaRes.json() : null;
-    const hit = await cache.match(key);
-    // 版本不明（site_ver.json 没取到）时不敢直接交付缓存，走条件请求兜底。
-    if (hit && meta && ver !== null && meta.v === ver) return hit;
+async function handleImage(req, release) {
+    const key = req.url;
+    let released = false;
+    const releaseOnce = p => {
+        if (released) return;
+        released = true;
+        release(p && typeof p.then === 'function' ? p.catch(() => {}) : undefined);
+    };
 
-    const headers = {};
-    if (meta && meta.etag) headers['If-None-Match'] = meta.etag;
-    if (meta && meta.lm) headers['If-Modified-Since'] = meta.lm;
-    let res;
     try {
-        // cache:'reload' ⇒ 条件头真的到服务器，不被浏览器 HTTP 缓存（Pages 600s）截答。
-        res = await fetch(key, { headers, cache: 'reload' });
-    } catch (err) {
-        if (hit) return hit;
-        throw err;
-    }
-    if (res.status === 304) {
-        if (hit) {
-            await putMeta(metaCache, key, Object.assign({}, meta, { v: ver }));
-            return hit;
-        }
-        res = await fetch(key, { cache: 'reload' });   //  body 被配额清掉了：补全量
-    }
-    if (res.ok && res.status === 200 && res.type === 'basic') {
-        const next = { v: ver, etag: res.headers.get('ETag'), lm: res.headers.get('Last-Modified') };
         try {
-            await cache.put(key, res.clone());
-            await putMeta(metaCache, key, next);
-        } catch (err) { /* 配额满：本次不入库，下次再试 */ }
-    }
-    return res;
-}
+            const cache = await openImg();
+            const hit = await cache.match(key);
+            if (hit) {
+                const ver = verFor(new URL(key).pathname);
+                const meta = await readMeta(key);
+                // 版本明确且变了：本次等复验，保证改过的图刷新可见
+                if (ver !== null && (!meta || meta.v !== ver)) return await revalidate(key, meta, hit, false);
+                // 版本一致或未明：立刻出图，探针落地后再后台对齐
+                releaseOnce(ensureFresh(key, meta));
+                return hit;
+            }
+        } catch (err) { /* CacheStorage 不可用：退化成纯网络 */ }
 
-function putMeta(metaCache, key, meta) {
-    return metaCache.put(key, new Response(JSON.stringify(meta), {
-        headers: { 'Content-Type': 'application/json' }
-    }));
+        const res = await fetch(req);
+        if (res && res.status === 200 && res.type === 'basic') releaseOnce(storeResponse(key, res.clone()));
+        return res;
+    } finally {
+        releaseOnce(null);
+    }
 }

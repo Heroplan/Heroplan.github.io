@@ -9,8 +9,9 @@
  */
 document.addEventListener('DOMContentLoaded', async function () {
     // 图片长缓存（sw.js）：非安全上下文（如局域网 IP 预览）注册会失败，静默降级走 HTTP 缓存。
+    // updateViaCache:'none'：sw.js 本身也有 10 分钟 HTTP 缓存，绕开它，发版后用户下一次导航就能拿到新版本。
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').catch(function () { });
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () { });
     }
     await initializeApp();
     window.__appReady = true;

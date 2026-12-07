@@ -1,14 +1,14 @@
-/* 图片长缓存 Service Worker：/imgs/ 走 cache-first，命中即出图，版本门只在后台对齐。
+/* 图片长缓存 Service Worker：/imgs/ 走 cache-first，命中即出图，版本对齐全部在后台完成。
    - 只接管同源 /imgs/ 的 GET（跳过 Range）；HTML/JS/JSON 不碰（它们各有 ?v= 戳 / av() 内容哈希）。
-   - site_ver.json 按 imgs 一级子目录记版本号：版本明确且与缓存不一致时，本次请求等一次条件复验；
-     其余情况先出图，探针落地后再在后台补复验。
-   - 缓存名与 meta 格式固定：hp-img-v1 存 body，hp-img-meta-v1 存 {v, etag, lm}。
-   背景、取舍和实测数据见 HANDOFF §24.27。 */
+   - 命中路径不允许出现任何网络等待：版本号只用于后台复验，改过的图在下次加载生效。
+   - 缓存名与 meta 格式固定：hp-img-v1 存 body，hp-img-meta-v1 存 {v, etag, lm}。 */
 const IMG_CACHE = 'hp-img-v1';
 const META_CACHE = 'hp-img-meta-v1';
 
 const PROBE_TIMEOUT = 1500;                 // 探针超时：超过即按"版本未知"处理，继续用缓存
 const PROBE_TTL = 10 * 1000;                // 版本号 / 失败记录的有效期，避免每张图各探一次
+const CACHE_TIMEOUT = 1500;                 // CacheStorage 无响应就退回网络，不让图片卡在缓存上
+const BG_FETCH_TIMEOUT = 8000;              // 后台复验的网络超时，避免慢连接长期占用并发槽
 const MAX_STORE_BYTES = 1024 * 1024;        // 超过 1MB 的图不入库，避免少数大图挤占配额
 const MAX_BG = 6;                           // 后台复验并发上限
 const BG_GAP = 30 * 1000;                   // 同一张图两次后台复验的最短间隔
@@ -27,6 +27,14 @@ const bgJobs = new Map();   // key -> Promise，同一张图的后台复验只�
 const bgQueue = [];
 let bgActive = 0;
 const bgAt = new Map();     // key -> 上次后台复验时间
+
+/* CacheStorage 偶发无响应：超过 ms 就当作不可用，调用方退回网络 */
+function withTimeout(p, ms) {
+    return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('cache timeout')), ms);
+        p.then(v => { clearTimeout(timer); resolve(v); }, e => { clearTimeout(timer); reject(e); });
+    });
+}
 
 function normalizeVer(j) {
     if (!j || typeof j !== 'object') return null;
@@ -106,19 +114,23 @@ async function storeResponse(key, res) {
     } catch (err) { /* 配额满/写失败：本次不入库 */ }
 }
 
-/* 条件复验：304 只更新 meta，200 才换字节；网络异常退回已缓存的那份。
+/* 条件复验：304 只更新 meta，200 才换字节；网络异常/超时退回已缓存的那份。
    bg=true 表示后台复验（响应没人用）：304 时不补全量。 */
 async function revalidate(key, meta, hit, bg) {
     const headers = {};
     if (meta && meta.etag) headers['If-None-Match'] = meta.etag;
     if (meta && meta.lm) headers['If-Modified-Since'] = meta.lm;
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), BG_FETCH_TIMEOUT) : null;
     let res;
     try {
         // cache:'reload'：条件头必须到服务器，不能被浏览器 HTTP 缓存截答
-        res = await fetch(key, { headers, cache: 'reload' });
+        res = await fetch(key, { headers, cache: 'reload', signal: ctl ? ctl.signal : undefined });
     } catch (err) {
         if (hit) return hit;
         throw err;
+    } finally {
+        if (timer) clearTimeout(timer);
     }
     const ver = verFor(new URL(key).pathname);
     if (res.status === 304) {
@@ -205,18 +217,15 @@ async function handleImage(req, release) {
 
     try {
         try {
-            const cache = await openImg();
-            const hit = await cache.match(key);
+            const cache = await withTimeout(openImg(), CACHE_TIMEOUT);
+            const hit = await withTimeout(cache.match(key), CACHE_TIMEOUT);
             if (hit) {
-                const ver = verFor(new URL(key).pathname);
-                const meta = await readMeta(key);
-                // 版本明确且变了：本次等复验，保证改过的图刷新可见
-                if (ver !== null && (!meta || meta.v !== ver)) return await revalidate(key, meta, hit, false);
-                // 版本一致或未明：立刻出图，探针落地后再后台对齐
+                const meta = await withTimeout(readMeta(key), CACHE_TIMEOUT).catch(() => null);
+                // 先出图：版本对齐一律交给后台，命中路径不等任何网络
                 releaseOnce(ensureFresh(key, meta));
                 return hit;
             }
-        } catch (err) { /* CacheStorage 不可用：退化成纯网络 */ }
+        } catch (err) { /* CacheStorage 不可用或超时：退化成纯网络 */ }
 
         const res = await fetch(req);
         if (res && res.status === 200 && res.type === 'basic') releaseOnce(storeResponse(key, res.clone()));

@@ -147,7 +147,7 @@
         /* 表格内容虽然在遮罩下面看不见，但 layout-shift 不认「被挡住」：
            首批行插进来时 tbody 从 0 长到全量（探针实测 CLS 0.036）⇒ 加载期把表格也设成
            visibility:hidden（只占位、不参与 CLS），撤遮罩同一帧转可见，那一帧已经是最终几何。
-           页头三处文案与结果区占位是「首帧即最终高度」的另一半（见 HANDOFF §24.11）。 */
+           页头三处文案与结果区占位是「首帧即最终高度」的另一半。 */
         body.js-loading #hero-table-view {
             visibility: hidden;
         }
@@ -1259,7 +1259,7 @@
     <script type="application/x-lazy-view" data-view="team" src="./team-simulator.js?v=20261201a"></script>
     <script type="application/x-lazy-view" data-view="chat" src="./chat-simulator.js?v=20261201a"></script>
     <script src="./import-export.js?v=20261201a" defer></script>
-    <script src="./main.js?v=20261203i" defer></script>
+    <script src="./main.js?v=20261207a" defer></script>
     <!-- 游戏存档（.eva1）导入：由「打开游戏英雄列表」按钮触发 -->
     <input type="file" id="eva1-importer-input" accept=".eva1" hidden>
     <!-- 友情链接分组框区域 -->

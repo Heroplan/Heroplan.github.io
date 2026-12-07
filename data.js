@@ -2,7 +2,7 @@
 
 // --- 硬编码日期 (用于特殊筛选) ---
 const oneClickMaxDate = '2026-11-14';
-const purchaseCostumeDate = '2026-10-08';
+const purchaseCostumeDate = '2026-12-22';
 const soulExchange = {
   "Date": "2026-11-30",
   "five": [

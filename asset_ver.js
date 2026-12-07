@@ -1,13 +1,13 @@
 /* 自动生成，勿手改：每个 JSON 数据档的内容哈希。取数 URL 由 utils.js::av() 读这张表。 */
 window.AV = {
   "data/PassiveSkillIconCollection.json": "2bc3afe4",
-  "data/characters.json": "554d1b93",
+  "data/characters.json": "b5f68cad",
   "data/characters_balanced.json": "b2679aab",
   "data/costume_bonuses.json": "3e74562f",
   "data/hero_order.json": "2286e658",
   "data/heroes_dynamic.json": "444b44db",
   "data/heroes_dynamic_balanced.json": "c443b04d",
-  "data/heroes_skill_types.json": "00da1ec7",
+  "data/heroes_skill_types.json": "1cee6052",
   "data/heroes_skills_ar.json": "f4b68221",
   "data/heroes_skills_balanced_ar.json": "c443b04d",
   "data/heroes_skills_balanced_cn.json": "c443b04d",
@@ -328,7 +328,7 @@ window.AV = {
   "langs_json/skill_types_pt.json": "ed1ee550",
   "langs_json/skill_types_ru.json": "14b52be3",
   "langs_json/skill_types_sv.json": "9a4ff851",
-  "langs_json/skill_types_tc.json": "f48a5b11",
+  "langs_json/skill_types_tc.json": "d8c956be",
   "langs_json/skill_types_tr.json": "d068d78e",
   "langs_json/source_ar.json": "8c4fabf1",
   "langs_json/source_cn.json": "c770b262",
@@ -371,5 +371,5 @@ window.AV = {
   "langs_json/speed_tc.json": "875803d7",
   "langs_json/speed_tr.json": "98bfbc0d",
   "lottery_display.json": "2d5cd53c",
-  "lottery_official.json": "fc5e3685",
+  "lottery_official.json": "b6b5d821",
 };

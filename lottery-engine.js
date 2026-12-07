@@ -624,6 +624,15 @@
     if (!ctx) return null;
     const pt = ctx.product.productType;
     if (pt === "ShadowSummon" || pt === "TitanHunterSummon" || pt === "PickupSummon") {
+      // 官方 2026-11 起把 V1 三池的桶权重从 products.bucketWeights 迁到
+      // lotteryIncludedEntryConfigs（Pickup 的 710/265/7/18 原样挂在 IEC 上，
+      // 入选口径也改由 includedFamilies 表达：3/4★=classic，5★=classic+moon）。
+      // 产品仍带 bucketWeights 就照旧走 V1；已经没有时走通用 IEC 桶，
+      // 否则 weights=[] ⇒ 零个桶 ⇒ 奖池整池空白（节选召唤 2026-12-01 起就是这个症状）。
+      const hasV1Weights = Array.isArray(ctx.product.bucketWeights) && ctx.product.bucketWeights.length > 0;
+      const hasIecBuckets = ctx.iec && Array.isArray(ctx.iec.bucketIncludedEntryConfigs)
+        && ctx.iec.bucketIncludedEntryConfigs.length > 0;
+      if (!hasV1Weights && hasIecBuckets) return this.buildV2Buckets(ctx, opts);
       return this.buildV1Buckets(ctx, opts);
     }
     return this.buildV2Buckets(ctx, opts);

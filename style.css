@@ -2173,7 +2173,8 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   left:0;
   z-index:1000;
   width:min(320px,calc(100vw - 24px));
-  max-height:calc(100vh - 16px);
+  max-height:75vh;
+  max-height:75dvh;
   overflow-y:auto;
   overscroll-behavior:contain;
   padding:10px;

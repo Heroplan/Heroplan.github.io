@@ -76,6 +76,9 @@ dialog.modal-dialog[open]::backdrop{background-color:rgba(0,0,0,0.6);}
 #elemental-modal[open]::backdrop{background-color:rgba(0,0,0,0.75);}
 #image-modal{overflow:visible;}
 #image-modal[open]::backdrop{background-color:rgba(0,0,0,0.95);}
+/* 立绘关闭时先加 .closing 淡出；必须同时把 0.95 的立绘遮罩淡掉，
+   否则 dialog 还在 open 状态，背景会整块纯黑到 close() 为止。 */
+#image-modal.closing::backdrop{background-color:transparent !important;}
 @starting-style{dialog.modal-dialog[open]::backdrop{background-color:transparent;}#summon-summary-modal[open]::backdrop{background-color:transparent;}#elemental-modal[open]::backdrop{background-color:transparent;}#image-modal[open]::backdrop{background-color:transparent;}}
 @media (prefers-reduced-motion:reduce){dialog.modal-dialog::backdrop{transition-duration:0.1s;}}
 h1:not(.skill-type-tag),h2,h3,h4{text-wrap:balance}
@@ -2170,6 +2173,9 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   left:0;
   z-index:1000;
   width:min(320px,calc(100vw - 24px));
+  max-height:calc(100vh - 16px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
   padding:10px;
   box-sizing:border-box;
   border:1px solid var(--md-sys-color-outline-variant);
@@ -2181,6 +2187,11 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
 }
 .theme-picker-menu.hidden{
   display:none;
+}
+/* 打开时先隐藏一帧，等 positionThemePickerMenu() 量完高度、写完 left/top 再显示，避免从 0,0 闪一下。 */
+.theme-picker-menu.is-positioning{
+  visibility:hidden;
+  transition:none;
 }
 .theme-picker-header{
   display:flex;
@@ -2362,6 +2373,126 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   border-color:var(--md-sys-color-primary);
   background-color:var(--md-sys-color-primary);
   color:var(--md-sys-color-on-primary);
+}
+
+/* ==== 主题设置：配色 / 界面特效 两个合页 ==== */
+.theme-picker-tabs{
+  display:flex;
+  gap:2px;
+  margin:0 2px 8px;
+  border-bottom:1px solid var(--md-sys-color-outline-variant);
+}
+.theme-picker-tab{
+  flex:1 1 0;
+  min-height:34px;
+  padding:0 8px;
+  border:0;
+  border-bottom:2px solid transparent;
+  border-radius:8px 8px 0 0;
+  background:transparent;
+  color:var(--md-sys-color-on-surface-variant);
+  font:inherit;
+  font-size:.74rem;
+  font-weight:650;
+  letter-spacing:-.01em;
+  cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.theme-picker-tab:hover{
+  background-color:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-on-surface);
+}
+.theme-picker-tab[aria-selected="true"]{
+  color:var(--md-sys-color-primary);
+  border-bottom-color:var(--md-sys-color-primary);
+}
+.theme-picker-tab:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:-2px;
+}
+.theme-panel[hidden]{
+  display:none;
+}
+.theme-fx-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-top:9px;
+}
+.theme-fx-option{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  min-height:40px;
+  padding:7px 9px;
+  border:1px solid var(--md-sys-color-outline-variant);
+  border-radius:12px;
+  background-color:transparent;
+  color:var(--md-sys-color-primary);
+  font:inherit;
+  font-size:.72rem;
+  font-weight:600;
+  line-height:1.2;
+  text-align:start;
+  cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.theme-fx-option:hover{
+  background-color:var(--md-sys-color-surface-container-high);
+}
+.theme-fx-option[data-fx="none"]{
+  grid-column:1 / -1;
+}
+.theme-fx-option[aria-pressed="true"]{
+  border-color:var(--md-sys-color-primary);
+  background-color:color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+  color:var(--md-sys-color-primary);
+}
+.theme-fx-option:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:2px;
+}
+.theme-fx-glyph{
+  display:grid;
+  place-items:center;
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  font-size:.95rem;
+  line-height:1;
+}
+.theme-fx-label{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.theme-fx-hint{
+  margin:8px 2px 2px;
+  font-size:.62rem;
+  line-height:1.45;
+  color:var(--md-sys-color-on-surface-variant);
+  opacity:.82;
+}
+
+/* 特效画布：优先用 popover 进 top layer，才能盖住原生 <dialog>；不支持时退回超高 z-index。 */
+/* 画布本身 pointer-events:none，覆盖全站但不阻挡点击。 */
+.site-fx-canvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  overflow:hidden;
+  z-index:2147483647;
+  pointer-events:none;
+}
+@media print{
+  .site-fx-canvas{display:none!important;}
 }
 
 /* ==== 英雄列表：表格 / 头像卡片视图切换（2026-11-25） ==== */
@@ -2776,6 +2907,22 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   .theme-option{
     min-height:46px;
     padding:5px 7px;
+  }
+}
+
+/* 320×720 这类短屏 + 长语种（德/法/荷/葡）时，16 格特效列表会把
+   速度/密度滑杆挤出正文区。只压缩选项行高与几处外边距，保证三条滑杆都在视野内。 */
+@media (max-width:600px) and (max-height:760px){
+  .theme-fx-grid{
+    gap:5px;
+    margin-top:8px;
+  }
+  .theme-fx-option{
+    min-height:38px;
+    padding:6px 8px;
+  }
+  .theme-fx-hint{
+    margin:6px 2px 1px;
   }
 }
 
@@ -3515,6 +3662,9 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   width:min(1600px,calc(100vw - 64px));
   max-width:min(1600px,calc(100vw - 64px));
   max-height:min(88vh,900px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
 }
 
 /* —— 二级弹窗：选值列表（宽度跟内容走，封顶 920） —— */
@@ -3523,30 +3673,45 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   min-width:min(340px,calc(100vw - 128px));
   max-width:min(1200px,calc(100vw - 128px));
   max-height:min(80vh,760px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
 }
 /* 头脚自带内边距，弹窗内边距上下归零，滚动条只出现在选项区 */
 #multi-select-modal-content{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
   padding:0 2rem 0;
 }
 #multi-select-modal .multi-select-header{
-  position:sticky;
-  top:0;
+  position:relative;
+  top:auto;
   z-index:2;
+  flex:0 0 auto;
   margin-bottom:0;
   padding:1.25rem 0 1rem;
-  background:var(--md-sys-color-surface);
+  background:transparent;
 }
 #multi-select-modal .multi-select-options-grid{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
   align-content:flex-start;
   margin-bottom:1rem;
+  padding-right:2px;
 }
 #multi-select-modal .multi-select-footer{
-  position:sticky;
-  bottom:0;
+  position:relative;
+  bottom:auto;
   z-index:2;
+  flex:0 0 auto;
   margin-top:0;
   padding:.75rem 0 1.25rem;
-  background:var(--md-sys-color-surface);
+  background:transparent;
 }
 /* 搜索框跟随弹窗宽度，上限 300px，不挤占标题和关闭按钮 */
 #multi-select-modal .multi-select-search{
@@ -3602,16 +3767,28 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
    头部 sticky 于 dialog 的滚动口，原 padding-top 为 0 时关闭按钮会顶到 16px 圆角上被裁，
    因此顶部留白由头部自己的 padding 提供。 */
 #filters-modal .filters-modal-header{
-  position:sticky;
-  top:0;
-  z-index:40;               /* 高于 .clear-button 的 10，否则输入框清空按钮会盖在表头上 */
-  margin:0 -2.5rem;         /* 向左拉出 content 的左右内边距，让表头底板铺满整条滚动口 */
+  position:relative;
+  top:auto;
+  z-index:40;
+  flex:0 0 auto;
+  margin:0;
   padding:1.5rem 2.5rem 1rem;
-  background:var(--md-sys-color-surface);
-  box-shadow:0 1.25rem 0 var(--md-sys-color-surface);
+  background:transparent;
+  box-shadow:none;
 }
 #filters-modal #filters-modal-content{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
   padding:0 2.5rem;
+}
+#filters-modal .filter-actions{
+  flex:0 0 auto;
+  margin:0 auto;
+  padding:0.75rem 2.5rem 1.25rem;
+  background:transparent;
 }
 #filters-modal .filters-grid{
   margin-top:1.25rem;
@@ -3648,7 +3825,8 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
 
 @media (max-width:768px){
   #filters-modal #filters-modal-content{padding:0 1rem}
-  #filters-modal .filters-modal-header{margin:0 -1rem;padding:1rem 1rem}
+  #filters-modal .filters-modal-header{margin:0;padding:1rem}
+  #filters-modal .filter-actions{padding:0.75rem 1rem 1rem}
 }
 
 /* —— 平板/桌面改成「标准筛选 | 高级筛选」两栏，第三张“高级设置”卡片独占下一行。
@@ -3796,3 +3974,447 @@ html{
 /* 活动名称列表：奖池封面右上角资源图标 */
 #lottery-activity-list li{position:relative}
 .lottery-activity-resource-icon{position:absolute;top:4px;right:4px;width:24px;height:24px;object-fit:contain;pointer-events:none;z-index:2;filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+/* ==================== 界面特效：16 种粒子 + 页面/对话框同图铺底（2026-12-08） ====================
+   每种特效在 site-effects.js 的 EFFECTS 里绑定一张 herocard 原画；选中且底图开关打开时
+   <html> 带 .site-fx-on，--fx-card 指向该原画，--fx-veil = 1 - 背景浓度。body、所有 <dialog>
+   和主题弹层用同一张图 cover 铺满，再用主题色按浓度压一层，保证文字可读。
+   用 color-mix 而不是固定白/黑遮罩，是为了跟着经典蓝 / 圣辉 / 暗色三套主题走。 */
+.theme-fx-bg{
+  margin:10px 2px 0;
+  padding-top:9px;
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+.theme-fx-bg-toggle{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 2px 7px;
+  font-size:.76rem;
+  line-height:1.25;
+  color:var(--md-sys-color-on-surface-variant);
+  cursor:pointer;
+  user-select:none;
+}
+.theme-fx-bg-toggle input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  border:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+}
+.theme-fx-switch{
+  flex:0 0 auto;
+  position:relative;
+  width:30px;
+  height:17px;
+  border-radius:999px;
+  background:var(--md-sys-color-outline-variant);
+  transition:background-color .18s ease;
+}
+.theme-fx-switch::after{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:2px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--md-sys-color-surface);
+  box-shadow:0 1px 2px rgba(0,0,0,.24);
+  transition:transform .18s ease;
+}
+.theme-fx-bg-toggle input:checked + .theme-fx-switch{
+  background:var(--md-sys-color-primary);
+}
+.theme-fx-bg-toggle input:checked + .theme-fx-switch::after{
+  transform:translateX(13px);
+}
+.theme-fx-bg-toggle input:focus-visible + .theme-fx-switch{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:2px;
+}
+.theme-fx-bg.is-off .theme-fx-bg-head,
+.theme-fx-bg.is-off .theme-fx-bg-range{
+  opacity:.5;
+}
+.theme-fx-bg-range:disabled,
+.theme-fx-bg-reset:disabled{
+  cursor:not-allowed;
+}
+.theme-fx-bg-reset:disabled:hover{
+  background:transparent;
+}
+.theme-fx-bg-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:.76rem;
+  line-height:1.3;
+  color:var(--md-sys-color-on-surface-variant);
+}
+.theme-fx-bg-head label{
+  flex:1 1 auto;
+  min-width:0;
+}
+.theme-fx-bg-head output{
+  flex:0 0 auto;
+  min-width:2.5em;
+  text-align:end;
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+  color:var(--md-sys-color-on-surface);
+}
+.theme-fx-bg-reset{
+  flex:0 0 auto;
+  padding:2px 5px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--md-sys-color-primary);
+  font:inherit;
+  font-size:.66rem;
+  font-weight:650;
+  cursor:pointer;
+}
+.theme-fx-bg-reset:hover{
+  background-color:var(--md-sys-color-surface-container-high);
+}
+.theme-fx-bg-reset:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:1px;
+}
+.theme-fx-bg-range{
+  display:block;
+  width:100%;
+  height:18px;
+  margin:5px 0 0;
+  padding:0;
+  border:0;
+  background-color:transparent;
+  background-image:linear-gradient(to right,var(--md-sys-color-primary) calc(var(--fx-card-alpha,.22) * 100%),var(--md-sys-color-outline-variant) 0);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:100% 4px;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+}
+html[dir="rtl"] .theme-fx-bg-range{
+  background-image:linear-gradient(to left,var(--md-sys-color-primary) calc(var(--fx-card-alpha,.22) * 100%),var(--md-sys-color-outline-variant) 0);
+}
+.theme-fx-bg-range::-webkit-slider-runnable-track{
+  height:4px;
+  border-radius:2px;
+  background:transparent;
+}
+.theme-fx-bg-range::-webkit-slider-thumb{
+  width:14px;
+  height:14px;
+  margin-top:-5px;
+  border:2px solid var(--md-sys-color-surface);
+  border-radius:50%;
+  background:var(--md-sys-color-primary);
+  box-shadow:0 1px 3px rgba(0,0,0,.28);
+  -webkit-appearance:none;
+  appearance:none;
+}
+.theme-fx-bg-range::-moz-range-track{
+  height:4px;
+  border-radius:2px;
+  background:transparent;
+}
+.theme-fx-bg-range::-moz-range-thumb{
+  width:12px;
+  height:12px;
+  border:2px solid var(--md-sys-color-surface);
+  border-radius:50%;
+  background:var(--md-sys-color-primary);
+  box-shadow:0 1px 3px rgba(0,0,0,.28);
+}
+.theme-fx-bg-range:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:2px;
+}
+
+/* 速度 / 密度：复用底图滑杆的轨道和拇指，只把填充比例换成各自的当前值。 */
+.theme-fx-tuning{
+  margin:6px 2px 0;
+  padding-top:6px;
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+.theme-fx-master-toggle{
+  margin:0 2px 7px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--md-sys-color-outline-variant);
+}
+.theme-fx-tuning-row + .theme-fx-tuning-row{
+  margin-top:5px;
+}
+.theme-fx-tuning .theme-fx-bg-head{
+  margin:0 2px;
+}
+.theme-fx-tuning .theme-fx-bg-range{
+  height:14px;
+  margin-top:3px;
+}
+.theme-fx-tuning .theme-fx-tuning-range{
+  background-image:linear-gradient(to right,var(--md-sys-color-primary) var(--fx-slider-fill,50%),var(--md-sys-color-outline-variant) 0);
+}
+html[dir="rtl"] .theme-fx-tuning .theme-fx-tuning-range{
+  background-image:linear-gradient(to left,var(--md-sys-color-primary) var(--fx-slider-fill,50%),var(--md-sys-color-outline-variant) 0);
+}
+
+/* 主页与所有 SPA 视图的整页底图：body 自己铺，固定不随内容滚动；
+   只有底图开关打开 + 选中特效时才生效。 */
+html.site-fx-on body{
+  background-color:var(--md-sys-color-background);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--md-sys-color-background) calc(var(--fx-veil) * 100%), transparent),
+      color-mix(in srgb, var(--md-sys-color-background) calc(var(--fx-veil) * 100%), transparent)
+    ),
+    var(--fx-card);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+
+/* 对话框里的原画：cover 铺满 padding box；background-attachment 默认 scroll，
+   详情页内部滚动时图片不会跟着内容滑走。 */
+html.site-fx-on dialog.modal-dialog:is(#modal,#filters-modal,#help-modal,#import-settings-modal,#export-settings-modal,#multi-select-modal,#lb-talent-help-modal,#summon-summary-modal,#image-modal,#elemental-modal,#redeem-codes-modal){
+  background-color:var(--md-sys-color-surface);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--md-sys-color-surface) calc(var(--fx-veil) * 100%), transparent),
+      color-mix(in srgb, var(--md-sys-color-surface) calc(var(--fx-veil) * 100%), transparent)
+    ),
+    var(--fx-card);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* 主题弹层本身也是 role=dialog：选特效时就能直接看到对应原画的铺底效果。 */
+html.site-fx-on .theme-picker-menu{
+  background-color:var(--md-sys-color-surface-container);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--md-sys-color-surface-container) calc(var(--fx-veil) * 100%), transparent),
+      color-mix(in srgb, var(--md-sys-color-surface-container) calc(var(--fx-veil) * 100%), transparent)
+    ),
+    var(--fx-card);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+/* 语言下拉与主题设置一样是本页浮层，开启特效背景时也铺当前 herocard 原画。 */
+html.site-fx-on #lang-options{
+  background-color:var(--md-sys-color-surface-container);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--md-sys-color-surface-container) calc(var(--fx-veil) * 100%), transparent),
+      color-mix(in srgb, var(--md-sys-color-surface-container) calc(var(--fx-veil) * 100%), transparent)
+    ),
+    var(--fx-card);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* 对话框/主页卡片的“子表面”：大面板保留 42% 表面色、标签保留 70%，
+   这样原画不只停在弹窗外框，卡片内部也能透出一层纹理；文字仍压在高比例主题色上。 */
+html.site-fx-on dialog.modal-dialog :is(
+  .cy-panel,
+  /* 天赋脉络树框此前漏在玻璃子表面列表外，实色 surface 会把弹窗底图整块挡住。 */
+  #modal-talent-tree-wrapper,
+  .skill-category-block,
+  .details-stats-grid,
+  .details-stats-grid > div,
+  .bonus-item,
+  .cost-item,
+  .details-selector-item,
+  .default-stat-selectors .details-selector-item
+){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 42%, transparent) !important;
+}
+html.site-fx-on dialog.modal-dialog :is(
+  .hero-info-block,
+  .skill-type-tag,
+  .modal-release-date,
+  .md3-select-trigger,
+  .md3-select-native,
+  .details-selector-item select
+){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 70%, transparent) !important;
+}
+html.site-fx-on .hero-card{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-container-low) 76%, transparent) !important;
+}
+
+/* 2026-12-08：特效设置关闭时收起底图/速度/密度；特殊页面与工具面板的遗留实色底也铺原画。
+   这些区域在各自页面里多用纯白/浅灰填充，不跟着弹窗外框透出原画，单独降到 40–42% 表面色。 */
+.theme-fx-bg[hidden],
+.theme-fx-tuning[hidden]{display:none !important}
+
+html.site-fx-on #filters-modal :is(
+  .filter-card,
+  .filter-header,
+  .filter-item.toggle-item
+){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 42%, transparent) !important;
+}
+/* 筛选弹窗标题栏和底部操作区：之前为了透出原画改成 42% 半透明 + 毛玻璃，
+   滚动时下方内容会从透明表头里透出来。现在恢复为实色 surface、去掉所有
+   backdrop-filter，表头保留原来的同色下沿阴影来盖住滚到下面的内容。 */
+html.site-fx-on #filters-modal .filters-modal-header{
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html.site-fx-on #filters-modal .filter-actions{
+  background-color:transparent !important;
+  box-shadow:none !important;
+}
+html.site-fx-on #filters-modal .filter-actions .action-button{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 64%, transparent) !important;
+  border-color:color-mix(in srgb, var(--md-sys-color-outline) 72%, transparent) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+/* 筛选值选择弹窗：头和脚透明，滚动只发生在中间的选项网格里，
+   这样既能看到原画底，也不会有选项从表头/底栏下面透出来。 */
+html.site-fx-on #multi-select-modal :is(.multi-select-header, .multi-select-footer){
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html.site-fx-on #multi-select-modal .multi-select-footer .action-button{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 64%, transparent) !important;
+  border-color:color-mix(in srgb, var(--md-sys-color-outline) 72%, transparent) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+/* 英雄详情页：顶栏和底部原先是 sticky 的纯白 surface，滚动时整条盖住原画。
+   改成完全透明（不做毛玻璃，否则原画纹理仍会被糊成一条浅色带）；底部主按钮保留实色。 */
+html.site-fx-on #modal.detail-sheet :is(.details-header, .modal-footer){
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  border-color:color-mix(in srgb, var(--md-sys-color-outline) 72%, transparent) !important;
+}
+/* 立绘查看器：立绘本身要铺满视野，不能继承特效弹窗的表面色和原画底，否则立绘外会多出一圈方框。 */
+html.site-fx-on #image-modal.show-hero-portrait{
+  background-color:transparent !important;
+  background-image:none !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+html.site-fx-on #image-modal.show-hero-portrait #image-modal-content{
+  padding:0 !important;
+}
+/* 筛选 chip：主页快捷筛选和筛选页的类型/取值按钮原本是 surface-container-low 实色，
+   在特效模式下几乎看不到原画；降到 16% 表面色并保留描边，选中态用 52% 主题容器色。 */
+html.site-fx-on :is(.filter-button, .quick-filter-button, .multi-select-option){
+  background-color:color-mix(in srgb, var(--filter-control-bg) 16%, transparent) !important;
+}
+html.site-fx-on :is(.filter-button.active, .quick-filter-button.active, .multi-select-option.selected){
+  background-color:color-mix(in srgb, var(--md-sys-color-primary-container) 52%, transparent) !important;
+}
+html.site-fx-on #filters-modal .input-with-right-button > .action-button-right{
+  background-color:color-mix(in srgb, var(--filter-control-bg) 16%, transparent) !important;
+}
+html.site-fx-on .quick-search-name-control .quick-search-input,
+html.site-fx-on #filters-modal :is(
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  input[type="date"],
+  textarea
+),
+html.site-fx-on #filters-modal :is(select, .md3-select-trigger, .date-display-box),
+html.site-fx-on #multi-select-modal .multi-select-search{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 22%, transparent) !important;
+}
+html.site-fx-on .quick-search-name-control .quick-search-input:focus,
+html.site-fx-on #filters-modal :is(
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  input[type="date"],
+  textarea
+):focus,
+html.site-fx-on #multi-select-modal .multi-select-search:focus{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 40%, transparent) !important;
+}
+
+html.site-fx-on :is(#farming-guide-view, #wanted-mission-view) .manual-table :is(thead th, tbody td){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 42%, transparent) !important;
+}
+/* 材料表的高亮格是定位锚点，保留实色，避免半透明后白字看不清。 */
+html.site-fx-on #farming-guide-view .manual-table :is(td.highlight-cell, th.highlight-axis, td.highlight-axis:first-child){
+  background-color:var(--md-sys-color-primary) !important;
+}
+
+html.site-fx-on #chat-simulator-view .chat-simulator-panel{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 40%, transparent) !important;
+}
+html.site-fx-on #chat-simulator-view :is(#chat-simulator-input, textarea){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 70%, transparent) !important;
+}
+
+html.site-fx-on #team-simulator-wrapper :is(
+  #saved-teams-panel,
+  #saved-teams-list-container,
+  .saved-team-row,
+  .saved-team-list
+){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 40%, transparent) !important;
+}
+
+html.site-fx-on #lottery-simulator-wrapper :is(
+  .lottery-panel,
+  #summon-history-panel,
+  #lottery-activity-list-container,
+  .summon-history-group,
+  .lottery-main-content
+){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 40%, transparent) !important;
+}
+
+/* 主页/列表视图的快捷筛选栏、结果条、表头与页脚也透出原画，避免“只有卡片透、上下两条仍是白板”。 */
+html.site-fx-on :is(.quick-search-bar, .results-header, .header-info-container, .donation-list-container, footer){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 45%, transparent) !important;
+}
+html.site-fx-on #hero-table thead th{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 45%, transparent) !important;
+}
+html.site-fx-on #hero-table thead th.sortable:hover{
+  background-color:color-mix(in srgb, var(--md-sys-color-primary-container) 60%, transparent) !important;
+}
+
+/* 技能效果 / 家族加成里的词条：从 70% 表面色再降一档，避免列表整片发白。 */
+html.site-fx-on dialog.modal-dialog :is(#modal-skill-effects-section, #modal-family-bonus-section)
+  :is(.skill-list li.skill-type-tag, .big-skill-name.skill-type-tag){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface) 42%, transparent) !important;
+}
+
+/* 「一键搜索技能词条」关闭后：已经打开的详情页也要立刻去掉技能效果/家族加成列表的
+   深色块，退回和艾瑟尔之力、被动技能一样的纯文本行。新打开的详情页由
+   render.js 直接渲染成不带 .skill-type-tag 的 <li>，这里是实时切换的兜底。 */
+html.skill-quick-search-off #modal :is(#modal-skill-effects-section, #modal-family-bonus-section)
+  .skill-list li.skill-type-tag,
+html.skill-quick-search-off #modal :is(#modal-skill-effects-section, #modal-family-bonus-section)
+  .skill-list li.skill-type-tag:hover{
+  background-color:transparent !important;
+  background-image:none !important;
+  cursor:default !important;
+}

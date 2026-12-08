@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-07 14:19:01",
+    "generatedAt": "2026-12-08 16:02:53",
     "poolCount": 55
   },
   "pools": {
@@ -1284,7 +1284,6 @@
       ],
       "featuredHeroes": [
         "fortune_mei_lin",
-        "fortune_bo_qin",
         "fortune_yan_qing"
       ]
     },
@@ -3572,16 +3571,6 @@
         },
         {
           "productId": "lottery_pickup_default",
-          "id": "pickup271",
-          "startDate": "2026-12-07 07:00:00",
-          "endDate": "2026-12-08 07:00:00",
-          "featuredHeroes": [
-            "elemental_doxan_costume_hacker",
-            "s4_hulda_costume_nurse"
-          ]
-        },
-        {
-          "productId": "lottery_pickup_default",
           "id": "lottery_pickup_default_2026_12_08_0700",
           "startDate": "2026-12-08 07:00:00",
           "endDate": "2026-12-09 07:00:00",
@@ -5040,13 +5029,13 @@
           },
           {
             "index": 2,
-            "weight": 19,
+            "weight": 21,
             "rarity": 5,
             "includedCostume": "NonExclusive"
           },
           {
             "index": 3,
-            "weight": 6,
+            "weight": 4,
             "rarity": 5,
             "includedCostume": "NonExclusive",
             "isFeatured": true
@@ -9449,17 +9438,6 @@
       }
     ],
     "allianceQuestEventEntries": [
-      {
-        "id": "AllianceQuestCastle",
-        "type": "AllianceQuest",
-        "startTime": "2026-12-03 07:00:00",
-        "endTime": "2026-12-08 07:00:00",
-        "featuredCharacters": [
-          "castle_boar_moccos",
-          "castle_raven_lewena_costume_firebrand",
-          "castle_boar_feidlimid"
-        ]
-      },
       {
         "id": "AllianceQuestCastle",
         "type": "AllianceQuest",

@@ -2126,6 +2126,19 @@ function renderDetailsInModal(hero, context = {}) {
     }
 
 
+    // 详情页的“一键搜索技能词条”开关：关掉时技能效果/家族加成词条按纯文本渲染，
+    // 不再带 `.skill-type-tag`（与艾瑟尔之力、被动技能的只读词条一致）。
+    const isSkillQuickSearchOn = () => {
+        const box = (typeof uiElements !== 'undefined' && uiElements && uiElements.filterInputs)
+            ? uiElements.filterInputs.enableSkillQuickSearchCheckbox : null;
+        if (box) return !!box.checked;
+        try {
+            return typeof getCookie !== 'function' || getCookie('enableSkillQuickSearch') !== 'false';
+        } catch (e) {
+            return true;
+        }
+    };
+
     // 内部帮助函数，用于将技能/被动数组渲染为HTML列表
     // `opts.clickable === false` ⇒ 词条**不带** `.skill-type-tag`（不可点筛选）。
     //   被动段用它：把被动的点击词条改为点击技能标题 ——
@@ -2690,7 +2703,7 @@ function renderDetailsInModal(hero, context = {}) {
                 <img loading="lazy" src="imgs/family/${String(hero.family).toLowerCase()}.webp" decoding="async" class="big-skill-icon" alt="${hero.family}" onerror="this.style.display='none'">
                 <div class="skill-name-speed-block"><p${familyTitleTag}>${familyTitleName}</p></div>
             </div>
-            <ul class="skill-list">${renderListAsHTML(familyBonus, 'familyBonus')}</ul>
+            <ul class="skill-list">${renderListAsHTML(familyBonus, 'familyBonus', { clickable: isSkillQuickSearchOn() })}</ul>
         </div>` : '';
 
     // ── 「服装奖励」下拉──
@@ -2877,7 +2890,7 @@ function renderDetailsInModal(hero, context = {}) {
             </div>
             <div id="modal-skill-effects-section" class="skill-category-block">
                 <p class="uniform-style">${langDict.modalSpecialSkill}${balancedToggleHTML(hero, 'effects')}</p>
-                <ul class="skill-list">${renderListAsHTML(hero.effects, 'effects')}</ul>
+                <ul class="skill-list">${renderListAsHTML(hero.effects, 'effects', { clickable: isSkillQuickSearchOn() })}</ul>
             </div>
             ${aetherPowerSectionHTML}
             ${passivesSectionHTML}

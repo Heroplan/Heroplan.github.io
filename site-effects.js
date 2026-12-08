@@ -1,0 +1,3380 @@
+/* site-effects.js —— 主题设置 →「界面特效」：全站飘落/飞过特效 + 页面/对话框同图铺底。
+ *
+ * 设计口径：
+ *   · 画在 body 下的一块 fixed canvas 上，用 popover 进 top layer（pointer-events:none）
+ *     ⇒ 覆盖全站、盖过原生 <dialog>，但不吃点击；
+ *   · 选择写 Cookie `site_fx`（365 天），所有语言页/子页面共用同一份设置；
+ *   · 每颗粒子的透明度按 `y / 视口高` 衰减 ⇒ 从上至下渐隐，底部完全透明；
+ *   · 每种特效对应一张 herocard 原画；底图开关打开时，body 与所有对话框用同一张图铺底，
+ *     浓度由 `site_fx_bg` 控制，面板里的滑杆实时预览；开关状态写 `site_fx_bg_on`；
+ *   · 飘落速度/粒子密度/粒子不透明度分别写 `site_fx_speed` / `site_fx_density` / `site_fx_opacity`；
+ *   · 特效选择与背景原画分开记：`site_fx` 控制当前粒子/全局关闭，`site_fx_card` 保留当前背景；
+ *     顶部“关闭特效”是全局开关；下方“特效开关”和“使用背景”独立记忆，切换特效时不会被强制恢复；
+ *   · 荧光蝴蝶横飞，蝙蝠斜飞，幽灵横飘，海鸥横向拍翅，爱心和气泡向上飘，
+ *     闪电在顶部随机折线落下，蜘蛛从视口顶部吊丝直坠后爬回顶部，其余为飘落类；
+ *   · 省电：标签页隐藏停 rAF、DPR 上限 2、粒子数随视口面积缩放（手机自然减量）。
+ *
+ * 对外接口：window.SiteEffects.get() / .set(id, {persist:false}) / .setBg(pct) / .setBgEnabled(bool)
+ *           / .setSpeed(pct) / .setDensity(pct) / .setOpacity(pct)
+ *
+ * 粒子算法参考（均为 MIT 许可）：
+ *   · ChaerryJS —— 樱花花瓣的宽高比、摆动与旋转思路
+ *   · JParticles —— 雪片“近大远快”的层次处理
+ *   · @moefy-canvas/theme-meteor —— 流星拖尾的渐变 + 叠加发光画法
+ * 蒲公英、竹叶、枫叶、银杏叶、礼花屑、烟花、糖果、爱心、荧光蝴蝶、蝙蝠、幽灵、海鸥、闪电、蜘蛛为本站自绘粒子。
+ */
+(function () {
+    'use strict';
+
+    var COOKIE = 'site_fx';
+    var CARD_COOKIE = 'site_fx_card';
+    var BG_COOKIE = 'site_fx_bg';
+    var BG_ON_COOKIE = 'site_fx_bg_on';
+    var FX_ON_COOKIE = 'site_fx_on';
+    var SPEED_COOKIE = 'site_fx_speed';
+    var DENSITY_COOKIE = 'site_fx_density';
+    var OPACITY_COOKIE = 'site_fx_opacity';
+    var COOKIE_DAYS = 365;
+    var BG_DEFAULT = 22;
+    var SPEED_DEFAULT = 100;
+    var DENSITY_DEFAULT = 100;
+    var OPACITY_DEFAULT = 100;
+    var SPEED_MIN = 50;
+    var SPEED_MAX = 200;
+    var DENSITY_MIN = 30;
+    var DENSITY_MAX = 200;
+    var CARD_DIR = 'imgs/herocard/';
+
+    /* 每种特效对应的 herocard 原画。顺序不决定 UI 顺序，UI 顺序写在 index.html。 */
+    var EFFECTS = {
+        dandelion: { card: 'herocard_ghost.webp' },
+        sakura: { card: 'herocard_dryad.webp' },
+        bamboo: { card: 'herocard_ronin.webp' },
+        rain: { card: 'herocard_wild_cat.webp' },
+        lightning: { card: 'herocard_s3menacing.webp' },
+        bubble: { card: 'herocard_tales1.webp' },
+        firework: { card: 'herocard_lunar.webp' },
+        maple: { card: 'herocard_fox.webp' },
+        ginkgo: { card: 'herocard_faun.webp' },
+        snow: { card: 'herocard_christmas.webp' },
+        confetti: { card: 'herocard_ballerina.webp' },
+        meteor: { card: 'herocard_astral.webp' },
+        candy: { card: 'herocard_nutcracker.webp' },
+        heart: { card: 'herocard_valentines.webp' },
+        firefly: { card: 'herocard_moths.webp' },
+        ghost: { card: 'herocard_fables.webp' },
+        spider: { card: 'herocard_rodent.webp' }
+    };
+
+    var VALID = { none: 1 };
+    for (var effectId in EFFECTS) {
+        if (Object.prototype.hasOwnProperty.call(EFFECTS, effectId)) VALID[effectId] = 1;
+    }
+
+    var current = 'none';
+    var backgroundId = 'none';
+    var bgPct = BG_DEFAULT;
+    var bgEnabled = true;
+    var fxEnabled = true;
+    var speedPct = SPEED_DEFAULT;
+    var densityPct = DENSITY_DEFAULT;
+    var opacityPct = OPACITY_DEFAULT;
+    var speedFactor = 1;
+    var densityFactor = 1;
+    var opacityFactor = 1;
+    var bgSlider = null;
+    var bgValue = null;
+    var bgReset = null;
+    var speedSlider = null;
+    var speedValue = null;
+    var speedReset = null;
+    var densitySlider = null;
+    var densityValue = null;
+    var densityReset = null;
+    var opacitySlider = null;
+    var opacityValue = null;
+    var opacityReset = null;
+    var fxSwitch = null;
+    var canvas = null;
+    var ctx = null;
+    var dpr = 1;
+    var W = 0;
+    var H = 0;
+    var rafId = 0;
+    var lastTs = 0;
+    var running = false;
+    var items = [];
+    var meteors = [];
+    var meteorTimer = 0;
+    var sparks = [];
+    var flashes = [];
+    var bubblePops = [];
+    var fireworkTimer = 0;
+    var spiderBabies = [];
+    var lightningBolts = [];
+    var lightningTimer = 0;
+    var lightningFlash = null;
+    var giantTapAt = 0;
+    var suppressGiantClick = false;
+    var suppressGiantClickUntil = 0;
+    var resizeTimer = 0;
+
+    var glowSprite = null;       // 白色柔光（流星头 / 闪光）
+    var meteorLightSprite = null;
+    var snowLightSprite = null;  // 亮色主题：蓝白六角雪花片
+    var snowDarkSprite = null;   // 暗色主题：冰白发光雪花片
+    var petalSprites = null;     // 樱花花瓣：预渲染的渐变贴图（5 色）
+    var dandelionLight = null;
+    var dandelionDark = null;
+    // 蒲公英种子的底部始终朝下：允许轻微摆动，但不越过水平线，也不翻成倒立。
+    var DANDELION_MAX_TILT = Math.PI * 0.17;
+    var bambooSprites = null;
+    var mapleSprites = null;
+    var ginkgoSprites = null;
+    var candySprites = null;
+    var heartSprites = null;
+    var butterflySprites = null;
+    var batFramesLight = null;
+    var batFramesDark = null;
+    var ghostFramesLight = null;
+    var ghostFramesDark = null;
+    var gullFramesLight = null;
+    var gullFramesDark = null;
+    var bubbleLightSprite = null;
+    var bubbleDarkSprite = null;
+
+    var CONFETTI_LIGHT = [[232, 93, 117], [242, 183, 5], [78, 205, 196], [108, 92, 231], [255, 140, 66], [66, 165, 245]];
+    var CONFETTI_DARK = [[255, 138, 160], [255, 214, 102], [126, 231, 222], [167, 148, 255], [255, 170, 112], [130, 200, 255]];
+    var BUTTERFLY_TRAIL = 'rgba(64, 255, 220, 1)';
+    var FIREWORK_LIGHT = [[214, 69, 69], [224, 122, 31], [42, 157, 143], [142, 68, 173], [30, 120, 200]];
+    var FIREWORK_DARK = [[255, 107, 107], [255, 179, 71], [78, 205, 196], [199, 125, 255], [125, 200, 255]];
+
+    function rand(min, max) {
+        return min + Math.random() * (max - min);
+    }
+
+    function readCookie(name) {
+        try {
+            var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+            return m ? decodeURIComponent(m[1]) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeCookie(name, value) {
+        try {
+            var expires = new Date(Date.now() + COOKIE_DAYS * 864e5).toUTCString();
+            document.cookie = name + '=' + encodeURIComponent(value) +
+                '; Path=/; SameSite=Lax; Expires=' + expires;
+        } catch (e) { }
+    }
+
+    function normalize(id) {
+        return (id && VALID[id] === 1) ? id : 'none';
+    }
+
+    function normalizeBg(value) {
+        var n = parseInt(value, 10);
+        if (!isFinite(n)) return BG_DEFAULT;
+        return Math.max(0, Math.min(100, n));
+    }
+
+    function normalizePct(value, min, max, fallback) {
+        var n = parseInt(value, 10);
+        if (!isFinite(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+    }
+
+    function normalizeSpeed(value) {
+        return normalizePct(value, SPEED_MIN, SPEED_MAX, SPEED_DEFAULT);
+    }
+
+    function normalizeDensity(value) {
+        return normalizePct(value, DENSITY_MIN, DENSITY_MAX, DENSITY_DEFAULT);
+    }
+
+    function normalizeOpacity(value) {
+        return normalizePct(value, 0, 100, OPACITY_DEFAULT);
+    }
+
+    function normalizeBgOn(value) {
+        if (value === null || value === undefined || value === '') return true;
+        return value !== '0' && value !== 'false';
+    }
+
+    /** 从上至下渐隐：顶部 5% 淡入（避免凭空冒出），之后按 (1 - y/H)^1.05 衰减。 */
+    function fadeAt(y) {
+        if (y <= 0 || y >= H) return 0;
+        var t = y / H;
+        return Math.min(1, t / 0.05) * Math.pow(1 - t, 1.05);
+    }
+
+    function makeGlowSprite(rgb, coreAlpha) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 64;
+        var g = c.getContext('2d');
+        var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, 'rgba(' + rgb + ',1)');
+        grad.addColorStop(0.2, 'rgba(' + rgb + ',.92)');
+        grad.addColorStop(0.48, 'rgba(' + rgb + ',.36)');
+        grad.addColorStop(1, 'rgba(' + rgb + ',0)');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(32, 32, 32, 0, Math.PI * 2);
+        g.fill();
+        // 实心亮芯：纯径向渐变会糊成一团光斑，加一颗小实心点才有光点/光晕的“颗粒感”。
+        g.fillStyle = 'rgba(' + rgb + ',' + coreAlpha + ')';
+        g.beginPath();
+        g.arc(32, 32, 6.5, 0, Math.PI * 2);
+        g.fill();
+        return c;
+    }
+
+    /**
+     * 仿真雪花片：六向主枝 + 三组 V 形侧枝 + 端部分叉，中心六边形。
+     * 不再用“径向渐变 + 实心点”的圆点，缩到 12px 仍能看出六个角。
+     */
+    function makeSnowflakeSprite(dark) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 56;
+        var g = c.getContext('2d');
+        g.translate(28, 28);
+        var outer = dark ? 'rgba(184, 226, 255, .96)' : 'rgba(112, 154, 204, .92)';
+        var main = dark ? 'rgba(248, 253, 255, .99)' : 'rgba(255, 255, 255, .99)';
+        var glow = g.createRadialGradient(0, 0, 1, 0, 0, 27);
+        glow.addColorStop(0, dark ? 'rgba(228, 248, 255, .3)' : 'rgba(188, 216, 246, .24)');
+        glow.addColorStop(0.56, dark ? 'rgba(174, 222, 255, .1)' : 'rgba(148, 188, 232, .08)');
+        glow.addColorStop(1, 'rgba(160, 210, 255, 0)');
+        g.fillStyle = glow;
+        g.beginPath();
+        g.arc(0, 0, 27, 0, Math.PI * 2);
+        g.fill();
+
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        var branchLengths = [10.8, 8.4, 6.0];
+        var branchRadii = [9.2, 14.6, 19.2];
+        for (var k = 0; k < 6; k++) {
+            g.save();
+            g.rotate(-Math.PI / 2 + k * Math.PI / 3);
+            // 主枝先画深一点的冰蓝外缘，再压亮白芯，暗色背景也不会糊成一片。
+            g.strokeStyle = outer;
+            g.lineWidth = 3.8;
+            g.beginPath();
+            g.moveTo(4.2, 0);
+            g.lineTo(23.4, 0);
+            g.stroke();
+            g.strokeStyle = main;
+            g.lineWidth = 2.1;
+            g.beginPath();
+            g.moveTo(4.6, 0);
+            g.lineTo(23.2, 0);
+            g.stroke();
+
+            for (var j = 0; j < 3; j++) {
+                var radius = branchRadii[j];
+                var len = branchLengths[j];
+                for (var side = -1; side <= 1; side += 2) {
+                    var bx = radius + Math.cos(0.98) * len;
+                    var by = Math.sin(0.98) * len * side;
+                    g.strokeStyle = outer;
+                    g.lineWidth = 3.0;
+                    g.beginPath();
+                    g.moveTo(radius, 0);
+                    g.lineTo(bx, by);
+                    g.stroke();
+                    g.strokeStyle = main;
+                    g.lineWidth = 1.5;
+                    g.beginPath();
+                    g.moveTo(radius, 0);
+                    g.lineTo(bx, by);
+                    g.stroke();
+                    // 侧枝末端再挑一小根细枝，更像真实冰晶。
+                    if (j < 2) {
+                        g.lineWidth = 1.05;
+                        g.beginPath();
+                        g.moveTo(bx, by);
+                        g.lineTo(bx + Math.cos(0.18) * 3.1, by + Math.sin(0.18) * 3.1 * side);
+                        g.stroke();
+                    }
+                }
+            }
+
+            // 主枝端部分叉。
+            for (var tip = -1; tip <= 1; tip += 2) {
+                g.strokeStyle = outer;
+                g.lineWidth = 2.4;
+                g.beginPath();
+                g.moveTo(22.6, 0);
+                g.lineTo(22.6 + Math.cos(0.7) * 4.4, Math.sin(0.7) * 4.4 * tip);
+                g.stroke();
+                g.strokeStyle = main;
+                g.lineWidth = 1.15;
+                g.beginPath();
+                g.moveTo(22.8, 0);
+                g.lineTo(22.8 + Math.cos(0.7) * 4.2, Math.sin(0.7) * 4.2 * tip);
+                g.stroke();
+            }
+            g.restore();
+        }
+
+        // 中心六边形：把六条主枝收在一起。
+        g.beginPath();
+        for (var n = 0; n < 6; n++) {
+            var a = -Math.PI / 2 + n * Math.PI / 3;
+            var px = Math.cos(a) * 4.4;
+            var py = Math.sin(a) * 4.4;
+            if (n === 0) g.moveTo(px, py);
+            else g.lineTo(px, py);
+        }
+        g.closePath();
+        g.fillStyle = main;
+        g.fill();
+        g.strokeStyle = outer;
+        g.lineWidth = 1.4;
+        g.stroke();
+        g.fillStyle = main;
+        g.beginPath();
+        g.arc(0, 0, 1.5, 0, Math.PI * 2);
+        g.fill();
+        return c;
+    }
+
+    function ensureCanvas() {
+        if (canvas) return;
+        canvas = document.createElement('canvas');
+        canvas.className = 'site-fx-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        // popover 能让画布进 top layer，从而盖住 showModal() 打开的原生 <dialog>。
+        canvas.setAttribute('popover', 'manual');
+        document.body.appendChild(canvas);
+        ctx = canvas.getContext('2d');
+        glowSprite = makeGlowSprite('255, 255, 255', 0.95);
+        meteorLightSprite = makeGlowSprite('110, 150, 210', 0.95);
+        snowLightSprite = makeSnowflakeSprite(false);
+        snowDarkSprite = makeSnowflakeSprite(true);
+        petalSprites = [
+            makePetalSprite('#FFD9E8', '#FF6FA5'),
+            makePetalSprite('#FFD2E3', '#F75C93'),
+            makePetalSprite('#FFE3EE', '#FF85B3'),
+            makePetalSprite('#FFCCDF', '#EA4F86'),
+            makePetalSprite('#FFD7E6', '#FF77A9')
+        ];
+        dandelionLight = makeDandelionSprite('78, 98, 122', 'rgba(112, 84, 56, .95)');
+        dandelionDark = makeDandelionSprite('255, 255, 255', 'rgba(232, 214, 188, .95)');
+        bambooSprites = [
+            makeBambooSprite('#A8E063', '#2E7D5B'),
+            makeBambooSprite('#6FBF73', '#1F5F46'),
+            makeBambooSprite('#C7E86B', '#5A8F2E')
+        ];
+        mapleSprites = [
+            makeMapleSprite('#F6A340', '#A8321E'),
+            makeMapleSprite('#E85D2A', '#8E1B1B'),
+            makeMapleSprite('#FFC145', '#B86A12')
+        ];
+        ginkgoSprites = [
+            makeGinkgoSprite('#FFE066', '#D99A12'),
+            makeGinkgoSprite('#FFF0A8', '#C98A0A')
+        ];
+        candySprites = [
+            makeCandyCaneSprite('#D62839', '#FFF8EC', '#8E1B2A'),
+            makeRoundCandySprite('#D62839', 'rgba(244, 163, 168, .96)', '#8E1B2A'),
+            makeCandyCaneSprite('#1F9D7A', '#F5FFF8', '#0B5E54'),
+            makeRoundCandySprite('#1F9D7A', 'rgba(159, 227, 201, .96)', '#0B5E54'),
+            makeCandyCaneSprite('#C84B31', '#FFF4E6', '#8D2D1B'),
+            makeRoundCandySprite('#C84B31', 'rgba(242, 176, 140, .96)', '#8D2D1B'),
+            makeCandyCaneSprite('#2F6FD0', '#F4FAFF', '#163C78'),
+            makeRoundCandySprite('#2F6FD0', 'rgba(166, 199, 246, .96)', '#163C78'),
+            makeCandyCaneSprite('#7B3FB5', '#FBF7FF', '#46226C'),
+            makeRoundCandySprite('#7B3FB5', 'rgba(207, 176, 240, .96)', '#46226C'),
+            makeCandyCaneSprite('#E23F79', '#FFF6FA', '#8A1E47'),
+            makeRoundCandySprite('#E23F79', 'rgba(247, 168, 193, .96)', '#8A1E47'),
+            makeCandyCaneSprite('#E1831B', '#FFF9EE', '#8A4A0A'),
+            makeRoundCandySprite('#E1831B', 'rgba(249, 194, 127, .96)', '#8A4A0A'),
+            makeCandyCaneSprite('#1C9AA8', '#F4FEFF', '#0A555C'),
+            makeRoundCandySprite('#1C9AA8', 'rgba(157, 224, 228, .96)', '#0A555C'),
+            makeCandyCaneSprite('#B58A1B', '#FFFCEB', '#6F5208'),
+            makeRoundCandySprite('#B58A1B', 'rgba(242, 216, 135, .96)', '#6F5208')
+        ];
+        heartSprites = [
+            makeHeartSprite('#FF8FAB', '#D6336C'),
+            makeHeartSprite('#FFB3C1', '#E85D75'),
+            makeHeartSprite('#FF6B9A', '#C2185B')
+        ];
+        butterflySprites = makeButterflyFrames();
+        batFramesLight = [makeBatSprite(false, -1), makeBatSprite(false, -0.34), makeBatSprite(false, 0.34), makeBatSprite(false, 1)];
+        batFramesDark = [makeBatSprite(true, -1), makeBatSprite(true, -0.34), makeBatSprite(true, 0.34), makeBatSprite(true, 1)];
+        var ghostPoses = [-1, -5 / 7, -3 / 7, -1 / 7, 1 / 7, 3 / 7, 5 / 7, 1];
+        ghostFramesLight = ghostPoses.map(function (pose) { return makeGhostSprite(false, pose); });
+        ghostFramesDark = ghostPoses.map(function (pose) { return makeGhostSprite(true, pose); });
+        gullFramesLight = [makeGullSprite(false, -1), makeGullSprite(false, -0.34), makeGullSprite(false, 0.34), makeGullSprite(false, 1)];
+        gullFramesDark = [makeGullSprite(true, -1), makeGullSprite(true, -0.34), makeGullSprite(true, 0.34), makeGullSprite(true, 1)];
+        bubbleLightSprite = makeBubbleSprite('92, 126, 168');
+        bubbleDarkSprite = makeBubbleSprite('190, 225, 255');
+        resizeCanvas(true);
+    }
+
+    /** 樱花花瓣贴图：参考 ChaerryJS（MIT）的扁宽、微不对称花瓣比例，用渐变+凹口增强质感。 */
+    function makePetalSprite(topColor, bottomColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 96;
+        var g = c.getContext('2d');
+        var w = 54;
+        var h = 82;
+        g.translate(48, 50);
+        var grad = g.createLinearGradient(0, -h * 0.5, 0, h * 0.5);
+        grad.addColorStop(0, topColor);
+        grad.addColorStop(0.58, bottomColor);
+        grad.addColorStop(1, bottomColor);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(0, -h * 0.30);
+        g.bezierCurveTo(w * 0.10, -h * 0.50, w * 0.30, -h * 0.52, w * 0.50, -h * 0.28);
+        g.bezierCurveTo(w * 0.62, -h * 0.05, w * 0.48, h * 0.30, 0, h * 0.50);
+        g.bezierCurveTo(-w * 0.48, h * 0.30, -w * 0.62, -h * 0.05, -w * 0.50, -h * 0.28);
+        g.bezierCurveTo(-w * 0.30, -h * 0.52, -w * 0.10, -h * 0.50, 0, -h * 0.30);
+        g.closePath();
+        g.fill();
+        g.globalAlpha = 0.28;
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.ellipse(-w * 0.10, -h * 0.20, w * 0.15, h * 0.20, -0.35, 0, Math.PI * 2);
+        g.fill();
+        return c;
+    }
+
+    /** 蒲公英种子：一圈细冠毛 + 实心瘦果；亮色用蓝灰描线，暗色用白色。 */
+    function makeDandelionSprite(rgb, seedColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 96;
+        var g = c.getContext('2d');
+        var cx = 48, cy = 61;
+        g.strokeStyle = 'rgba(' + rgb + ',.9)';
+        g.lineWidth = 1;
+        g.lineCap = 'round';
+        for (var i = 0; i < 13; i++) {
+            var ang = -Math.PI * 0.92 + (i / 12) * Math.PI * 0.84;
+            var len = 28 + (i % 3) * 3;
+            var ex = cx + Math.cos(ang) * len;
+            var ey = cy + Math.sin(ang) * len;
+            g.beginPath();
+            g.moveTo(cx, cy - 2);
+            g.quadraticCurveTo(cx + Math.cos(ang) * len * 0.55, cy + Math.sin(ang) * len * 0.55 - 3, ex, ey);
+            g.stroke();
+            g.fillStyle = 'rgba(' + rgb + ',.88)';
+            g.beginPath();
+            g.arc(ex, ey, 1.1, 0, Math.PI * 2);
+            g.fill();
+            for (var j = 0.48; j < 0.9; j += 0.2) {
+                var bx = cx + Math.cos(ang) * len * j;
+                var by = cy + Math.sin(ang) * len * j - 2;
+                g.beginPath();
+                g.moveTo(bx, by);
+                g.lineTo(bx + Math.cos(ang + 0.9) * 4, by + Math.sin(ang + 0.9) * 4);
+                g.stroke();
+            }
+        }
+        g.fillStyle = seedColor;
+        g.beginPath();
+        g.ellipse(cx, cy + 7, 2.2, 5.6, 0, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = seedColor;
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(cx, cy + 12);
+        g.lineTo(cx, cy + 19);
+        g.stroke();
+        return c;
+    }
+
+    /** 竹叶：细长披针形 + 中脉；三种绿色。叶片比早版更宽，缩到 30px 仍能看出叶形。 */
+    function makeBambooSprite(topColor, bottomColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 96;
+        var g = c.getContext('2d');
+        g.translate(48, 48);
+        var grad = g.createLinearGradient(0, -38, 0, 38);
+        grad.addColorStop(0, topColor);
+        grad.addColorStop(0.55, bottomColor);
+        grad.addColorStop(1, bottomColor);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(0, -38);
+        g.bezierCurveTo(18, -24, 23, -3, 0, 38);
+        g.bezierCurveTo(-22, -6, -16, -26, 0, -38);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = 'rgba(15, 58, 34, .42)';
+        g.lineWidth = 1.3;
+        g.stroke();
+        g.strokeStyle = 'rgba(20, 70, 40, .38)';
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(0, -34);
+        g.quadraticCurveTo(3, 0, 0, 34);
+        g.stroke();
+        for (var y = -24; y <= 24; y += 12) {
+            g.globalAlpha = 0.24;
+            g.beginPath();
+            g.moveTo(0, y);
+            g.lineTo(13, y + 7);
+            g.moveTo(0, y);
+            g.lineTo(-11, y + 7);
+            g.stroke();
+        }
+        return c;
+    }
+
+    /** 枫叶：五裂叶轮廓 + 渐变 + 叶脉；用平滑极坐标轮廓，避免缩小时变成五角星。 */
+    /* 加拿大枫叶轮廓，公有领域：Wikimedia Commons File:Maple Leaf.svg
+       （viewBox -2015 -2000 4030 4030；作者 Zscout370 / MapGrid，PD）。 */
+    var MAPLE_PATH_D = 'm-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z';
+    var maplePath = null;
+
+    function makeMapleSprite(topColor, bottomColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 96;
+        var g = c.getContext('2d');
+        if (!maplePath && typeof Path2D !== 'undefined') maplePath = new Path2D(MAPLE_PATH_D);
+        g.translate(48, 48);
+        // 轮廓本身 4030 宽，缩到 86px 左右，四周留描边余量。
+        var scale = 0.0215;
+        g.scale(scale, scale);
+        var grad = g.createLinearGradient(0, -1900, 0, 1900);
+        grad.addColorStop(0, topColor);
+        grad.addColorStop(0.62, bottomColor);
+        grad.addColorStop(1, bottomColor);
+        g.fillStyle = grad;
+        if (maplePath) {
+            g.fill(maplePath);
+            g.strokeStyle = 'rgba(104, 42, 12, .42)';
+            g.lineWidth = 1.2 / scale;
+            g.stroke(maplePath);
+        }
+        // 主脉 + 四条侧脉：轮廓已经很像枫叶，再加一点叶脉避免看起来像纯色贴纸。
+        g.strokeStyle = 'rgba(112, 45, 12, .3)';
+        g.lineWidth = 1.0 / scale;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(0, 1840);
+        g.lineTo(0, -1260);
+        g.stroke();
+        for (var k = 0; k < 4; k++) {
+            var a = [-2.28, -0.86, 0.86, 2.28][k];
+            g.beginPath();
+            g.moveTo(0, 220);
+            g.lineTo(Math.cos(a) * 1320, 220 + Math.sin(a) * 1320);
+            g.stroke();
+        }
+        g.strokeStyle = 'rgba(92, 36, 10, .75)';
+        g.lineWidth = 1.4 / scale;
+        g.beginPath();
+        g.moveTo(0, 1740);
+        g.lineTo(0, 2020);
+        g.stroke();
+        return c;
+    }
+
+    /** 银杏叶：扇形叶面 + 中央深裂 + 放射叶脉；两种金黄。 */
+    function makeGinkgoSprite(topColor, bottomColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 96;
+        var g = c.getContext('2d');
+        g.translate(48, 52);
+        var grad = g.createLinearGradient(0, -44, 0, 36);
+        grad.addColorStop(0, topColor);
+        grad.addColorStop(0.62, bottomColor);
+        grad.addColorStop(1, bottomColor);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(0, 30);
+        g.lineTo(-3, 10);
+        g.bezierCurveTo(-26, 10, -43, -8, -41, -27);
+        g.bezierCurveTo(-35, -42, -17, -46, 0, -20);
+        g.bezierCurveTo(17, -46, 35, -42, 41, -27);
+        g.bezierCurveTo(43, -8, 26, 10, 3, 10);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = 'rgba(138, 96, 6, .42)';
+        g.lineWidth = 1.3;
+        g.stroke();
+        g.strokeStyle = 'rgba(150, 110, 10, .34)';
+        g.lineWidth = 1;
+        for (var i = 0; i < 9; i++) {
+            var a = -Math.PI * 0.93 + (i / 8) * Math.PI * 0.86;
+            g.beginPath();
+            g.moveTo(0, 8);
+            g.lineTo(Math.cos(a) * 35, 8 + Math.sin(a) * 40);
+            g.stroke();
+        }
+        g.strokeStyle = 'rgba(130, 92, 10, .9)';
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.moveTo(0, 10);
+        g.lineTo(0, 41);
+        g.stroke();
+        return c;
+    }
+
+    /** 糖果：圣诞节拐杖糖，J 形糖棍 + 斜向红白条纹；三种糖色。 */
+    function makeCandyCaneSprite(stripeColor, bodyColor, edgeColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 64;
+        var g = c.getContext('2d');
+        g.translate(32, 32);
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        var path = new Path2D();
+        path.moveTo(-9, 24);
+        path.lineTo(-9, -3);
+        path.bezierCurveTo(-9, -22, 17, -22, 17, -2);
+        path.lineTo(17, 5);
+
+        // 深色外轮廓一层、浅色糖体一层、红色虚线一层，叠出糖棍的条纹。
+        g.strokeStyle = edgeColor;
+        g.lineWidth = 14;
+        g.stroke(path);
+        g.strokeStyle = bodyColor;
+        g.lineWidth = 10.5;
+        g.stroke(path);
+        g.strokeStyle = stripeColor;
+        g.lineWidth = 10.5;
+        g.setLineDash([5.2, 6.4]);
+        g.stroke(path);
+        g.setLineDash([]);
+
+        // 糖体高光：沿左侧走一小段细白线，避免整根糖棍像塑料管。
+        g.strokeStyle = 'rgba(255,255,255,.55)';
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.moveTo(-12.5, 20);
+        g.lineTo(-12.5, -2);
+        g.bezierCurveTo(-12.5, -17, 8, -19, 13.5, -5);
+        g.stroke();
+        return c;
+    }
+
+    /** 糖果混装：J 形拐杖糖之外，再画一种带糖纸的圆形薄荷糖。 */
+    function makeRoundCandySprite(stripeColor, wrapperColor, edgeColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 64;
+        var g = c.getContext('2d');
+        g.translate(32, 32);
+
+        // 左右糖纸：先画在糖体后面，只露出两端。
+        g.fillStyle = wrapperColor;
+        g.beginPath();
+        g.moveTo(-14, -7);
+        g.lineTo(-30, -14);
+        g.lineTo(-26, -2);
+        g.lineTo(-30, 11);
+        g.lineTo(-14, 7);
+        g.closePath();
+        g.fill();
+        g.beginPath();
+        g.moveTo(14, -7);
+        g.lineTo(30, -14);
+        g.lineTo(26, -2);
+        g.lineTo(30, 11);
+        g.lineTo(14, 7);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = edgeColor;
+        g.globalAlpha = 0.35;
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(-17, -4);
+        g.lineTo(-27, -8);
+        g.moveTo(-17, 3);
+        g.lineTo(-28, 7);
+        g.moveTo(17, -4);
+        g.lineTo(27, -8);
+        g.moveTo(17, 3);
+        g.lineTo(28, 7);
+        g.stroke();
+        g.globalAlpha = 1;
+
+        // 糖体：白色椭圆 + 斜条纹，条纹裁剪在椭圆内部。
+        g.save();
+        g.beginPath();
+        g.ellipse(0, 1, 16.5, 13.5, 0, 0, Math.PI * 2);
+        g.clip();
+        g.fillStyle = '#FFF9F0';
+        g.fillRect(-20, -20, 40, 40);
+        g.fillStyle = stripeColor;
+        g.save();
+        g.rotate(-0.58);
+        for (var x = -34; x < 34; x += 10) {
+            g.fillRect(x, -24, 4.6, 48);
+        }
+        g.restore();
+        g.restore();
+
+        g.strokeStyle = edgeColor;
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.ellipse(0, 1, 16.5, 13.5, 0, 0, Math.PI * 2);
+        g.stroke();
+        g.fillStyle = 'rgba(255, 255, 255, .62)';
+        g.beginPath();
+        g.ellipse(-6.5, -4.5, 5.2, 3.1, -0.55, 0, Math.PI * 2);
+        g.fill();
+        return c;
+    }
+
+    /** 爱心：粉红渐变 + 左上高光；下落时缓慢旋转。 */
+    function makeHeartSprite(topColor, bottomColor) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 64;
+        var g = c.getContext('2d');
+        g.translate(32, 34);
+        var grad = g.createLinearGradient(0, -28, 0, 24);
+        grad.addColorStop(0, topColor);
+        grad.addColorStop(0.62, bottomColor);
+        grad.addColorStop(1, bottomColor);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(0, 23);
+        g.bezierCurveTo(-6, 17, -27, 3, -27, -10);
+        g.bezierCurveTo(-27, -24, -8, -28, 0, -16);
+        g.bezierCurveTo(8, -28, 27, -24, 27, -10);
+        g.bezierCurveTo(27, 3, 6, 17, 0, 23);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = 'rgba(170, 20, 70, .28)';
+        g.lineWidth = 1.2;
+        g.stroke();
+        g.globalAlpha = 0.32;
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.ellipse(-8, -11, 6.5, 3.8, -0.72, 0, Math.PI * 2);
+        g.fill();
+        return c;
+    }
+
+    /** 荧光蝴蝶：侧视、固定蓝绿荧光、三帧拍翅；前翅在背上方开合，后翅在腹部下方。 */
+    function makeButterflyFrame(pose) {
+        var c = document.createElement('canvas');
+        c.width = 104;
+        c.height = 86;
+        var g = c.getContext('2d');
+        g.translate(52, 54);
+
+        var TEAL = '#22F2C6';
+        var EDGE = '#D9FFF7';
+        var INK = 'rgba(3, 40, 42, .97)';
+        var tall = [1.14, 0.88, 0.58][pose];
+        var wide = [0.82, 0.96, 1.08][pose];
+        var tilt = [-0.12, 0.02, 0.20][pose];
+
+        function forePath() {
+            g.beginPath();
+            g.moveTo(-7, -3);
+            g.bezierCurveTo(-25, -16, -26, -42, -10, -52);
+            g.bezierCurveTo(2, -60, 18, -50, 20, -34);
+            g.bezierCurveTo(22, -20, 14, -8, 2, -4);
+            g.closePath();
+        }
+
+        function hindPath() {
+            g.beginPath();
+            g.moveTo(-3, 2);
+            g.bezierCurveTo(10, 0, 24, 7, 23, 19);
+            g.bezierCurveTo(22, 29, 9, 28, 0, 16);
+            g.bezierCurveTo(-5, 9, -7, 5, -6, 0);
+            g.closePath();
+        }
+
+        function paint(parts, alpha, from, to, ox, oy) {
+            g.save();
+            g.translate(ox, oy);
+            g.rotate(tilt);
+            g.scale(wide, tall);
+            g.globalAlpha = alpha;
+
+            var grad = g.createLinearGradient(-16, 8, 16, -52);
+            grad.addColorStop(0, from);
+            grad.addColorStop(0.55, to);
+            grad.addColorStop(1, '#B8FFF4');
+
+            g.fillStyle = grad;
+            g.shadowColor = TEAL;
+            g.shadowBlur = 5;
+            if (parts !== 'hind') { forePath(); g.fill(); }
+            if (parts !== 'fore') { hindPath(); g.fill(); }
+            g.shadowBlur = 0;
+
+            // 深色外轮廓：亮色背景下也能看清翅膀边界；再压一条亮青内边。
+            g.strokeStyle = 'rgba(2, 63, 66, .82)';
+            g.lineWidth = 1.5;
+            g.globalAlpha = alpha * 0.95;
+            if (parts !== 'hind') { forePath(); g.stroke(); }
+            if (parts !== 'fore') { hindPath(); g.stroke(); }
+
+            g.strokeStyle = 'rgba(222, 255, 249, .85)';
+            g.lineWidth = 0.65;
+            g.globalAlpha = alpha * 0.9;
+            if (parts !== 'hind') { forePath(); g.stroke(); }
+            if (parts !== 'fore') { hindPath(); g.stroke(); }
+
+            // 翅脉：从翅基向翅尖放射。
+            g.strokeStyle = 'rgba(2, 78, 76, .5)';
+            g.lineWidth = 0.85;
+            g.globalAlpha = alpha * 0.8;
+            if (parts !== 'hind') {
+                g.beginPath();
+                g.moveTo(-4, -3);
+                g.quadraticCurveTo(-6, -32, -10, -49);
+                g.moveTo(-3, -3);
+                g.quadraticCurveTo(7, -30, 14, -44);
+                g.moveTo(-2, -2);
+                g.quadraticCurveTo(14, -20, 19, -32);
+                g.stroke();
+            }
+            if (parts !== 'fore') {
+                g.beginPath();
+                g.moveTo(0, 5);
+                g.quadraticCurveTo(11, 7, 20, 16);
+                g.moveTo(0, 6);
+                g.quadraticCurveTo(9, 17, 12, 24);
+                g.stroke();
+            }
+
+            // 翅尖荧光斑。
+            g.globalAlpha = alpha * 0.95;
+            g.fillStyle = '#EAFFFB';
+            if (parts !== 'hind') {
+                g.beginPath();
+                g.ellipse(12, -42, 2.0, 2.8, -0.42, 0, Math.PI * 2);
+                g.fill();
+                g.beginPath();
+                g.ellipse(18, -30, 1.3, 1.8, -0.2, 0, Math.PI * 2);
+                g.fill();
+            }
+            if (parts !== 'fore') {
+                g.beginPath();
+                g.ellipse(18, 18, 1.5, 2.0, 0.55, 0, Math.PI * 2);
+                g.fill();
+            }
+            g.restore();
+        }
+
+        // 远翅：整体偏后、偏暗，先画。
+        paint('both', 0.62, '#056B82', '#0ABFAE', 7, 3);
+        // 近后翅：画在身体下面，腹部压住它的基部。
+        paint('hind', 0.92, '#078F9C', '#18E0C4', -2, 1);
+
+        // 水平身体，头朝左；这是侧视蝴蝶的关键识别点。
+        g.globalAlpha = 1;
+        g.fillStyle = INK;
+        g.beginPath();
+        g.ellipse(2, 1, 17, 4.1, -0.02, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.arc(-23, -1, 4.2, 0, Math.PI * 2);
+        g.fill();
+
+        // 尾须。
+        g.strokeStyle = INK;
+        g.lineWidth = 1.8;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(18, 1);
+        g.quadraticCurveTo(24, 2, 28, 6);
+        g.stroke();
+
+        // 复眼。
+        g.fillStyle = '#D8FFF9';
+        g.beginPath();
+        g.arc(-24.5, -2, 1.15, 0, Math.PI * 2);
+        g.fill();
+
+        // 触角：从头向左上方伸出。
+        g.strokeStyle = '#C4FFF5';
+        g.globalAlpha = 0.95;
+        g.lineWidth = 1.0;
+        g.beginPath();
+        g.moveTo(-25, -4);
+        g.quadraticCurveTo(-34, -15, -41, -24);
+        g.moveTo(-24, -4);
+        g.quadraticCurveTo(-29, -18, -31, -29);
+        g.stroke();
+        g.fillStyle = '#EAFFFB';
+        g.beginPath();
+        g.arc(-41, -24, 1.2, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.arc(-31, -29, 1.2, 0, Math.PI * 2);
+        g.fill();
+
+        // 三对细腿。
+        g.strokeStyle = 'rgba(4, 46, 46, .9)';
+        g.globalAlpha = 0.8;
+        g.lineWidth = 0.85;
+        g.beginPath();
+        g.moveTo(-11, 4); g.lineTo(-17, 11); g.lineTo(-24, 13);
+        g.moveTo(-1, 5); g.lineTo(0, 12); g.lineTo(-5, 17);
+        g.moveTo(9, 5); g.lineTo(14, 11); g.lineTo(11, 17);
+        g.stroke();
+
+        // 近前翅：最后画，基部停在身体上缘，不糊住身体。
+        paint('fore', 0.98, '#05C9C4', '#36FFD6', -4, -2);
+
+        return c;
+    }
+
+    /** 三帧拍翅：上举 → 平展 → 下压，循环使用。 */
+    function makeButterflyFrames() {
+        return [makeButterflyFrame(0), makeButterflyFrame(1), makeButterflyFrame(2)];
+    }
+
+    /** 蝙蝠：侧面飞行剪影。参考公开的侧视蝙蝠剪影：身体紧凑、头朝前，
+     *  近侧大翼从背部扬起，后缘有三处深缺口和尖角；远侧翼只留一条窄影。 */
+    function makeBatSprite(dark, pose) {
+        var c = document.createElement('canvas');
+        c.width = 160;
+        c.height = 150;
+        var g = c.getContext('2d');
+        g.translate(72, 96);
+        var ink = 'rgba(15, 12, 18, .98)';
+        var farInk = dark ? 'rgba(38, 31, 50, .70)' : 'rgba(24, 20, 28, .60)';
+        var edge = dark ? 'rgba(188, 204, 236, .52)' : 'rgba(72, 60, 88, .28)';
+        var bone = dark ? 'rgba(154, 170, 204, .28)' : 'rgba(84, 72, 99, .16)';
+        var eye = 'rgba(255, 96, 108, .96)';
+        var tipY = -44 + ((pose + 1) / 2) * 30;      // -44（上扇）… -14（下扇）
+
+        if (dark) {
+            var aura = g.createRadialGradient(0, 0, 8, 0, 0, 72);
+            aura.addColorStop(0, 'rgba(128, 142, 204, .17)');
+            aura.addColorStop(0.58, 'rgba(110, 124, 180, .07)');
+            aura.addColorStop(1, 'rgba(90, 100, 150, 0)');
+            g.fillStyle = aura;
+            g.beginPath();
+            g.ellipse(0, 0, 76, 56, 0, 0, Math.PI * 2);
+            g.fill();
+        }
+
+        // 远侧翼：在身体左侧，只留一小片弯曲的翼膜，增加侧视层次。
+        g.fillStyle = farInk;
+        g.beginPath();
+        g.moveTo(-4, 36);
+        g.bezierCurveTo(-12, 24, -22, 10, -30, 2);
+        g.quadraticCurveTo(-35, 7, -27, 15);
+        g.bezierCurveTo(-18, 25, -8, 32, -2, 38);
+        g.closePath();
+        g.fill();
+        if (dark) {
+            g.strokeStyle = edge;
+            g.lineWidth = 0.8;
+            g.stroke();
+        }
+
+        // 尾巴、紧凑身体、固定短腿。
+        g.fillStyle = ink;
+        g.beginPath();
+        g.moveTo(-18, 39);
+        g.lineTo(-35, 34);
+        g.quadraticCurveTo(-31, 42, -26, 46);
+        g.closePath();
+        g.fill();
+        g.beginPath();
+        g.ellipse(-1, 41, 20, 7.2, -0.04, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = ink;
+        g.lineWidth = 2.8;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(-6, 47);
+        g.lineTo(-8, 54);
+        g.moveTo(3, 47);
+        g.lineTo(5, 54);
+        g.stroke();
+
+        // 头、短吻、两只耳朵、单只红色侧眼。
+        g.fillStyle = ink;
+        g.beginPath();
+        g.arc(21, 34, 7.0, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.moveTo(26, 32);
+        g.lineTo(33, 37.5);
+        g.lineTo(25, 40);
+        g.closePath();
+        g.fill();
+        g.beginPath();
+        g.moveTo(15, 29);
+        g.lineTo(12, 18);
+        g.lineTo(21, 26);
+        g.closePath();
+        g.fill();
+        g.beginPath();
+        g.moveTo(23, 27);
+        g.lineTo(27, 16);
+        g.lineTo(30, 27);
+        g.closePath();
+        g.fill();
+        g.fillStyle = eye;
+        g.shadowColor = 'rgba(255, 70, 92, .90)';
+        g.shadowBlur = dark ? 4 : 2;
+        g.beginPath();
+        g.ellipse(23.2, 33, 1.15, 1.25, 0, 0, Math.PI * 2);
+        g.fill();
+        g.shadowBlur = 0;
+
+        // 近侧主翼：从背部扬起的宽帆，后缘有三处深凹缺口和尖角。
+        g.fillStyle = ink;
+        g.beginPath();
+        g.moveTo(-4, 38);
+        g.bezierCurveTo(-13, 16, -26, -20, -38, tipY);
+        g.lineTo(-34, tipY + 8);
+        g.bezierCurveTo(-8, tipY + 24, 18, tipY + 34, 40, tipY + 20);
+        g.quadraticCurveTo(22, tipY + 24, 30, tipY + 14);
+        g.lineTo(44, tipY + 8);
+        g.quadraticCurveTo(24, tipY + 18, 28, tipY + 28);
+        g.lineTo(36, tipY + 36);
+        g.quadraticCurveTo(14, tipY + 40, -4, 38);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = edge;
+        g.lineWidth = dark ? 1.1 : 0.8;
+        g.beginPath();
+        g.moveTo(2, 34);
+        g.bezierCurveTo(-8, 8, -23, -28, -34, tipY);
+        g.stroke();
+        g.strokeStyle = bone;
+        g.lineWidth = 0.8;
+        g.beginPath();
+        g.moveTo(0, 33);
+        g.quadraticCurveTo(-14, tipY + 14, -30, tipY + 6);
+        g.moveTo(-1, 36);
+        g.quadraticCurveTo(-8, tipY + 20, 4, tipY + 19);
+        g.stroke();
+        return c;
+    }
+
+    /** 幽灵：参考“吐舌卖萌的小幽灵”图。白色/淡紫渐变身体、一大一小两只眼、
+     *  张嘴向下伸粉红舌头、左侧波浪尾；保留 emoji 的圆润 3D 观感。 */
+    function makeGhostSprite(dark, pose) {
+        var c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 150;
+        var g = c.getContext('2d');
+        g.translate(80, 75);
+        var outline = dark ? 'rgba(190, 220, 255, .42)' : 'rgba(105, 96, 150, .38)';
+        var body = g.createLinearGradient(-20, -64, 18, 60);
+        body.addColorStop(0, dark ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 1)');
+        body.addColorStop(0.42, dark ? 'rgba(238, 238, 255, .98)' : 'rgba(239, 236, 255, .99)');
+        body.addColorStop(0.78, dark ? 'rgba(209, 207, 245, .94)' : 'rgba(214, 210, 248, .97)');
+        body.addColorStop(1, dark ? 'rgba(170, 172, 224, .88)' : 'rgba(184, 181, 229, .95)');
+
+        // 柔和外光，暗色下像幽光。
+        if (dark) {
+            var aura = g.createRadialGradient(0, -4, 8, 0, -4, 82);
+            aura.addColorStop(0, 'rgba(170, 205, 255, .22)');
+            aura.addColorStop(0.6, 'rgba(130, 170, 240, .07)');
+            aura.addColorStop(1, 'rgba(120, 150, 220, 0)');
+            g.fillStyle = aura;
+            g.beginPath();
+            g.ellipse(0, 0, 84, 72, 0, 0, Math.PI * 2);
+            g.fill();
+        }
+
+        // 主身体：参考幽灵 emoji 的圆拱形，身体两侧自然下垂、底部放松张开；
+        // 不收腰、不做裙撑。底边由多段软波浪组成，并随帧轻微上下起伏。
+        var hemPhase = (pose + 1) * Math.PI;
+        var hemWaves = [
+            [55, 65, 47, 56],
+            [39, 47, 31, 58],
+            [23, 68, 15, 56],
+            [7, 46, -1, 58],
+            [-9, 67, -17, 56],
+            [-25, 47, -33, 58],
+            [-41, 66, -49, 56]
+        ];
+        g.fillStyle = body;
+        g.beginPath();
+        g.moveTo(2, -64);
+        g.bezierCurveTo(35, -64, 58, -42, 58, -12);
+        g.bezierCurveTo(59, -2, 61, 14, 61, 26);
+        g.bezierCurveTo(62, 44, 63, 49, 63, 54);
+        for (var hw = 0; hw < hemWaves.length; hw++) {
+            var wv = hemWaves[hw];
+            var waveOff = Math.sin(hemPhase + hw * 2.0) * 5.2;
+            var waveX = Math.cos(hemPhase + hw * 1.7) * 2.6;
+            g.quadraticCurveTo(wv[0] + waveX, wv[1] + waveOff, wv[2] + waveX * 0.5, wv[3] + waveOff * 0.55);
+        }
+        var lastOff = Math.sin(hemPhase + 12.0) * 5.2;
+        var lastX = Math.cos(hemPhase + 10.2) * 2.6;
+        g.quadraticCurveTo(-57 + lastX, 48 + lastOff, -63, 54);
+        g.bezierCurveTo(-63, 48, -62, 32, -62, 26);
+        g.bezierCurveTo(-62, 14, -60, -2, -56, -12);
+        g.bezierCurveTo(-55, -42, -29, -64, 2, -64);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = outline;
+        g.lineWidth = 1.8;
+        g.stroke();
+
+        // 身体高光。底部的淡紫阴影直接交给填充渐变，避免再叠一圈像裙撑/内衬的横带。
+        var glow = g.createRadialGradient(-14, -42, 4, -14, -42, 38);
+        glow.addColorStop(0, 'rgba(255, 255, 255, .9)');
+        glow.addColorStop(0.55, 'rgba(255, 255, 255, .28)');
+        glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        g.fillStyle = glow;
+        g.beginPath();
+        g.ellipse(-14, -40, 38, 24, -0.2, 0, Math.PI * 2);
+        g.fill();
+
+        // 嘴巴与舌头保持固定；眼睛由 drawGhostEyes 按每只幽灵的随机眼型单独绘制。
+        g.save();
+        g.translate(8, 0);
+
+        // 竖直垂下的舌头：从嘴的内侧正中起笔，向正下方落到圆钝舌尖。
+        g.fillStyle = dark ? 'rgba(35, 22, 55, .98)' : 'rgba(43, 30, 64, .98)';
+        g.beginPath();
+        g.moveTo(1, -9);
+        g.bezierCurveTo(6, -18, 26, -18, 31, -8);
+        g.bezierCurveTo(35, 3, 26, 11, 16, 11);
+        g.bezierCurveTo(6, 11, -2, 2, 1, -9);
+        g.closePath();
+        g.fill();
+
+        var tongue = g.createLinearGradient(4, -8, 12, 25);
+        tongue.addColorStop(0, dark ? 'rgba(255, 166, 182, .99)' : 'rgba(246, 139, 158, .99)');
+        tongue.addColorStop(0.55, dark ? 'rgba(244, 118, 145, .98)' : 'rgba(231, 104, 132, .99)');
+        tongue.addColorStop(1, dark ? 'rgba(218, 84, 120, .96)' : 'rgba(206, 75, 111, .98)');
+        g.fillStyle = tongue;
+        g.strokeStyle = dark ? 'rgba(94, 33, 54, .55)' : 'rgba(104, 40, 62, .46)';
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(1, -5);
+        g.lineTo(33, -5);
+        g.bezierCurveTo(33, 7, 31, 20, 26, 26);
+        g.quadraticCurveTo(17, 31, 8, 26);
+        g.bezierCurveTo(3, 20, 1, 7, 1, -5);
+        g.closePath();
+        g.fill();
+        g.stroke();
+        g.strokeStyle = dark ? 'rgba(255, 212, 220, .42)' : 'rgba(255, 220, 225, .55)';
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(17, 0);
+        g.lineTo(17, 21);
+        g.stroke();
+
+        // 舌尖小高光。
+        g.fillStyle = 'rgba(255, 255, 255, .5)';
+        g.beginPath();
+        g.ellipse(12, 17, 2.1, 3.2, 0.3, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return c;
+    }
+
+    /**
+     * 幽灵眼睛：每只幽灵独立随机。
+     * type 0 = 圆眼，type 1 = 向嘴巴中间指的箭头眼。
+     * 左箭头 >，右箭头 <；4 种组合都允许（双圆、双箭头、左右混合）。
+     */
+    function drawGhostEyes(g, leftType, rightType, dark) {
+        var ink = dark ? 'rgba(42, 27, 66, .98)' : 'rgba(45, 32, 66, .98)';
+        var shine = 'rgba(255, 255, 255, .9)';
+
+        function roundEye(cx) {
+            g.fillStyle = ink;
+            g.beginPath();
+            g.ellipse(cx, 43, 7.2, 10.6, 0, 0, Math.PI * 2);
+            g.fill();
+            g.fillStyle = shine;
+            g.beginPath();
+            g.ellipse(cx - 2.4, 37.8, 2.1, 3.1, -0.2, 0, Math.PI * 2);
+            g.fill();
+        }
+
+        function arrowEye(vertexX, armX) {
+            g.strokeStyle = ink;
+            g.lineWidth = 4.8;
+            g.lineCap = 'round';
+            g.lineJoin = 'round';
+            g.beginPath();
+            g.moveTo(armX, 35);
+            g.lineTo(vertexX, 43);
+            g.lineTo(armX, 51);
+            g.stroke();
+        }
+
+        if (leftType === 1) arrowEye(85, 79);
+        else roundEye(83);
+        if (rightType === 1) arrowEye(121, 127);
+        else roundEye(125);
+    }
+    /** 海鸥：极简侧面剪影。细长身体、小头短喙；近翼大、远翼小，两片尖翼
+     *  一前一后展开，像参考图里的白色海鸥；不画眼睛和羽毛。 */
+    function makeGullSprite(dark, pose) {
+        var c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 88;
+        var g = c.getContext('2d');
+        g.translate(60, 50);
+        var white = 'rgba(255, 255, 255, 1)';
+        var edge = dark ? 'rgba(230, 245, 255, .12)' : 'rgba(96, 122, 142, .24)';
+        var farFill = dark ? 'rgba(240, 250, 255, .52)' : 'rgba(255, 255, 255, .66)';
+        var tipY = -34 + ((pose + 1) / 2) * 24;      // 近翼：-34 … -10
+        var farTipY = -20 + ((pose + 1) / 2) * 12;   // 远翼：-20 … -8
+
+        function outline() {
+            g.strokeStyle = edge;
+            g.lineWidth = 0.8;
+            g.stroke();
+        }
+
+        // 远侧翼：在身体前方/上方，宽大的尖翼，作为第二层白影。
+        g.fillStyle = farFill;
+        g.beginPath();
+        g.moveTo(2, 15);
+        g.bezierCurveTo(10, 4, 19, -6, 27, farTipY);
+        g.bezierCurveTo(23, 4, 10, 18, 2, 19);
+        g.closePath();
+        g.fill();
+        outline();
+
+        // 分叉尾羽。
+        g.fillStyle = white;
+        g.beginPath();
+        g.moveTo(-20, 19);
+        g.lineTo(-36, 12);
+        g.quadraticCurveTo(-32, 18, -30, 22);
+        g.closePath();
+        g.fill();
+        outline();
+
+        // 身体、小头、尖喙连成一条流线，避免圆胖的鸭形。
+        g.beginPath();
+        g.moveTo(-22, 20);
+        g.quadraticCurveTo(-10, 15, 8, 15);
+        g.quadraticCurveTo(14, 15, 16, 12);
+        g.quadraticCurveTo(19, 10, 22, 12);
+        g.quadraticCurveTo(26, 13, 29, 15);
+        g.quadraticCurveTo(24, 17, 20, 17);
+        g.quadraticCurveTo(6, 22, -8, 23);
+        g.quadraticCurveTo(-16, 22, -22, 20);
+        g.closePath();
+        g.fill();
+        outline();
+
+        // 近翼：大而尖，后缘从翼尖宽宽地收回到背部，形成清楚的白翼面。
+        g.beginPath();
+        g.moveTo(-2, 15);
+        g.bezierCurveTo(-11, 2, -25, -16, -38, tipY);
+        g.bezierCurveTo(-28, 0, -10, 18, 0, 19);
+        g.closePath();
+        g.fill();
+        outline();
+        return c;
+    }
+
+    /** 气泡：透明中空 + 亮边 + 左上高光；亮色蓝灰、暗色冰蓝。 */
+    function makeBubbleSprite(rgb) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 64;
+        var g = c.getContext('2d');
+        var grad = g.createRadialGradient(32, 32, 3, 32, 32, 28);
+        grad.addColorStop(0, 'rgba(' + rgb + ',0)');
+        grad.addColorStop(0.66, 'rgba(' + rgb + ',.04)');
+        grad.addColorStop(0.86, 'rgba(' + rgb + ',.2)');
+        grad.addColorStop(0.96, 'rgba(' + rgb + ',.56)');
+        grad.addColorStop(1, 'rgba(' + rgb + ',0)');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(32, 32, 29, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = 'rgba(' + rgb + ',.84)';
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.arc(32, 32, 27, 0, Math.PI * 2);
+        g.stroke();
+        g.strokeStyle = 'rgba(255,255,255,.85)';
+        g.lineWidth = 2;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.arc(32, 32, 20, Math.PI * 1.12, Math.PI * 1.42);
+        g.stroke();
+        g.fillStyle = 'rgba(255,255,255,.9)';
+        g.beginPath();
+        g.arc(44, 20, 2.2, 0, Math.PI * 2);
+        g.fill();
+        return c;
+    }
+
+    function resizeCanvas(reseed) {
+        if (!canvas) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = Math.max(1, window.innerWidth);
+        H = Math.max(1, window.innerHeight);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (reseed) seed();
+    }
+
+    function density() {
+        var base = Math.min(1.7, Math.max(0.5, (W * H) / (1440 * 900)));
+        return Math.min(3, Math.max(0.15, base * densityFactor));
+    }
+
+    function seed() {
+        items = [];
+        meteors = [];
+        meteorTimer = 0;
+        sparks = [];
+        flashes = [];
+        bubblePops = [];
+        fireworkTimer = 0;
+        spiderBabies = [];
+        lightningBolts = [];
+        lightningTimer = 0;
+        lightningFlash = null;
+        giantTapAt = 0;
+        suppressGiantClick = false;
+        suppressGiantClickUntil = 0;
+        if (current === 'none' || !W || !H) return;
+
+        var d = density();
+        var i;
+        if (current === 'snow') {
+            var n = Math.round(83 * d);
+            for (i = 0; i < n; i++) {
+                var r = rand(1.4, 3.4);
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    r: r,
+                    // 参考 JParticles 的“近大远快”：半径越大落得越快，雪才有前后层次。
+                    vy: 16 + r * 11 + rand(0, 12),
+                    sway: rand(7, 22),
+                    phase: rand(0, Math.PI * 2),
+                    freq: rand(0.5, 1.15),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-0.65, 0.65),
+                    a: Math.min(0.98, 0.42 + r * 0.16 + rand(0, 0.12))
+                });
+            }
+        } else if (current === 'sakura') {
+            var m = Math.round(62 * Math.max(0.7, d));
+            for (i = 0; i < m; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    s: rand(7.0, 14.0),
+                    vy: rand(22, 46),
+                    vx: rand(-18, 10),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-1.3, 1.3),
+                    phase: rand(0, Math.PI * 2),
+                    a: rand(0.8, 1.0),
+                    sprite: (Math.random() * 5) | 0
+                });
+            }
+        } else if (current === 'rain') {
+            var q = Math.round(210 * d);
+            for (i = 0; i < q; i++) {
+                items.push({
+                    x: rand(-40, W + 40),
+                    y: rand(-H, H),
+                    len: rand(10, 22),
+                    vx: rand(-260, -170),
+                    vy: rand(780, 1060),
+                    a: rand(0.18, 0.46),
+                    w: rand(0.8, 1.35)
+                });
+            }
+        } else if (current === 'lightning') {
+            lightningBolts = [];
+            lightningTimer = 0.3;
+            lightningFlash = null;
+        } else if (current === 'meteor') {
+            var meteorCount = Math.max(2, Math.round(4 * Math.min(1.6, densityFactor)));
+            for (i = 0; i < meteorCount; i++) spawnMeteor(true);
+            meteorTimer = rand(0.3, 0.7);
+        } else if (current === 'dandelion') {
+            var dn = Math.round(64 * Math.max(0.7, d));
+            for (i = 0; i < dn; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    s: rand(10, 20),
+                    vy: rand(9, 23),
+                    vx: rand(3, 18),
+                    rot: rand(-0.22, 0.22),
+                    vr: rand(-0.14, 0.14),
+                    phase: rand(0, Math.PI * 2),
+                    freq: rand(0.45, 1.0),
+                    sway: rand(8, 20),
+                    a: rand(0.72, 0.98)
+                });
+            }
+        } else if (current === 'seagull') {
+            var gn2 = Math.round(10 * Math.max(0.7, d));
+            for (i = 0; i < gn2; i++) {
+                var gy = rand(H * 0.12, H * 0.56);
+                var gxx = gn2 > 1
+                    ? ((i + 0.5) * W / gn2) + rand(-W * 0.04, W * 0.04)
+                    : rand(-35, W + 35);
+                items.push({
+                    x: Math.max(-45, Math.min(W + 45, gxx)),
+                    y: gy,
+                    baseY: gy,
+                    s: rand(6.5, 10.5),
+                    vx: (Math.random() < 0.5 ? -1 : 1) * rand(46, 92),
+                    vy: (Math.random() < 0.5 ? -1 : 1) * rand(18, 38),
+                    phase: rand(0, Math.PI * 2),
+                    freq: rand(2.0, 3.8),
+                    sway: rand(7, 18),
+                    a: rand(0.78, 1.0)
+                });
+            }
+        } else if (current === 'bamboo') {
+            var bn = Math.round(32 * Math.max(0.7, d));
+            for (i = 0; i < bn; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    s: rand(9, 18),
+                    vy: rand(28, 56),
+                    vx: rand(-12, 8),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-1.2, 1.2),
+                    phase: rand(0, Math.PI * 2),
+                    a: rand(0.82, 1.0),
+                    sprite: (Math.random() * 3) | 0
+                });
+            }
+        } else if (current === 'maple') {
+            var mn = Math.round(60 * Math.max(0.7, d));
+            for (i = 0; i < mn; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    s: rand(9, 19),
+                    vy: rand(32, 62),
+                    vx: rand(-18, 6),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-1.4, 1.4),
+                    phase: rand(0, Math.PI * 2),
+                    a: rand(0.85, 1.0),
+                    sprite: (Math.random() * 3) | 0
+                });
+            }
+        } else if (current === 'ginkgo') {
+            var gn = Math.round(30 * Math.max(0.7, d));
+            for (i = 0; i < gn; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    s: rand(9, 19),
+                    vy: rand(28, 55),
+                    vx: rand(-14, 8),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-1.2, 1.2),
+                    phase: rand(0, Math.PI * 2),
+                    a: rand(0.85, 1.0),
+                    sprite: (Math.random() * 2) | 0
+                });
+            }
+        } else if (current === 'bubble') {
+            var un = Math.round(68 * Math.max(0.7, d));
+            for (i = 0; i < un; i++) {
+                items.push({
+                    x: rand(-20, W + 20),
+                    y: rand(-H, H),
+                    s: rand(5, 18),
+                    vy: rand(-58, -22),
+                    vx: rand(-8, 8),
+                    phase: rand(0, Math.PI * 2),
+                    freq: rand(0.5, 1.4),
+                    sway: rand(5, 16),
+                    a: rand(0.5, 0.95)
+                });
+            }
+        } else if (current === 'confetti') {
+            var cn = Math.round(118 * Math.max(0.7, d));
+            for (i = 0; i < cn; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    w: rand(5, 9),
+                    h: rand(9, 18),
+                    vy: rand(65, 120),
+                    vx: rand(-24, 14),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-4.5, 4.5),
+                    phase: rand(0, Math.PI * 2),
+                    spin: rand(4, 10),
+                    a: rand(0.8, 1.0),
+                    color: (Math.random() * 6) | 0,
+                    round: Math.random() < 0.22
+                });
+            }
+        } else if (current === 'candy') {
+            var cn2 = Math.round(24 * Math.max(0.7, d));
+            for (i = 0; i < cn2; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    s: rand(10, 17),
+                    vy: rand(24, 48),
+                    vx: rand(-9, 9),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-1.1, 1.1),
+                    phase: rand(0, Math.PI * 2),
+                    sway: rand(6, 16),
+                    a: rand(0.85, 1.0),
+                    sprite: (Math.random() * candySprites.length) | 0
+                });
+            }
+        } else if (current === 'heart') {
+            var hrt = Math.round(28 * Math.max(0.7, d));
+            for (i = 0; i < hrt; i++) {
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: rand(-H, H),
+                    s: rand(8, 14),
+                    vy: rand(-62, -26),
+                    vx: rand(-8, 8),
+                    rot: rand(-0.05, 0.05),
+                    vr: rand(-0.06, 0.06),
+                    phase: rand(0, Math.PI * 2),
+                    freq: rand(0.65, 1.3),
+                    sway: rand(6, 16),
+                    a: rand(0.8, 1.0),
+                    sprite: (Math.random() * 3) | 0
+                });
+            }
+        } else if (current === 'firefly') {
+            var ffn = Math.round(10.5 * Math.max(0.7, d));
+            for (i = 0; i < ffn; i++) {
+                var fy = rand(H * 0.08, H * 0.62);
+                items.push({
+                    x: rand(-30, W + 30),
+                    y: fy,
+                    baseY: fy,
+                    s: rand(4.8, 8.5),
+                    vx: (Math.random() < 0.5 ? -1 : 1) * rand(38, 84),
+                    phase: rand(0, Math.PI * 2),
+                    freq: rand(0.6, 1.4),
+                    sway: rand(8, 22),
+                    a: rand(0.78, 1.0)
+                });
+            }
+        } else if (current === 'bat') {
+            var btn = Math.round(9 * Math.max(0.7, d));
+            for (i = 0; i < btn; i++) {
+                var bat = {};
+                spawnBat(bat, true);
+                items.push(bat);
+            }
+        } else if (current === 'ghost') {
+            var ghn = Math.round(8 * Math.max(0.7, d));
+            var ghostEyeDeck = [];
+            // 水平方向也预先平衡：一半向左、一半向右，再随机打乱；
+            // 避免 8 只幽灵独立 50/50 时偶尔出现几乎全向右的情况。
+            var ghostDirs = [];
+            for (var gdi = 0; gdi < ghn; gdi++) ghostDirs.push(gdi % 2 === 0 ? 1 : -1);
+            for (var gds = ghostDirs.length - 1; gds > 0; gds--) {
+                var gdr = (Math.random() * (gds + 1)) | 0;
+                var gdt = ghostDirs[gds];
+                ghostDirs[gds] = ghostDirs[gdr];
+                ghostDirs[gdr] = gdt;
+            }
+            for (i = 0; i < ghn; i++) {
+                // 每 4 只幽灵洗牌一轮四种眼型组合，避免独立 50/50 时
+                // 8 只里经常一只双圆眼都抽不到。每轮仍随机排列。
+                if (i % 4 === 0) {
+                    ghostEyeDeck = [[0, 0], [0, 1], [1, 0], [1, 1]];
+                    for (var ge = 3; ge > 0; ge--) {
+                        var gr = (Math.random() * (ge + 1)) | 0;
+                        var gt = ghostEyeDeck[ge];
+                        ghostEyeDeck[ge] = ghostEyeDeck[gr];
+                        ghostEyeDeck[gr] = gt;
+                    }
+                }
+                var ghostEyes = ghostEyeDeck[i % 4];
+                var ghy = rand(H * 0.10, H * 0.70);
+                var gx = ghn > 1
+                    ? ((i + 0.5) * W / ghn) + rand(-W * 0.05, W * 0.05)
+                    : rand(-45, W + 45);
+                items.push({
+                    x: Math.max(-55, Math.min(W + 55, gx)),
+                    y: ghy,
+                    baseY: ghy,
+                    s: rand(7.5, 11),
+                    vx: ghostDirs[i] * rand(18, 42),
+                    vy: (Math.random() < 0.5 ? -1 : 1) * rand(10, 24),
+                    phase: rand(0, Math.PI * 2),
+                    freq: rand(0.55, 1.15),
+                    sway: rand(8, 20),
+                    a: rand(0.72, 0.90),
+                    alphaPhase: rand(0, Math.PI * 2),
+                    alphaSpeed: rand(0.35, 0.72),
+                    eyeLeft: ghostEyes[0],
+                    eyeRight: ghostEyes[1]
+                });
+            }
+        } else if (current === 'spider') {
+            var sn = Math.max(1, Math.round((W < 600 ? 3 : 4) * densityFactor));
+            for (i = 0; i < sn; i++) items.push(newSpider(i));
+        } else if (current === 'firework') {
+            var fw = Math.max(2, Math.round(3 * Math.min(1.6, densityFactor)));
+            for (i = 0; i < fw; i++) spawnFirework(true);
+            fireworkTimer = rand(0.35, 0.8);
+        }
+    }
+
+    var SPIDER_MIN_SIZE = 9;
+    var SPIDER_MAX_SIZE = 13.5;
+    var SPIDER_GIANT_SIZE = SPIDER_MAX_SIZE * 1.5; // 最大体型再放大 1.5 倍
+
+    /** 给新蜘蛛挑一个和现有蜘蛛保持水平间距的位置；采样多次，实在挤不下时取最远的一个。 */
+    function pickSpiderX(exclude) {
+        var minGap = Math.max(56, Math.min(W * 0.18, 185));
+        var bestX = rand(W * 0.12, W * 0.88);
+        var bestGap = -1;
+        for (var tryIndex = 0; tryIndex < 24; tryIndex++) {
+            var candidate = rand(W * 0.12, W * 0.88);
+            var nearest = Infinity;
+            for (var i = 0; i < items.length; i++) {
+                var other = items[i];
+                if (other === exclude || other.bursting) continue;
+                var gap = Math.abs(other.x - candidate);
+                if (gap < nearest) nearest = gap;
+            }
+            if (nearest > bestGap) {
+                bestGap = nearest;
+                bestX = candidate;
+            }
+            if (nearest >= minGap) return candidate;
+        }
+        return bestX;
+    }
+
+    function newSpider(index) {
+        // 首次进入页面不要几只一起掉：排在上方的等待计时器里，按顺序错开。
+        var order = typeof index === 'number' ? index : 0;
+        // 5% 概率刷出一只最大体型 1.5 倍的巨型蜘蛛；双击它会触发小蜘蛛彩蛋。
+        // 先摇巨型判定，后面的 rand 不会影响这个概率。
+        var giant = Math.random() < 0.05;
+        var delay = 1.0 + order * 2.3 + rand(0, 0.8);
+        var y = rand(-12, -3);
+        return {
+            x: pickSpiderX(null),
+            y: y,
+            baseY: 0,
+            s: giant ? SPIDER_GIANT_SIZE : rand(SPIDER_MIN_SIZE, SPIDER_MAX_SIZE),
+            isGiant: giant,
+            giantShown: false,
+            bursting: false,
+            phase: rand(0, Math.PI * 2),
+            gait: rand(0, Math.PI * 2),
+            state: 'wait',
+            timer: delay,
+            vy: rand(35, 90),
+            targetY: rand(H * 0.3, H * 0.42),
+            crawlSpeed: rand(16, 88)
+        };
+    }
+
+    function resetSpider(p) {
+        var y = rand(-12, -3);
+        // 巨型蜘蛛先经过一段隐藏等待，再完整地下坠/爬行一次；爬回顶部后按 5% 概率
+        // 重新决定下一轮是否还是巨型，否则恢复普通体型。若途中被双击，会进入 9999s 的 wait。
+        var firstGiant = !!p.isGiant && !p.giantShown;
+        var keepGiant = firstGiant || Math.random() < 0.05;
+        p.isGiant = keepGiant;
+        p.giantShown = keepGiant ? true : false;
+        p.x = pickSpiderX(p);
+        p.y = y;
+        p.baseY = 0;
+        p.bursting = false;
+        p.s = keepGiant ? SPIDER_GIANT_SIZE : rand(SPIDER_MIN_SIZE, SPIDER_MAX_SIZE);
+        p.phase = rand(0, Math.PI * 2);
+        p.gait = rand(0, Math.PI * 2);
+        p.state = 'drop';
+        p.timer = 0;
+        p.vy = rand(35, 90);
+        p.targetY = rand(H * 0.3, H * 0.42);
+        p.crawlSpeed = rand(16, 88);
+    }
+
+    function spawnMeteor(initial) {
+        var speed = rand(600, 900) * Math.min(1, Math.max(0.55, W / 1200));
+        var ang = rand(0.55, 0.78);            // 右下→左上偏角，约 31°–45°
+        var vx = -Math.cos(ang) * speed;
+        var vy = Math.sin(ang) * speed;
+        var base = Math.min(W, 1200);
+        meteors.push({
+            x: rand(W * 0.22, W * 1.08),
+            y: initial ? rand(-H * 0.25, H * 0.3) : rand(-H * 0.3, -20),
+            vx: vx,
+            vy: vy,
+            len: rand(base * 0.12, base * 0.22),
+            width: rand(1.8, 3.2),
+            life: rand(0, 0.8)
+        });
+    }
+
+    function spawnFirework(initial) {
+        var palette = document.documentElement.classList.contains('dark-theme') ? FIREWORK_DARK : FIREWORK_LIGHT;
+        var color = palette[(Math.random() * palette.length) | 0];
+        var bx = rand(W * 0.12, W * 0.88);
+        var by = initial ? rand(H * 0.12, H * 0.5) : rand(H * 0.08, H * 0.42);
+        var d = density();
+        var count = Math.round(rand(55, 80) * Math.max(0.55, Math.min(1.1, d)));
+        var baseSpeed = rand(110, 280) * Math.min(1, Math.max(0.6, W / 1200));
+        for (var i = 0; i < count; i++) {
+            var ang = rand(0, Math.PI * 2);
+            var sp = rand(0.35, 1) * baseSpeed;
+            sparks.push({
+                x: bx,
+                y: by,
+                px: bx,
+                py: by,
+                vx: Math.cos(ang) * sp,
+                vy: Math.sin(ang) * sp,
+                life: 0,
+                ttl: rand(1.0, 1.7),
+                size: rand(1.5, 3.0),
+                color: color,
+                drag: rand(0.975, 0.99),
+                grav: rand(45, 70)
+            });
+        }
+        flashes.push({ x: bx, y: by, life: 0, ttl: 0.24, color: color });
+    }
+
+    function drawSnow(dt, dark) {
+        var sprite = dark ? snowDarkSprite : snowLightSprite;
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.y += p.vy * dt;
+            p.phase += p.freq * dt;
+            p.rot += p.vr * dt;
+            if (p.y > H + 10) {
+                p.y = -10;
+                p.x = rand(-30, W + 30);
+            }
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            var x = p.x + Math.sin(p.phase) * p.sway;
+            var size = p.r * 7.8;
+            ctx.save();
+            ctx.translate(x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+            ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+    }
+
+    function drawSakura(dt) {
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += 1.6 * dt;
+            p.x += (p.vx + Math.sin(p.phase) * 14) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vr * dt;
+            if (p.y > H + 12) {
+                p.y = -12;
+                p.x = rand(-30, W + 30);
+            }
+            if (p.x < -30) p.x = W + 20;
+            else if (p.x > W + 30) p.x = -20;
+
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            drawPetal(p, alpha);
+        }
+    }
+
+    function drawPetal(p, alpha) {
+        var size = p.s * 2.3;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(0.55 + 0.45 * Math.abs(Math.sin(p.phase)), 1);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(petalSprites[p.sprite], -size / 2, -size / 2, size, size);
+        ctx.restore();
+    }
+
+    function drawRain(dt, dark) {
+        var rgb = dark ? '178, 208, 242' : '92, 126, 168';
+        ctx.lineCap = 'round';
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.y > H + 24) {
+                p.y = -24;
+                p.x = rand(-40, W + 40);
+            }
+            if (p.x < -60) p.x = W + 40;
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            var tx = p.x - p.vx * (p.len / p.vy);
+            var ty = p.y - p.len;
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = 'rgb(' + rgb + ')';
+            ctx.lineWidth = p.w;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+        }
+    }
+
+    /** 超细蓝白电弧：约 3px 主线 + 宽柔光；整页会随电弧白闪/压暗。 */
+    function makeLightningBolt() {
+        var x = rand(W * 0.16, W * 0.84);
+        var top = -50;
+        var bottom = rand(H * 0.55, H * 0.96);
+        var steps = 4 + Math.floor(rand(0, 2));
+        var pts = [{ x: x, y: top - rand(10, 50) }];
+        var dir = Math.random() < 0.5 ? -1 : 1;
+        var dy = (bottom - top) / steps;
+        for (var i = 1; i <= steps; i++) {
+            dir = -dir;
+            x += dir * rand(70, 130);
+            x = Math.max(W * 0.045, Math.min(W * 0.955, x));
+            pts.push({
+                x: x,
+                y: top + dy * i + rand(-18, 18)
+            });
+        }
+        var branches = [];
+        var bn = 3 + Math.floor(rand(0, 2));
+        for (var b = 0; b < bn; b++) {
+            var idx = b === 0 ? pts.length - 2 : 1 + Math.floor(rand(0, Math.max(1, steps - 2)));
+            var p0 = pts[Math.min(idx, pts.length - 2)];
+            var bx = p0.x;
+            var by = p0.y;
+            var bd = Math.random() < 0.5 ? -1 : 1;
+            var bp = [{ x: bx, y: by }];
+            bx += bd * rand(40, 78);
+            by += rand(-18, 54);
+            bp.push({ x: bx, y: by });
+            bx += bd * rand(28, 58);
+            by += rand(15, 55);
+            bp.push({ x: bx, y: by });
+            branches.push(bp);
+        }
+        var scale = Math.max(0.78, Math.min(1.15, W / 1440));
+        return {
+            pts: pts,
+            branches: branches,
+            x0: pts[0].x,
+            width: rand(2.6, 3.8) * scale,
+            life: 0,
+            ttl: rand(0.55, 0.85),
+            seed: rand(0, 10)
+        };
+    }
+
+    function strokeLightningSingle(pts, width, color) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1, width);
+        ctx.stroke();
+    }
+
+    /** 在折线末端补一个尖角，避免主干和分叉都像圆头水管。 */
+    function fillLightningTip(pts, width, color) {
+        var end = pts[pts.length - 1];
+        var prev = pts[pts.length - 2];
+        var dx = end.x - prev.x;
+        var dy = end.y - prev.y;
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var ux = dx / len;
+        var uy = dy / len;
+        var nx = -uy;
+        var ny = ux;
+        var half = width / 2;
+        var tip = { x: end.x + ux * width * 1.35, y: end.y + uy * width * 1.35 };
+        ctx.beginPath();
+        ctx.moveTo(end.x + nx * half, end.y + ny * half);
+        ctx.lineTo(tip.x, tip.y);
+        ctx.lineTo(end.x - nx * half, end.y - ny * half);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+    }
+
+    function drawLightningBolt(bolt, dark) {
+        var main = { pts: bolt.pts, w: bolt.width };
+        // 初版辉光：细蓝白电弧 + 外层柔光，分叉很细、半透明，不做粗白纸片。
+        ctx.save();
+        ctx.shadowColor = dark ? 'rgba(90, 190, 255, .80)' : 'rgba(70, 150, 230, .62)';
+        ctx.shadowBlur = dark ? 22 : 17;
+        ctx.globalAlpha = 0.40;
+        strokeLightningSingle(main.pts, main.w * 3.4, dark ? 'rgba(100, 200, 255, .70)' : 'rgba(85, 165, 235, .62)');
+        for (var g = 0; g < bolt.branches.length; g++) {
+            ctx.globalAlpha = 0.17;
+            strokeLightningSingle(bolt.branches[g], main.w * 1.05, dark ? 'rgba(110, 205, 255, .64)' : 'rgba(90, 170, 235, .56)');
+        }
+        ctx.restore();
+
+        ctx.globalAlpha = 1;
+        // 先画细分支，再画主干：主干白芯盖住分支根部，接点不会出现亮斑。
+        for (var b = 0; b < bolt.branches.length; b++) {
+            ctx.globalAlpha = 0.64;
+            strokeLightningSingle(bolt.branches[b], main.w * 0.56, 'rgba(214, 238, 255, .92)');
+            fillLightningTip(bolt.branches[b], main.w * 0.56, 'rgba(214, 238, 255, .92)');
+        }
+        ctx.globalAlpha = 1;
+        strokeLightningSingle(main.pts, main.w, 'rgba(224, 244, 255, .98)');
+        fillLightningTip(main.pts, main.w, 'rgba(224, 244, 255, .98)');
+        // 电弧白芯。
+        strokeLightningSingle(main.pts, main.w * 0.38, 'rgba(255, 255, 255, .96)');
+        ctx.globalAlpha = 1;
+    }
+
+    function drawLightning(dt, dark) {
+        lightningTimer -= dt;
+        if (lightningTimer <= 0) {
+            if (lightningBolts.length < 2) {
+                var firstBolt = makeLightningBolt();
+                lightningBolts.push(firstBolt);
+                // 第二根尽量落在画面另一侧，避免两根电弧叠成菱形/拼接感。
+                if (Math.random() < 0.7 && lightningBolts.length < 2) {
+                    for (var tries = 0; tries < 4; tries++) {
+                        var nextBolt = makeLightningBolt();
+                        if (Math.abs(nextBolt.x0 - firstBolt.x0) > W * 0.28) {
+                            lightningBolts.push(nextBolt);
+                            break;
+                        }
+                    }
+                }
+            }
+            lightningFlash = { life: 0, ttl: rand(0.23, 0.34) };
+            lightningTimer = rand(2.1, 4.2) / Math.max(0.55, densityFactor);
+        }
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        // 整页闪烁：先白闪、再压暗、再短促复闪，最后淡出；闪电画在覆盖层之上。
+        if (lightningFlash) {
+            lightningFlash.life += dt;
+            var fu = lightningFlash.life / lightningFlash.ttl;
+            if (fu >= 1) {
+                lightningFlash = null;
+            } else {
+                var fa = 0;
+                var fc = '255, 255, 255';
+                if (fu < 0.18) fa = 0.14;
+                else if (fu < 0.42) { fa = 0.26 * (1 - (fu - 0.18) / 0.24); fc = '0, 0, 0'; }
+                else if (fu < 0.52) fa = 0.11;
+                else if (fu < 0.80) { fa = 0.11 * (1 - (fu - 0.52) / 0.28); fc = '0, 0, 0'; }
+                if (fa > 0.005) {
+                    ctx.globalAlpha = fa;
+                    ctx.fillStyle = 'rgba(' + fc + ', 1)';
+                    ctx.fillRect(0, 0, W, H);
+                    ctx.globalAlpha = 1;
+                }
+            }
+        }
+        for (var i = lightningBolts.length - 1; i >= 0; i--) {            var p = lightningBolts[i];
+            p.life += dt;
+            if (p.life >= p.ttl) {
+                lightningBolts.splice(i, 1);
+                continue;
+            }
+            var lifeT = p.life / p.ttl;
+            var alpha = 1;
+            if (lifeT < 0.05) alpha = lifeT / 0.05;
+            if (lifeT > 0.88) alpha *= (1 - lifeT) / 0.12;
+            if (alpha <= 0.01) continue;
+            ctx.globalAlpha = Math.max(0, alpha);
+            drawLightningBolt(p, dark);
+        }
+        ctx.restore();
+    }
+
+    function drawMeteors(dt, dark) {
+        meteorTimer -= dt;
+        if (meteorTimer <= 0) {
+            if (meteors.length < 12) spawnMeteor(false);
+            meteorTimer = rand(0.35, 0.95);
+        }
+
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.lineCap = 'round';
+        for (var i = meteors.length - 1; i >= 0; i--) {
+            var p = meteors[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life += dt;
+            if (p.life > 4 || p.y > H + p.len || p.x < -p.len * 2) {
+                meteors.splice(i, 1);
+                continue;
+            }
+            var speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy) || 1;
+            var ux = p.vx / speed;
+            var uy = p.vy / speed;
+            var tx = p.x - ux * p.len;
+            var ty = p.y - uy * p.len;
+            var alpha = fadeAt(p.y) * Math.min(1, p.life / 0.18);
+            if (alpha <= 0.01) continue;
+
+            var grad = ctx.createLinearGradient(p.x, p.y, tx, ty);
+            if (dark) {
+                grad.addColorStop(0, 'rgba(255,255,255,' + (0.98 * alpha).toFixed(3) + ')');
+                grad.addColorStop(0.25, 'rgba(196,226,255,' + (0.68 * alpha).toFixed(3) + ')');
+                grad.addColorStop(1, 'rgba(120,180,255,0)');
+            } else {
+                grad.addColorStop(0, 'rgba(58,108,180,' + (0.95 * alpha).toFixed(3) + ')');
+                grad.addColorStop(0.25, 'rgba(96,146,210,' + (0.66 * alpha).toFixed(3) + ')');
+                grad.addColorStop(1, 'rgba(110,160,220,0)');
+            }
+            ctx.strokeStyle = grad;
+
+            // 外层柔光 → 内层实线，避免流星看起来像一根细铅笔线。
+            ctx.globalAlpha = alpha * 0.3;
+            ctx.lineWidth = p.width * 3.4;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = p.width;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+
+            var gs = 36;
+            ctx.globalAlpha = alpha * 0.95;
+            ctx.drawImage(dark ? glowSprite : meteorLightSprite, p.x - gs / 2, p.y - gs / 2, gs, gs);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+    }
+
+    function drawDandelion(dt, dark) {
+        var sprite = dark ? dandelionDark : dandelionLight;
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += p.freq * dt;
+            p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.55) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vr * dt;
+            if (p.rot > DANDELION_MAX_TILT) {
+                p.rot = DANDELION_MAX_TILT;
+                p.vr = -Math.abs(p.vr || 0.08);
+            } else if (p.rot < -DANDELION_MAX_TILT) {
+                p.rot = -DANDELION_MAX_TILT;
+                p.vr = Math.abs(p.vr || 0.08);
+            }
+            if (p.y > H + 24) {
+                p.y = -24;
+                p.x = rand(-30, W + 30);
+            }
+            if (p.x > W + 40) p.x = -30;
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            var size = p.s * 2.9;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+            ctx.restore();
+        }
+    }
+
+    function drawLeafFall(dt, sprites, sizeFactor) {
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += 1.5 * dt;
+            p.x += (p.vx + Math.sin(p.phase) * 11) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vr * dt;
+            if (p.y > H + 24) {
+                p.y = -24;
+                p.x = rand(-30, W + 30);
+            }
+            if (p.x < -40) p.x = W + 25;
+            else if (p.x > W + 40) p.x = -25;
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            var size = p.s * sizeFactor;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.scale(0.5 + 0.5 * Math.abs(Math.sin(p.phase)), 1);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(sprites[p.sprite], -size / 2, -size / 2, size, size);
+            ctx.restore();
+        }
+    }
+
+    function drawCandy(dt) {
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += 1.2 * dt;
+            p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.35) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vr * dt;
+            if (p.y > H + 24) {
+                p.y = -24;
+                p.x = rand(-30, W + 30);
+            }
+            if (p.x < -40) p.x = W + 25;
+            else if (p.x > W + 40) p.x = -25;
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            // 糖纸圆形糖画在画布中心更“瘦”，稍微放大一点，和 J 型糖棍混在一起才不被压住。
+            var size = p.s * (p.sprite % 2 ? 4.15 : 3.6);
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(candySprites[p.sprite], -size / 2, -size / 2, size, size);
+            ctx.restore();
+        }
+    }
+
+    function drawHeart(dt) {
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += p.freq * dt;
+            p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.34) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vr * dt;
+            // 和气泡一样向上飘：从底部重新进入，而不是上下翻转后往下落。
+            if (p.y < -30) {
+                p.y = H + rand(10, 50);
+                p.x = rand(-30, W + 30);
+            }
+            if (p.x < -40) p.x = W + 25;
+            else if (p.x > W + 40) p.x = -25;
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            var size = p.s * 2.6;
+            var pulse = 0.93 + 0.07 * Math.sin(p.phase * 2.2);
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.scale(pulse, pulse);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(heartSprites[p.sprite], -size / 2, -size / 2, size, size);
+            ctx.restore();
+        }
+    }
+
+    /** 荧光蝴蝶横飞：侧视拍翅，固定蓝绿荧光，尺寸约为旧版一半。 */
+    function drawButterfly(dt, dark) {
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.x += p.vx * dt;
+            p.phase += p.freq * dt;
+            if (p.x < -45) {
+                p.x = W + 45;
+                p.baseY = rand(H * 0.08, H * 0.62);
+            } else if (p.x > W + 45) {
+                p.x = -45;
+                p.baseY = rand(H * 0.08, H * 0.62);
+            }
+            var y = p.baseY + Math.sin(p.phase) * p.sway;
+            var alpha = p.a * fadeAt(y) * (0.62 + 0.38 * Math.sin(p.phase * 2.6) * Math.sin(p.phase * 2.6));
+            if (alpha <= 0.01) continue;
+            var w = p.s * 3.2;
+            var h = w * (84 / 104);
+            var frame = butterflySprites[Math.abs(Math.floor(p.phase * 24)) % 3];
+            // 淡淡的方向拖尾，颜色与翅膀一致。
+            ctx.globalAlpha = alpha * 0.12;
+            ctx.strokeStyle = BUTTERFLY_TRAIL;
+            ctx.lineWidth = Math.max(1, p.s * 0.26);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p.x - p.vx * 0.06, y - Math.cos(p.phase) * p.sway * 0.12);
+            ctx.lineTo(p.x, y);
+            ctx.stroke();
+            ctx.globalAlpha = alpha;
+            ctx.save();
+            ctx.translate(p.x, y);
+            ctx.rotate(Math.sin(p.phase) * 0.04);
+            // 贴图头朝左；向右飞时水平翻转。
+            ctx.scale(p.vx > 0 ? -1 : 1, 1);
+            ctx.drawImage(frame, -w / 2, -h / 2, w, h);
+            ctx.restore();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+    }
+
+    /** 为一只蝙蝠安排一条一次性的斜飞路径：从边缘/随机位置进入，朝另一个边缘飞出。
+     *  z0/z1 控制从小到大的景深；飞到画面外后由 drawBat 重新调用本函数，不再循环绕回。 */
+    function spawnBat(p, initial) {
+        p.phase = rand(0, Math.PI * 2);
+        p.freq = rand(1.5, 3.2);
+        p.sway = rand(7, 18);
+        p.a = rand(0.78, 1.0);
+        p.s = rand(10, 17);
+        p.ttl = rand(8, 13);
+        var sx, sy, ex, ey;
+        var mode = Math.floor(rand(0, 5));
+        if (mode === 0) {
+            // 左上 -> 右边中间
+            sx = -W * 0.08;
+            sy = rand(H * 0.04, H * 0.22);
+            ex = W * 1.10;
+            ey = rand(H * 0.36, H * 0.62);
+        } else if (mode === 1) {
+            // 右边中间 -> 左上
+            sx = W * 1.08;
+            sy = rand(H * 0.34, H * 0.64);
+            ex = -W * 0.10;
+            ey = rand(-H * 0.06, H * 0.16);
+        } else if (mode === 2) {
+            // 下方 -> 上方
+            sx = rand(W * 0.10, W * 0.90);
+            sy = H * 1.08;
+            ex = rand(W * 0.04, W * 0.96);
+            ey = -H * 0.12;
+        } else if (mode === 3) {
+            // 上方 -> 下方
+            sx = rand(W * 0.08, W * 0.92);
+            sy = -H * 0.08;
+            ex = rand(W * 0.04, W * 0.96);
+            ey = H * 1.08;
+        } else {
+            // 画面随机位置 -> 随机边缘
+            sx = rand(W * 0.14, W * 0.86);
+            sy = rand(H * 0.16, H * 0.60);
+            var edge = Math.floor(rand(0, 4));
+            if (edge === 0) {
+                ex = -W * 0.10;
+                ey = rand(0, H);
+            } else if (edge === 1) {
+                ex = W * 1.10;
+                ey = rand(0, H);
+            } else if (edge === 2) {
+                ex = rand(0, W);
+                ey = -H * 0.10;
+            } else {
+                ex = rand(0, W);
+                ey = H * 1.10;
+            }
+        }
+        p.sx = sx;
+        p.sy = sy;
+        p.ex = ex;
+        p.ey = ey;
+        p.x = sx;
+        p.y = sy;
+        p.vx = (ex - sx) / p.ttl;
+        p.vy = (ey - sy) / p.ttl;
+        p.facing = Math.abs(p.vx) > 8 ? (p.vx < 0 ? -1 : 1) : (Math.random() < 0.5 ? -1 : 1);
+        p.z0 = rand(0.22, 0.34);
+        p.z1 = rand(1.05, 1.35);
+        // 首屏的蝙蝠可以已经飞了一小段，但仍然处于很小的尺寸；之后重生都从 0 开始。
+        p.life = initial ? rand(0, 1.4) : 0;
+        p.x += p.vx * p.life;
+        p.y += p.vy * p.life;
+    }
+
+    /** 蝙蝠斜飞：按一次性路径穿屏，生命期内由小变大，飞出画面后从另一条路径重生。 */
+    function drawBat(dt, dark) {
+        var frames = dark ? batFramesDark : batFramesLight;
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.life += dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.phase += p.freq * dt;
+            // 到寿命或飞出画面（留一点余量让翼尖完全离开）就重生，不再反弹绕回。
+            if (p.life >= p.ttl || p.x < -90 || p.x > W + 90 || p.y < -90 || p.y > H + 90) {
+                spawnBat(p, false);
+            }
+            var y = p.y + Math.sin(p.phase) * p.sway * 0.22;
+            var alpha = p.a * Math.min(1, p.life / 0.55) * fadeAt(y);
+            if (alpha <= 0.01) continue;
+            var frame = frames[Math.abs(Math.floor(p.phase * 4.2)) % 4];
+            var t = Math.min(1, p.life / p.ttl);
+            // 生命前期小，越飞越近；pow 让前段保持小、后段自然放大。
+            var z = p.z0 + (p.z1 - p.z0) * Math.pow(t, 0.78);
+            var size = p.s * 2.9 * z;
+            var h = size * (150 / 160);
+            var angle = Math.atan2(p.vy, Math.abs(p.vx)) * 0.22;
+            ctx.save();
+            ctx.translate(p.x, y);
+            ctx.rotate(angle + Math.sin(p.phase) * 0.04);
+            ctx.scale(p.facing || 1, 1);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(frame, -size / 2, -h / 2, size, h);
+            ctx.restore();
+        }
+    }
+
+    /** 幽灵横飘：侧视幽灵向左/右穿屏，上下轻微漂移；暗色主题下有一圈幽光。 */
+    function drawGhost(dt, dark) {
+        var frames = dark ? ghostFramesDark : ghostFramesLight;
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.x += p.vx * dt;
+            p.baseY += p.vy * dt;
+            p.phase += p.freq * dt;
+            if (typeof p.alphaPhase !== 'number') p.alphaPhase = rand(0, Math.PI * 2);
+            if (typeof p.alphaSpeed !== 'number') p.alphaSpeed = rand(0.35, 0.72);
+            p.alphaPhase += p.alphaSpeed * dt;
+            if (p.baseY < H * 0.08) {
+                p.baseY = H * 0.08;
+                p.vy = Math.abs(p.vy);
+            } else if (p.baseY > H * 0.68) {
+                p.baseY = H * 0.68;
+                p.vy = -Math.abs(p.vy);
+            }
+            if (p.x < -60) {
+                p.x = W + 60;
+                p.baseY = rand(H * 0.10, H * 0.70);
+            } else if (p.x > W + 60) {
+                p.x = -60;
+                p.baseY = rand(H * 0.10, H * 0.70);
+            }
+            var y = p.baseY + Math.sin(p.phase) * p.sway;
+            var breathe = 0.70 + 0.30 * (0.5 + 0.5 * Math.sin(p.alphaPhase));
+            var alpha = p.a * Math.min(1, fadeAt(y) * 1.35) * breathe;
+            if (alpha <= 0.01) continue;
+            var w = Math.min(p.s * 10.4, W * 0.17);
+            var h = w * (150 / 180);
+            var frameIndex = Math.abs(Math.floor(p.phase * 4.6));
+            var frame = frames[p.vx < 0 ? (frames.length - (frameIndex % frames.length)) % frames.length : frameIndex % frames.length];
+            ctx.save();
+            ctx.translate(p.x, y);
+            ctx.rotate(Math.sin(p.phase) * 0.035);
+            ctx.scale(p.vx < 0 ? -1 : 1, 1);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(frame, -w / 2, -h / 2, w, h);
+            // 眼睛不烘焙进帧里，才能让每只幽灵在自己的生命周期内保持随机眼型。
+            ctx.save();
+            ctx.translate(-w / 2, -h / 2);
+            ctx.scale(w / 180, h / 150);
+            ctx.globalCompositeOperation = 'source-over';
+            drawGhostEyes(ctx, p.eyeLeft === 1 ? 1 : 0, p.eyeRight === 1 ? 1 : 0, dark);
+            ctx.restore();
+            ctx.restore();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+    }
+
+    /** 海鸥：白色极简剪影横飞，四帧扇动翅膀，和海边的原画呼应。 */
+    function drawGull(dt, dark) {
+        var frames = dark ? gullFramesDark : gullFramesLight;
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.x += p.vx * dt;
+            p.baseY += p.vy * dt;
+            p.phase += p.freq * dt;
+            if (p.baseY < H * 0.06) {
+                p.baseY = H * 0.06;
+                p.vy = Math.abs(p.vy);
+            } else if (p.baseY > H * 0.66) {
+                p.baseY = H * 0.66;
+                p.vy = -Math.abs(p.vy);
+            }
+            if (p.x < -55) {
+                p.x = W + 55;
+                p.baseY = rand(H * 0.12, H * 0.56);
+            } else if (p.x > W + 55) {
+                p.x = -55;
+                p.baseY = rand(H * 0.12, H * 0.56);
+            }
+            var y = p.baseY + Math.sin(p.phase) * p.sway;
+            var alpha = p.a * fadeAt(y);
+            if (alpha <= 0.01) continue;
+            var w = Math.min(p.s * 9.8, W * 0.12);
+            var h = w * (88 / 128);
+            var frame = frames[Math.abs(Math.floor(p.phase * 4.4)) % 4];
+            ctx.save();
+            ctx.translate(p.x, y);
+            ctx.rotate(Math.sin(p.phase) * 0.06 + p.vy * 0.001 * (p.vx < 0 ? 1 : -1));
+            ctx.scale(p.vx < 0 ? -1 : 1, 1);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(frame, -w / 2, -h / 2, w, h);
+            ctx.restore();
+        }
+    }
+
+    /** 命中测试：把视口坐标换算回画布逻辑坐标，找出被双击的巨型蜘蛛。 */
+    function findGiantAt(clientX, clientY) {
+        if (!running || current !== 'spider' || !canvas || !W || !H) return null;
+        var rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        var x = (clientX - rect.left) * (W / rect.width);
+        var y = (clientY - rect.top) * (H / rect.height);
+        for (var i = items.length - 1; i >= 0; i--) {
+            var p = items[i];
+            if (!p.isGiant || p.bursting || p.state === 'wait') continue;
+            var r = Math.max(28, p.s * 1.6);
+            var dx = x - p.x;
+            var dy = y - p.y;
+            if (dx * dx + dy * dy <= r * r) return p;
+        }
+        return null;
+    }
+
+    /** 巨型蜘蛛彩蛋：在当前位置向下半圆随机方向爆出小蜘蛛；默认密度下 100 只。
+     *  下落阶段保持不透明，落到页面底部后分向左右两侧爬走，爬出画面即消失。 */
+    function burstGiantSpider(giant) {
+        if (!giant || giant.bursting) return;
+        var count = Math.max(12, Math.round(100 * densityFactor));
+        var cx = giant.x;
+        var cy = Math.max(0, giant.y);
+        for (var i = 0; i < count; i++) {
+            var angle = rand(0.06, Math.PI - 0.06);
+            var speed = rand(48, 145);
+            spiderBabies.push({
+                x: cx + rand(-giant.s * 0.22, giant.s * 0.22),
+                y: cy + rand(-giant.s * 0.12, giant.s * 0.28),
+                vx: Math.cos(angle) * speed * rand(0.65, 1.0),
+                vy: Math.sin(angle) * speed * rand(0.72, 1.0) + rand(-8, 8),
+                rot: rand(-Math.PI, Math.PI),
+                spin: rand(-5, 5),
+                s: SPIDER_MIN_SIZE / 2,
+                state: 'fall',
+                life: 0,
+                ttl: rand(14, 18),
+                groundY: H - rand(10, 22),
+                // 左右各一半，落地后一定同时向两边散开，不会因为巨型蜘蛛在某侧就全挤向同一边。
+                dir: i % 2 === 0 ? -1 : 1,
+                gait: rand(0, Math.PI * 2),
+                crawlSpeed: rand(55, 105)
+            });
+        }
+        // 巨型蜘蛛完成彩蛋后隐身，避免同一只被反复触发；等下一次密度重播种再按 5% 概率出现。
+        giant.bursting = true;
+        giant.state = 'wait';
+        giant.timer = 9999;
+        giant.y = -999;
+        giantTapAt = 0;
+    }
+
+    function drawSpiderBabies(dt) {
+        if (!spiderBabies.length) return;
+        var ink = 'rgba(15, 12, 17, .97)';
+        var legInk = 'rgba(24, 19, 27, .94)';
+        var alive = [];
+        for (var i = 0; i < spiderBabies.length; i++) {
+            var p = spiderBabies[i];
+            p.life += dt;
+
+            if (p.state === 'fall') {
+                // 比旧版慢很多的下落：重力更小、终端速度更低，保留爆开时的横向散开。
+                p.vy = Math.min(175, p.vy + 190 * dt);
+                p.vx *= Math.max(0.72, 1 - 0.42 * dt);
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.rot += p.spin * dt;
+                if (p.y >= p.groundY) {
+                    p.y = p.groundY;
+                    p.vy = 0;
+                    p.state = 'crawl';
+                    p.rot = 0;
+                    p.gait = rand(0, Math.PI * 2);
+                }
+                if (p.life >= p.ttl) continue;
+            } else {
+                // 落地后竖起身子，向最近的左边或右边爬走；完全越过画布边缘就移除。
+                p.x += p.dir * p.crawlSpeed * dt;
+                p.gait += dt * (5.2 + p.crawlSpeed * 0.07);
+                p.y = p.groundY + Math.sin(p.gait * 1.15) * 0.7;
+                if (p.x < -p.s * 2.2 || p.x > W + p.s * 2.2) continue;
+            }
+
+            var s = p.s;
+            var crawl = p.state === 'crawl';
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            // 落地后头朝爬行方向：向右爬转 +90°，向左爬转 -90°；下落时保留翻滚角。
+            ctx.rotate(crawl ? (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : p.rot);
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = legInk;
+            ctx.lineWidth = Math.max(0.55, s * 0.16);
+            ctx.lineCap = 'round';
+            for (var side = -1; side <= 1; side += 2) {
+                for (var j = 0; j < 4; j++) {
+                    var ay = -s * 0.52 + j * s * 0.46;
+                    // 爬行时八条腿交替摆动；下落时保持放射状，像一个翻滚的小影子。
+                    var swing = crawl ? Math.sin(p.gait + j * 1.35 + (side > 0 ? Math.PI : 0)) * s * 0.24 : 0;
+                    ctx.beginPath();
+                    ctx.moveTo(side * s * 0.2, s * 0.02);
+                    ctx.quadraticCurveTo(
+                        side * s * 0.9 + swing * 0.35,
+                        ay - s * 0.28 + swing * 0.18,
+                        side * s * (1.28 + j * 0.03) + swing,
+                        ay + swing * 0.3
+                    );
+                    ctx.stroke();
+                }
+            }
+            ctx.fillStyle = ink;
+            ctx.beginPath();
+            ctx.ellipse(0, s * 0.12 + (crawl ? Math.sin(p.gait * 1.15) * 0.35 : 0), s * 0.55, s * 0.68, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, -s * 0.56, s * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255, 76, 92, .95)';
+            ctx.beginPath();
+            ctx.arc(-s * 0.14, -s * 0.62, Math.max(0.5, s * 0.09), 0, Math.PI * 2);
+            ctx.arc(s * 0.14, -s * 0.62, Math.max(0.5, s * 0.09), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            alive.push(p);
+        }
+        spiderBabies = alive;
+    }
+
+    /** 双击巨型蜘蛛：第一次 pointerdown 先挡住底下的页面点击，第二次在 520ms 内触发彩蛋。 */
+    function onGiantPointerDown(event) {
+        if (!running || current !== 'spider') return;
+        if (event.button !== undefined && event.button !== 0) return;
+        var giant = findGiantAt(event.clientX, event.clientY);
+        if (!giant) {
+            giantTapAt = 0;
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        var now = Date.now();
+        suppressGiantClick = true;
+        suppressGiantClickUntil = now + 450;
+        if (giantTapAt && now - giantTapAt < 520) {
+            giantTapAt = 0;
+            burstGiantSpider(giant);
+        } else {
+            giantTapAt = now;
+        }
+    }
+
+    function onGiantClick(event) {
+        if (!suppressGiantClick) return;
+        if (Date.now() > suppressGiantClickUntil) {
+            suppressGiantClick = false;
+            return;
+        }
+        suppressGiantClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    /** 蜘蛛：从视口最顶端直接吊丝坠落约 1/3 屏高 → 慢慢爬回顶部消失。 */
+    function drawSpiders(dt, dark) {
+        var thread = dark ? 'rgba(220,225,240,.3)' : 'rgba(92,100,112,.44)';
+        // 日间/夜间都是黑色蜘蛛，只靠红色眼睛和背景拉开对比。
+        var ink = 'rgba(15, 12, 17, .97)';
+        var legInk = 'rgba(24, 19, 27, .94)';
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            if (p.state === 'wait') {
+                p.timer -= dt;
+                if (p.timer <= 0) resetSpider(p);
+                continue;
+            }
+            p.phase += dt * 0.85;
+            // 步频跟着本只蜘蛛的爬速变化，慢蜘蛛腿慢、快蜘蛛腿快。
+            p.gait += dt * (p.state === 'crawl' ? (5.0 + p.crawlSpeed * 0.075) : 2.0);
+            if (p.state === 'drop') {
+                p.vy += 1900 * dt;
+                p.y += p.vy * dt;
+                if (p.y >= p.targetY) {
+                    p.y = p.targetY;
+                    p.state = 'crawl';
+                }
+            } else if (p.state === 'crawl') {
+                p.y -= p.crawlSpeed * dt;
+                p.x += Math.sin(p.phase) * 2.5 * dt;
+                if (p.y < -20) {
+                    p.state = 'wait';
+                    p.timer = rand(2.4, 5.2);
+                    p.y = -40;
+                }
+            }
+            if (p.state === 'wait') continue;
+            var alpha = fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            var s = p.s;
+            var crawl = p.state === 'crawl';
+            var bodyBob = crawl ? Math.sin(p.gait * 2) * s * 0.04 : 0;
+            ctx.save();
+            ctx.globalAlpha = alpha * 0.9;
+            ctx.strokeStyle = thread;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, 0);
+            // 倒吊：丝线连到朝上的尾部（旋转后腹部的上端），头朝下。
+            ctx.lineTo(p.x, Math.max(0, p.y + bodyBob - s * 1.15));
+            ctx.stroke();
+            ctx.globalAlpha = alpha;
+            ctx.translate(p.x, p.y + bodyBob);
+            // 蜘蛛整体翻转 180°，腹部朝上、头朝下。
+            ctx.rotate(Math.PI + Math.sin(p.phase) * 0.06 + (crawl ? Math.sin(p.gait) * 0.018 : 0));
+
+            ctx.strokeStyle = legInk;
+            ctx.lineWidth = 1.2;
+            ctx.lineCap = 'round';
+            for (var side = -1; side <= 1; side += 2) {
+                for (var j = 0; j < 4; j++) {
+                    var ay = -s * 0.55 + j * s * 0.52;
+                    var bend = s * (0.75 + j * 0.18);
+                    var stride = crawl ? Math.sin(p.gait + j * 1.7 + (side > 0 ? Math.PI : 0)) : 0;
+                    var lift = crawl ? Math.cos(p.gait + j * 1.7 + (side > 0 ? Math.PI : 0)) * s * 0.16 : 0;
+                    ctx.beginPath();
+                    ctx.moveTo(side * s * 0.28, -s * 0.05);
+                    ctx.quadraticCurveTo(side * s * 0.95 + stride * s * 0.18, ay - s * 0.5 + lift * 0.35, side * (bend + s * 0.65) + stride * s * 0.2, ay + lift);
+                    ctx.stroke();
+                }
+            }
+            ctx.fillStyle = ink;
+            ctx.beginPath();
+            ctx.ellipse(0, s * 0.18, s * 0.82, s * 1.02, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, -s * 0.72, s * 0.48, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255, 76, 92, .95)';
+            ctx.beginPath();
+            ctx.arc(-s * 0.18, -s * 0.8, Math.max(0.8, s * 0.1), 0, Math.PI * 2);
+            ctx.arc(s * 0.18, -s * 0.8, Math.max(0.8, s * 0.1), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+        drawSpiderBabies(dt);
+        ctx.globalAlpha = 1;
+    }
+
+    function spawnBubblePop(x, y, size, alpha) {
+        var bits = [];
+        var n = 10 + ((Math.random() * 4) | 0);
+        for (var i = 0; i < n; i++) {
+            bits.push({ ang: rand(0, Math.PI * 2), sp: rand(26, 82), r: rand(1.0, 2.7) });
+        }
+        bubblePops.push({
+            x: x,
+            y: y,
+            life: 0,
+            ttl: rand(0.52, 0.72),
+            r: size * 0.5,
+            alpha: alpha,
+            bits: bits
+        });
+        if (bubblePops.length > 30) bubblePops.shift();
+    }
+
+    function drawBubblePops(dt, dark) {
+        for (var i = bubblePops.length - 1; i >= 0; i--) {
+            var q = bubblePops[i];
+            q.life += dt;
+            if (q.life >= q.ttl) {
+                bubblePops.splice(i, 1);
+                continue;
+            }
+            var t = q.life / q.ttl;
+            var fade = 1 - t;
+            var rgb = dark ? '205, 238, 255' : '80, 115, 150';
+            ctx.save();
+            ctx.globalAlpha = fade * q.alpha;
+            ctx.strokeStyle = 'rgba(' + rgb + ', .32)';
+            ctx.fillStyle = 'rgba(' + rgb + ', .82)';
+            ctx.lineCap = 'round';
+            for (var j = 0; j < q.bits.length; j++) {
+                var b = q.bits[j];
+                var dist = q.r * 0.55 + b.sp * t;
+                var bx = q.x + Math.cos(b.ang) * dist;
+                var by = q.y + Math.sin(b.ang) * dist + 24 * t * t;
+                // 水珠沿径向飞出，并拖一小段直线尾迹；不再画闭环，避免像环绕旋转。
+                var tail = Math.min(dist, 7 + 16 * (1 - t));
+                var start = Math.max(0, dist - tail);
+                ctx.lineWidth = b.r * 0.75;
+                ctx.beginPath();
+                ctx.moveTo(q.x + Math.cos(b.ang) * start, q.y + Math.sin(b.ang) * start + 24 * t * t);
+                ctx.lineTo(bx, by);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(bx, by, b.r * (1 - t * 0.4), 0, Math.PI * 2);
+                ctx.fill();
+            }
+            // 爆点中心只留一个短促的亮闪。
+            ctx.fillStyle = dark ? 'rgba(235, 250, 255, .9)' : 'rgba(255, 255, 255, .85)';
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, q.r * 0.30 * (1 - t), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    function drawBubbles(dt, dark) {
+        var sprite = dark ? bubbleDarkSprite : bubbleLightSprite;
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += p.freq * dt;
+            p.y += p.vy * dt;
+            p.x += p.vx * dt;
+            if (p.x < -40) p.x = W + 30;
+            else if (p.x > W + 40) p.x = -30;
+            var x = p.x + Math.sin(p.phase) * p.sway;
+            var progress = Math.max(0, Math.min(1, 1 - p.y / H));
+            var size = p.s * (0.62 + 1.75 * progress);
+            var alpha = p.a;
+            // 到顶部就炸开：留下扩散水环和水珠，再从底部重新冒出一颗。
+            if (p.y <= 40) {
+                spawnBubblePop(x, Math.max(6, p.y), size, alpha);
+                p.y = H + rand(12, 55);
+                p.x = rand(-20, W + 20);
+                p.s = rand(5, 18);
+                continue;
+            }
+            if (alpha <= 0.01) continue;
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(sprite, x - size / 2, p.y - size / 2, size, size);
+        }
+        drawBubblePops(dt, dark);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+    }
+
+    function drawConfetti(dt, dark) {
+        var palette = dark ? CONFETTI_DARK : CONFETTI_LIGHT;
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += p.spin * dt;
+            p.x += (p.vx + Math.sin(p.phase) * 22) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vr * dt;
+            if (p.y > H + 24) {
+                p.y = -24;
+                p.x = rand(-30, W + 30);
+            }
+            if (p.x < -40) p.x = W + 25;
+            else if (p.x > W + 40) p.x = -25;
+            var alpha = p.a * fadeAt(p.y);
+            if (alpha <= 0.01) continue;
+            var rgba = palette[p.color];
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.scale(0.22 + 0.78 * Math.abs(Math.cos(p.phase)), 1);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = 'rgb(' + rgba[0] + ',' + rgba[1] + ',' + rgba[2] + ')';
+            if (p.round) {
+                ctx.beginPath();
+                ctx.arc(0, 0, p.w * 0.62, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.globalAlpha = alpha * 0.28;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, Math.max(1, p.h * 0.22));
+            }
+            ctx.restore();
+        }
+    }
+
+    function drawFireworks(dt, dark) {
+        fireworkTimer -= dt;
+        if (fireworkTimer <= 0) {
+            if (sparks.length < 300) spawnFirework(false);
+            fireworkTimer = rand(0.4, 0.9);
+        }
+
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        var i;
+        for (i = flashes.length - 1; i >= 0; i--) {
+            var f = flashes[i];
+            f.life += dt;
+            if (f.life > f.ttl) {
+                flashes.splice(i, 1);
+                continue;
+            }
+            var fa = (1 - f.life / f.ttl) * fadeAt(f.y);
+            if (fa <= 0.01) continue;
+            var radius = 16 + 44 * (f.life / f.ttl);
+            var grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, radius);
+            grad.addColorStop(0, 'rgba(' + f.color[0] + ',' + f.color[1] + ',' + f.color[2] + ',' + (fa * (dark ? 0.55 : 0.3)).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(' + f.color[0] + ',' + f.color[1] + ',' + f.color[2] + ',0)');
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.lineCap = 'round';
+        for (i = sparks.length - 1; i >= 0; i--) {
+            var p = sparks[i];
+            p.px = p.x;
+            p.py = p.y;
+            p.vx *= Math.pow(p.drag, dt * 60);
+            p.vy = p.vy * Math.pow(p.drag, dt * 60) + p.grav * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life += dt;
+            if (p.life > p.ttl) {
+                sparks.splice(i, 1);
+                continue;
+            }
+            var alpha = (1 - p.life / p.ttl) * fadeAt(p.y) * Math.min(1, p.life / 0.06);
+            if (alpha <= 0.01) continue;
+            var lineAlpha = dark ? alpha : Math.min(1, alpha * 1.28);
+            // 用速度回推 0.13s 的拖尾，比只连上一帧长得多，暗色下才像流星烟花而不是一坨光点。
+            var tx = p.x - p.vx * 0.13;
+            var ty = p.y - p.vy * 0.13;
+            ctx.strokeStyle = 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + lineAlpha.toFixed(3) + ')';
+            ctx.lineWidth = p.size;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+            ctx.globalAlpha = lineAlpha * 0.42;
+            ctx.fillStyle = 'rgb(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ')';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = lineAlpha * 0.13;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 3.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+    }
+
+    function frame(ts) {
+        if (!running) return;
+        var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+        lastTs = ts;
+        // 先限制掉切回标签页/卡顿造成的超大帧，再乘速度倍率；
+        // 上限略放宽，2× 速度时仍不会一帧跨越整屏。
+        if (dt > 0.05) dt = 0.05;
+        dt = Math.min(0.08, dt * speedFactor);
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalAlpha = 1;
+        var dark = document.documentElement.classList.contains('dark-theme');
+        if (current === 'snow') drawSnow(dt, dark);
+        else if (current === 'sakura') drawSakura(dt);
+        else if (current === 'rain') drawRain(dt, dark);
+        else if (current === 'lightning') drawLightning(dt, dark);
+        else if (current === 'meteor') drawMeteors(dt, dark);
+        else if (current === 'dandelion') drawDandelion(dt, dark);
+        else if (current === 'bamboo') drawLeafFall(dt, bambooSprites, 2.8);
+        else if (current === 'maple') drawLeafFall(dt, mapleSprites, 2.85);
+        else if (current === 'ginkgo') drawLeafFall(dt, ginkgoSprites, 2.8);
+        else if (current === 'bubble') drawBubbles(dt, dark);
+        else if (current === 'confetti') drawConfetti(dt, dark);
+        else if (current === 'firework') drawFireworks(dt, dark);
+        else if (current === 'candy') drawCandy(dt);
+        else if (current === 'heart') drawHeart(dt);
+        else if (current === 'firefly') drawButterfly(dt, dark);
+        else if (current === 'bat') drawBat(dt, dark);
+        else if (current === 'ghost') drawGhost(dt, dark);
+        else if (current === 'seagull') drawGull(dt, dark);
+        else if (current === 'spider') drawSpiders(dt, dark);
+
+        rafId = window.requestAnimationFrame(frame);
+    }
+
+    function start() {
+        ensureCanvas();
+        resizeCanvas(true);
+        if (canvas) {
+            canvas.style.display = 'block';
+            canvas.style.opacity = opacityFactor.toFixed(3);
+        }
+        running = true;
+        lastTs = 0;
+        showOverlay();
+        if (rafId) window.cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(frame);
+    }
+
+    function stop() {
+        running = false;
+        if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
+        if (ctx) ctx.clearRect(0, 0, W, H);
+        hideOverlay();
+        if (canvas) canvas.style.display = 'none';
+    }
+
+    /* popover 的 top layer 顺序按“进入 top layer 的先后”排；dialog 是后来 showModal()
+       打开的，所以每次 dialog 打开后把画布重新 show 一遍，才能继续盖在它上面。 */
+    function isOverlayOpen() {
+        try {
+            return !!(canvas && canvas.matches && canvas.matches(':popover-open'));
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function showOverlay() {
+        if (!canvas || typeof canvas.showPopover !== 'function') return;
+        try {
+            if (!isOverlayOpen()) canvas.showPopover();
+        } catch (e) { }
+    }
+
+    function hideOverlay() {
+        if (!canvas || typeof canvas.hidePopover !== 'function') return;
+        try {
+            if (isOverlayOpen()) canvas.hidePopover();
+        } catch (e) { }
+    }
+
+    function raiseOverlay() {
+        if (!running || !canvas || typeof canvas.showPopover !== 'function') return;
+        try {
+            if (isOverlayOpen()) canvas.hidePopover();
+            canvas.showPopover();
+        } catch (e) { }
+    }
+
+    function onDialogToggle(event) {
+        var target = event.target;
+        if (target && target.tagName === 'DIALOG' && target.open) {
+            window.requestAnimationFrame(raiseOverlay);
+        }
+    }
+
+    function watchDialogs() {
+        document.addEventListener('toggle', onDialogToggle, true);
+    }
+
+    function syncButtons() {
+        var buttons = document.querySelectorAll('#theme-fx-grid [data-fx]');
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-fx') === current));
+        }
+    }
+
+    /** 顶部“关闭特效”是全局开关：它把 current 置为 none 时背景区也隐藏。
+       下方的特效开关只停粒子，背景区仍按独立背景开关显示。 */
+    function syncEffectControls() {
+        var hasBackground = current !== 'none' && backgroundId !== 'none';
+        var hasParticles = current !== 'none';
+        var bgWrap = document.querySelector('.theme-fx-bg');
+        var tuneWrap = document.querySelector('.theme-fx-tuning');
+        if (bgWrap) bgWrap.hidden = !hasBackground;
+        if (tuneWrap) tuneWrap.hidden = !hasParticles;
+    }
+
+    function cardUrl(id) {
+        var fx = EFFECTS[id];
+        if (!fx) return '';
+        return new URL(CARD_DIR + fx.card, document.baseURI).href;
+    }
+
+    /** 把当前特效的 herocard 原画挂到 <html> 的 --fx-card 上；CSS 负责铺满 body 和所有对话框。 */
+    function applyCard(id) {
+        var root = document.documentElement;
+        if (current === 'none' || !bgEnabled || !id || id === 'none' || !EFFECTS[id]) {
+            root.classList.remove('site-fx-on');
+            root.style.removeProperty('--fx-card');
+            return;
+        }
+        var url = cardUrl(id);
+        root.style.setProperty('--fx-card', 'url("' + url.replace(/"/g, '%22') + '")');
+        root.classList.add('site-fx-on');
+        // 提前把原画拉进缓存，切到详情/筛选弹窗时不至于先白一下。
+        var im = new Image();
+        im.decoding = 'async';
+        im.src = url;
+    }
+
+    function applyBg(value, persist) {
+        var pct = normalizeBg(value);
+        bgPct = pct;
+        var alpha = pct / 100;
+        var root = document.documentElement;
+        root.style.setProperty('--fx-card-alpha', alpha.toFixed(3));
+        root.style.setProperty('--fx-veil', (1 - alpha).toFixed(3));
+        if (bgSlider) {
+            bgSlider.value = String(pct);
+            bgSlider.setAttribute('aria-valuetext', pct + '%');
+        }
+        if (bgValue) bgValue.textContent = pct + '%';
+        if (persist) writeCookie(BG_COOKIE, String(pct));
+    }
+
+    function applySpeed(value, persist) {
+        var pct = normalizeSpeed(value);
+        speedPct = pct;
+        speedFactor = pct / 100;
+        if (speedSlider) {
+            speedSlider.value = String(pct);
+            speedSlider.setAttribute('aria-valuetext', pct + '%');
+            speedSlider.style.setProperty('--fx-slider-fill', ((pct - SPEED_MIN) / (SPEED_MAX - SPEED_MIN) * 100).toFixed(1) + '%');
+        }
+        if (speedValue) speedValue.textContent = pct + '%';
+        if (persist) writeCookie(SPEED_COOKIE, String(pct));
+    }
+
+    function applyDensity(value, persist) {
+        var pct = normalizeDensity(value);
+        densityPct = pct;
+        densityFactor = pct / 100;
+        if (densitySlider) {
+            densitySlider.value = String(pct);
+            densitySlider.setAttribute('aria-valuetext', pct + '%');
+            densitySlider.style.setProperty('--fx-slider-fill', ((pct - DENSITY_MIN) / (DENSITY_MAX - DENSITY_MIN) * 100).toFixed(1) + '%');
+        }
+        if (densityValue) densityValue.textContent = pct + '%';
+        if (persist) writeCookie(DENSITY_COOKIE, String(pct));
+        // 密度变化需要按新数量重新播种；速度只改每帧 dt，不必重置粒子。
+        if (current !== 'none') seed();
+    }
+
+    /** 特效不透明度：只作用于画布粒子，不改变已选择的背景原画；0% 等同关闭特效。 */
+    function applyOpacity(value, persist) {
+        var pct = normalizeOpacity(value);
+        opacityPct = pct;
+        opacityFactor = pct / 100;
+        if (canvas) canvas.style.opacity = opacityFactor.toFixed(3);
+        if (opacitySlider) {
+            opacitySlider.value = String(pct);
+            opacitySlider.setAttribute('aria-valuetext', pct + '%');
+            opacitySlider.style.setProperty('--fx-slider-fill', pct + '%');
+        }
+        if (opacityValue) opacityValue.textContent = pct + '%';
+        if (persist) writeCookie(OPACITY_COOKIE, String(pct));
+        if (pct <= 0) {
+            if (running) stop();
+        } else if (current !== 'none' && opacityPct > 0) {
+            if (fxEnabled && !running) start();
+        }
+    }
+
+    function setEffect(id, options) {
+        var next = normalize(id);
+        if (next !== 'none') {
+            // 切换特效只更新当前特效和对应的背景原画。
+            // 下方“特效开关 / 使用背景”是独立记忆项，切特效时不改动、不强制打开。
+            backgroundId = next;
+            writeCookie(CARD_COOKIE, next);
+        }
+        current = next;
+        if (!options || options.persist !== false) writeCookie(COOKIE, next);
+        syncButtons();
+        syncEffectControls();
+        syncBgControls();
+        syncFxControls();
+        applyCard(backgroundId);
+        if (next === 'none' || !fxEnabled || opacityPct <= 0) stop();
+        else start();
+    }
+
+    function syncFxControls() {
+        fxSwitch = document.getElementById('theme-fx-enabled');
+        if (fxSwitch) fxSwitch.checked = !!fxEnabled;
+    }
+
+    function setFxEnabled(enabled, persist) {
+        fxEnabled = !!enabled;
+        if (persist) writeCookie(FX_ON_COOKIE, fxEnabled ? '1' : '0');
+        syncFxControls();
+        // 下方特效开关只控制粒子；背景由独立的背景开关控制，不在这里撤掉。
+        if (!fxEnabled) {
+            stop();
+        } else if (current !== 'none' && opacityPct > 0) {
+            start();
+        }
+    }
+
+    function syncBgControls() {
+        var box = document.getElementById('theme-fx-bg-enabled');
+        if (box) box.checked = !!bgEnabled;
+        var wrap = document.querySelector('.theme-fx-bg');
+        if (wrap) wrap.classList.toggle('is-off', !bgEnabled);
+        if (bgSlider) {
+            bgSlider.disabled = !bgEnabled;
+            bgSlider.setAttribute('aria-disabled', String(!bgEnabled));
+        }
+        if (bgReset) bgReset.disabled = !bgEnabled;
+    }
+
+    function setBgEnabled(enabled, persist) {
+        bgEnabled = !!enabled;
+        syncBgControls();
+        if (persist) writeCookie(BG_ON_COOKIE, bgEnabled ? '1' : '0');
+        // 只切底图，粒子继续运行；开关关闭时 applyCard 会摘掉 site-fx-on 和 --fx-card。
+        applyCard(backgroundId);
+    }
+
+    function initBgControls() {
+        bgSlider = document.getElementById('theme-fx-bg-range');
+        bgValue = document.getElementById('theme-fx-bg-value');
+        bgReset = document.getElementById('theme-fx-bg-reset');
+        if (bgSlider) {
+            bgSlider.addEventListener('input', function () {
+                applyBg(this.value, false);
+            });
+            bgSlider.addEventListener('change', function () {
+                applyBg(this.value, true);
+            });
+        }
+        if (bgReset) {
+            bgReset.addEventListener('click', function () {
+                applyBg(BG_DEFAULT, true);
+            });
+        }
+        var box = document.getElementById('theme-fx-bg-enabled');
+        if (box) {
+            box.addEventListener('change', function () {
+                setBgEnabled(this.checked, true);
+            });
+        }
+    }
+
+    function initMotionControls() {
+        speedSlider = document.getElementById('theme-fx-speed-range');
+        speedValue = document.getElementById('theme-fx-speed-value');
+        speedReset = document.getElementById('theme-fx-speed-reset');
+        densitySlider = document.getElementById('theme-fx-density-range');
+        densityValue = document.getElementById('theme-fx-density-value');
+        densityReset = document.getElementById('theme-fx-density-reset');
+        if (speedSlider) {
+            speedSlider.addEventListener('input', function () {
+                applySpeed(this.value, false);
+            });
+            speedSlider.addEventListener('change', function () {
+                applySpeed(this.value, true);
+            });
+        }
+        if (speedReset) {
+            speedReset.addEventListener('click', function () {
+                applySpeed(SPEED_DEFAULT, true);
+            });
+        }
+        if (densitySlider) {
+            densitySlider.addEventListener('input', function () {
+                applyDensity(this.value, false);
+            });
+            densitySlider.addEventListener('change', function () {
+                applyDensity(this.value, true);
+            });
+        }
+        if (densityReset) {
+            densityReset.addEventListener('click', function () {
+                applyDensity(DENSITY_DEFAULT, true);
+            });
+        }
+    }
+
+    function initOpacityControls() {
+        opacitySlider = document.getElementById('theme-fx-opacity-range');
+        opacityValue = document.getElementById('theme-fx-opacity-value');
+        opacityReset = document.getElementById('theme-fx-opacity-reset');
+        if (opacitySlider) {
+            opacitySlider.addEventListener('input', function () {
+                applyOpacity(this.value, false);
+            });
+            opacitySlider.addEventListener('change', function () {
+                applyOpacity(this.value, true);
+            });
+        }
+        if (opacityReset) {
+            opacityReset.addEventListener('click', function () {
+                applyOpacity(OPACITY_DEFAULT, true);
+            });
+        }
+    }
+
+    function initFxControls() {
+        fxSwitch = document.getElementById('theme-fx-enabled');
+        if (fxSwitch) {
+            fxSwitch.addEventListener('change', function () {
+                setFxEnabled(this.checked, true);
+            });
+        }
+    }
+
+    window.addEventListener('resize', function () {
+        if (!running) return;
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () {
+            if (!running) return;
+            // 打开/关闭详情页时 body.modal-open 会隐藏页面滚动条，浏览器会补发一次
+            // resize；部分浏览器此时 innerWidth 会差一个滚动条宽度，但 canvas 尺寸
+            // 实际没变，不能重新 seed。小于 32px 的纯宽度变化按滚动条抖动处理。
+            var nextW = Math.max(1, window.innerWidth);
+            var nextH = Math.max(1, window.innerHeight);
+            var nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (nextH === H && nextDpr === dpr && Math.abs(nextW - W) <= 32) return;
+            resizeCanvas(true);
+        }, 160);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+        if (!running) return;
+        if (document.hidden) {
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+        } else if (!rafId) {
+            lastTs = 0;
+            rafId = window.requestAnimationFrame(frame);
+        }
+    });
+
+    function init() {
+        var grid = document.getElementById('theme-fx-grid');
+        if (grid) {
+            grid.addEventListener('click', function (event) {
+                var button = event.target.closest ? event.target.closest('[data-fx]') : null;
+                if (!button || !grid.contains(button)) return;
+                setEffect(button.getAttribute('data-fx'));
+            });
+        }
+        initBgControls();
+        initMotionControls();
+        initOpacityControls();
+        initFxControls();
+        bgEnabled = normalizeBgOn(readCookie(BG_ON_COOKIE));
+        fxEnabled = normalizeBgOn(readCookie(FX_ON_COOKIE));
+        applyBg(readCookie(BG_COOKIE), false);
+        applySpeed(readCookie(SPEED_COOKIE), false);
+        applyDensity(readCookie(DENSITY_COOKIE), false);
+        applyOpacity(readCookie(OPACITY_COOKIE), false);
+        current = normalize(readCookie(COOKIE));
+        backgroundId = normalize(readCookie(CARD_COOKIE));
+        if (backgroundId === 'none' && current !== 'none') backgroundId = current;
+        syncButtons();
+        syncEffectControls();
+        syncBgControls();
+        syncFxControls();
+        applyCard(backgroundId);
+        watchDialogs();
+        document.addEventListener('pointerdown', onGiantPointerDown, true);
+        document.addEventListener('click', onGiantClick, true);
+        if (current !== 'none' && opacityPct > 0 && fxEnabled) start();
+    }
+
+    window.SiteEffects = {
+        get: function () { return current; },
+        set: function (id, options) { setEffect(id, options); },
+        setBg: function (value, options) { applyBg(value, !options || options.persist !== false); },
+        setBgEnabled: function (enabled, options) { setBgEnabled(enabled, !options || options.persist !== false); },
+        setFxEnabled: function (enabled, options) { setFxEnabled(enabled, !options || options.persist !== false); },
+        setSpeed: function (value, options) { applySpeed(value, !options || options.persist !== false); },
+        setDensity: function (value, options) { applyDensity(value, !options || options.persist !== false); },
+        setOpacity: function (value, options) { applyOpacity(value, !options || options.persist !== false); },
+        _debug: function () {
+            return {
+                effect: current,
+                background: backgroundId,
+                bgPct: bgPct,
+                bgEnabled: bgEnabled,
+                fxEnabled: fxEnabled,
+                speedPct: speedPct,
+                densityPct: densityPct,
+                opacityPct: opacityPct,
+                opacityFactor: opacityFactor,
+                running: running,
+                speedFactor: speedFactor,
+                densityFactor: densityFactor,
+                items: items.length,
+                meteors: meteors.length,
+                lightningBolts: lightningBolts.length,
+                lightningFlash: lightningFlash ? { life: +lightningFlash.life.toFixed(2), ttl: +lightningFlash.ttl.toFixed(2) } : null,
+                batSample: current === 'bat' ? items.slice(0, 6).map(function (p) {
+                    return { x: Math.round(p.x), y: Math.round(p.y), life: +p.life.toFixed(2), ttl: +p.ttl.toFixed(2), z0: +p.z0.toFixed(2), z1: +p.z1.toFixed(2) };
+                }) : [],
+                dandelionSample: current === 'dandelion' ? items.slice(0, 8).map(function (p) {
+                    return { x: Math.round(p.x), y: Math.round(p.y), rot: +p.rot.toFixed(3), vr: +p.vr.toFixed(3) };
+                }) : [],
+                dandelionMaxAbs: current === 'dandelion' ? +items.reduce(function (m, p) { return Math.max(m, Math.abs(p.rot)); }, 0).toFixed(3) : 0,
+                bubblePops: bubblePops.length,
+                bubblePopSample: bubblePops.slice(0, 5).map(function (q) {
+                    return { x: Math.round(q.x), y: Math.round(q.y), life: +q.life.toFixed(2) };
+                }),
+                bubbleSample: current === 'bubble' ? items.slice(0, 6).map(function (p) {
+                    return { x: Math.round(p.x), y: Math.round(p.y), s: +p.s.toFixed(1) };
+                }) : [],
+                ghostEyes: current === 'ghost' ? items.slice(0, 10).map(function (p) {
+                    return { l: p.eyeLeft === 1 ? 'arrow' : 'round', r: p.eyeRight === 1 ? 'arrow' : 'round' };
+                }) : [],
+                ghostDirs: current === 'ghost' ? items.slice(0, 20).map(function (p) {
+                    return p.vx < 0 ? 'left' : 'right';
+                }) : [],
+                sparks: sparks.length,
+                spiderBabies: spiderBabies.length,
+                babyStates: spiderBabies.reduce(function (acc, p) {
+                    acc[p.state] = (acc[p.state] || 0) + 1;
+                    return acc;
+                }, {}),
+                babySample: spiderBabies.slice(0, 8).map(function (p) {
+                    return { x: Math.round(p.x), y: Math.round(p.y), state: p.state, dir: p.dir || 0 };
+                }),
+                giants: items.filter(function (p) { return !!p.isGiant && p.state !== 'wait'; }).length,
+                giantPositions: items.filter(function (p) { return !!p.isGiant && p.state !== 'wait'; }).map(function (p) {
+                    return { x: Math.round(p.x), y: Math.round(p.y), s: p.s, state: p.state };
+                }),
+                spiderPositions: items.map(function (p) {
+                    return { x: Math.round(p.x), y: Math.round(p.y), state: p.state, s: p.s, giant: !!p.isGiant };
+                }),
+                rafId: rafId,
+                running: running,
+                W: W,
+                H: H
+            };
+        },
+        _debugSprite: function (kind, pose, dark, leftEye, rightEye) {
+            var arr = kind === 'bat' ? (dark ? batFramesDark : batFramesLight)
+                : kind === 'gull' ? (dark ? gullFramesDark : gullFramesLight)
+                : (dark ? ghostFramesDark : ghostFramesLight);
+            if (!arr || !arr[0]) return '';
+            var src = arr[Math.max(0, Math.min(arr.length - 1, pose || 0))];
+            var out = document.createElement('canvas');
+            out.width = src.width * 3;
+            out.height = src.height * 3;
+            var og = out.getContext('2d');
+            og.fillStyle = '#1b1f27';
+            og.fillRect(0, 0, out.width, out.height);
+            og.imageSmoothingEnabled = true;
+            og.drawImage(src, 0, 0, out.width, out.height);
+            if (kind === 'ghost') {
+                og.save();
+                og.scale(3, 3);
+                drawGhostEyes(og, leftEye === 1 ? 1 : 0, typeof rightEye === 'number' ? (rightEye === 1 ? 1 : 0) : 1, dark);
+                og.restore();
+            }
+            return out.toDataURL('image/png');
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+
+
+

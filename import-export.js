@@ -84,6 +84,8 @@ const OTHER_SETTING_COOKIE_KEYS = [
     'hideDonate', 'showSkillTypesInDetails', 'showSkillTypesInTeam', 'showCircleRay',
     'listViewMode',
     'heroCardZoom',
+    'site_fx', 'site_fx_card', 'site_fx_bg', 'site_fx_bg_on',
+    'site_fx_on', 'site_fx_opacity', 'site_fx_speed', 'site_fx_density',
     'modal_settings_state', 'modal_custom_talent_state', 'modal_skill_tags_state',
     'lotterySoundEnabled', 'lotteryAnimationMode', 'lotteryShowAllHistory'
 ];
@@ -100,7 +102,7 @@ function isSafeImportedCookieName(key) {
         && key !== 'savedTeams';
 }
 
-/** 当前可导入/导出的其它偏好 Cookie：固定清单 + 动态折叠状态。 */
+/** 当前可导入/导出的其它偏好 Cookie：固定清单 + 动态折叠状态 + site_fx_* 特效设置。 */
 function getOtherSettingKeys() {
     const keys = new Set(OTHER_SETTING_COOKIE_KEYS);
     try {
@@ -112,7 +114,7 @@ function getOtherSettingKeys() {
         });
         if (typeof getCookieNames === 'function') {
             getCookieNames().forEach(name => {
-                if (/_state$/.test(name)) keys.add(name);
+                if (/_state$/.test(name) || /^site_fx/.test(name)) keys.add(name);
             });
         }
     } catch (e) {

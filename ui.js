@@ -236,7 +236,7 @@ function applyLanguage(lang) {
 
     // 5. 处理特定 ID 的 Title (工具栏按钮等)
     const titles = {
-        'theme-toggle-btn': 'themePickerTitle',
+        'theme-toggle-btn': 'themeSettingsTitle',
         'lang-select-btn': 'toggleLanguageTitle',
         'show-wanted-mission-btn': 'showWantedMissionTitle',
         'open-filters-btn': 'openFiltersTitle',
@@ -484,10 +484,28 @@ function toggleThemePicker(force) {
     if (willOpen) {
         renderThemePickerOptions();
         updateThemePickerUI();
+        const opening = menu.classList.contains('hidden');
+        if (opening) {
+            // 先保持不可见，量完高度并把 left/top 写死后再显示；否则固定定位会先画在 0,0。
+            // 同时写内联 visibility，避免其它 visibility 规则覆盖 .is-positioning。
+            menu.classList.add('is-positioning');
+            menu.style.visibility = 'hidden';
+        }
         menu.classList.remove('hidden');
         button.setAttribute('aria-expanded', 'true');
         positionThemePickerMenu();
+        if (opening) {
+            requestAnimationFrame(() => {
+                menu.classList.remove('is-positioning');
+                menu.style.visibility = '';
+            });
+        } else {
+            menu.classList.remove('is-positioning');
+            menu.style.visibility = '';
+        }
     } else {
+        menu.classList.remove('is-positioning');
+        menu.style.visibility = '';
         menu.classList.add('hidden');
         button.setAttribute('aria-expanded', 'false');
     }
@@ -498,6 +516,24 @@ function closeThemePicker() {
 }
 // 给 main.js 的其它弹层用（如语言下拉展开时要顺手收起配色弹层）
 window.closeThemePicker = closeThemePicker;
+
+/** 主题设置内部的两个合页：配色 / 界面特效。 */
+function setThemePickerTab(tabId) {
+    const menu = document.getElementById('theme-picker-menu');
+    if (!menu) return;
+    const tabs = Array.from(menu.querySelectorAll('.theme-picker-tab'));
+    if (!tabs.length) return;
+    const target = tabs.find(tab => tab.id === tabId) || tabs[0];
+    tabs.forEach(tab => {
+        const selected = tab === target;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+    });
+    menu.querySelectorAll('.theme-panel').forEach(panel => {
+        panel.hidden = panel.getAttribute('aria-labelledby') !== target.id;
+    });
+    if (!menu.classList.contains('hidden')) positionThemePickerMenu();
+}
 
 function setupThemePicker() {
     const container = document.querySelector('.theme-picker-container');
@@ -526,8 +562,28 @@ function setupThemePicker() {
         });
     }
 
+    const tablist = menu.querySelector('.theme-picker-tabs');
+    if (tablist) {
+        tablist.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            const tabs = Array.from(tablist.querySelectorAll('.theme-picker-tab'));
+            const index = tabs.indexOf(document.activeElement);
+            if (index < 0) return;
+            event.preventDefault();
+            const step = event.key === 'ArrowRight' ? 1 : -1;
+            const next = tabs[(index + step + tabs.length) % tabs.length];
+            next.focus();
+            setThemePickerTab(next.id);
+        });
+    }
+
     menu.addEventListener('click', event => {
         event.stopPropagation();
+        const tabButton = event.target.closest('.theme-picker-tab');
+        if (tabButton) {
+            setThemePickerTab(tabButton.id);
+            return;
+        }
         const modeButton = event.target.closest('[data-theme-mode]');
         if (modeButton) {
             setThemeMode(modeButton.dataset.themeMode);
@@ -1026,10 +1082,11 @@ function scrollToTableTop() {
 function closeHeroPortraitModal() {
     const imageModal = document.getElementById('image-modal');
     // 统一走 history.back()：popstate 的 heroPortrait 分支负责关弹窗、释放立绘播放器、弹栈。
-    // 立即置 hidden：容器与立绘图片各挂了一个本函数，点击冒泡会同步触发两次，
-    // 若等 popstate 异步置 hidden 作守卫会连退两级历史（把详情页也关掉）。
-    if (imageModal && !imageModal.classList.contains('hidden')) {
-        imageModal.classList.add('hidden');
+    // 不要先加 .hidden：立绘一帧内被 display:none，但 dialog 还保持 open，
+    // 0.95 不透明的 ::backdrop 会继续盖住详情页，形成短暂纯黑。
+    // 用 .closing 既启动淡出，也防止容器与图片的两次冒泡点击连退两级历史。
+    if (imageModal && !imageModal.classList.contains('hidden') && !imageModal.classList.contains('closing')) {
+        imageModal.classList.add('closing');
         history.back();
     }
 }

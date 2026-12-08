@@ -463,6 +463,7 @@ async function initializeApp() {
     uiElements.filterInputs.showLbTalentDetailsCheckbox.checked = getCookie('showLbTalentDetails') !== 'false';
     if (uiElements.filterInputs.enableSkillQuickSearchCheckbox) {
         uiElements.filterInputs.enableSkillQuickSearchCheckbox.checked = getCookie('enableSkillQuickSearch') !== 'false';
+        document.documentElement.classList.toggle('skill-quick-search-off', !uiElements.filterInputs.enableSkillQuickSearchCheckbox.checked);
     }
     const initialTalentDisabled = uiElements.filterInputs.defaultTalentSelect.value === 'none';
     uiElements.filterInputs.defaultTalentStrategySelect.disabled = initialTalentDisabled;
@@ -1244,7 +1245,10 @@ function addEventListeners() {
     // 4. 为其他独立的、需要保存Cookie的复选框添加处理逻辑
     if (filterInputs.enableSkillQuickSearchCheckbox) {
         filterInputs.enableSkillQuickSearchCheckbox.addEventListener('change', () => {
-            setCookie('enableSkillQuickSearch', filterInputs.enableSkillQuickSearchCheckbox.checked.toString(), 365);
+            const enabled = filterInputs.enableSkillQuickSearchCheckbox.checked;
+            setCookie('enableSkillQuickSearch', enabled.toString(), 365);
+            // 详情页已经打开时也要立刻生效：用 html 上的状态类让效果/家族词条退回纯文本外观。
+            document.documentElement.classList.toggle('skill-quick-search-off', !enabled);
         });
     }
     if (filterInputs.showLbTalentDetailsCheckbox) {

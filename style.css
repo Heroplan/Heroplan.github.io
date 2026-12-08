@@ -2172,10 +2172,12 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   top:0;
   left:0;
   z-index:1000;
+  display:flex;
+  flex-direction:column;
   width:min(320px,calc(100vw - 24px));
   max-height:75vh;
   max-height:75dvh;
-  overflow-y:auto;
+  overflow:hidden;
   overscroll-behavior:contain;
   padding:10px;
   box-sizing:border-box;
@@ -2276,8 +2278,7 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   flex-direction:column;
   gap:2px;
   margin-top:8px;
-  max-height:min(58vh,520px);
-  overflow-y:auto;
+  overflow:visible;
   overscroll-behavior:contain;
   scrollbar-width:thin;
   scrollbar-color:var(--md-sys-color-outline) transparent;
@@ -2413,6 +2414,34 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
 }
 .theme-panel[hidden]{
   display:none;
+}
+/* 当前合页内容区是唯一滚动容器：头部/模式/合页固定，内容在剩余高度内滚动，
+   避免配色列表和弹层各自滚动时把最后一项（石墨蓝灰）压到弹层下沿。 */
+.theme-picker-header,
+.theme-picker-mode,
+.theme-picker-tabs{
+  flex:0 0 auto;
+}
+.theme-panel{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+}
+#theme-panel-colors:not([hidden]){
+  display:flex;
+  flex-direction:column;
+}
+#theme-panel-effects{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--md-sys-color-outline) transparent;
+}
+.theme-picker-list{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
 }
 .theme-fx-grid{
   display:grid;

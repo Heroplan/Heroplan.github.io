@@ -596,9 +596,16 @@ function setupThemePicker() {
         }
     });
 
+    // 点击弹层/触发按钮之外只负责关闭：捕获阶段截住这一次点击，
+    // 避免同一次点击继续落到下面的按钮或链接上（弹层关闭 + 页面动作同时发生）。
     document.addEventListener('click', event => {
-        if (!event.target.closest('.theme-picker-container')) closeThemePicker();
-    });
+        if (menu.classList.contains('hidden')) return;
+        const target = event.target instanceof Element ? event.target : null;
+        if (target && (menu.contains(target) || target.closest('.theme-picker-container'))) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeThemePicker();
+    }, true);
 
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !menu.classList.contains('hidden')) {

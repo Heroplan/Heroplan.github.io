@@ -955,13 +955,15 @@ function addEventListeners() {
         if (typeof window.closeThemePicker === 'function') window.closeThemePicker();
         langOptions.classList.toggle('hidden');
     });
+    // 语言下拉同理：点外部只关闭，不让这次点击继续触发下面的按钮/链接。
     document.addEventListener('click', (e) => {
-        if (!e.target.closest('.lang-selector-container')) {
-            if (langOptions && !langOptions.classList.contains('hidden')) {
-                langOptions.classList.add('hidden');
-            }
-        }
-    });
+        if (!langOptions || langOptions.classList.contains('hidden')) return;
+        const target = e.target instanceof Element ? e.target : null;
+        if (target && (langOptions.contains(target) || target.closest('.lang-selector-container'))) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        langOptions.classList.add('hidden');
+    }, true);
     langOptions.addEventListener('click', (e) => {
         const target = e.target.closest('.lang-option');
         if (!target) return;

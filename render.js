@@ -1,5 +1,10 @@
 // render.js: 负责将数据渲染到页面上，主要是英雄列表和详情模态框。
 
+/** 结果区真正的滚动容器：标题栏下方的 body；旧结构没有 body 时回退到外层。 */
+function getResultsScrollElement() {
+    return uiElements.resultsScrollBody || uiElements.resultsWrapper;
+}
+
 
 
 /**
@@ -711,7 +716,7 @@ function buildHeroCard(hero, index, priority) {
 }
 
 function heroCardViewportHeight() {
-    const wrapper = uiElements.resultsWrapper;
+    const wrapper = getResultsScrollElement();
     const actual = wrapper ? wrapper.clientHeight : 0;
     // 结果区 CSS 上限是 75vh；清空卡片节点的瞬间 wrapper 会临时塌缩，
     // 因此虚拟窗口不能只信此刻的 clientHeight。
@@ -721,7 +726,7 @@ function heroCardViewportHeight() {
 
 function heroCardComputeRange(viewHOverride) {
     const view = uiElements.heroCardView;
-    const wrapper = uiElements.resultsWrapper;
+    const wrapper = getResultsScrollElement();
     const total = _cardHeroes ? _cardHeroes.length : 0;
     if (!view || !wrapper || !total) {
         return { start: 0, end: 0, startRow: 0, endRow: 0, totalRows: 0, pitch: 0, visibleStart: 0, visibleEnd: 0 };
@@ -856,7 +861,7 @@ function heroCardOnScroll() {
 
 function renderCards(heroes) {
     const view = uiElements.heroCardView;
-    const wrapper = uiElements.resultsWrapper;
+    const wrapper = getResultsScrollElement();
     if (!view) return;
     _cardHeroes = heroes;
     _cardLayout = computeHeroCardLayout();
@@ -917,7 +922,7 @@ function ensureHeroCardResizeObserver() {
 
 // ── 虚拟滚动：只渲染可见窗口，上下用 spacer 行撑起总滚动高度（行高 uniform）──
 function vtComputeRange() {
-    const wrapper = uiElements.resultsWrapper;
+    const wrapper = getResultsScrollElement();
     const total = _vtHeroes.length;
     const scrollTop = wrapper ? wrapper.scrollTop : 0;
     const viewH = wrapper ? wrapper.clientHeight : 600;
@@ -945,7 +950,7 @@ function vtPaint() {
     const total = _vtHeroes.length;
     const topH = start * _vtRowH;
     const botH = (total - end) * _vtRowH;
-    const wrapper = uiElements.resultsWrapper;
+    const wrapper = getResultsScrollElement();
     const scrollTop = wrapper ? wrapper.scrollTop : 0;
     const viewH = wrapper ? wrapper.clientHeight : 600;
     const visStart = Math.floor(scrollTop / _vtRowH);
@@ -977,7 +982,7 @@ function renderVirtualized(heroes, buildRow, colspan) {
     _vtHeroes = heroes;
     _vtBuildRow = buildRow;
     _vtColspan = colspan;
-    const wrapper = uiElements.resultsWrapper;
+    const wrapper = getResultsScrollElement();
     if (wrapper) wrapper.scrollTop = 0;   // 新结果回到顶部
     vtPaint();
     const firstRow = uiElements.heroTable.querySelector('tbody tr.table-row');
@@ -2935,12 +2940,15 @@ function renderDetailsInModal(hero, context = {}) {
         const section = modalContent.querySelector(`#${sectionId}`);
         const header = modalContent.querySelector('.details-header');
         if (section && header) {
-            // 计算滚动位置，需要减去sticky header的高度
-            const headerHeight = header.offsetHeight;
-            const sectionTop = section.offsetTop;
-
-            uiElements.modal.scrollTo({
-                top: sectionTop - headerHeight - 15, // 额外减去15px作为缓冲
+            const layout = modalContent.querySelector('.cy-layout');
+            const useLayoutScroll = layout && getComputedStyle(layout).overflowY === 'auto';
+            const scroller = useLayoutScroll ? layout : uiElements.modal;
+            const sectionTop = section.getBoundingClientRect().top
+                - scroller.getBoundingClientRect().top
+                + scroller.scrollTop
+                - (useLayoutScroll ? 8 : header.offsetHeight + 15);
+            scroller.scrollTo({
+                top: Math.max(0, sectionTop),
                 behavior: 'smooth'
             });
         }
@@ -4114,9 +4122,23 @@ function getColorFilterForHero(color) {
       writePanelCookie(PANEL_COOKIES[panelId], true);
     }
     var header = modal.querySelector('.details-header');
-    var top = target.getBoundingClientRect().top - modal.getBoundingClientRect().top
-      + modal.scrollTop - (header ? header.offsetHeight : 0) - 8;
-    modal.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    var layout = modal.querySelector('.cy-layout');
+    function scrollToTarget() {
+      var useLayoutScroll = layout && getComputedStyle(layout).overflowY === 'auto';
+      if (useLayoutScroll) {
+        var layoutTop = target.getBoundingClientRect().top - layout.getBoundingClientRect().top
+          + layout.scrollTop - 8;
+        layout.scrollTo({ top: Math.max(0, layoutTop), behavior: 'smooth' });
+        return;
+      }
+      var top = target.getBoundingClientRect().top - modal.getBoundingClientRect().top
+        + modal.scrollTop - (header ? header.offsetHeight : 0) - 8;
+      modal.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+    // 展开面板有 .24s 的 grid-template-rows 过渡，立刻量目标位置会少滚一段；
+    // 等过渡结束再滚，折叠面板才能准确停在透明标题栏下方。
+    if (autoExpand) setTimeout(scrollToTarget, 300);
+    else scrollToTarget();
   }
 
   /* 横向排列的按钮/标签行：一行放得下就居中，折行了才左对齐 */
@@ -4472,7 +4494,15 @@ function getColorFilterForHero(color) {
       var h2clone = h2.cloneNode(true);
       h2.parentNode.replaceChild(h2clone, h2);
       h2clone.addEventListener('click', function () {
-        modal.scrollTo({ top: 0, behavior: 'smooth' });
+        var layout = modal.querySelector('.cy-layout');
+        if (layout && getComputedStyle(layout).overflowY === 'auto') {
+          layout.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          modal.scrollTo({ top: 0, behavior: 'smooth' });
+          modal.querySelectorAll('.cy-rail, .cy-col').forEach(function (col) {
+            col.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
       });
     }
 

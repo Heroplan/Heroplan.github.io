@@ -17,11 +17,17 @@ function adjustTeamDisplayHeight() {
             desktopHeaderHeight = desktopHeader.offsetHeight + parseInt(style.marginTop) + parseInt(style.marginBottom);
         }
 
+        const tagsSection = document.getElementById('team-tags-summary-section');
         const tagsContainer = document.getElementById('team-tags-summary-container');
-        let tagsHeight = 0;
-        if (tagsContainer && tagsContainer.style.display !== 'none') {
+        let tagsSectionHeight = 0;
+        if (tagsSection && window.getComputedStyle(tagsSection).display !== 'none') {
+            const style = window.getComputedStyle(tagsSection);
+            tagsSectionHeight = tagsSection.offsetHeight
+                + parseInt(style.marginTop) + parseInt(style.marginBottom);
+        } else if (tagsContainer && window.getComputedStyle(tagsContainer).display !== 'none') {
             const style = window.getComputedStyle(tagsContainer);
-            tagsHeight = tagsContainer.offsetHeight + parseInt(style.marginTop) + parseInt(style.marginBottom);
+            tagsSectionHeight = tagsContainer.offsetHeight
+                + parseInt(style.marginTop) + parseInt(style.marginBottom);
         }
 
         let vLayoutHeight = 0;
@@ -41,7 +47,7 @@ function adjustTeamDisplayHeight() {
             vLayoutHeight = gridContainer.offsetHeight;
         }
 
-        const calculatedLeftPanelHeight = desktopHeaderHeight + tagsHeight + vLayoutHeight + 20;
+        const calculatedLeftPanelHeight = desktopHeaderHeight + tagsSectionHeight + vLayoutHeight + 20;
         teamSimulatorDisplay.style.minHeight = `${calculatedLeftPanelHeight}px`;
 
         const savedTeamsPanel = document.getElementById('saved-teams-panel');
@@ -362,6 +368,7 @@ function syncTeamActionButtons() {
  */
 function updateTeamTags() {
     const summaryContainer = document.getElementById('team-tags-summary-container');
+    const summarySection = document.getElementById('team-tags-summary-section');
     if (!summaryContainer) return;
 
     const tagCounts = {};
@@ -373,10 +380,12 @@ function updateTeamTags() {
     if (!teamHasHeroes || !showSkillTypesInTeam) {
         summaryContainer.innerHTML = '';
         summaryContainer.style.display = 'none';
+        if (summarySection) summarySection.style.display = 'none';
         return;
     }
 
     summaryContainer.style.display = 'flex';
+    if (summarySection) summarySection.style.display = 'block';
     state.teamSlots.forEach(slot => {
         if (slot && slot.hero) {
             getSkillTypesArray(slot.hero).forEach(tag => {

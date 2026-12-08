@@ -15,7 +15,7 @@
          ⚠ 别再往这里加档：preload 默认 High，加多了会挤掉 defer 脚本链（Low）的带宽，
          脚本链晚到 ⇒ 启动反而更慢（语言表/小数据档预载均实测零和或负收益）。
          其余数据档由 utils.js::loadData 与语言表并行发起。 -->
-    <script src="./asset_ver.js?v=20261209b"></script>
+    <script src="./asset_ver.js?v=20261209d"></script>
     <script>
         (function () {
             if (!window.AV) return;
@@ -415,7 +415,7 @@
     </script>
     <!-- 一律使用系统字体（见 style.css 的 font-family 栈）；跨源 Web 字体渲染阻塞且 font swap 造成 CLS，勿引入。 -->
     <link rel="stylesheet" href="theme.css?v=20261201a">
-    <link rel="stylesheet" href="style.css?v=20261209b">
+    <link rel="stylesheet" href="style.css?v=20261209i">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPVF61FMD9"></script>
     <script>
@@ -573,7 +573,7 @@
                                         <span class="theme-fx-label" data-lang-key="effectHeart">Hjärtan</span>
                                     </button>
                                     <button type="button" class="theme-fx-option" data-fx="firefly" aria-pressed="false">
-                                        <span class="theme-fx-glyph" aria-hidden="true">✨</span>
+                                        <span class="theme-fx-glyph" aria-hidden="true">🦋</span>
                                         <span class="theme-fx-label" data-lang-key="effectFirefly">Lysande fjäril</span>
                                     </button>
                                     <button type="button" class="theme-fx-option" data-fx="ghost" aria-pressed="false">
@@ -707,7 +707,13 @@
                 <div class="team-display-desktop-header">
                     <h3 data-lang-key="teamDisplayTitle">Lagkonfiguration</h3>
                 </div>
-                <div id="team-tags-summary-container"></div>
+                <div id="team-tags-summary-section">
+                    <div id="team-tags-summary-header" role="button" tabindex="0" aria-expanded="true" aria-controls="team-tags-summary-container">
+                        <span data-lang-key="summaryTagsTitle">Sammanfattning av färdighetstaggar</span>
+                        <span class="collapse-arrow" aria-hidden="true"></span>
+                    </div>
+                    <div id="team-tags-summary-container"></div>
+                </div>
                 <div id="team-display-grid">
                     <div class="team-hero-slot" data-pos="1"></div>
                     <div class="team-hero-slot" data-pos="2"></div>
@@ -884,6 +890,8 @@
                 <div class="results-header">
                     <h3 id="results-count"></h3>
                 </div>
+                <!-- 结果区滚动体：标题栏留在滚动体外面，透明标题只透原画，不会与滚上来的表格行重叠。 -->
+                <div id="results-scroll-body">
                 <div id="hero-table-view">
                     <div class="hero-view-switch" role="group" aria-label="列表视图切换">
                         <button type="button" class="hero-view-switch-btn active" data-view-mode="table" aria-pressed="true" data-lang-key-title="viewModeListLabel" title="列表">
@@ -975,6 +983,7 @@
                             </div>
                         </div>
                     </div>
+                </div>
                 </div>
             </div>
         </div>
@@ -1370,11 +1379,11 @@
     <script src="./utils.js?v=20261201h" defer></script>
     <script src="./state.js?v=20261201f" defer></script>
     <script src="./theme-config.js?v=20261201a" defer></script>
-    <script src="./site-effects.js?v=20261209b" defer></script>
-    <script src="./ui.js?v=20261209b" defer></script>
+    <script src="./site-effects.js?v=20261209c" defer></script>
+    <script src="./ui.js?v=20261209e" defer></script>
     <script src="./filters.js?v=20261201c" defer></script>
-    <script src="./render.js?v=20261209b" defer></script>
-    <script src="./special-views.js?v=20261203d" defer></script>
+    <script src="./render.js?v=20261209d" defer></script>
+    <script src="./special-views.js?v=20261209b" defer></script>
     <!-- 视图脚本懒加载（抽奖/队伍/聊天）：type 为非 JS MIME ⇒ 浏览器只当数据块存着，
          不下载也不执行；首次打开对应视图时 special-views.js::ensureViewScripts 按这里的
          先后顺序注入真 <script>（src 原样照抄）。?v= 戳留在原地，pre-commit 钩子照常逐引用换戳。
@@ -1382,10 +1391,10 @@
     <script type="application/x-lazy-view" data-view="lottery" src="./lottery-engine.js?v=20261207a"></script>
     <script type="application/x-lazy-view" data-view="lottery" src="./lottery-odds.js?v=20261201a"></script>
     <script type="application/x-lazy-view" data-view="lottery" src="./lottery-ui.js?v=20261203f"></script>
-    <script type="application/x-lazy-view" data-view="team" src="./team-simulator.js?v=20261201a"></script>
+    <script type="application/x-lazy-view" data-view="team" src="./team-simulator.js?v=20261209b"></script>
     <script type="application/x-lazy-view" data-view="chat" src="./chat-simulator.js?v=20261201a"></script>
-    <script src="./import-export.js?v=20261209b" defer></script>
-    <script src="./main.js?v=20261209b" defer></script>
+    <script src="./import-export.js?v=20261209d" defer></script>
+    <script src="./main.js?v=20261209d" defer></script>
     <!-- 游戏存档（.eva1）导入：由「打开游戏英雄列表」按钮触发 -->
     <input type="file" id="eva1-importer-input" accept=".eva1" hidden>
     <!-- 友情链接分组框区域 -->

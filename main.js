@@ -857,6 +857,15 @@ function loadStaticCollapseStates() {
     if (teamDisplayWrapper && teamDisplayCookie === 'true' && window.innerWidth <= 900) {
         teamDisplayWrapper.classList.add('collapsed');
     }
+
+    const teamTagsSection = document.getElementById('team-tags-summary-section');
+    const teamTagsHeader = document.getElementById('team-tags-summary-header');
+    if (teamTagsSection && teamTagsHeader) {
+        const isCollapsed = getCookie('teamTagsCollapsed') === 'true';
+        teamTagsSection.classList.toggle('collapsed', isCollapsed);
+        teamTagsHeader.classList.toggle('expanded', !isCollapsed);
+        teamTagsHeader.setAttribute('aria-expanded', String(!isCollapsed));
+    }
 }
 
 /**
@@ -1478,6 +1487,35 @@ function addEventListeners() {
             if (wrapper) {
                 const isCollapsed = wrapper.classList.toggle('collapsed');
                 setCookie('teamDisplayCollapsed', isCollapsed, 365);
+                // 折叠期间 addHeroToTeam 会跳过高度计算；展开后必须重新量一次，
+                // 否则绝对定位的技能信息会盖到下方的保存/分享按钮上。
+                if (!isCollapsed) {
+                    requestAnimationFrame(() => {
+                        if (typeof adjustTeamDisplayHeight === 'function') adjustTeamDisplayHeight();
+                    });
+                }
+            }
+        });
+    }
+
+    const teamTagsHeader = document.getElementById('team-tags-summary-header');
+    if (teamTagsHeader) {
+        const toggleTeamTags = () => {
+            const section = document.getElementById('team-tags-summary-section');
+            if (!section) return;
+            const isCollapsed = section.classList.toggle('collapsed');
+            teamTagsHeader.classList.toggle('expanded', !isCollapsed);
+            teamTagsHeader.setAttribute('aria-expanded', String(!isCollapsed));
+            setCookie('teamTagsCollapsed', isCollapsed, 365);
+            requestAnimationFrame(() => {
+                if (typeof adjustTeamDisplayHeight === 'function') adjustTeamDisplayHeight();
+            });
+        };
+        teamTagsHeader.addEventListener('click', toggleTeamTags);
+        teamTagsHeader.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleTeamTags();
             }
         });
     }

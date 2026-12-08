@@ -17,6 +17,11 @@ const VIEW_NAME_BY_URL_KEYWORD = {
 const VIEW_URL_KEYWORDS = Object.keys(VIEW_NAME_BY_URL_KEYWORD);
 const VIEW_URL_KEYWORD_BY_NAME = VIEW_URL_KEYWORDS.reduce((m, k) => { m[VIEW_NAME_BY_URL_KEYWORD[k]] = k; return m; }, {});
 
+/** 结果区真正滚动的是标题栏下面的 body；旧布局没有 body 时回退到外层。 */
+function _resultsScrollEl() {
+    return uiElements.resultsScrollBody || uiElements.resultsWrapper;
+}
+
 /** 地址参数值是不是"主视图"保留字？ */
 const isViewUrlKeyword = (v) => typeof v === 'string' && Object.prototype.hasOwnProperty.call(VIEW_NAME_BY_URL_KEYWORD, v);
 /** 地址短名 → 内部视图名；不是保留字时返回 null。 */
@@ -599,20 +604,21 @@ function closeAllMainViews() {
  * 在切换视图前调用，以提供更好的用户体验。
  */
 function saveCurrentViewScrollPosition() {
-    const { heroTableView, wantedMissionView, farmingGuideView, chatSimulatorView, resultsWrapper } = uiElements;
+    const { heroTableView, wantedMissionView, farmingGuideView, chatSimulatorView } = uiElements;
+    const scroller = _resultsScrollEl();
 
     if (!heroTableView.classList.contains('hidden')) {
-        state.scrollPositions.list.top = resultsWrapper.scrollTop;
-        state.scrollPositions.list.left = resultsWrapper.scrollLeft;
+        state.scrollPositions.list.top = scroller.scrollTop;
+        state.scrollPositions.list.left = scroller.scrollLeft;
     } else if (!wantedMissionView.classList.contains('hidden')) {
-        state.scrollPositions.wanted.top = resultsWrapper.scrollTop;
-        state.scrollPositions.wanted.left = resultsWrapper.scrollLeft;
+        state.scrollPositions.wanted.top = scroller.scrollTop;
+        state.scrollPositions.wanted.left = scroller.scrollLeft;
     } else if (!farmingGuideView.classList.contains('hidden')) {
-        state.scrollPositions.farming.top = resultsWrapper.scrollTop;
-        state.scrollPositions.farming.left = resultsWrapper.scrollLeft;
+        state.scrollPositions.farming.top = scroller.scrollTop;
+        state.scrollPositions.farming.left = scroller.scrollLeft;
     } else if (chatSimulatorView && !chatSimulatorView.classList.contains('hidden')) {
-        state.scrollPositions.chat.top = resultsWrapper.scrollTop;
-        state.scrollPositions.chat.left = resultsWrapper.scrollLeft;
+        state.scrollPositions.chat.top = scroller.scrollTop;
+        state.scrollPositions.chat.left = scroller.scrollLeft;
     }
 }
 
@@ -633,8 +639,9 @@ function showHeroListViewUI() {
     if (uiElements.lotterySimulatorWrapper) uiElements.lotterySimulatorWrapper.classList.add('hidden');
 
     // 恢复英雄列表的滚动位置
-    uiElements.resultsWrapper.scrollTop = state.scrollPositions.list.top;
-    uiElements.resultsWrapper.scrollLeft = state.scrollPositions.list.left;
+    const listScroller = _resultsScrollEl();
+    listScroller.scrollTop = state.scrollPositions.list.top;
+    listScroller.scrollLeft = state.scrollPositions.list.left;
 
     // 停在列表 ⇒ 地址不该再留着 `?view=<某个视图>`（刷新会又跳回那个视图）。
     //   ⚠ 这里只能 replace：本函数也是 `handlePopState` 的后退目的地，push 会破坏后退。
@@ -659,7 +666,7 @@ function initAndShowWantedMissionView() {
     saveCurrentViewScrollPosition();
     _hideHeaderChrome();
 
-    const { wantedMissionTable, heroTableView, farmingGuideView, wantedMissionView, resultsWrapper, resultsCountEl } = uiElements;
+    const { wantedMissionTable, heroTableView, farmingGuideView, wantedMissionView, resultsCountEl } = uiElements;
 
     // 检查表格是否已渲染，如果没有则只渲染一次
     if (wantedMissionTable.innerHTML.trim() === '') {
@@ -690,8 +697,9 @@ function initAndShowWantedMissionView() {
     wantedMissionView.classList.remove('hidden');
 
     // 恢复此视图的滚动位置
-    resultsWrapper.scrollTop = state.scrollPositions.wanted.top;
-    resultsWrapper.scrollLeft = state.scrollPositions.wanted.left;
+    const scroller = _resultsScrollEl();
+    scroller.scrollTop = state.scrollPositions.wanted.top;
+    scroller.scrollLeft = state.scrollPositions.wanted.left;
 
     // 更新结果头部
     const langDict = i18n[state.currentLang];
@@ -718,7 +726,7 @@ function initAndShowFarmingGuideView() {
     saveCurrentViewScrollPosition();
     _hideHeaderChrome();
 
-    const { farmingGuideTable, heroTableView, wantedMissionView, farmingGuideView, resultsWrapper, resultsCountEl } = uiElements;
+    const { farmingGuideTable, heroTableView, wantedMissionView, farmingGuideView, resultsCountEl } = uiElements;
 
     // 只在首次点击时渲染表格
     if (farmingGuideTable.innerHTML.trim() === '') {
@@ -795,8 +803,9 @@ function initAndShowFarmingGuideView() {
     farmingGuideView.classList.remove('hidden');
 
     // 恢复滚动位置
-    resultsWrapper.scrollTop = state.scrollPositions.farming.top;
-    resultsWrapper.scrollLeft = state.scrollPositions.farming.left;
+    const scroller = _resultsScrollEl();
+    scroller.scrollTop = state.scrollPositions.farming.top;
+    scroller.scrollLeft = state.scrollPositions.farming.left;
 
     // 更新头部信息
     const langDict = i18n[state.currentLang];
@@ -857,8 +866,9 @@ function initAndShowChatSimulatorView() {
     uiElements.chatSimulatorView.classList.remove('hidden');
 
     // 恢复滚动位置
-    uiElements.resultsWrapper.scrollTop = state.scrollPositions.chat.top;
-    uiElements.resultsWrapper.scrollLeft = state.scrollPositions.chat.left;
+    const scroller = _resultsScrollEl();
+    scroller.scrollTop = state.scrollPositions.chat.top;
+    scroller.scrollLeft = state.scrollPositions.chat.left;
 
     // 更新头部
     const langDict = i18n[state.currentLang];

@@ -24,6 +24,7 @@ const uiElements = {
 
     // 容器与视图
     resultsWrapper: document.getElementById('results-wrapper'),
+    resultsScrollBody: document.getElementById('results-scroll-body'),
     resultsHeader: document.querySelector('.results-header'),
     resultsCountEl: document.getElementById('results-count'),
     heroTableView: document.getElementById('hero-table-view'),
@@ -766,9 +767,13 @@ async function changeLanguage(lang) {
 function adjustStickyHeaders() {
     if (!uiElements.resultsHeader) return;
     const headerHeight = uiElements.resultsHeader.offsetHeight;
+    const scrollBody = uiElements.resultsScrollBody;
     const theads = document.querySelectorAll('#results-wrapper thead');
     theads.forEach(thead => {
-        if (thead) thead.style.top = `${headerHeight - 1}px`;
+        if (!thead) return;
+        // 标题栏现在在滚动体外面，表头 sticky 直接贴滚动体顶部即可。
+        const inScrollBody = !!scrollBody && scrollBody.contains(thead);
+        thead.style.top = inScrollBody ? '0px' : `${headerHeight - 1}px`;
     });
 }
 
@@ -931,6 +936,8 @@ async function openDetailsModal(hero, context = {}) {
     uiElements.modal.showModal();
     document.body.classList.add('modal-open');
     uiElements.modal.scrollTop = 0;
+    const _detailLayout = uiElements.modal.querySelector('.cy-layout');
+    if (_detailLayout) _detailLayout.scrollTop = 0;
     // 地址栏同步成"这只英雄"的地址：**保留当前所有参数**，只加/换 `hero`
     //   ⇒ 在抽奖视图里打开英雄，地址是 `?view=lottery&hero=<身份>`，复制出去就能把上下文一起带走；
     //   关闭走 `history.back()`（见 closeDetailsModal），浏览器自动把地址退回去。
@@ -952,6 +959,8 @@ async function openDetailsModal(hero, context = {}) {
     if (seq !== _detailsOpenSeq) return;   // 期间又打开了别的详情 ⇒ 这次作废，别覆盖新弹窗
     renderDetailsInModal(hero, context); // 渲染内容
     uiElements.modal.scrollTop = 0;
+    const _renderedLayout = uiElements.modal.querySelector('.cy-layout');
+    if (_renderedLayout) _renderedLayout.scrollTop = 0;
 }
 
 function closeDetailsModal() {
@@ -1068,8 +1077,9 @@ function closeRedeemCodesModal() {
  * 将结果表格的滚动条滚动到最顶部。
  */
 function scrollToTableTop() {
-    if (uiElements.resultsWrapper) {
-        uiElements.resultsWrapper.scrollTo({
+    const scroller = uiElements.resultsScrollBody || uiElements.resultsWrapper;
+    if (scroller) {
+        scroller.scrollTo({
             top: 0,
             behavior: 'smooth' // 使用平滑滚动效果
         });

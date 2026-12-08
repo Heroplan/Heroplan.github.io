@@ -87,7 +87,7 @@ p,li{text-wrap:pretty}
 @supports (animation-timeline: scroll()){
 @keyframes grow-scroll-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 :root{timeline-scope:--list-progress}
-#results-wrapper{scroll-timeline:--list-progress block}
+#results-scroll-body{scroll-timeline:--list-progress block}
 #scroll-progress{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--md-sys-color-primary);transform-origin:0 50%;transform:scaleX(0);z-index:10001;pointer-events:none;animation:grow-scroll-progress auto linear;animation-timeline:--list-progress}
 }
 }
@@ -3450,7 +3450,7 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
 }
 
 /* 队伍模拟器右侧「我的队伍」面板：三个操作按钮 / 空状态提示跟随主题色 */
-#saved-teams-panel .saved-teams-actions .action-button,
+#saved-teams-panel .saved-teams-actions .action-button:not(#save-team-btn),
 #saved-teams-list p{color:var(--md-sys-color-primary)}
 
 /* 聊天 / 抽奖 / 队伍模拟器页签统一：
@@ -3470,7 +3470,7 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   font-weight:500;
 }
 /* 禁用态（没有阵容可清空 / 保存）用淡化主色，仍看得出不可点 */
-#saved-teams-panel .saved-teams-actions .action-button.disabled{
+#saved-teams-panel .saved-teams-actions .action-button.disabled:not(#save-team-btn){
   color:color-mix(in srgb,var(--md-sys-color-primary) 55%,var(--md-sys-color-outline));
 }
 
@@ -3913,6 +3913,34 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   left:0;
 }
 
+/* 结果区采用「标题栏 + 独立滚动体」结构（与筛选弹窗同思路）：
+   标题栏不进滚动体，透明底能一直看到原画；表格行只在下面的滚动体里滚，
+   不会再从标题栏下面穿过去。 */
+#results-wrapper{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  scrollbar-gutter:auto;
+}
+#results-scroll-body{
+  flex:1 1 auto;
+  min-height:0;
+  /* 上压 1px 到标题栏底边下面，消除高 DPI 下表头与标题之间的透明缝。 */
+  margin-top:-1px;
+  overflow-x:auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  overflow-anchor:none;
+}
+#results-wrapper > .results-header{
+  position:relative;
+  top:auto;
+  left:0;
+  z-index:12;
+  flex:0 0 auto;
+}
+
 /* —— 列表/卡片切换：跟着横向滚动一起左移，钉不住在右缘 ——
    按钮行在 #hero-table-view 里，表格 1440 比滚动口宽，行本身只有一屏宽，
    sticky 没有可移动的余量。先把这条的包含块撑到和表格同宽，再让按钮行
@@ -4311,6 +4339,25 @@ html.site-fx-on #modal.detail-sheet :is(.details-header, .modal-footer){
   box-shadow:none !important;
   border-color:color-mix(in srgb, var(--md-sys-color-outline) 72%, transparent) !important;
 }
+/* 平板/手机的身份卡（cy-rail）带一整块 surface-variant 实色底，会把详情弹窗的原画
+   整个挡住；里面 42% 的属性格和折叠面板即使半透明，也只能透出这层实色。
+   这里只去掉外层实底，让内部子卡片继续按玻璃子表面显示原画；桌面端本就没有底色。 */
+@container sheet (max-width:1023px){
+  html.site-fx-on #modal.detail-sheet .cy-rail{
+    background-color:transparent !important;
+  }
+  /* 身份卡内的日期条、属性格也是叠在身份卡上的子表面；比通用 70% / 双重 42%
+     再降一档，否则移动端这一块仍像一块实色卡片。 */
+  html.site-fx-on #modal.detail-sheet .cy-rail .modal-release-date{
+    background-color:color-mix(in srgb, var(--md-sys-color-surface) 42%, transparent) !important;
+  }
+  html.site-fx-on #modal.detail-sheet .cy-rail .details-stats-grid{
+    background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 30%, transparent) !important;
+  }
+  html.site-fx-on #modal.detail-sheet .cy-rail .details-stats-grid>div{
+    background-color:color-mix(in srgb, var(--md-sys-color-surface) 26%, transparent) !important;
+  }
+}
 /* 立绘查看器：立绘本身要铺满视野，不能继承特效弹窗的表面色和原画底，否则立绘外会多出一圈方框。 */
 html.site-fx-on #image-modal.show-hero-portrait{
   background-color:transparent !important;
@@ -4359,6 +4406,31 @@ html.site-fx-on #multi-select-modal .multi-select-search:focus{
 html.site-fx-on :is(#farming-guide-view, #wanted-mission-view) .manual-table :is(thead th, tbody td){
   background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 42%, transparent) !important;
 }
+/* 表头是 sticky 的，行会从它下面滚过去。不能再切成实色，否则原画整块消失；
+   这里让表头自己铺一层与页面完全相同的「原画 + 背景浓度 veil + 42% 表面色」，
+   视觉上和周围单元格一致，但行不会从文字里透出来。 */
+html.site-fx-on :is(#hero-table-view, #farming-guide-view, #wanted-mission-view) .manual-table thead th:not(.highlight-axis){
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 42%, transparent) !important;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--md-sys-color-surface-variant) 42%, transparent),
+      color-mix(in srgb, var(--md-sys-color-surface-variant) 42%, transparent)
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--md-sys-color-background) calc(var(--fx-veil) * 100%), transparent),
+      color-mix(in srgb, var(--md-sys-color-background) calc(var(--fx-veil) * 100%), transparent)
+    ),
+    var(--fx-card);
+  background-size:100% 100%, cover, cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:scroll, fixed, fixed;
+  background-clip:border-box;
+}
+/* hover 只叠一层很淡的主色盒阴影，保留上面那层原画背景，不退回半透明实色。 */
+html.site-fx-on #hero-table thead th.sortable:hover:not(.highlight-axis){
+  box-shadow:inset 0 0 0 100px color-mix(in srgb, var(--md-sys-color-primary-container) 38%, transparent);
+}
 /* 材料表的高亮格是定位锚点，保留实色，避免半透明后白字看不清。 */
 html.site-fx-on #farming-guide-view .manual-table :is(td.highlight-cell, th.highlight-axis, td.highlight-axis:first-child){
   background-color:var(--md-sys-color-primary) !important;
@@ -4369,6 +4441,64 @@ html.site-fx-on #chat-simulator-view .chat-simulator-panel{
 }
 html.site-fx-on #chat-simulator-view :is(#chat-simulator-input, textarea){
   background-color:color-mix(in srgb, var(--md-sys-color-surface) 70%, transparent) !important;
+}
+
+/* 详情页在窄屏/平板上改成「固定标题栏 + 独立滚动内容」：
+   和筛选弹窗一样，标题栏留在滚动区外面，保持透明透原画，内容不会从下面穿上来。
+   这里用视口断点而不是 `@container sheet`：容器查询不能作用于容器元素自身，
+   而 `#modal.detail-sheet` 正是那个容器。1055px 与上面的桌面模式断点衔接。 */
+@media (max-width:1055px){
+  #modal.detail-sheet{
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  #modal.detail-sheet #modal-content{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 auto;
+    min-height:0;
+    height:100%;
+    max-height:100%;
+    overflow:hidden;
+  }
+  #modal.detail-sheet .cy-shell{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 auto;
+    min-height:0;
+    height:auto;
+    box-sizing:border-box;
+  }
+  #modal.detail-sheet .details-header{
+    position:relative;
+    top:auto;
+    flex:0 0 auto;
+  }
+  #modal.detail-sheet .cy-layout{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-gutter:stable;
+    align-items:start;
+  }
+  #modal.detail-sheet .cy-main{
+    overflow:visible;
+  }
+  #modal.detail-sheet .cy-rail{
+    position:static;
+    top:auto;
+  }
+  #modal.detail-sheet .modal-footer{
+    flex:0 0 auto;
+  }
+}
+
+/* 兑换码空状态不要用整块实色surface-variant盖住弹窗原画 */
+html.site-fx-on #redeem-codes-modal .redeem-empty{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-variant) 28%, transparent) !important;
 }
 
 html.site-fx-on #team-simulator-wrapper :is(
@@ -4407,6 +4537,67 @@ html.site-fx-on dialog.modal-dialog :is(#modal-skill-effects-section, #modal-fam
   background-color:color-mix(in srgb, var(--md-sys-color-surface) 42%, transparent) !important;
 }
 
+/* 队伍模拟器：技能标签汇总改为可折叠面板。
+   外层统一虚线边框，标题条可点击；内容收起后只保留标题，高度由 JS 重新计算。 */
+#team-tags-summary-section{
+  display:none;
+  margin:0 0 1rem;
+  border:1px dashed var(--md-sys-color-outline);
+  border-radius:8px;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+#team-tags-summary-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:0.55rem 0.75rem;
+  background-color:var(--md-sys-color-surface-container-high);
+  border-bottom:1px dashed var(--md-sys-color-outline);
+  color:var(--md-sys-color-primary);
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.4;
+  cursor:pointer;
+  user-select:none;
+}
+#team-tags-summary-header:hover{
+  background-color:color-mix(in srgb, var(--md-sys-color-surface-container-high) 82%, var(--md-sys-color-primary-container));
+}
+#team-tags-summary-header .collapse-arrow{
+  display:block;
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z' fill='%23666'%3E%3C/path%3E%3C/svg%3E");
+  background-position:center;
+  background-repeat:no-repeat;
+  transition:transform 0.3s ease;
+  transform:rotate(-180deg);
+}
+#team-tags-summary-section #team-tags-summary-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  align-items:center;
+  min-height:50px;
+  padding:0.8rem 1rem;
+  border:0;
+  border-radius:0;
+  box-sizing:border-box;
+}
+#team-tags-summary-section.collapsed #team-tags-summary-header{
+  border-bottom-color:transparent;
+}
+#team-tags-summary-section.collapsed #team-tags-summary-header .collapse-arrow{
+  transform:rotate(0deg);
+}
+#team-tags-summary-section.collapsed #team-tags-summary-container{
+  display:none !important;
+}
+
 /* 「一键搜索技能词条」关闭后：已经打开的详情页也要立刻去掉技能效果/家族加成列表的
    深色块，退回和艾瑟尔之力、被动技能一样的纯文本行。新打开的详情页由
    render.js 直接渲染成不带 .skill-type-tag 的 <li>，这里是实时切换的兜底。 */
@@ -4418,3 +4609,4 @@ html.skill-quick-search-off #modal :is(#modal-skill-effects-section, #modal-fami
   background-image:none !important;
   cursor:default !important;
 }
+

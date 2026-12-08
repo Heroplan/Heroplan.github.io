@@ -79,7 +79,7 @@ const OTHER_SETTING_COOKIE_KEYS = [
     'theme', 'md_theme', 'language',
     'defaultLB', 'defaultTalent', 'defaultTalentStrategy', 'defaultManaPriority',
     'showLbTalentDetails', 'enableSkillQuickSearch', 'showEventNameState',
-    'chatPreviewHeight', 'teamDisplayCollapsed', 'savedTeamsCollapsed', 'collapseStates',
+    'chatPreviewHeight', 'teamDisplayCollapsed', 'savedTeamsCollapsed', 'teamTagsCollapsed', 'collapseStates',
     'chatPanelColorsCollapsed', 'chatPanelEmojisCollapsed', 'highlightSkillTerms',
     'hideDonate', 'showSkillTypesInDetails', 'showSkillTypesInTeam', 'showCircleRay',
     'listViewMode',

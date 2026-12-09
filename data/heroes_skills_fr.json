@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Restaure 30% de la santé de tous les alliés.",
-      "Tous les alliés récupèrent 15% de mana au bout de 3 tours.",
+      "Pendant 3 tours, à la fin de chaque tour, tous les alliés lancent un rayon astral sur un ennemi aléatoire.\n[*]Chaque rayon astral inflige 75% de dégâts.\n[*]Chaque rayon astral réduit la santé maximale de la cible de 75. L'effet est plus puissant sur les cibles dont la santé est boostée. (La santé maximum ne peut pas descendre sous 30% de la santé maximum d'origine.\n[*]La santé boostée subit une réduction supplémentaire de 75.)",
       "Tous les alliés reçoivent 40% d'attaque pendant 3 tours. L'attaque augmente de 10% à chaque tour, jusqu'à 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Outrepasse la provocation",
-     "text": "La compétence spéciale de ce personnage n'est pas affectée par la provocation."
+     "id": "heal_on_debuff",
+     "title": "Récupération de santé lors d'effet négatif",
+     "text": "Ce personnage récupère 10% de santé lorsqu'il subit un effet ou un cumul négatif."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Inflige 600% de dégâts à la cible.",
-      "Réduit le mana de tous les ennemis à l'exception de la cible de 20%.",
       "La cible lance automatiquement Attaque irréfléchie changeante sur un allié aléatoire quand son mana est plein pendant 4 tours. Quand cet effet est déclenché, il passe à l'allié touché et sa durée est réinitialisée.",
-      "Dissipe de façon sûre les bonus de la cible. (La dissipation sûre permet d'éviter les effets secondaires de la suppression d'un bonus, par exemple les dégâts lors de la suppression. Les effets externes comme les effets passifs ou de famille peuvent toujours s'appliquer.)",
+      "Retire les bonus de la cible.",
       "Lien élémentaire invoque un sbire sacré pour tous les alliés sacrés avec 10% de PV et 15% d'attaque hérités du lanceur."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Augmente la durée des effets négatifs actifs de tous les ennemis de 2 tour.",
-      "Sauvage: pendant 3 tours, tous les ennemis subissent[#Dynamic] 357 [#]ou[#Dynamic] 714 [#]points de dégâts de poison à chaque tour.",
-      "Tous les ennemis subissent 50% de dégâts supplémentaires des effets et cumuls négatifs pendant 3 tours."
+      "Retire les bonus de tous les ennemis.",
+      "Inflige 495% de dégâts à tous les ennemis.",
+      "Sauvage: pendant 5 tours, tous les ennemis subissent[#Dynamic] 214 [#]ou[#Dynamic] 642 [#]points de dégâts de poison à chaque tour.",
+      "Les soins reçus par tous les ennemis diminuent de -80% pendant 5 tours."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Durée d'effet négatif prolongée",
      "text": "Quand ce personnage utilise sa compétence spéciale, la durée des effets négatifs sur tous les ennemis est augmentée de 1 tour."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Malus de mana",
+     "text": "Réduit de -80% la quantité de mana octroyée par les compétences spéciales, les compétences passives, les bonus de famille et les effets appliqués. Cet effet s'applique à tous les ennemis."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Inflige 450% de dégâts à la cible et aux ennemis proches.\n[*]Inflige 10% de dégâts supplémentaires pour chaque effet négatif sur les ennemis, jusqu'à un maximum de 520%.",
+      "Inflige 430% de dégâts à la cible et aux ennemis proches.\n[*]Inflige 10% de dégâts supplémentaires pour chaque effet négatif sur les ennemis, jusqu'à un maximum de 500%.",
       "Source de maux: les effets suivants sont infligés à un ennemi aléatoire au début de chaque tour:\n[*] -60% pour tous les soins reçus pendant 3 tours.\n[*] -35% de précision pendant 3 tours.\n[*]La source de maux s'active 4 fois. Cet effet est obstiné. (Chaque tentative de dissipation, de purification ou de transfert d'un effet obstiné réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Inflige 220% de dégâts à tous les ennemis.",
-      "Si les ennemis ont moins de 50% de santé restante, inflige 264% de dégâts à la place.",
-      "Tous les alliés reçoivent 84% défense contre les compétences spéciales pour 3 tours."
+      "Inflige 285% de dégâts à tous les ennemis.",
+      "Si les ennemis ont moins de 50% de santé restante, inflige 330% de dégâts à la place.",
+      "Tous les alliés reçoivent 74% défense contre les compétences spéciales pour 3 tours."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Augmente la santé de tous les alliés de 600 avec Aura spirituelle.\n[*] Aura spirituelle retire les effets négatifs de façon sûre avant de booster la santé, y compris les effets obstinés ceux ne pouvant pas être purifiés.\n[*] La santé boostée augmente de 100 pour chaque effet négatif retiré à l'allié, jusqu'à un maximum de 300.",
-      "Les alliés à proximité dansent la danse de la fortune pendant 4 tours.\n[*]Danse de la fortune\n[**] 35% d'attaque.\n[**] 35% de défense.\n[**] 35% de génération de mana.\n[*]Les danses de la fortune se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
+      "Les alliés à proximité dansent la danse de la fortune pendant 4 tours.\n[*]Danse de la fortune\n[**] 60% d'attaque.\n[**] 50% de défense.\n[**] 20% de génération de mana.\n[*]Les danses de la fortune se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Inflige 380% de dégâts de Taillade spirituelle à la cible et aux ennemis proches.\n[*] Taillade spirituelle retire les effets bénéfiques de façon sûre avant d'infliger des dégâts, y compris les effets obstinés et non dissipables, ainsi que les effets de danse.\n[*] Les dégâts augmentent de 150 points pour chaque effet bénéfique retiré à l'ennemi, jusqu'à un maximum de 450.",
-      "Les alliés à proximité dansent la danse de la fortune pendant 4 tours.\n[*]Danse de la fortune\n[**] 35% d'attaque.\n[**] 35% de défense.\n[**] 35% de génération de mana.\n[*]Les danses de la fortune se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
+      "Inflige 350% de dégâts de Taillade spirituelle à la cible et aux ennemis proches.\n[*] Taillade spirituelle retire les effets bénéfiques de façon sûre avant d'infliger des dégâts, y compris les effets obstinés et non dissipables, ainsi que les effets de danse.\n[*] Les dégâts augmentent de 350 points pour chaque effet bénéfique retiré à l'ennemi, jusqu'à un maximum de 1050.",
+      "Les alliés à proximité dansent la danse de la fortune pendant 4 tours.\n[*]Danse de la fortune\n[**] 60% d'attaque.\n[**] 50% de défense.\n[**] 20% de génération de mana.\n[*]Les danses de la fortune se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Les héros deviennent plus forts quand ils sont en équipe avec d'autres héros uniques de la même famille.",
     "Bonus pour au moins 2 héros:",
-    "[*] +10% de défense contre les compétences spéciales.",
+    "[*] +15% de défense contre les compétences spéciales.",
     "Bonus de héros d'événement",
     "Les membres de cette famille bénéficient d'avantages supplémentaires pendant l'événement du Nouvel An lunaire."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Rend 45% de santé à tous les alliés. Rend 2% supplémentaires pour chaque effet négatif, jusqu'à un maximum de 55% au total.",
       "Retire tous les effets négatifs purifiables de tous les alliés et les inflige aléatoirement aux ennemis.",
-      "La durée des effets négatifs est réinitialisée pour tous les ennemis.",
-      "Tous les alliés renvoient leurs effets négatifs à un personnage aléatoire de l'équipe adverse pendant 5 tours. (Seuls les effets négatifs dissipables sont renvoyés.)"
+      "La durée des effets négatifs est réinitialisée pour tous les ennemis."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Inflige 170% de dégâts à tous les ennemis.",
+      "Inflige 185% de dégâts à tous les ennemis.",
       "Vole le bonus dissipable le plus récent de chaque ennemi, puis les redistribue aux alliés.",
-      "Tous les alliés reçoivent 8% d'attaque par effet transféré pendant 2 tours."
+      "Tous les alliés reçoivent 8% d'attaque par effet transféré pendant 2 tours.",
+      "Le lanceur récupère 800 PV sur 2 tours."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Inflige 320% de dégâts à la cible.",
-      "Si la cible a moins de 50% de santé restante, inflige 384% de dégâts à la place.",
+      "Inflige 335% de dégâts à la cible.",
+      "Si la cible a moins de 50% de santé restante, inflige 400% de dégâts à la place.",
       "Retire les bonus de tous les ennemis."
      ]
     }

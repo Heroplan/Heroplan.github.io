@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Tüm müttefikler için% 30 sağlık yeniler.",
-      "Tüm müttefikler 3 turdan sonra% 15 mana kazanır.",
+      "3 tur boyunca tüm müttefikler her turun sonunda rastgele bir düşmana Astral Işın atar.\n[*]Her Astral Işın% 75 hasar verir.\n[*]Her Astral Işın, vurulan düşmanın Maks. Sağlığını 75 azaltır. Efekt, güçlendirilmiş sağlığa sahip hedeflere karşı daha güçlüdür. (Maks. sağlık, asıl maks. sağlığın% 30 oranından daha fazla düşemez.\n[*] Güçlendirilmiş sağlık ek 75 daha düşürülür.)",
       "Tüm müttefikler, 3 tur boyunca% 40 saldırı alır. Saldırı, en fazla% 60 olmak üzere her turda% 10 artar."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Alayı Yok Say",
-     "text": "Bu karakterin Özel Yeteneği, Alaydan etkilenmez."
+     "id": "heal_on_debuff",
+     "title": "Alınan Durum Engelinde Sağlık Yenileme",
+     "text": "Bu karakter bir durum engeli ya da negatif bir istif aldığında% 10 sağlık yeniler."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Hedefe% 600 hasar verir.",
-      "Hedef dışındaki tüm düşmanların mana değerini% 20 düşürür.",
       "Hedef, bir turun başında mana doluyken 4 tur boyunca rastgele bir müttefike otomatik olarak Değişken Akılsız Saldırı uygular. Bu efekt başlatıldığında, vurulan müttefike geçer ve süre sıfırlanır.",
-      "Hedefin buff'larını güvenli bir şekilde bozar. (Güvenli bozma, kaldırılan durum efekti buff'ının kaldırmadan sonra hasar gibi ikincil efektlerini atlatır. Pasif yetenekler ve aile efektleri gibi dış efektler yine de etkinleşebilir.)",
+      "Hedefin Bufflarını bozar.",
       "Element Bağlantısı, tüm Kutsal müttefikler için yeteneği eylemciden devralınan% 10 SP ve% 15 saldırıya sahip bir Kutsal Hizmetkar çağırır."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Tüm düşmanların aktif durum engellerinin süresini 2 tur artırır.",
-      "Joker: 3 tur boyunca tüm düşmanlar her tur[#Dynamic] 357 [#]veya[#Dynamic] 714 [#]Zehir hasarı alır.",
-      "Tüm düşmanlar, 3 tur boyunca durum engellerinden ve olumsuz istiflerden% 50 artırılmış hasar alır."
+      "Tüm düşmanların Bufflarını bozar.",
+      "Tüm düşmanlara% 495 hasar verir.",
+      "Joker: 5 tur boyunca tüm düşmanlar her tur[#Dynamic] 214 [#]veya[#Dynamic] 642 [#]Zehir hasarı alır.",
+      "Tüm düşmanlar 5 tur boyunca alınan her şifa için% -80 düşüş alır."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Engel Süresini Uzat",
      "text": "Bu karakter Özel Yeteneğini uyguladığında tüm düşmanların üzerindeki tüm engellerin süresi 1 tur artar."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Manayı Engelle",
+     "text": "Özel Yeteneklerin, Pasif Yeteneklerin, aile bonuslarının ve durum efektlerinin artırdığı mana miktarını% -80 azaltır. Efekt, savaştaki tüm düşmanlar için geçerlidir."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Hedefe be yakındaki düşmanlara% 450 hasar verir.\n[*] Düşmanların üzerindeki her bir durum engeli için en fazla toplam% 520 hasar olmak üzere% 10 ek hasar verir.",
+      "Hedefe be yakındaki düşmanlara% 430 hasar verir.\n[*] Düşmanların üzerindeki her bir durum engeli için en fazla toplam% 500 hasar olmak üzere% 10 ek hasar verir.",
       "Engel Kaynağı: Her turun başında rastgele bir düşmana aşağıdaki efektler uygulanır:\n[*] 3 tur boyunca alınan tüm şifalar için% -60.\n[*] 3 tur boyunca% -35 isabetlilik.\n[*]Engel Kaynağı 4 defa etkinleşir. Bu efekt İnatçıdır. (Her bir İnatçı efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Tüm düşmanlara% 220 hasar verir.",
-      "Düşmanların% 50 oranından az sağlığı kaldıysa bunun yerine% 264 hasar verir.",
-      "Tüm müttefikler 3 tur boyunca Özel Yetenekler karşıtı% 84 savunma alır."
+      "Tüm düşmanlara% 285 hasar verir.",
+      "Düşmanların% 50 oranından az sağlığı kaldıysa bunun yerine% 330 hasar verir.",
+      "Tüm müttefikler 3 tur boyunca Özel Yetenekler karşıtı% 74 savunma alır."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Ruh Aurası ile tüm müttefiklerin sağlığını 600 artırır.\n[*] Ruh Aurası, İnatçı ve arındırılamayan durum engelleri dâhil olmak üzere durum engellerini güvenli bir şekilde kaldırır ve ardından sağlığı artırır.\n[*] Müttefikten kaldırılan her engel için sağlık artışı, en fazla +300 sağlık olmak üzere +100 artar.",
-      "Yakındaki müttefikler, 4 tur boyunca Talih Dansı yapar.\n[*]Talih Dansı\n[**]% 35 saldırı.\n[**]% 35 savunma.\n[**]% 35 mana üretimi.\n[*]Talih Dansları, diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
+      "Yakındaki müttefikler, 4 tur boyunca Talih Dansı yapar.\n[*]Talih Dansı\n[**]% 60 saldırı.\n[**]% 50 savunma.\n[**]% 20 mana üretimi.\n[*]Talih Dansları, diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Hedefe ve yakındaki düşmanlara% 380 Ruh Kesiği hasarı verir.\n[*] Ruh Kesiği hasar vermeden önce İnatçı ve bozulamaz buff'lar ile Dans efektleri dâhil tüm buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, düşmandan kaldırılan her buff için en fazla +450 hasar olmak üzere +150 artar.",
-      "Yakındaki müttefikler, 4 tur boyunca Talih Dansı yapar.\n[*]Talih Dansı\n[**]% 35 saldırı.\n[**]% 35 savunma.\n[**]% 35 mana üretimi.\n[*]Talih Dansları, diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
+      "Hedefe ve yakındaki düşmanlara% 350 Ruh Kesiği hasarı verir.\n[*] Ruh Kesiği hasar vermeden önce İnatçı ve bozulamaz buff'lar ile Dans efektleri dâhil tüm buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, düşmandan kaldırılan her buff için en fazla +1050 hasar olmak üzere +350 artar.",
+      "Yakındaki müttefikler, 4 tur boyunca Talih Dansı yapar.\n[*]Talih Dansı\n[**]% 60 saldırı.\n[**]% 50 savunma.\n[**]% 20 mana üretimi.\n[*]Talih Dansları, diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Kahramanlar, aynı aileden başka eşsiz Kahramanlarla aynı takımda olduklarında daha güçlü olurlar.",
     "2 + Kahraman için bonus:",
-    "[*]Özel Yeteneklere karşı% +10 Savunma.",
+    "[*]Özel Yeteneklere karşı% +15 Savunma.",
     "Etkinlik Kahramanı Bonusu",
     "Bu ailenin üyeleri, Ay Yeni Yılı etkinliğinde ek avantajlara sahiptir."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Tüm müttefikler için% 45 sağlık yeniler. Müttefikin üzerindeki her bir durum engeli için en fazla toplam% 55 sağlık olmak üzere ek% 2 sağlık yeniler.",
       "Tüm müttefiklerden tüm arındırılabilir durum engellerini kaldırır ve onları rastgele düşmanlara dağıtır.",
-      "Durum engellerinin süresi, tüm düşmanlar için sıfırlanır.",
-      "Tüm müttefikler, 5 tur boyunca durum engellerini karşı takımdaki rastgele bir karaktere yansıtır. (Yalnızca arındırılabilen durum engelleri yansıtılır.)"
+      "Durum engellerinin süresi, tüm düşmanlar için sıfırlanır."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Tüm düşmanlara% 170 hasar verir.",
+      "Tüm düşmanlara% 185 hasar verir.",
       "Tüm düşmanlardan en yeni bozulabilir buff'ı çalar ve onları rastgele müttefiklere dağıtır.",
-      "Tüm müttefikler 2 tur boyunca aktarılan her durum efekti buff'ı için% 8 saldırı alır."
+      "Tüm müttefikler 2 tur boyunca aktarılan her durum efekti buff'ı için% 8 saldırı alır.",
+      "Eylemci 2 tur boyunca 800 SP üretir"
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Hedefe% 320 hasar verir.",
-      "Hedefin% 50 oranından az sağlığı kaldıysa bunun yerine% 384 hasar verir.",
+      "Hedefe% 335 hasar verir.",
+      "Hedefin% 50 oranından az sağlığı kaldıysa bunun yerine% 400 hasar verir.",
       "Tüm düşmanların Bufflarını bozar."
      ]
     }

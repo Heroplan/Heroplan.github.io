@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Alla allierade återfår 30% hälsa.",
-      "Alla allierade får 15% mana efter 3 rundor.",
+      "I slutet av varje runda avfyrar alla allierade en stjärnstråle mot en slumpvald fiende i 3 rundor.\n[*]Varje stjärnstråle gör 75% skada.\n[*]Varje stjärnstråle minskar den träffade fiendens maxhälsa med 75. Den här effekten är starkare mot mål med ökad hälsa. (Maxhälsan kan inte understiga 30% av den ursprungliga maxhälsan.\n[*] Eventuell ökad hälsa minskas med ytterligare 75.)",
       "Alla allierade får 40% attack i 3 rundor. Attacken ökar med 10% per runda, upp till 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Ignorera hån",
-     "text": "Karaktärens specialförmåga påverkas inte av hån."
+     "id": "heal_on_debuff",
+     "title": "Hälsoåterställning vid negativ statuseffekt",
+     "text": "Karaktären återfår 10% hälsa efter att ha fått en negativ statuseffekt eller negativ stapel."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Skadar målet med 600%.",
-      "Minskar mana för alla fiender, utom målet, med 20%.",
       "Målet kastar automatiskt Skiftande vettlös attack på en slumpmässig allierad när dess mana är full under 4 rundor. När den effekten aktiveras byter den till den träffade allierade och varaktigheten uppdateras.",
-      "Tar bort bonusar från målet säkert. (Säkert avbrott ignorerar sekundära effekter, som skada vid borttagning, från de borttagna statuseffektsbonusarna. Externa effekter som passiva förmågor och familjeeffekter kan dock fortfarande aktiveras.)",
+      "Tar bort bonusar från målet.",
       "Elementlänk åkallar en helig undersåte till alla heliga allierade med 10% hälsa och 15% attack som ärvs från anfallaren."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Förlänger tiden för bonusarna hos alla fiender i närheten med 2 runda.",
-      "Vild: Alla fiender tar[#Dynamic] 357 [#]eller[#Dynamic] 714 [#]giftskada i 3 rundor.",
-      "Alla fiender tar 50% mer skada från negativa statuseffekter och negativa staplar i 3 rundor."
+      "Tar bort bonusar från alla fiender.",
+      "Alla fiender tar 495% skada.",
+      "Vild: Alla fiender tar[#Dynamic] 214 [#]eller[#Dynamic] 642 [#]giftskada i 5 rundor.",
+      "Alla fiender får -80% minskat helande i 5 rundor."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Längre negativa effekter",
      "text": "När den här karaktären använder sin specialförmåga förlängs alla negativa effekter hos alla fiender med 1 runda."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Hindra mana",
+     "text": "Minskar mängden mana specialförmågor, passiva förmågor, familjebonusar och statuseffekter ger med -80%. Effekten gäller alla fiender i striden."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Gör 450% skada på målet och fiender i närheten.\n[*]Gör ytterligare 10% skada per negativ statuseffekt på alla fiender, upp till 520% skada sammanlagt.",
+      "Gör 430% skada på målet och fiender i närheten.\n[*]Gör ytterligare 10% skada per negativ statuseffekt på alla fiender, upp till 500% skada sammanlagt.",
       "Källa till negativa effekter: Följande effekter används på en slumpmässig fiende i början av varje runda:\n[*] -60% till all mottagen läkning i 3 rundor.\n[*] -35% träffsäkerhet i 3 rundor.\n[*] Källan till negativa effekter aktiveras 4 gånger. Den här effekten är envis. (Varje försök att avbryta, rensa eller omfördela en envis effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Alla fiender tar 220% skada.",
-      "Om fienderna har mindre än 50% hälsa kvar görs 264% skada istället.",
-      "Alla allierade får 84% försvar mot specialförmågor under 3 rundor."
+      "Alla fiender tar 285% skada.",
+      "Om fienderna har mindre än 50% hälsa kvar görs 330% skada istället.",
+      "Alla allierade får 74% försvar mot specialförmågor under 3 rundor."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Ökar alla allierades hälsa med 600 genom andeaura.\n[*] Andeaura tar riskfritt bort negativa statuseffekter innan hälsan ökas, inklusive envisa negativa statuseffekter och negativa statuseffekter som inte kan rensas.\n[*] Hälsobonusen ökas med +100 per effekt som tas bort från den allierade, upp till +300 hälsa.",
-      "Allierade i närheten dansar lyckodansen i 4 rundor.\n[*]Lyckodans\n[**] 35% attack.\n[**] 35% försvar.\n[**] 35% manaskapande.\n[*]Lyckodanser kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
+      "Allierade i närheten dansar lyckodansen i 4 rundor.\n[*]Lyckodans\n[**] 60% attack.\n[**] 50% försvar.\n[**] 20% manaskapande.\n[*]Lyckodanser kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Gör 380% skada med andehugg mot målet och fiender i närheten.\n[*] Andehugg tar riskfritt bort bonusar innan de gör skada, inklusive envisa bonusar, bonusar som inte kan avbrytas och danseffekter.\n[*] Skadan stiger med +150 per bonus som tas bort från fienden, upp till +450 skada.",
-      "Allierade i närheten dansar lyckodansen i 4 rundor.\n[*]Lyckodans\n[**] 35% attack.\n[**] 35% försvar.\n[**] 35% manaskapande.\n[*]Lyckodanser kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
+      "Gör 350% skada med andehugg mot målet och fiender i närheten.\n[*] Andehugg tar riskfritt bort bonusar innan de gör skada, inklusive envisa bonusar, bonusar som inte kan avbrytas och danseffekter.\n[*] Skadan stiger med +350 per bonus som tas bort från fienden, upp till +1050 skada.",
+      "Allierade i närheten dansar lyckodansen i 4 rundor.\n[*]Lyckodans\n[**] 60% attack.\n[**] 50% försvar.\n[**] 20% manaskapande.\n[*]Lyckodanser kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Hjältar blir starkare när de paras ihop med andra unika hjältar från samma familj.",
     "Bonus för 2 + hjältar:",
-    "[*] +10% försvar mot specialförmågor.",
+    "[*] +15% försvar mot specialförmågor.",
     "Evenemangshjältebonus",
     "Medlemmarna i den här familjen har fler fördelar i evenemanget Gott nytt år."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Återställer 45% hälsa hos alla allierade. Återställer 2% extra hälsa för varje borttagen statuseffekt som den allierade har, upp till 55% hälsa totalt.",
       "Lyfter alla statuseffekter som kan renas från alla allierade och fördelar dem slumpmässigt på fienderna.",
-      "De negativa statuseffekternas varaktighet nollställs för alla fiender.",
-      "Alla allierade reflekterar negativa statuseffekter till en slumpad karaktär i motståndarlaget i 5 rundor. (Endast bonusar som kan renas reflekteras.)"
+      "De negativa statuseffekternas varaktighet nollställs för alla fiender."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Alla fiender tar 170% skada.",
+      "Alla fiender tar 185% skada.",
       "Stjäl den senaste bonusen som kan avbrytas från alla fiender och fördelar dem slumpmässigt bland allierade.",
-      "Alla allierade får 8% attack per överförd statuseffektbonus i 2 rundor."
+      "Alla allierade får 8% attack per överförd statuseffektbonus i 2 rundor.",
+      "Anfallaren återfår 800 hälsa under 2 rundor."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Skadar målet med 320%.",
-      "Om målet har mindre än 50% hälsa kvar görs 384% skada istället.",
+      "Skadar målet med 335%.",
+      "Om målet har mindre än 50% hälsa kvar görs 400% skada istället.",
       "Tar bort bonusar från alla fiender."
      ]
     }

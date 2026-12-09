@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Palauttaa 30% liittolaisten terveyttä.",
-      "Kaikki liittolaiset saavat 15% manaa 3 vuoron jälkeen.",
+      "Kaikki liittolaiset ampuvat astraalisäteen satunnaiseen viholliseen jokaisen vuoron lopussa 3 vuoron ajan.\n[*]Jokainen astraalisäde tekee 75% vauriota.\n[*]Jokainen astraalisäde vähentää osutun vihollisen maksimiterveyttä 75 pisteellä. Vaikutus on suurempi kohteissa, joiden terveyttä on tehostettu. (Maksimiterveys ei voi olla matalampi kuin 30% alkuperäisestä maksimiterveydestä.\n[*] Tehostetusta terveydestä vähennetään vielä 75 lisää.)",
       "Kaikki liittolaiset saavat 40% hyökkäystä 3 vuoron ajaksi. Hyökkäys nousee 10% joka vuorolla, yhteensä enintään 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Piikittelystä piittaamaton",
-     "text": "Piikittely ei vaikuta tämän hahmon erikoistaitoon."
+     "id": "heal_on_debuff",
+     "title": "Terveyden palautusta saadusta vaivasta",
+     "text": "Hahmo saa 10% terveyttä, kun hän saa vaivan tai negatiivisen kasauman."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Tuottaa 600% vauriota kohteelle.",
-      "Vähentää kaikkien muiden vihollisten paitsi kohteen manaa 20%.",
       "Kohde automaattisesti loitsii satunnaisen liittolaisen muuttuvalla mielettömällä hyökkäyksellä manan ollessa täynnä 4 vuoron aikana. Kun tämä vaikutus aktivoituu, se siirtyy osuttuun liittolaiseen ja sen kesto alkaa alusta.",
-      "Häivyttää tehosteet kohteelta turvallisesti. (Turvallinen häivytys ohittaa poistetun tilaefektin tehosteen toissijaiset efektit, kuten poistamisesta syntyvän vaurion. Ulkoiset efektit, kuten passiiviset taidot ja perhevaikutukset, voivat silti aktivoitua.)",
+      "Häivyttää tehosteet kohteelta.",
       "Elementtilinkki kutsuu kaikille pyhille liittolaisille pyhän käskyläisen, joka perii loitsijalta 10% terveyttä ja 15% hyökkäystä."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Pidentää kaikkien vihollisten aktiivisten vaivojen kestoa 2 vuorolla.",
-      "Jokeri: Kaikki viholliset kärsivät[#Dynamic] 357 [#]tai[#Dynamic] 714 [#]myrkkyvauriota joka vuorolla 3 vuoron ajan.",
-      "Kaikki viholliset kärsivät 50% enemmän vauriota vaivoista ja negatiivisista kasaumista 3 vuoron ajan."
+      "Häivyttää tehosteet kaikilta vihollisilta.",
+      "Tuottaa 495% vauriota kaikille vihollisille.",
+      "Jokeri: Kaikki viholliset kärsivät[#Dynamic] 214 [#]tai[#Dynamic] 642 [#]myrkkyvauriota joka vuorolla 5 vuoron ajan.",
+      "Kaikki viholliset saavat -80% tehottomampaa parannusta 5 vuoron ajan."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Vaivojen keston pidennys",
      "text": "Kun tämä hahmo käyttää erikoistaitoaan, jokaisen vihollisen jokaisen vaivan kesto pitenee 1 vuorolla."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Manan hidastus",
+     "text": "Vähentää erikoistaitojen, passiivisten taitojen, perhebonusten ja tilaefektien nostaman manan määrää -80%. Vaikutus koskee kaikkia vihollisia tässä taistelussa."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Tuottaa 450% vauriota kohteelle ja lähellä oleville vihollisille.\n[*]Tuottaa 10% lisävauriota vihollisten jokaista vaivaa kohti. Yhteisvaurio on enintään 520%.",
+      "Tuottaa 430% vauriota kohteelle ja lähellä oleville vihollisille.\n[*]Tuottaa 10% lisävauriota vihollisten jokaista vaivaa kohti. Yhteisvaurio on enintään 500%.",
       "Vaivojen lähde: Seuraavat efektit loitsitaan satunnaiseen viholliseen jokaisen vuoron alussa:\n[*] -60% kaikkeen saatuun parannukseen 3 vuoron ajan.\n[*] -35% tarkkuutta 3 vuoron ajan.\n[*]Vaivojen lähde aktivoituu 4 kertaa. Tämä vaikutus on sitkeä. (Jokainen yritys häivyttää, puhdistaa tai siirtää sitkeä efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Tuottaa 220% vauriota kaikille vihollisille.",
-      "Jos vihollisilla on alle 50% terveyttä jäljellä, tuottaa 264% vauriota sen sijaan.",
-      "Kaikki liittolaiset saavat 84% puolustusta erikoistaitoja vastaan 3 vuoron ajaksi."
+      "Tuottaa 285% vauriota kaikille vihollisille.",
+      "Jos vihollisilla on alle 50% terveyttä jäljellä, tuottaa 330% vauriota sen sijaan.",
+      "Kaikki liittolaiset saavat 74% puolustusta erikoistaitoja vastaan 3 vuoron ajaksi."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Tehostaa kaikkien liittolaisten terveyttä 600 pistettä henkiauralla.\n[*] Henkiaura poistaa turvallisesti vaivat ennen terveyden tehostamista, mukaan lukien sitkeät vaivat ja vaivat, joita ei voi puhdistaa.\n[*] Terveys tehostuu +100 pisteellä jokaista liittolaiselta poistettua vaivaa kohti, yhteensä enintään +300 terveyspisteellä.",
-      "Lähellä olevat liittolaiset tanssivat onnentanssia 4 vuoron ajan.\n[*]Onnentanssi\n[**] 35% hyökkäystä.\n[**] 35% puolustusta.\n[**] 35% manatuotantoa.\n[*]Onnentanssit kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
+      "Lähellä olevat liittolaiset tanssivat onnentanssia 4 vuoron ajan.\n[*]Onnentanssi\n[**] 60% hyökkäystä.\n[**] 50% puolustusta.\n[**] 20% manatuotantoa.\n[*]Onnentanssit kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Tuottaa 380% henkisivallusvauriota kohteelle ja lähellä oleville vihollisille.\n[*] Henkisivallus poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää, ja tanssiefektit.\n[*] Vaurio kasvaa +150 pisteellä jokaista viholliselta poistettua tehostetta kohti, tuottaen yhteensä enintään +450 vauriota.",
-      "Lähellä olevat liittolaiset tanssivat onnentanssia 4 vuoron ajan.\n[*]Onnentanssi\n[**] 35% hyökkäystä.\n[**] 35% puolustusta.\n[**] 35% manatuotantoa.\n[*]Onnentanssit kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
+      "Tuottaa 350% henkisivallusvauriota kohteelle ja lähellä oleville vihollisille.\n[*] Henkisivallus poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää, ja tanssiefektit.\n[*] Vaurio kasvaa +350 pisteellä jokaista viholliselta poistettua tehostetta kohti, tuottaen yhteensä enintään +1050 vauriota.",
+      "Lähellä olevat liittolaiset tanssivat onnentanssia 4 vuoron ajan.\n[*]Onnentanssi\n[**] 60% hyökkäystä.\n[**] 50% puolustusta.\n[**] 20% manatuotantoa.\n[*]Onnentanssit kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Sankareista tulee vahvempia, jos ryhmässä on muitakin saman perheen uniikkeja sankareita.",
     "Bonus vähintään 2 sankarista:",
-    "[*] +10% puolustusta erikoistaitoja vastaan.",
+    "[*] +15% puolustusta erikoistaitoja vastaan.",
     "Tapahtumasankaribonus",
     "Tämän perheen jäsenet saavat lisäetuja Uusi kuuvuosi -tapahtumassa."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Palauttaa kaikille liittolaisille 45% terveyttä. Palauttaa lisäksi 2% terveyttä liittolaisen jokaista vaivaa kohti, yhteensä enintään 55% terveyttä.",
       "Ottaa kaikki puhdistettavat vaivat kaikilta liittolaisilta ja jakaa ne sattumanvaraisesti vihollisille.",
-      "Kaikkien vihollisten vaivojen kesto nollautuu.",
-      "Kaikki liittolaiset heijastavat vaivat satunnaiselle vastustajaryhmän hahmolle 5 vuoron ajan. (Vain puhdistettavat vaivat heijastetaan.)"
+      "Kaikkien vihollisten vaivojen kesto nollautuu."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Tuottaa 170% vauriota kaikille vihollisille.",
+      "Tuottaa 185% vauriota kaikille vihollisille.",
       "Varastaa uusimman häivytettävän tehosteen kaikilta vihollisilta ja jakaa ne sattumanvaraisesti liittolaisille.",
-      "Kaikki liittolaiset saavat 8% hyökkäystä kutakin siirrettyä tilavaikutusta kohti 2 vuoron ajaksi."
+      "Kaikki liittolaiset saavat 8% hyökkäystä kutakin siirrettyä tilavaikutusta kohti 2 vuoron ajaksi.",
+      "Loitsija saa 800 terveyspistettä 2 vuoron aikana."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Tuottaa 320% vauriota kohteelle.",
-      "Jos kohteella on alle 50% terveyttä jäljellä, tuottaa 384% vauriota sen sijaan.",
+      "Tuottaa 335% vauriota kohteelle.",
+      "Jos kohteella on alle 50% terveyttä jäljellä, tuottaa 400% vauriota sen sijaan.",
       "Häivyttää tehosteet kaikilta vihollisilta."
      ]
     }

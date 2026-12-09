@@ -4976,3 +4976,14 @@ html.skill-quick-search-off #modal :is(#modal-skill-effects-section, #modal-fami
   cursor:default !important;
 }
 
+/* 名字候选列表：命中技能 ID 时，英雄名下面补一行灰色 ID（名字本身不含关键词，需要说明命中原因） */
+.autocomplete-skill-id{
+  display:block;
+  margin-top:2px;
+  font-size:0.78em;
+  line-height:1.2;
+  color:var(--md-sys-color-on-surface-variant);
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  overflow-wrap:anywhere;
+}
+

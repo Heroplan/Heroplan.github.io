@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Restaura 30% da vida de todos os aliados.",
-      "Todos os aliados ganham 15% de mana após 3 turnos.",
+      "Ao fim de cada turno, todos os aliados disparam um Feixe Astral contra um inimigo aleatório por 3 turnos.\n[*] Cada Feixe Astral causa 75% de dano.\n[*] Cada Feixe Astral reduz o limite de vida do inimigo atingido em 75. O efeito é mais forte contra alvos com vida reforçada. (O limite de vida não pode ser inferior a 30% do limite de vida original.\n[*] A vida reforçada recebe uma redução adicional de 75.)",
       "Todos os aliados recebem 40% de ataque por 3 turnos. O ataque aumenta em 10% a cada turno, até o limite de 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Ignorar provocação",
-     "text": "A habilidade especial deste personagem não é afetada por Provocar."
+     "id": "heal_on_debuff",
+     "title": "Recuperação de vida por mal de status recebido",
+     "text": "Este personagem recupera 10% de vida ao receber um mal de status ou uma acumulação negativa."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Causa 600% de dano ao alvo.",
-      "Reduz o mana de todos os inimigos exceto o alvo em 20%.",
       "O alvo lança Ataque Irracional automaticamente em um aliado aleatório quando o mana está cheio no início de um turno durante 4 turnos. Quando este efeito é acionado, ele é transferido para o aliado atingido, e o temporizador de duração é reiniciado.",
-      "Dissipa com segurança os reforços do alvo. (A dissipação segura ignora efeitos secundários, como o dano ao remover, dos reforços de efeito de status removidos. Efeitos externos, como habilidades passivas e efeitos da família, ainda podem ser ativados.)",
+      "Dissipa os reforços do alvo.",
       "Vínculo Elemental convoca um ajudante de Luz para todos os aliados de Luz. O ajudante herda 10% de PV e 15% de ataque do invocador."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Aumenta a duração dos males de status ativos de todos os inimigos em 2 turno.",
-      "Selvagem: por 3 turnos, todos os inimigos recebem[#Dynamic] 357 [#]ou[#Dynamic] 714 [#]de dano de veneno a cada turno.",
-      "Todos os inimigos recebem 50% mais dano de males de status e acumulações negativas por 3 turnos."
+      "Dissipa os reforços de todos os inimigos.",
+      "Causa 495% de dano a todos os inimigos.",
+      "Selvagem: por 5 turnos, todos os inimigos recebem[#Dynamic] 214 [#]ou[#Dynamic] 642 [#]de dano de veneno a cada turno.",
+      "Todos os inimigos recebem -80% menos cura por 5 turnos."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Duração de mal prolongada",
      "text": "Quando este personagem usa a habilidade especial, a duração de todos os males de todos os inimigos aumenta em 1 turno."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Bloqueio de mana",
+     "text": "Reduz em -80% a quantidade de mana que habilidades especiais, habilidades passivas, bônus familiares e efeitos de status aumentam. O efeito se aplica a todos os inimigos na batalha."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Causa 450% de dano ao alvo e aos inimigos próximos.\n[*] Causa mais 10% de dano por cada mal de status dos inimigos, até o limite de 520% de dano no total.",
+      "Causa 430% de dano ao alvo e aos inimigos próximos.\n[*] Causa mais 10% de dano por cada mal de status dos inimigos, até o limite de 500% de dano no total.",
       "Fonte de Males: os seguintes efeitos são aplicados a um inimigo aleatório no início de cada turno:\n[*] -60% para toda a cura recebida por 3 turnos\n[*] -35% de precisão por 3 turnos\n[*] A Fonte de Males é ativada 4 vezes. Este efeito é persistente. (Cada tentativa de dissipar, expurgar ou transferir um efeito persistente reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Causa 220% de dano a todos os inimigos.",
-      "Quando os inimigos têm menos de 50% de vida restante, em vez disso, causa 264% de dano.",
-      "Todos os aliados ganham 84% de defesa contra habilidades especiais por 3 turnos."
+      "Causa 285% de dano a todos os inimigos.",
+      "Quando os inimigos têm menos de 50% de vida restante, em vez disso, causa 330% de dano.",
+      "Todos os aliados ganham 74% de defesa contra habilidades especiais por 3 turnos."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Reforça a vida de todos os aliados em 600 com Aura Espiritual.\n[*] Aura espiritual remove com segurança os males de status antes de reforçar a vida, inclusive males de status inexpurgáveis e persistentes.\n[*] O reforço de vida aumenta em +100 por cada mal removido do aliado, até o limite de +300 de vida.",
-      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[**] 35% de ataque.\n[**] 35% de defesa.\n[**] 35% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[**] 60% de ataque.\n[**] 50% de defesa.\n[**] 20% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Causa 380% do dano de Corte espiritual ao alvo e aos inimigos próximos.\n[*] Corte Espiritual remove com segurança os reforços antes de causar dano, inclusive reforços indissipáveis e persistentes e efeitos de dança.\n[*] O dano aumenta em +150 por cada reforço removido do inimigo, até o limite de +450 de dano.",
-      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[**] 35% de ataque.\n[**] 35% de defesa.\n[**] 35% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Causa 350% do dano de Corte espiritual ao alvo e aos inimigos próximos.\n[*] Corte Espiritual remove com segurança os reforços antes de causar dano, inclusive reforços indissipáveis e persistentes e efeitos de dança.\n[*] O dano aumenta em +350 por cada reforço removido do inimigo, até o limite de +1050 de dano.",
+      "Os aliados próximos dançam a Dança da Fortuna por 4 turnos.\n[*]Dança da Fortuna\n[**] 60% de ataque.\n[**] 50% de defesa.\n[**] 20% de geração de mana.\n[*] As Danças da Fortuna se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Os heróis ficam mais fortes quando se unem a outros heróis únicos da mesma família.",
     "Bônus para 2 + heróis:",
-    "[*] +10% de defesa contra habilidades especiais.",
+    "[*] +15% de defesa contra habilidades especiais.",
     "Bônus de herói do evento",
     "Os membros desta família têm vantagens adicionais no evento Ano Novo Lunar."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Restaura 45% da vida de todos os aliados. Restaura mais 2% de vida por cada mal de status do aliado, até o limite total de 55% de vida.",
       "Remove todos os males de status expurgáveis de todos os aliados e os distribui aleatoriamente entre os inimigos.",
-      "A duração dos males de status é restaurada ao valor inicial para todos os inimigos.",
-      "Todos os aliados refletem os males de status, aplicando-os a um personagem aleatório da equipe adversária por 5 turnos. (Apenas males de status expurgáveis são refletidos.)"
+      "A duração dos males de status é restaurada ao valor inicial para todos os inimigos."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Causa 170% de dano a todos os inimigos.",
+      "Causa 185% de dano a todos os inimigos.",
       "Rouba o reforço dissipável mais recente de todos os inimigos e distribui esses reforços aleatoriamente entre os aliados.",
-      "Todos os aliados recebem 8% de ataque por reforço de efeito de status transferido durante 2 turnos."
+      "Todos os aliados recebem 8% de ataque por reforço de efeito de status transferido durante 2 turnos.",
+      "O invocador recupera 800 PV por 2 turnos."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Causa 320% de dano ao alvo.",
-      "Quando o alvo tem menos de 50% de vida restante, em vez disso, causa 384% de dano.",
+      "Causa 335% de dano ao alvo.",
+      "Quando o alvo tem menos de 50% de vida restante, em vez disso, causa 400% de dano.",
       "Dissipa os reforços de todos os inimigos."
      ]
     }

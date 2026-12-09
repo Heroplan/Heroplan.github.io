@@ -1035,6 +1035,12 @@ async function loadData(lang) {
                 //   （含"从第一套服装继承"那种本行没字段的，由 `hydrateSkills` 用 `_cfgPassiveIds` 做差集补上）。
                 costumeBonusPassiveSkillIds: _bonusIds,
                 _cfgPassiveIds: _cfgPids,
+                // 名字搜索的「技能 ID」池：本行特殊技能 + 被动技能 + 服装奖励被动。
+                // ⚠ 服装英雄也有**自己的** `specialId`（与本体不同）⇒ 只用本行的，不回退 `parent_specialId`，
+                //   否则搜本体的技能 ID 会把它的服装一起搜出来。ID 与语言无关 ⇒ 首屏即可用；
+                //   正文补齐后由 `mergeCostumeBonusPassiveIds()` 把「从第一套服装继承」的被动 id 补进来。
+                skillIdPool: [c.specialId || '']
+                    .concat(_cfgPids, _bonusIds).filter(Boolean).join(' ').toLowerCase(),
                 costumeStages: _cbStages,
                 costumeMaxSets: _cbMax,
                 costumeListSets: _cbListSets,
@@ -1138,6 +1144,13 @@ function mergeCostumeBonusPassiveIds(hero) {
     const cfg = hero._cfgPassiveIds || [];
     hero.costumeBonusPassiveSkillIds = Array.from(new Set(
         (hero.costumeBonusPassiveSkillIds || []).concat(gen.filter(id => cfg.indexOf(id) < 0))));
+    // 技能 ID 池同步补齐（名字搜索用）：生成档里「继承来的」被动只有到这里才知道。
+    // 仍保留配置里的 `_cfgPassiveIds`：生成档可能缺某些没有正文的被动。
+    // ⚠ 特殊技能只取本行的 `specialId` —— 服装有自己的技能 ID，回退本体会让搜索串味。
+    const pool = [hero.specialId || ''].concat(hero._cfgPassiveIds || []);
+    (hero.passiveSkills || []).forEach(x => { const id = _id(x); if (id) pool.push(id); });
+    (hero.costumeBonusPassiveSkillIds || []).forEach(x => { if (x) pool.push(x); });
+    hero.skillIdPool = Array.from(new Set(pool.filter(Boolean))).join(' ').toLowerCase();
 }
 
 /**

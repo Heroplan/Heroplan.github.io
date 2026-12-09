@@ -40548,9 +40548,9 @@
         "element": "Purple",
         "family": "rodent",
         "baseHealth": 1213,
-        "baseAttack": 676,
+        "baseAttack": 677,
         "baseDefense": 695,
-        "manaSpeedId": "fast",
+        "manaSpeedId": "slow",
         "passiveSkills": [
           "resist_all_attack_effects",
           "rodent_effects_on_ally_passive_skill"
@@ -40955,7 +40955,7 @@
         "baseDefense": 618,
         "manaSpeedId": "average",
         "passiveSkills": [
-          "bypass_taunt_effects",
+          "heal_on_debuff",
           "resist_buff_immunity"
         ],
         "classType": "Sorcerer",
@@ -41400,7 +41400,8 @@
         "baseDefense": 701,
         "manaSpeedId": "average",
         "passiveSkills": [
-          "extend_ailment_duration_on_special"
+          "extend_ailment_duration_on_special",
+          "mana_generation_modifier_all_enemies_more_sources"
         ],
         "classType": "Wizard",
         "aetherGift": "aether_special_armor"
@@ -51077,5 +51078,5 @@
       }
     ]
   },
-  "charactersConfigId": -61690555
+  "charactersConfigId": -1235598567
 }

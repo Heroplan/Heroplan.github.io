@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Memulihkan kesehatan semua sekutu sebesar 30%.",
-      "Semua sekutu meraih 15% mana setelah 3 giliran.",
+      "Di akhir setiap giliran, semua sekutu menembakkan Sinar Astral ke musuh acak selama 3 giliran.\n[*]Setiap Sinar Astral menimbulkan kerusakan 75%.\n[*]Setiap Sinar Astral mengurangi Kesehatan Maks. musuh yang terkena sebesar 75. Efek ini lebih kuat terhadap sasaran yang mendapat peningkatan kesehatan. (Kesehatan maks. tidak boleh lebih rendah dari 30% dari kesehatan maks. awal.\n[*] Peningkatan kesehatan dikurangi 75 lagi.)",
       "Semua sekutu mendapat 40% serangan selama 3 giliran. Serangan naik 10% setiap giliran, hingga 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Abaikan Ejekan",
-     "text": "Keahlian Khusus karakter ini tidak terpengaruh oleh Ejekan."
+     "id": "heal_on_debuff",
+     "title": "Pemulihan Kesehatan Saat Menerima Status Pelemahan",
+     "text": "Kesehatan karakter ini pulih 10% Saat Menerima status pelemahan atau tumpukan negatif."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Menimbulkan kerusakan 600% pada sasaran.",
-      "Mana semua musuh kecuali sasaran berkurang 20%.",
       "Sasaran otomatis mengerahkan Serangan Awur Berubah ke sekutu acak saat mananya penuh selama 4 giliran. Saat efek ini terpicu, efek beralih mengenai sekutu dan durasinya diperbarui.",
-      "Mengenyahkan genjotan dari sasaran dengan aman. (Pengenyahan aman melewati efek sekunder, seperti kerusakan saat penghapusan, dari genjotan efek status yang dihapus. Efek eksternal seperti keahlian pasif dan efek keluarga masih bisa aktif.)",
+      "Mengenyahkan genjotan sasaran.",
       "Dinamika Elemen memanggil Antek Suci untuk semua sekutu Suci dengan 10% HP dan 15% serangan yang diwarisi dari perapal."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Menambah durasi status pelemahan aktif semua musuh selama 2 giliran.",
-      "Liar: Selama 3 giliran, semua musuh menerima[#Dynamic] 357 [#]atau[#Dynamic] 714 [#]kerusakan Racun di setiap giliran.",
-      "Semua musuh menanggung 50% pertambahan kerusakan dari status pelemahan dan tumpukan negatif selama 3 giliran."
+      "Mengenyahkan genjotan semua musuh.",
+      "Menimbulkan kerusakan 495% pada semua musuh.",
+      "Liar: Selama 5 giliran, semua musuh menerima[#Dynamic] 214 [#]atau[#Dynamic] 642 [#]kerusakan Racun di setiap giliran.",
+      "Semua musuh mendapat pengurangan -80% untuk setiap kesembuhan yang diterima selama 5 giliran."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Memperpanjang Durasi Pelemahan",
      "text": "Saat karakter ini merapal Keahlian Khusus, durasi semua pelemahan pada semua musuh meningkat sebesar 1 giliran."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Halangi Mana",
+     "text": "Mengurangi jumlah mana yang ditambahkan oleh Keahlian Khusus, bonus keluarga dan efek status Keahlian Pasif sebanyak -80%. Semua musuh dalam pertempuran akan terkena efek ini."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Menimbulkan kerusakan 450% ke sasaran dan musuh terdekat.\n[*]Menimbulkan kerusakan tambahan 10% untuk setiap status pelemahan pada musuh, sampai total kerusakan 520%.",
+      "Menimbulkan kerusakan 430% ke sasaran dan musuh terdekat.\n[*]Menimbulkan kerusakan tambahan 10% untuk setiap status pelemahan pada musuh, sampai total kerusakan 500%.",
       "Sumber Pelemahan: Efek berikut dirapal ke musuh acak di awal tiap giliran:\n[*] -60% untuk semua penyembuhan yang diterima selama 3 giliran.\n[*] -35% akurasi selama 3 giliran.\n[*]Sumber Pelemahan akan aktif 4 kali. Efek ini Bandel. (Setiap upaya untuk mengenyahkan, membersihkan, atau merelokasi efek Bandel mengurangi durasi sebesar 1 giliran atau mengurangi aktivasi yang tersisa sebanyak 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Menimbulkan kerusakan 220% pada semua musuh.",
-      "Jika musuh memiliki sisa kesehatan kurang dari 50% , menimbulkan kerusakan 264%.",
-      "Pertahanan semua sekutu terhadap Keahlian Khusus naik 84% selama 3 giliran."
+      "Menimbulkan kerusakan 285% pada semua musuh.",
+      "Jika musuh memiliki sisa kesehatan kurang dari 50% , menimbulkan kerusakan 330%.",
+      "Pertahanan semua sekutu terhadap Keahlian Khusus naik 74% selama 3 giliran."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Meningkatkan kesehatan semua sekutu sebesar 600 dengan Aura Roh.\n[*] Aura Roh dengan aman menghilangkan status pelemahan sebelum meningkatkan kesehatan, termasuk Bandel dan pelemahan status yang tidak bisa dibersihkan.\n[*] Peningkatan kesehatan bertambah +100 untuk setiap pelemahan yang dihilangkan dari sekutu, hingga maks. +300 kesehatan.",
-      "Sekutu terdekat menari Tarian Hoki selama 4 giliran.\n[*]Tarian Hoki\n[**] 35% serangan.\n[**] Pertahanan 35%.\n[**] generasi mana 35%.\n[*]Tarian Hoki bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
+      "Sekutu terdekat menari Tarian Hoki selama 4 giliran.\n[*]Tarian Hoki\n[**] 60% serangan.\n[**] Pertahanan 50%.\n[**] generasi mana 20%.\n[*]Tarian Hoki bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Menimbulkan 380% Tebasan Roh pada sasaran dan musuh terdekat.\n[*] Tebasan Roh menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan, dan efek Tarian.\n[*] Kerusakan bertambah +150 untuk setiap genjotan yang dihilangkan dari musuh, hingga maks. +450 kerusakan.",
-      "Sekutu terdekat menari Tarian Hoki selama 4 giliran.\n[*]Tarian Hoki\n[**] 35% serangan.\n[**] Pertahanan 35%.\n[**] generasi mana 35%.\n[*]Tarian Hoki bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
+      "Menimbulkan 350% Tebasan Roh pada sasaran dan musuh terdekat.\n[*] Tebasan Roh menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan, dan efek Tarian.\n[*] Kerusakan bertambah +350 untuk setiap genjotan yang dihilangkan dari musuh, hingga maks. +1050 kerusakan.",
+      "Sekutu terdekat menari Tarian Hoki selama 4 giliran.\n[*]Tarian Hoki\n[**] 60% serangan.\n[**] Pertahanan 50%.\n[**] generasi mana 20%.\n[*]Tarian Hoki bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Pahlawan menjadi lebih kuat ketika bekerja sama dengan Pahlawan unik lainnya dari keluarga yang sama.",
     "Bonus untuk 2 + Pahlawan:",
-    "[*] +10% Pertahanan terhadap Keahlian Khusus.",
+    "[*] +15% Pertahanan terhadap Keahlian Khusus.",
     "Bonus Pahlawan Acara",
     "Anggota keluarga ini memiliki manfaat tambahan di acara Imlek."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Memulihkan 45% kesehatan untuk semua sekutu.\n[*]Memulihkan tambahan 2% kesehatan per status pelemahan yang dimiliki sekutu, hingga total 55% kesehatan.",
       "Mengambil semua status pelemahan yang bisa dienyahkan dari semua sekutu dan secara acak merapalnya kepada semua musuh.",
-      "Durasi status pelemahan direset untuk semua musuh.",
-      "Semua sekutu memantulkan status pelemahan ke karakter acak di tim lawan selama 5 giliran. (Hanya status pelemahan yang bisa dibersihkan yang dipantulkan.)"
+      "Durasi status pelemahan direset untuk semua musuh."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Menimbulkan kerusakan 170% pada semua musuh.",
+      "Menimbulkan kerusakan 185% pada semua musuh.",
       "Mencuri genjotan terbaru yang bisa dienyahkan dari semua musuh dan secara acak membagikannya kepada sekutu.",
-      "Semua sekutu mendapat 8% serangan per genjotan efek status yang ditransfer selama 2 giliran."
+      "Semua sekutu mendapat 8% serangan per genjotan efek status yang ditransfer selama 2 giliran.",
+      "Perapal meregenerasi 800 HP selama 2 giliran."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Menimbulkan kerusakan 320% pada sasaran.",
-      "Jika sasaran memiliki sisa kesehatan kurang dari 50% , menimbulkan kerusakan 384%.",
+      "Menimbulkan kerusakan 335% pada sasaran.",
+      "Jika sasaran memiliki sisa kesehatan kurang dari 50% , menimbulkan kerusakan 400%.",
       "Mengenyahkan genjotan semua musuh."
      ]
     }

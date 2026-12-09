@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Regeneruje 30% zdrowia wszystkich sojuszników.",
-      "Wszyscy sojusznicy otrzymują 15% many po upływie 3 tur.",
+      "Na końcu każdej tury wszyscy sojusznicy strzelają astralnym promieniem w losowego wroga przez okres 3 tur.\n[*]Każdy astralny promień zadaje 75% obrażeń.\n[*]Każdy astralny promień zmniejsza maksymalne zdrowie trafionego wroga o 75. Efekt jest silniejszy przeciwko celom ze wzmocnionym zdrowiem. (Maksymalne zdrowie nie może być niższe niż 30% pierwotnego maksymalnego zdrowia.\n[*] Wzmocnione zdrowie zostaje zmniejszone o dodatkowe 75 pkt.)",
       "Wszyscy sojusznicy otrzymują 40% do ataku na czas 3 tur. Atak zwiększa się o 10% w każdej turze, maksymalnie do 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Ignoruj Prowokację",
-     "text": "Prowokacja nie ma wpływu na umiejętność specjalną tej postaci."
+     "id": "heal_on_debuff",
+     "title": "Regeneracja zdrowia za dolegliwość ze statusu odebrana",
+     "text": "Ta postać odzyskuje 10% zdrowia, gdy otrzymuje efekt ze statusu lub gdy kumulacja będzie negatywna."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Zadaje 600% obrażeń celowi.",
-      "Zmniejsza manę wszystkich wrogów z wyjątkiem celu o 20%.",
       "Cel automatycznie rzuca Nieobliczalny furiacki atak na losowego sojusznika przez 4 tur(y), jeśli mana jest pełna na początku tury. Po aktywacji efektu migruje on na trafionego sojusznika, a czas trwania odnawia się.",
-      "Bezpiecznie odwołuje wzmocnienia z celu. (Bezpieczne usunięcie pomija efekty drugorzędne, takie jak obrażenia przy usunięciu, nakłądane przez usuwane efekty wzmocnień statusu. Efekty zewnętrzne, takie jak umiejętności pasywne i efekty rodziny wciąż mogą zostać aktywowane.)",
+      "Odwołuje wzmocnienia celu.",
       "Połączenie z żywiołem przywołuje pomocnika światłości dla wszystkich sojuszników światłości z 10% PŻ i 15% ataku przejętymi od bohatera."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Wydłuża czas działania aktywnych dolegliwości ze statusu wszystkich wrogów o 2 turę.",
-      "Dzicz: Na okres 3 tur wszyscy wrogowie otrzymują[#Dynamic] 357 [#]obrażeń lub[#Dynamic] 714 [#]obrażeń od trucizny co turę.",
-      "Wszyscy wrogowie otrzymują 50% więcej obrażeń z dolegliwości ze statusu i kumulacji negatywnych przez okres 3 tur."
+      "Odwołuje wszystkie wzmocnienia wrogów.",
+      "Zadaje 495% obrażeń wszystkim przeciwnikom.",
+      "Dzicz: Na okres 5 tur wszyscy wrogowie otrzymują[#Dynamic] 214 [#]obrażeń lub[#Dynamic] 642 [#]obrażeń od trucizny co turę.",
+      "Regeneracja wszystkich wrogów spada o -80% przez 5 tur(y)."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Wydłużenie czasu dolegliwości",
      "text": "Gdy ta postać użyje swojej umiejętności specjalnej, czas trwania wszystkich dolegliwości nałożonych na wszystkich wrogów zostaje wydłużony o okres 1 tury."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Spowolnienie many",
+     "text": "Redukuje ilość many zwiększanej przez specjalne umiejętności, premie rodzinne umiejętności pasywnych i efekty ze statusu o -80%. Efekt dotyczy wszystkich wrogów w bitwie."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Zadaje 450% obrażeń celowi i pobliskim wrogom.\n[*]Zadaje dodatkowe 10% obrażeń przeciwnikom za każdą dolegliwość ze statusu nałożoną na wrogów, łącznie do 520% obrażeń.",
+      "Zadaje 430% obrażeń celowi i pobliskim wrogom.\n[*]Zadaje dodatkowe 10% obrażeń przeciwnikom za każdą dolegliwość ze statusu nałożoną na wrogów, łącznie do 500% obrażeń.",
       "Źródło dolegliwości: na początku każdej tury na losowego wroga nakładane są następujące efekty:\n[*] -60% do każdej otrzymywanej regeneracji zdrowia przez okres 3 tur.\n[*] -35% precyzji przez okres 3 tur.\n[*]Źródło dolegliwości aktywuje się 4 razy. Ten efekt jest nieustępliwy. (Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu nieustępliwego skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Zadaje 220% obrażeń wszystkim przeciwnikom.",
-      "Jeśli wrogom zostało poniżej 50% zdrowia, zadaje 264% obrażeń.",
-      "Wszyscy sojusznicy otrzymują 84% do obrony przeciwko umiejętnościom specjalnym przez 3 tur(y)."
+      "Zadaje 285% obrażeń wszystkim przeciwnikom.",
+      "Jeśli wrogom zostało poniżej 50% zdrowia, zadaje 330% obrażeń.",
+      "Wszyscy sojusznicy otrzymują 74% do obrony przeciwko umiejętnościom specjalnym przez 3 tur(y)."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Wzmacnia zdrowie wszystkich sojuszników o 600 pkt za pomocą duchowej aury.\n[*] Duchowa aura przed wzmocnieniem zdrowia bezpiecznie usuwa dolegliwości ze statusu, w tym te nieustępliwe i nieoczyszczalne.\n[*] Skuteczność wzmocnienia zdrowia wzrasta o 100 za każdą dolegliwość usuniętą z sojusznika, do +300 pkt zdrowia.",
-      "Pobliscy sojusznicy tańczą taniec fortuny przez okres 4 tur.\n[*]Taniec fortuny\n[**] 35% ataku.\n[**] 35% obrony.\n[**] 35% do regeneracji many.\n[*] Tańce fortuny kumulują się z innymi efektami tańca. (Po nałożeniu efektu tańca fortuny wszystkie istniejące efekty ze statusu zostaną usunięte, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny zapewnia odporność na nowe efekty ze statusu, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny nie może zostać odwołany. Efekt zostaje usunięty po pokonaniu rzucającego.)"
+      "Pobliscy sojusznicy tańczą taniec fortuny przez okres 4 tur.\n[*]Taniec fortuny\n[**] 60% ataku.\n[**] 50% obrony.\n[**] 20% do regeneracji many.\n[*] Tańce fortuny kumulują się z innymi efektami tańca. (Po nałożeniu efektu tańca fortuny wszystkie istniejące efekty ze statusu zostaną usunięte, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny zapewnia odporność na nowe efekty ze statusu, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny nie może zostać odwołany. Efekt zostaje usunięty po pokonaniu rzucającego.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Zadaje 380% obrażeń duchowego cięcia celowi i pobliskim wrogom.\n[*] Duchowe cięcie przed zadaniem obrażeń bezpiecznie usuwa wzmocnienia, w tym te nieustępliwe i nieusuwalne, a także efekty tańca.\n[*] Obrażenia wzrastają o 150 pkt za każde wzmocnienie usunięte z przeciwnika, do +450 pkt obrażeń.",
-      "Pobliscy sojusznicy tańczą taniec fortuny przez okres 4 tur.\n[*]Taniec fortuny\n[**] 35% ataku.\n[**] 35% obrony.\n[**] 35% do regeneracji many.\n[*] Tańce fortuny kumulują się z innymi efektami tańca. (Po nałożeniu efektu tańca fortuny wszystkie istniejące efekty ze statusu zostaną usunięte, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny zapewnia odporność na nowe efekty ze statusu, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny nie może zostać odwołany. Efekt zostaje usunięty po pokonaniu rzucającego.)"
+      "Zadaje 350% obrażeń duchowego cięcia celowi i pobliskim wrogom.\n[*] Duchowe cięcie przed zadaniem obrażeń bezpiecznie usuwa wzmocnienia, w tym te nieustępliwe i nieusuwalne, a także efekty tańca.\n[*] Obrażenia wzrastają o 350 pkt za każde wzmocnienie usunięte z przeciwnika, do +1050 pkt obrażeń.",
+      "Pobliscy sojusznicy tańczą taniec fortuny przez okres 4 tur.\n[*]Taniec fortuny\n[**] 60% ataku.\n[**] 50% obrony.\n[**] 20% do regeneracji many.\n[*] Tańce fortuny kumulują się z innymi efektami tańca. (Po nałożeniu efektu tańca fortuny wszystkie istniejące efekty ze statusu zostaną usunięte, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny zapewnia odporność na nowe efekty ze statusu, z wyjątkiem innych efektów tańca.\n[*]Taniec fortuny nie może zostać odwołany. Efekt zostaje usunięty po pokonaniu rzucającego.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Bohaterowie stają się silniejsi, jeśli łączą siły z unikalnymi Bohaterami z tej samej rodziny.",
     "Bonus za 2 i więcej bohaterów:",
-    "[*] +10% obrony przeciwko umiejętnościom specjalnym.",
+    "[*] +15% obrony przeciwko umiejętnościom specjalnym.",
     "Premia za bohatera z wydarzenia",
     "Członkowie tej rodziny mają dodatkowe korzyści w wydarzeniu Księżycowy nowy rok."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Regeneruje 45% zdrowia wszystkich sojuszników. Dodatkowo regeneruje 2% zdrowia za każdą dolegliwość ze statusu sojusznika, maksymalnie do 55% zdrowia.",
       "Zdejmuje wszystkie odwoływalne dolegliwości ze statusu ze wszystkich sojuszników i losowo rzuca je na wszystkich wrogów.",
-      "Czas trwania dolegliwości ze statusu zostaje zresetowany dla wszystkich wrogów.",
-      "Wszyscy sojusznicy odbijają dolegliwości ze statusu na losową postać w przeciwnej drużynie przez okres 5 tur. (Odbijane są tylko oczyszczalne dolegliwości ze statusu.)"
+      "Czas trwania dolegliwości ze statusu zostaje zresetowany dla wszystkich wrogów."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Zadaje 170% obrażeń wszystkim przeciwnikom.",
+      "Zadaje 185% obrażeń wszystkim przeciwnikom.",
       "Zabiera ostatnie odwoływalne wzmocnienie wszystkim wrogom i losowo rozprowadza je na wszystkich sojuszników.",
-      "Wszyscy sojusznicy otrzymują 8% do ataku za każde przeniesione ulepszenie efektu ze statusu na okres 2 tur."
+      "Wszyscy sojusznicy otrzymują 8% do ataku za każde przeniesione ulepszenie efektu ze statusu na okres 2 tur.",
+      "Bohater regeneruje 800 PŻ przez 2 tur(y)."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Zadaje 320% obrażeń celowi.",
-      "Jeśli celowi zostało poniżej 50% zdrowia, zadaje 384% obrażeń.",
+      "Zadaje 335% obrażeń celowi.",
+      "Jeśli celowi zostało poniżej 50% zdrowia, zadaje 400% obrażeń.",
       "Odwołuje wszystkie wzmocnienia wrogów."
      ]
     }

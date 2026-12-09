@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Alle bondgenoten genezen 30%.",
-      "Alle bondgenoten krijgen 15% mana na 3 beurten.",
+      "Alle bondgenoten schieten 3 beurten lang een astrale straal naar een willekeurige vijand na afloop van de beurt.\n[*]Elke astrale straal brengt 75% schade toe.\n[*]Elke astrale straal vermindert de maximale gezondheid van de geraakte vijand met 75. Het effect is sterker tegen doelwitten met gebooste gezondheid. (Max. gezondheid kan niet lager zijn dan 30% van de oorspronkelijke max. gezondheid.\n[*] Gebooste gezondheid wordt verminderd met nog eens 75.)",
       "Alle bondgenoten krijgen 3 beurten lang 40% aanvalskracht. De aanvalskracht stijgt elke beurt met 10% , tot maximaal 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Uitlokking weerstaan",
-     "text": "De speciale vaardigheid van dit personage wordt niet beïnvloed door uitlokking."
+     "id": "heal_on_debuff",
+     "title": "Gezondheidsherstel bij ontvangen statuseffect",
+     "text": "Dit personage herstelt 10% gezondheid als hij of zij een statuseffect of een negatief cumulatief effect krijgt."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Het doelwit lijdt 600% schade.",
-      "Vermindert de mana van alle vijanden behalve het doelwit met 20%.",
       "Het doelwit gebruikt gedurende 4 beurten automatisch verschuivende hersenloze aanval op een willekeurige bondgenoot wanneer mana vol is. Wanneer dit effect wordt geactiveerd, verschuift het naar de getroffen bondgenoot en wordt de duur vernieuwd.",
-      "Verwijdert oppeppers van het doelwit veilig. (Veilig verwijderen omzeilt secundaire effecten, zoals schade bij verwijdering, die optreden bij het verwijderen van oppeppers door statuseffecten. Externe effecten zoals passieve vaardigheden en familie-effecten kunnen nog steeds actief zijn.)",
+      "Verwijdert oppeppers van het doelwit.",
       "De elementenlink roept een heilige volgeling aan voor alle heilige bondgenoten. De heilige volgeling erft 10% HP en 15% aanvalskracht van de spreukspreker."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Verlengt de duur van actieve statusaandoeningen van alle vijanden met 2 beurt.",
-      "Wild: 3 beurten lang krijgen alle vijanden[#Dynamic] 357 [#]of[#Dynamic] 714 [#]gifschade per beurt.",
-      "Alle vijanden lopen 50% meer schade op door statusaandoeningen en nevatieve cumulatieve effecten gedurende 3 beurten."
+      "Verwijdert de oppeppers van alle vijanden.",
+      "Alle vijanden lijden 495% schade.",
+      "Wild: 5 beurten lang krijgen alle vijanden[#Dynamic] 214 [#]of[#Dynamic] 642 [#]gifschade per beurt.",
+      "Alle vijanden genezen 5 beurten lang -80% extra wanneer ze worden genezen."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Duur van aandoeningen verlengen",
      "text": "Als dit personage de speciale vaardigheid gebruikt, wordt de duur van alle aandoeningen op alle vijanden verlengd met 1 beurt."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Manahindering",
+     "text": "Vermindert de hoeveelheid mana die verhoogd wordt door speciale vaardigheden, passieve vaardigheden, familiebonussen en statuseffecten met -80%. Het effect is van toepassing op alle vijanden in het gevecht."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Brengt 450% schade toe aan het doelwit en vijanden in de buurt.\n[*]Brengt 10% extra schade toe voor elke statusaandoening op vijanden, tot maximaal 520% schade in totaal.",
+      "Brengt 430% schade toe aan het doelwit en vijanden in de buurt.\n[*]Brengt 10% extra schade toe voor elke statusaandoening op vijanden, tot maximaal 500% schade in totaal.",
       "Bron van aandoeningen: de volgende effecten worden aan het begin van iedere beurt toegepast op een willekeurige vijand:\n[*] 3 beurten lang -60% voor alle ontvangen genezing.\n[*] 3 beurten lang -35% trefzekerheid.\n[*]De bron van aandoeningen wordt 4 keer geactiveerd. Dit effect is hardnekkig. (Elke poging om een hardnekkig effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Alle vijanden lijden 220% schade.",
-      "Als de vijanden minder dan 50% resterende gezondheid hebben, wordt er in plaats daarvan 264% schade toegebracht.",
-      "Alle bondgenoten hebben 3 beurten lang 84% verdediging tegen Speciale vaardigheden."
+      "Alle vijanden lijden 285% schade.",
+      "Als de vijanden minder dan 50% resterende gezondheid hebben, wordt er in plaats daarvan 330% schade toegebracht.",
+      "Alle bondgenoten hebben 3 beurten lang 74% verdediging tegen Speciale vaardigheden."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Verhoogt de gezondheid van alle bondgenoten met 600 met geestaura.\n[*] Geestaura verwijdert veilig statuseffecten alvorens de gezondheid te verhogen, inclusief hardnekkige en niet-zuiverbare statuseffecten.\n[*] De gezondheidsverhoging neemt toe met +100 voor elk effect dat van de bondgenoot wordt verwijderd, tot een maximum van +300 gezondheid.",
-      "Bondgenoten in de buurt dansen 4 beurten lang de fortuindans.\n[*]Fortuindans\n[**] 35% aanvalskracht.\n[**] 35% verdediging.\n[**] 35% manarecuperatie.\n[*]Fortuindansen zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
+      "Bondgenoten in de buurt dansen 4 beurten lang de fortuindans.\n[*]Fortuindans\n[**] 60% aanvalskracht.\n[**] 50% verdediging.\n[**] 20% manarecuperatie.\n[*]Fortuindansen zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Het doelwit en vijanden in de buurt lijden 380% bezielde slag-schade.\n[*] bezielde slag verwijdert veilig oppeppers alvorens schade aan te richten, inclusief hardnekkige en niet-verwijderbare oppeppers en dans-effecten.\n[*] De schade neemt toe met +150 voor elke oppepper die van de vijand wordt verwijderd, tot een maximum van +450 schade.",
-      "Bondgenoten in de buurt dansen 4 beurten lang de fortuindans.\n[*]Fortuindans\n[**] 35% aanvalskracht.\n[**] 35% verdediging.\n[**] 35% manarecuperatie.\n[*]Fortuindansen zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
+      "Het doelwit en vijanden in de buurt lijden 350% bezielde slag-schade.\n[*] bezielde slag verwijdert veilig oppeppers alvorens schade aan te richten, inclusief hardnekkige en niet-verwijderbare oppeppers en dans-effecten.\n[*] De schade neemt toe met +350 voor elke oppepper die van de vijand wordt verwijderd, tot een maximum van +1050 schade.",
+      "Bondgenoten in de buurt dansen 4 beurten lang de fortuindans.\n[*]Fortuindans\n[**] 60% aanvalskracht.\n[**] 50% verdediging.\n[**] 20% manarecuperatie.\n[*]Fortuindansen zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Helden worden sterker als ze samenwerken met andere unieke helden van dezelfde familie.",
     "Bonus voor 2 + helden:",
-    "[*] +10% verdediging tegen speciale vaardigheden.",
+    "[*] +15% verdediging tegen speciale vaardigheden.",
     "Evenement-heldenbonus",
     "De leden van deze familie hebben extra voordelen in het Nieuw Maanjaar-evenement."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Alle bondgenoten herstellen 45% gezondheid. Herstelt 2% extra gezondheid voor iedere statusaandoening die de bondgenoot heeft, tot maximaal 55% gezondheid in totaal.",
       "Neemt alle statuseffecten die gezuiverd kunnen worden weg van alle bondgenoten en verdeelt ze willekeurig over alle vijanden.",
-      "De duur van de statusaandoeningen wordt voor alle vijanden gereset.",
-      "Alle bondgenoten kaatsen gedurende 5 beurten statuseffecten terug naar een willekeurig personage van het andere team. (Alleen zuiverbare statuseffecten worden weerkaatst.)"
+      "De duur van de statusaandoeningen wordt voor alle vijanden gereset."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Alle vijanden lijden 170% schade.",
+      "Alle vijanden lijden 185% schade.",
       "Steelt de nieuwste oppepper die ongedaan kan worden gemaakt van alle vijanden en geeft deze willekeurig aan bondgenoten.",
-      "Alle bondgenoten krijgen 2 beurten lang 8% aanval per overgedragen oppepper door een statuseffect."
+      "Alle bondgenoten krijgen 2 beurten lang 8% aanval per overgedragen oppepper door een statuseffect.",
+      "De held geneest 800 HP over 2 beurten."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Het doelwit lijdt 320% schade.",
-      "Als het doelwit minder dan 50% resterende gezondheid heeft, wordt er in plaats daarvan 384% schade toegebracht.",
+      "Het doelwit lijdt 335% schade.",
+      "Als het doelwit minder dan 50% resterende gezondheid heeft, wordt er in plaats daarvan 400% schade toegebracht.",
       "Verwijdert de oppeppers van alle vijanden."
      ]
     }

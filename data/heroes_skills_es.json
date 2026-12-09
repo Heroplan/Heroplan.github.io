@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Recupera un 30% de vitalidad para todos los aliados.",
-      "Todos los aliados obtienen un 15% de maná pasados 3 turnos.",
+      "Al final de cada turno, todos los aliados disparan un rayo astral contra un objetivo aleatorio durante 3 turnos.\n[*] Cada rayo astral causa un 75% de daño.\n[*] Cada rayo astral reduce en 75 la vitalidad máxima del enemigo golpeado. El efecto es más fuerte contra objetivos con vitalidad potenciada. (La vitalidad máxima no puede ser inferior al 30% de la vitalidad máxima original.\n[*] Reduce toda la vitalidad potenciada en 75 adicional.)",
       "Todos los aliados obtienen un 40% de ataque durante 3 turnos. El ataque aumenta un 10% en cada turno hasta un máximo del 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Ignora la burla",
-     "text": "La burla no afecta a la habilidad especial de este personaje."
+     "id": "heal_on_debuff",
+     "title": "Recuperación de vitalidad al recibir un estado alterado",
+     "text": "Este personaje recupera un 10% de vitalidad cuando recibe un estado alterado o una acumulación negativa."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Causa un 600% de daño al objetivo.",
-      "Reduce el maná de todos los enemigos, salvo del objetivo, en un 20%.",
       "El objetivo lanza automáticamente Ataque salvaje cambiante sobre un aliado aleatorio cuando el maná está lleno al comienzo de un turno durante 4 turnos. Al activarse este efecto, cambia al aliado golpeado y se reinicia.",
-      "Descarta las bendiciones del objetivo de forma segura. (El descarte seguro ignora los efectos secundarios (por ejemplo, el daño con la eliminación) de la bendición de estado eliminada. Pueden activarse efectos externos, como habilidades pasivas y efectos de familia.)",
+      "Descarta las bendiciones del objetivo.",
       "El enlace de elemento invoca un secuaz sagrado para todos los aliados sagrados con un 10% de VIT y un 15% de ataque heredados del héroe."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Aumenta la duración de los estados alterados activos de todos los enemigos 2 turno.",
-      "Salvaje: Durante 3 turnos, todos los enemigos reciben[#Dynamic] 357 [#]o[#Dynamic] 714 [#]de daño de veneno cada turno.",
-      "Todos los enemigos reciben un 50% más de daño de los estados alterados y las acumulaciones negativas durante 3 turnos."
+      "Descarta las bendiciones de todos los enemigos.",
+      "Causa un 495% de daño a todos los enemigos.",
+      "Salvaje: Durante 5 turnos, todos los enemigos reciben[#Dynamic] 214 [#]o[#Dynamic] 642 [#]de daño de veneno cada turno.",
+      "Todos los enemigos obtienen una reducción de un -80% en cualquier curación recibida durante 5 turnos."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Ampliar la duración de los estados alterados",
      "text": "Cuando este personaje usa su habilidad especial, la duración de todas las alteraciones que tengan todos los enemigos aumenta en 1 turno."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Obstaculizar maná",
+     "text": "Reduce un -80% el aumento de la cantidad de maná que proporcionan las habilidades especiales, las habilidades pasivas, las bonificaciones familiares y los efectos de estado. El efecto se aplica a todos los enemigos de la batalla."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Causa un 450% de daño al objetivo y los enemigos cercanos.\n[*] Causa un 10% de daño adicional por cada estado alterado que tengan los enemigos, hasta un 520% de daño en total.",
+      "Causa un 430% de daño al objetivo y los enemigos cercanos.\n[*] Causa un 10% de daño adicional por cada estado alterado que tengan los enemigos, hasta un 500% de daño en total.",
       "Fuente de alteraciones: Se aplican los siguientes efectos a un enemigo aleatorio al comienzo de cada turno:\n[*] -60% en todas las curaciones recibidas durante 3 turnos.\n[*] -35% de precisión durante 3 turnos.\n[*] La fuente de alteraciones se activará 4 veces. Este efecto es obstinado. (Cada intento de descartar, purificar o reasignar un efecto obstinado reduce su duración en 1 turno o sus activaciones restantes en 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Causa un 220% de daño a todos los enemigos.",
-      "Si a los enemigos les queda menos de un 50% de vitalidad, inflige un 264% de daño en su lugar.",
-      "Todos los aliados reciben un 84% de defensa contra habilidades especiales durante 3 turnos."
+      "Causa un 285% de daño a todos los enemigos.",
+      "Si a los enemigos les queda menos de un 50% de vitalidad, inflige un 330% de daño en su lugar.",
+      "Todos los aliados reciben un 74% de defensa contra habilidades especiales durante 3 turnos."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Aumenta la vitalidad de todos los aliados en 600 con Aura espiritual.\n[*] Aura espiritual elimina de forma segura las alteraciones de estado antes de potenciar la vitalidad, incluidas las alteraciones de estado obstinadas e impurificables.\n[*] La potenciación de vitalidad aumenta en +100 por cada alteración eliminada del aliado, hasta +300 de vitalidad.",
-      "Los aliados cercanos bailan la danza de la fortuna durante 4 turnos.\n[*]Danza de la fortuna\n[**] 35% de ataque.\n[**] 35% de defensa.\n[**] 35% de regeneración de maná.\n[*] Las danzas de la fortuna se acumulan con otros efectos de danza. (Al añadirse un efecto de estado de danza de la fortuna, se eliminan todos los efectos de estado, salvo otros efectos de estado de danza.\n[*] La danza otorga inmunidad a los efectos de estado nuevos, salvo otros efectos de estado de danza.\n[*] El efecto de danza no se puede descartar, pero se elimina cuando el héroe cae derrotado.)"
+      "Los aliados cercanos bailan la danza de la fortuna durante 4 turnos.\n[*]Danza de la fortuna\n[**] 60% de ataque.\n[**] 50% de defensa.\n[**] 20% de regeneración de maná.\n[*] Las danzas de la fortuna se acumulan con otros efectos de danza. (Al añadirse un efecto de estado de danza de la fortuna, se eliminan todos los efectos de estado, salvo otros efectos de estado de danza.\n[*] La danza otorga inmunidad a los efectos de estado nuevos, salvo otros efectos de estado de danza.\n[*] El efecto de danza no se puede descartar, pero se elimina cuando el héroe cae derrotado.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Inflige 380% de daño de sablazo espiritual al objetivo y a los enemigos cercanos.\n[*] Sablazo espiritual elimina de forma segura las bendiciones antes de infligir daño, incluidas las bendiciones obstinadas e indescartables y los efectos de danza.\n[*] El daño aumenta un +150 por cada bendición eliminada del enemigo, hasta +450 de daño.",
-      "Los aliados cercanos bailan la danza de la fortuna durante 4 turnos.\n[*]Danza de la fortuna\n[**] 35% de ataque.\n[**] 35% de defensa.\n[**] 35% de regeneración de maná.\n[*] Las danzas de la fortuna se acumulan con otros efectos de danza. (Al añadirse un efecto de estado de danza de la fortuna, se eliminan todos los efectos de estado, salvo otros efectos de estado de danza.\n[*] La danza otorga inmunidad a los efectos de estado nuevos, salvo otros efectos de estado de danza.\n[*] El efecto de danza no se puede descartar, pero se elimina cuando el héroe cae derrotado.)"
+      "Inflige 350% de daño de sablazo espiritual al objetivo y a los enemigos cercanos.\n[*] Sablazo espiritual elimina de forma segura las bendiciones antes de infligir daño, incluidas las bendiciones obstinadas e indescartables y los efectos de danza.\n[*] El daño aumenta un +350 por cada bendición eliminada del enemigo, hasta +1050 de daño.",
+      "Los aliados cercanos bailan la danza de la fortuna durante 4 turnos.\n[*]Danza de la fortuna\n[**] 60% de ataque.\n[**] 50% de defensa.\n[**] 20% de regeneración de maná.\n[*] Las danzas de la fortuna se acumulan con otros efectos de danza. (Al añadirse un efecto de estado de danza de la fortuna, se eliminan todos los efectos de estado, salvo otros efectos de estado de danza.\n[*] La danza otorga inmunidad a los efectos de estado nuevos, salvo otros efectos de estado de danza.\n[*] El efecto de danza no se puede descartar, pero se elimina cuando el héroe cae derrotado.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Los héroes se fortalecen al formar equipo con otros héroes distintos de la misma familia.",
     "Bonificación para 2 o más héroes:",
-    "[*] +10% de defensa contra habilidades especiales.",
+    "[*] +15% de defensa contra habilidades especiales.",
     "Bonificación de héroes del evento",
     "Los miembros de esta familia obtienen beneficios adicionales en el evento del Año Nuevo lunar."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Todos los aliados recuperan un 45% de vitalidad y un 2% de vitalidad adicional por cada estado alterado que tengan los aliados hasta un 55% en total.",
       "Quita todos los estados alterados purificables de todos los aliados y los distribuye aleatoriamente entre los enemigos.",
-      "Se reinicia la duración de los estados alterados de todos los enemigos.",
-      "Todos los aliados reflejan los estados alterados a un personaje aleatorio del equipo contrario durante 5 turnos. (Solo se reflejan los estados alterados purificables.)"
+      "Se reinicia la duración de los estados alterados de todos los enemigos."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Causa un 170% de daño a todos los enemigos.",
+      "Causa un 185% de daño a todos los enemigos.",
       "Roba la última bendición descartable de todos los enemigos y las distribuye aleatoriamente entre los aliados.",
-      "Todos los aliados obtienen un 8% de ataque por cada bendición de estado transferida durante 2 turnos."
+      "Todos los aliados obtienen un 8% de ataque por cada bendición de estado transferida durante 2 turnos.",
+      "El héroe recupera 800 VIT durante 2 turnos."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Causa un 320% de daño al objetivo.",
-      "Si al objetivo le queda menos de un 50% de vitalidad, inflige un 384% de daño en su lugar.",
+      "Causa un 335% de daño al objetivo.",
+      "Si al objetivo le queda menos de un 50% de vitalidad, inflige un 400% de daño en su lugar.",
       "Descarta las bendiciones de todos los enemigos."
      ]
     }

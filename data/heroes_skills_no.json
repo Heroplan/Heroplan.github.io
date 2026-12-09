@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Få tilbake 30% helse til alle allierte.",
-      "Alle allerite får 15% mana etter 3 runder.",
+      "Ved slutten av hver tur vil alle allierte skyte en astralstråle på en tilfeldig fiende i 3 turer.\n[*]Hver astralstråle påfører 75% skade.\n[*]Hver astralstråle reduserer maksimal helse på fienden truffet med 75. Effekten er sterkere overfor mål med økt helse. (Maksimal helse kan ikke være mindre enn 30% av opprinnelig maksimal helse.\n[*] Økt helse reduseres med ytterligere 75.)",
       "Alle allierte får 40% angrep i 3 runder. Angrepet øker med 10% hver runde opptil 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Ignorer Provoser",
-     "text": "Denne figurens spesialferdighet påvirkes ikke av Provoser."
+     "id": "heal_on_debuff",
+     "title": "Helse tilbake når statuseffekt mottatt",
+     "text": "Denne figuren gjenvinner 10% helse når den får en statuslidelse eller en negativ stabel."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Påfør 600% skade på målet.",
-      "Reduserer mana for alle fiender, med unntak av målet, med 20%.",
       "Målet påfører automatisk skiftende tankeløst angrep på en tilfeldig alliert når mana er full over 4 runder. Når denne effekten utløses, skifter den til den allierte truffet og varigheten oppdateres",
-      "Fjerner økninger fra målet på en trygg måte. (Trygg fjerning forbigår sekundære effekter, som skade ved fjerning, fra de fjernede statustilstand-økningene. Eksterne effekter, som passive ferdigheter og familieeffekter, kan fortsatt aktiveres.)",
+      "Fjerner økninger fra målet.",
       "Elementlink påkaller en hellig undersått for alle hellig-allierte, med 10% HP og 15% angrep nedarvet fra brukeren."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Øker varigheten til de aktive statuslidelsene til alle fiender med 2 runde.",
-      "Vill: I 3 runder tar alle fiender[#Dynamic] 357 [#]eller[#Dynamic] 714 [#]giftskade per runde.",
-      "Alle fiender tar 50% mer skade fra statuslidelser og negative stabler i 3 runder."
+      "Fjerner økninger fra alle fiender.",
+      "Påfører 495% skade på alle fiender.",
+      "Vill: I 5 runder tar alle fiender[#Dynamic] 214 [#]eller[#Dynamic] 642 [#]giftskade per runde.",
+      "Alle fiender får -80% reduksjon på all helbredelse de mottar i 5 runder."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Forleng lidelsevarighet",
      "text": "Når denne figuren bruker spesialferdigheten sin, økes varigheten til alle lidelser på alle fiender med 1 runder."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Hindre mana",
+     "text": "Reduserer økt mengde mana fra spesialferdigheter, passive ferdigheter, familiebonuser og statuseffekter med -80%. Denne effekten påføres alle fiender i kampen."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Gjør 450% skade på målet og fiender i nærheten.\n[*]Gjør ytterligere 10% skade for hver statuslidelse på fiender, opptil 520% skade totalt.",
+      "Gjør 430% skade på målet og fiender i nærheten.\n[*]Gjør ytterligere 10% skade for hver statuslidelse på fiender, opptil 500% skade totalt.",
       "Kilde til lidelser: Følgende effekter brukes på en tilfeldig fiende ved starten av hver runde:\n[*] -60% for all helbredelse mottatt i 3 runder.\n[*] -35% treffsikkerhet i 3 runder.\n[*]Kilde til lidelser aktiveres 4 ganger. Denne effekten er sta. (Hvert forsøk på å fjerne, rense eller flytte en sta-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Påfører 220% skade på alle fiender.",
-      "Hvis fienden har mindre enn 50% helse igjen, påføres 264% skade i stedet.",
-      "Alle allierte får 84% forsvar mot spesialferdigheter i 3 runder."
+      "Påfører 285% skade på alle fiender.",
+      "Hvis fienden har mindre enn 50% helse igjen, påføres 330% skade i stedet.",
+      "Alle allierte får 74% forsvar mot spesialferdigheter i 3 runder."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Øker helsen til alle allierte med 600 med åndeaura.\n[*] Åndeaura fjerner statuslidelser på en trygg måte før helsen økes, inkludert sta statuslidelser og statuslidelser som ikke kan renses bort.\n[*] Helseøkningen øker med +100 for hver lidelse som fjernes fra den allierte, opptil +300 helse.",
-      "Allierte i nærheten danser lykkedans i 4 runder.\n[*]Lykkedans\n[**] 35% angrep.\n[**] 35% forsvar.\n[**] 35% mana-generering.\n[*]Lykkedanser stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
+      "Allierte i nærheten danser lykkedans i 4 runder.\n[*]Lykkedans\n[**] 60% angrep.\n[**] 50% forsvar.\n[**] 20% mana-generering.\n[*]Lykkedanser stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Påfører 380% åndehugg-skade på målet og fiender i nærheten.\n[*] Åndehugg fjerner økninger på en trygg måte før skaden påføres, inkludert sta økninger, økninger som ikke kan fjernes, og danseeffekter.\n[*] Skaden øker med +150 for hver økning som fjernes fra fienden, opptil +450 skade.",
-      "Allierte i nærheten danser lykkedans i 4 runder.\n[*]Lykkedans\n[**] 35% angrep.\n[**] 35% forsvar.\n[**] 35% mana-generering.\n[*]Lykkedanser stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
+      "Påfører 350% åndehugg-skade på målet og fiender i nærheten.\n[*] Åndehugg fjerner økninger på en trygg måte før skaden påføres, inkludert sta økninger, økninger som ikke kan fjernes, og danseeffekter.\n[*] Skaden øker med +350 for hver økning som fjernes fra fienden, opptil +1050 skade.",
+      "Allierte i nærheten danser lykkedans i 4 runder.\n[*]Lykkedans\n[**] 60% angrep.\n[**] 50% forsvar.\n[**] 20% mana-generering.\n[*]Lykkedanser stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Helter blir sterkere når de er sammen med andre unike helter i samme familie.",
     "Bonus for 2 + helter:",
-    "[*] +10% forsvar mot spesialferdigheter.",
+    "[*] +15% forsvar mot spesialferdigheter.",
     "Hendelseshelt-bonus",
     "Medlemmene av denne familien har ekstra fordeler i Månenyttår-hendelsen."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Gjenvinner 45% helse for alle allierte. Gjenvinner ytterligere 2% helse for hver statuslidelse den allierte har, opptil 55% helse til sammen.",
       "Fjerner alle statuslidelser som kan renses bort, fra alle allierte og fordeler dem tilfeldig på fiendene.",
-      "Varigheten til statuslidelser tilbakestilles for alle fiender.",
-      "Alle allierte reflekterer alle statuslidelser til en tilfeldig figur på det andre laget i 5 runder. (Kun statuslidelser som kan renses, reflekteres.)"
+      "Varigheten til statuslidelser tilbakestilles for alle fiender."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Påfører 170% skade på alle fiender.",
+      "Påfører 185% skade på alle fiender.",
       "Stjeler den nyeste fjernbare økningen fra alle fiender, og fordeler dem tilfeldig på allierte.",
-      "Alle allierte får 8% angrep per overførte statuseffektøkning i 2 runder."
+      "Alle allierte får 8% angrep per overførte statuseffektøkning i 2 runder.",
+      "Brukeren regenererer 800 HP over 2 runder."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Påfør 320% skade på målet.",
-      "Hvis målet har mindre enn 50% helse igjen, påføres 384% skade i stedet.",
+      "Påfør 335% skade på målet.",
+      "Hvis målet har mindre enn 50% helse igjen, påføres 400% skade i stedet.",
       "Fjerner økninger fra alle fiender."
      ]
     }

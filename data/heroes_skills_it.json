@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Fa recuperare il 30% di Salute a tutti gli alleati.",
-      "Tutti gli alleati guadagnano il 15% di mana dopo 3 turni.",
+      "Alla fine di ogni turno, tutti gli alleati sparano un Raggio astrale contro un nemico a caso per 3 turni.\n[*]Ogni Raggio astrale infligge il 75% di danni.\n[*]Ogni Raggio astrale riduce la Salute massima del nemico colpito di 75. L'effetto è più forte contro bersagli con Salute potenziata. (La Salute massima non può essere inferiore al 30% di quella originaria.\n[*] La Salute potenziata viene ridotta di 75 extra.)",
       "Tutti gli alleati ricevono il 40% di Attacco per 3 turni. L'Attacco aumenta del 10% a ogni turno, fino a un massimo del 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Ignora Deridi",
-     "text": "L'Abilità speciale di questo personaggio non è influenzata da Deridi."
+     "id": "heal_on_debuff",
+     "title": "Recupero Salute per disturbo subito",
+     "text": "Questo personaggio recupera il 10% di Salute quando subisce un disturbo o un'iterazione negativa."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Infligge 600% di danni al bersaglio.",
-      "Riduce del 20% il mana di tutti i nemici, tranne il bersaglio.",
       "Quando il mana è pieno, il bersaglio lancia automaticamente Assalto folle su un alleato a caso nel corso di 4 turni. Quando questo effetto si attiva, si sposta sull'alleato colpito e la durata si aggiorna.",
-      "Annulla in modo sicuro le magie benefiche dal bersaglio. (L'annullamento sicuro supera gli effetti secondari delle magie benefiche rimosse, come i danni inflitti alla rimozione. Gli effetti esterni, come le abilità passive e gli effetti delle famiglie, possono comunque attivarsi.)",
+      "Rimuove le magie benefiche dal bersaglio.",
       "Collegamento elementale chiama un servitore sacro per tutti gli alleati di tipo Sacro con il 10% di HP e il 15% di Attacco ereditati dall'evocatore."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Aumenta di 2 turno la durata dei disturbi attivi di tutti i nemici.",
-      "Selvaggio: per 3 turni, tutti i nemici subiscono[#Dynamic] 357 [#]o[#Dynamic] 714 [#]danni da veleno a ogni turno.",
-      "Tutti i nemici subiscono il 50% di danni aumentati dai disturbi e dalle iterazioni negative per 3 turni."
+      "Rimuove le magie benefiche da tutti i nemici.",
+      "Infligge 495% di danni a tutti i nemici.",
+      "Selvaggio: per 5 turni, tutti i nemici subiscono[#Dynamic] 214 [#]o[#Dynamic] 642 [#]danni da veleno a ogni turno.",
+      "Tutti i nemici subiscono - -80% alle cure ricevute per 5 turni."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Prolungamento durata dei disturbi",
      "text": "Quando questo personaggio lancia la propria Abilità speciale, la durata di tutti i disturbi su tutti i nemici aumenta di 1 turno."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Ostacola il mana",
+     "text": "Riduce del -80% la quantità di mana aumentata da Abilità speciali, abilità passive, bonus famiglia ed effetti di stato. L'effetto si applica a tutti i nemici in battaglia."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Infligge il 450% di danni al bersaglio e ai nemici vicini.\n[*] Infligge un ulteriore 10% di danni per ogni disturbo presente sui nemici, fino a un massimo complessivo del 520% di danni.",
+      "Infligge il 430% di danni al bersaglio e ai nemici vicini.\n[*] Infligge un ulteriore 10% di danni per ogni disturbo presente sui nemici, fino a un massimo complessivo del 500% di danni.",
       "Fonte di disturbi: i seguenti effetti vengono applicati a un nemico casuale all'inizio di ogni turno:\n[*] -60% a tutte le cure ricevute per 3 turni.\n[*] -35% di precisione per 3 turni.\n[*] La Fonte di disturbi si attiva 4 volte. Questo effetto è persistente. (Ogni tentativo di annullare, rimuovere o riallocare un effetto persistente riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Infligge 220% di danni a tutti i nemici.",
-      "Se i nemici hanno meno del 50% di Salute rimasta, infligge il 264% di danni.",
-      "Tutti gli alleati ricevono 84% Difesa dalle Abilità speciali per 3 turni."
+      "Infligge 285% di danni a tutti i nemici.",
+      "Se i nemici hanno meno del 50% di Salute rimasta, infligge il 330% di danni.",
+      "Tutti gli alleati ricevono 74% Difesa dalle Abilità speciali per 3 turni."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Aumenta di 600 la Salute di tutti gli alleati con Aura spirituale.\n[*] L'Aura spirituale rimuove in modo sicuro i disturbi prima di potenziare la Salute, compresi i disturbi persistenti e quelli che non possono essere rimossi.\n[*] Il potenziamento della Salute aumenta di +100 per ogni disturbo rimosso dall'alleato, fino a un massimo di +300 Salute.",
-      "Gli alleati vicini eseguono la Danza della fortuna per 4 turni.\n[*]Danza della fortuna\n[**] 35% di Attacco.\n[**] 35% difesa.\n[**] 35% di rigenerazione mana.\n[*] Le Danze della fortuna si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
+      "Gli alleati vicini eseguono la Danza della fortuna per 4 turni.\n[*]Danza della fortuna\n[**] 60% di Attacco.\n[**] 50% difesa.\n[**] 20% di rigenerazione mana.\n[*] Le Danze della fortuna si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Infligge il 380% di danni da Fendente spirituale al bersaglio e ai nemici vicini.\n[*] Il Fendente spirituale rimuove in modo sicuro le magie benefiche prima di infliggere danni, comprese le magie benefiche persistenti e quelle che non possono essere annullate, nonché gli effetti di Danza.\n[*] I danni aumentano di +150 per ogni magia benefica rimossa dal nemico, fino a un massimo di +450 danni.",
-      "Gli alleati vicini eseguono la Danza della fortuna per 4 turni.\n[*]Danza della fortuna\n[**] 35% di Attacco.\n[**] 35% difesa.\n[**] 35% di rigenerazione mana.\n[*] Le Danze della fortuna si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
+      "Infligge il 350% di danni da Fendente spirituale al bersaglio e ai nemici vicini.\n[*] Il Fendente spirituale rimuove in modo sicuro le magie benefiche prima di infliggere danni, comprese le magie benefiche persistenti e quelle che non possono essere annullate, nonché gli effetti di Danza.\n[*] I danni aumentano di +350 per ogni magia benefica rimossa dal nemico, fino a un massimo di +1050 danni.",
+      "Gli alleati vicini eseguono la Danza della fortuna per 4 turni.\n[*]Danza della fortuna\n[**] 60% di Attacco.\n[**] 50% difesa.\n[**] 20% di rigenerazione mana.\n[*] Le Danze della fortuna si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Gli Eroi diventano più forti quando sono in squadra con altri Eroi unici della stessa famiglia.",
     "Bonus per più di 2 Eroi:",
-    "[*] +10% di Difesa contro le Abilità speciali.",
+    "[*] +15% di Difesa contro le Abilità speciali.",
     "Bonus Eroe dell'evento",
     "I membri di questa famiglia hanno dei vantaggi aggiuntivi nell'evento Capodanno lunare."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Recupera il 45% di Salute per tutti gli alleati. Recupera inoltre il 2% aggiuntivo di Salute per ogni disturbo dell'alleato, fino al 55% di Salute in totale.",
       "Annulla tutti i disturbi rimovibili da tutti gli alleati e li distribuisce casualmente tra i nemici.",
-      "La durata dei disturbi viene azzerata per tutti i nemici.",
-      "Tutti gli alleati riflettono su un personaggio a caso della squadra avversaria i disturbi per 5 turni. (Solo i disturbi annullabili vengono riflessi.)"
+      "La durata dei disturbi viene azzerata per tutti i nemici."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Infligge 170% di danni a tutti i nemici.",
+      "Infligge 185% di danni a tutti i nemici.",
       "Ruba l'ultima magia benefica annullabile da tutti i nemici e la distribuisce casualmente tra gli alleati.",
-      "Tutti gli alleati ottengono una magia benefica del 8% di Attacco per ogni effetto di stato trasferito per 2 turni."
+      "Tutti gli alleati ottengono una magia benefica del 8% di Attacco per ogni effetto di stato trasferito per 2 turni.",
+      "L'evocatore recupera 800 HP nel corso di 2 turni."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Infligge 320% di danni al bersaglio.",
-      "Se il bersaglio ha meno del 50% di Salute rimasta, infligge il 384% di danni.",
+      "Infligge 335% di danni al bersaglio.",
+      "Se il bersaglio ha meno del 50% di Salute rimasta, infligge il 400% di danni.",
       "Rimuove le magie benefiche da tutti i nemici."
      ]
     }

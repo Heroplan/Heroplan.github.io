@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Heilt alle Verbündeten um 30%.",
-      "Alle Verbündeten erhalten 15% Mana nach 3 Zügen.",
+      "Am Ende jeder Runde feuern alle Verbündeten 3 Züge lang einen Astralstrahl auf einen zufälligen Gegner ab.\n[*]Jeder Astralstrahl verursacht 75% Schaden.\n[*]Jeder Astralstrahl verringert die maximale Gesundheit des getroffenen Gegners um 75. Der Effekt ist bei Zielen mit erhöhter Gesundheit stärker. (Das max. Leben kann nicht unter 30% des ursprünglichen max. Lebens fallen.\n[*] Verstärktes Leben wird zusätzlich um 75 verringert.)",
       "Alle Verbündeten erhalten 40% Angriff für 3 Züge. Der Angriff erhöht sich um 10% mit jedem Zug, bis zu 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Verspotten ignorieren",
-     "text": "Die Spezialfähigkeit dieses Charakters wird von Verspotten nicht beeinflusst."
+     "id": "heal_on_debuff",
+     "title": "Lebensregeneration bei negativer Statusänderung",
+     "text": "Der Charakter stellt 10% Leben wieder her, wenn er eine negative Statusänderung oder einen negativen Stapel erleidet."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Fügt dem Ziel 600% Schaden zu.",
-      "Reduziert das Mana aller Gegner außer dem Ziel um 20%.",
       "Das Ziel wirkt automatisch Wechselnder blindwütiger Angriff auf einen zufälligen Verbündeten, sobald sein Mana innerhalb der nächsten 4 Züge voll ist. Wenn dieser Effekt ausgelöst wird, wird er auf den getroffenen Verbündeten übertragen und die Dauer startet von Neuem.",
-      "Entfernt sicher Boni vom Ziel. (Sicheres Entfernen umgeht Sekundäreffekte wie z. B. Schaden beim Entfernen von entfernten Statuseffekt-Boni. Externe Effekte wie passive Fähigkeiten und Familieneffekte können trotzdem aktiviert werden.)",
+      "Entfernt Boni vom Ziel.",
       "Die elementare Verbindung beschwört einen Licht-Lakaien für alle Licht-Verbündeten mit 10% LP und 15% Angriff des Wirkers."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Verlängert die Dauer der aktiven negativen Statusänderungen aller Gegner um 2 Zug.",
-      "Wild: Für 3 Runden erhalten alle Gegner[#Dynamic] 357 [#]oder[#Dynamic] 714 [#]Giftschaden pro Runde.",
-      "Alle Gegner erleiden um 50% erhöhten Schaden durch negative Statusänderungen und negative Stapel für 3 Züge."
+      "Entfernt Boni von allen Gegnern.",
+      "Verursacht 495% Schaden bei allen Gegnern.",
+      "Wild: Für 5 Runden erhalten alle Gegner[#Dynamic] 214 [#]oder[#Dynamic] 642 [#]Giftschaden pro Runde.",
+      "Alle Gegner erhalten -80% Verringerung für jede erhaltene Heilung für 5 Züge."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Statuseffekt-Dauer verlängern",
      "text": "Wenn dieser Charakter seine Spezialfähigkeit wirkt, werden alle negativen Statusänderungen aller Gegner um 1 Runde verlängert."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Mana-Verhinderung",
+     "text": "Verringert die Menge an Mana, die durch Spezialfähigkeiten, Passivfähigkeiten-Familienboni und Statuseffekte erhöht wird, um -80%. Der Effekt gilt für alle Gegner im Kampf."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Fügt dem Ziel und nahen Gegnern 450% Schaden zu.\n[*] Fügt zusätzlich 10% Schaden pro negativem Statuseffekt auf Gegnern zu – bis zu 520% Schaden insgesamt.",
+      "Fügt dem Ziel und nahen Gegnern 430% Schaden zu.\n[*] Fügt zusätzlich 10% Schaden pro negativem Statuseffekt auf Gegnern zu – bis zu 500% Schaden insgesamt.",
       "Quelle der Leiden: Die folgenden Effekte werden zu Beginn jedes Zuges auf einen zufälligen Gegner gewirkt:\n[*] -60% auf jede erhaltene Heilung für 3 Züge.\n[*] -35% Treffsicherheit für 3 Züge.\n[*]Die Quelle der Leiden wird 4 -mal aktiviert. Dieser Effekt ist hartnäckig. (Jeder Versuch, einen hartnäckigen Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Verursacht 220% Schaden bei allen Gegnern.",
-      "Wenn die Gegner weniger als 50% Leben übrig haben, wird stattdessen 264% Schaden verursacht.",
-      "Alle Verbündeten erhalten 84% Verteidigung gegen Spezialfähigkeiten für 3 Züge."
+      "Verursacht 285% Schaden bei allen Gegnern.",
+      "Wenn die Gegner weniger als 50% Leben übrig haben, wird stattdessen 330% Schaden verursacht.",
+      "Alle Verbündeten erhalten 74% Verteidigung gegen Spezialfähigkeiten für 3 Züge."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Verstärkt das Leben aller Verbündeter um 600 mit Geisteraura.\n[*] Geisteraura entfernt negative Statusänderungen sicher, bevor die Gesundheit erhöht wird, einschließlich hartnäckiger und nicht reinigbarer negativer Statusänderungen.\n[*] Die Gesundheitserhöhung steigt um +100 für jede beim Verbündeten entfernte negative Statusänderung, bis zu +300 Gesundheit.",
-      "Verbündete in der Nähe tanzen für 4 Runden den Glückstanz.\n[*]Glückstanz\n[**] 35% Angriff.\n[**] 35% Verteidigung.\n[**] 35% Manaregeneration.\n[*]Glückstänze sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
+      "Verbündete in der Nähe tanzen für 4 Runden den Glückstanz.\n[*]Glückstanz\n[**] 60% Angriff.\n[**] 50% Verteidigung.\n[**] 20% Manaregeneration.\n[*]Glückstänze sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Fügt dem Ziel und nahen Gegnern 380% Geisterhieb-Schaden zu.\n[*] Geisterhieb entfernt Boni sicher, bevor Schaden verursacht wird, einschließlich hartnäckiger und nicht aufhebbarer Boni und Tanzeffekte.\n[*] Der Schaden erhöht sich um +150 für jeden vom Gegner entfernten Bonus, bis zu +450 Schaden.",
-      "Verbündete in der Nähe tanzen für 4 Runden den Glückstanz.\n[*]Glückstanz\n[**] 35% Angriff.\n[**] 35% Verteidigung.\n[**] 35% Manaregeneration.\n[*]Glückstänze sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
+      "Fügt dem Ziel und nahen Gegnern 350% Geisterhieb-Schaden zu.\n[*] Geisterhieb entfernt Boni sicher, bevor Schaden verursacht wird, einschließlich hartnäckiger und nicht aufhebbarer Boni und Tanzeffekte.\n[*] Der Schaden erhöht sich um +350 für jeden vom Gegner entfernten Bonus, bis zu +1050 Schaden.",
+      "Verbündete in der Nähe tanzen für 4 Runden den Glückstanz.\n[*]Glückstanz\n[**] 60% Angriff.\n[**] 50% Verteidigung.\n[**] 20% Manaregeneration.\n[*]Glückstänze sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Helden werden stärker, wenn sie mit anderen einzigartigen Helden derselben Familie im Team sind.",
     "Bonus für 2 + Helden:",
-    "[*] +10% Verteidigung gegen Spezialfähigkeiten.",
+    "[*] +15% Verteidigung gegen Spezialfähigkeiten.",
     "Event-Heldenbonus",
     "Die Mitglieder dieser Familie bieten zusätzliche Vorteile im Mondneujahr-Event."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Stellt 45% Leben für alle Verbündeten wieder her. Stellt zusätzliche 2% Leben für jede negative Statusänderung des Verbündeten wieder her, bis zu 55% Leben insgesamt.",
       "Nimmt alle säuberbaren negativen Statusänderungen von allen Verbündeten und verteilt sie zufällig auf die Feinde.",
-      "Die Dauer von negativen Statusänderungen wird für alle Gegner zurückgesetzt.",
-      "Alle Verbündeten werfen 5 Züge lang negative Statusänderungen auf einen zufälligen Charakter des gegnerischen Teams zurück. (Nur säuberbare negative Statusänderungen werden zurückgeworfen.)"
+      "Die Dauer von negativen Statusänderungen wird für alle Gegner zurückgesetzt."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Verursacht 170% Schaden bei allen Gegnern.",
+      "Verursacht 185% Schaden bei allen Gegnern.",
       "Stiehlt den letzten bannbaren Bonus von allen Gegnern und verteilt ihn zufällig auf Verbündete.",
-      "Alle Verbündeten erhalten 8% Angriff pro übertragenem Statuseffekt-Bonus für 2 Züge."
+      "Alle Verbündeten erhalten 8% Angriff pro übertragenem Statuseffekt-Bonus für 2 Züge.",
+      "Der Wirker regeneriert 800 LP über 2 Züge."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Fügt dem Ziel 320% Schaden zu.",
-      "Wenn das Ziel weniger als 50% Leben übrig hat, verursacht sie stattdessen 384% Schaden.",
+      "Fügt dem Ziel 335% Schaden zu.",
+      "Wenn das Ziel weniger als 50% Leben übrig hat, verursacht sie stattdessen 400% Schaden.",
       "Entfernt Boni von allen Gegnern."
      ]
     }

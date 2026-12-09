@@ -999,16 +999,18 @@ function applyFiltersAndRender() {
         }
 
         // 文本筛选
-        // ▼▼▼ 名字筛选逻辑：空格作为"且"条件，同时匹配中文名和英文名 ▼▼▼
+        // ▼▼▼ 名字筛选逻辑：空格作为"且"条件，名字 / 英文名 / 英雄ID / 技能ID 同池匹配 ▼▼▼
         if (nameFilter) {
             const searchTerms = nameFilter.split(/\s+/).filter(term => term.length > 0);
-            // 名字搜索：同时匹配「当前语言名 / 英文名 / 英雄ID」
+            // 名字搜索：同时匹配「当前语言名 / 英文名 / 英雄ID / 技能ID」
+            // 技能 ID = `utils.js::skillIdPool`（特殊技能 + 被动 + 服装奖励被动），与语言无关。
             const haystack = (
                 (hero.name || '') + ' ' + (hero.english_name || '') + ' ' + (hero.heroId || '')
+                + ' ' + (hero.skillIdPool || '')
             ).toLowerCase();
 
             if (searchTerms.length > 1) {
-                // 所有搜索词都必须出现在「名字 + 英文名」的合并串里
+                // 所有搜索词都必须出现在「名字 + 英文名 + 英雄ID + 技能ID」的合并串里
                 const allTermsMatch = searchTerms.every(term => haystack.includes(term));
                 if (!allTermsMatch) return false;
             } else if (searchTerms.length === 1) {
@@ -1394,7 +1396,11 @@ function initializeNameAutocomplete() {
                 itemHTML += `<img loading="lazy" src="${avatarPath}" decoding="async" alt="${displayName}" class="autocomplete-avatar" onerror="this.style.display='none'">`;
             }
 
-            itemHTML += `<div class="autocomplete-text">${highlightText(displayName, searchTerm)}</div>`;
+            // 命中技能 ID 时（matchIndex ≥ 3000）名字里没有高亮可看 ⇒ 名字下补一行灰色 ID
+            const skillHint = (suggestion.matchIndex >= 3000 && suggestion.skillMatch)
+                ? `<span class="autocomplete-skill-id">${suggestion.skillMatch}</span>` : '';
+
+            itemHTML += `<div class="autocomplete-text">${highlightText(displayName, searchTerm)}${skillHint}</div>`;
 
             item.innerHTML = itemHTML;
 
@@ -1460,19 +1466,24 @@ function getHeroNameSuggestions(searchTerm) {
 
         if (!nameToSearch) return;
 
-        // ▼▼▼ 同时拿「当前语言名 / 英文名 / 英雄ID」做匹配▼▼▼
+        // ▼▼▼ 同时拿「当前语言名 / 英文名 / 英雄ID / 技能ID」做匹配▼▼▼
         const nameLower = nameToSearch.toLowerCase();
         const englishLower = (hero.english_name || '').toLowerCase();
         const idLower = (hero.heroId || '').toLowerCase();
+        const skillLower = (hero.skillIdPool || '').toLowerCase();
 
         const idxName = nameLower.indexOf(searchLower);
         const idxEn = englishLower.indexOf(searchLower);
         const idxId = idLower.indexOf(searchLower);
+        const idxSkill = skillLower.indexOf(searchLower);
+        // 命中技能 ID 时名字本身不含关键词 ⇒ 记下具体命中的那条 ID，候选行里补一行说明
+        const skillMatch = idxSkill === -1 ? '' : (skillLower.split(' ').find(x => x.indexOf(searchLower) !== -1) || '');
 
         let matchIndex = -1;
         if (idxName !== -1) matchIndex = idxName;              // 当前语言名命中，位置原样
         else if (idxEn !== -1) matchIndex = 1000 + idxEn;      // 英文名命中，加偏移让其排后
         else if (idxId !== -1) matchIndex = 2000 + idxId;      // 英雄ID命中，再排后
+        else if (idxSkill !== -1) matchIndex = 3000 + idxSkill; // 技能ID命中，最后
 
         if (matchIndex === -1) return;
         // ▲▲▲
@@ -1496,6 +1507,7 @@ function getHeroNameSuggestions(searchTerm) {
             fillValue: fillValue,
             heroId: hero.heroId,
             element: hero.elementId ? String(hero.elementId).toLowerCase() : '',
+            skillMatch: skillMatch,
             matchIndex: matchIndex
         });
     });

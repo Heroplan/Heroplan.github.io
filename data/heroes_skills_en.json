@@ -392,7 +392,7 @@
      "id": "march_of_constellations",
      "lines": [
       "Recovers 30% health for all allies.",
-      "All allies gain 15% mana after 3 turns.",
+      "At the end of each turn, all allies shoot an Astral Beam at a random enemy for 3 turns.\n[*]Each Astral Beam deals 75% damage.\n[*]Each Astral Beam reduces the Max Health of the hit enemy by 75. The effect is stronger against targets with boosted health. (Max health can't get lower than 30% of the original max health.\n[*] Any boosted health is reduced by an additional 75.)",
       "All allies get 40% attack for 3 turns. The attack increases by 10% each turn, up to 60%."
      ]
     }
@@ -60449,9 +60449,9 @@
    ],
    "passiveSkills": [
     {
-     "id": "bypass_taunt_effects",
-     "title": "Ignore Taunt",
-     "text": "This character's Special Skill is not affected by Taunt."
+     "id": "heal_on_debuff",
+     "title": "Health Recovery on Status Ailment Received",
+     "text": "This character recovers 10% health when they receive a status ailment or a negative stack."
     },
     {
      "id": "resist_buff_immunity",
@@ -60464,9 +60464,8 @@
      "id": "maddening_sun_glare",
      "lines": [
       "Deals 600% damage to the target.",
-      "Reduces the mana of all enemies except the target by 20%.",
       "The target automatically casts Shifting Mindless Attack on a random ally when mana is full at the start of a turn during 4 turns. When this effect is triggered, it shifts to the hit ally and the duration is refreshed.",
-      "Safely dispels buffs from the target. (Safe dispel bypasses secondary effects, such as damage on removal, from the removed status effect buffs. External effects such as passive skills and family effects can still activate.)",
+      "Dispels buffs from the target.",
       "Element Link summons a Holy Minion for all Holy allies with 10% HP and 15% attack inherited from the caster."
      ]
     }
@@ -60775,9 +60774,10 @@
     {
      "id": "noxious_drum",
      "lines": [
-      "Increases the duration of all enemies' active status ailments by 2 turn.",
-      "Wild: For 3 turns, all enemies receive[#Dynamic] 357 [#]or[#Dynamic] 714 [#]Poison damage each turn.",
-      "All enemies take 50% increased damage from status ailments and negative stacks for 3 turns."
+      "Dispels buffs from all enemies.",
+      "Deals 495% damage to all enemies.",
+      "Wild: For 5 turns, all enemies receive[#Dynamic] 214 [#]or[#Dynamic] 642 [#]Poison damage each turn.",
+      "All enemies get -80% decrease for any healing received for 5 turns."
      ]
     }
    ]
@@ -61636,13 +61636,18 @@
      "id": "extend_ailment_duration_on_special",
      "title": "Extend Ailment Duration",
      "text": "When this character casts their Special Skill, the duration of all ailments on all enemies is increased by 1 turn."
+    },
+    {
+     "id": "mana_generation_modifier_all_enemies_more_sources",
+     "title": "Hinder Mana",
+     "text": "Reduces the amount of mana increased by Special Skills, Passive Skills, family bonuses and status effects by -80%. The effect applies to all enemies in the battle."
     }
    ],
    "skills": [
     {
      "id": "boars_bane",
      "lines": [
-      "Deals 450% damage to target and nearby enemies.\n[*]Deals additional 10% damage for each status ailment on enemies, up to 520% damage in total.",
+      "Deals 430% damage to target and nearby enemies.\n[*]Deals additional 10% damage for each status ailment on enemies, up to 500% damage in total.",
       "Source of Ailments: The following effects are cast on a random enemy at the start of each turn:\n[*] -60% for all healing received for 3 turns.\n[*] -35% accuracy for 3 turns.\n[*]The Source of Ailments will activate 4 times. This effect is Stubborn. (Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces the duration by 1 turn or decreases activations left by 1.)"
      ]
     }
@@ -61953,9 +61958,9 @@
     {
      "id": "stylish_eclipse",
      "lines": [
-      "Deals 220% damage to all enemies.",
-      "If the enemies have less than 50% health remaining, deals 264% damage instead.",
-      "All allies get 84% defense against Special Skills for 3 turns."
+      "Deals 285% damage to all enemies.",
+      "If the enemies have less than 50% health remaining, deals 330% damage instead.",
+      "All allies get 74% defense against Special Skills for 3 turns."
      ]
     }
    ]
@@ -61982,7 +61987,7 @@
      "id": "drink_of_the_divine_dragon",
      "lines": [
       "Boosts all allies' health by 600 with Spirit Aura.\n[*] Spirit Aura safely removes status ailments before boosting health, including Stubborn and uncleansable status ailments.\n[*] Health boost increases by +100 for each ailment removed from the ally, up to +300 health.",
-      "Nearby allies dance the Fortune Dance for 4 turns.\n[*]Fortune Dance\n[**] 35% attack.\n[**] 35% defense.\n[**] 35% mana generation.\n[*]Fortune Dances stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
+      "Nearby allies dance the Fortune Dance for 4 turns.\n[*]Fortune Dance\n[**] 60% attack.\n[**] 50% defense.\n[**] 20% mana generation.\n[*]Fortune Dances stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
      ]
     }
    ]
@@ -62008,8 +62013,8 @@
     {
      "id": "sweeping_heel_of_the_golden_lion",
      "lines": [
-      "Deals 380% Spirit Slash damage to the target and nearby enemies.\n[*] Spirit Slash safely removes buffs before dealing damage, including Stubborn and undispellable buffs, and Dance effects.\n[*] Damage increases by +150 for each buff removed from the enemy, up to +450 damage.",
-      "Nearby allies dance the Fortune Dance for 4 turns.\n[*]Fortune Dance\n[**] 35% attack.\n[**] 35% defense.\n[**] 35% mana generation.\n[*]Fortune Dances stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
+      "Deals 350% Spirit Slash damage to the target and nearby enemies.\n[*] Spirit Slash safely removes buffs before dealing damage, including Stubborn and undispellable buffs, and Dance effects.\n[*] Damage increases by +350 for each buff removed from the enemy, up to +1050 damage.",
+      "Nearby allies dance the Fortune Dance for 4 turns.\n[*]Fortune Dance\n[**] 60% attack.\n[**] 50% defense.\n[**] 20% mana generation.\n[*]Fortune Dances stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
      ]
     }
    ]
@@ -62368,7 +62373,7 @@
    "familyBonus": [
     "Heroes become stronger when teamed with other unique Heroes of the same family.",
     "Bonus for 2 + Heroes:",
-    "[*] +10% Defense against Special Skills.",
+    "[*] +15% Defense against Special Skills.",
     "Event Hero Bonus",
     "The members of this family have additional perks in the Lunar New Year event."
    ],
@@ -62385,8 +62390,7 @@
      "lines": [
       "Recovers 45% health for all allies. Recovers additional 2% health for each status ailment the ally has, up to 55% health in total.",
       "Lifts all cleansable status ailments from all allies and randomly distributes them on enemies.",
-      "The duration of status ailments is reset for all enemies.",
-      "All allies reflect status ailments to a random character on the opposing team for 5 turns. (Only cleansable status ailments are reflected.)"
+      "The duration of status ailments is reset for all enemies."
      ]
     }
    ]
@@ -62412,9 +62416,10 @@
     {
      "id": "herbal_strategy",
      "lines": [
-      "Deals 170% damage to all enemies.",
+      "Deals 185% damage to all enemies.",
       "Steals the latest dispellable buff from all enemies and randomly distributes them on allies.",
-      "All allies get 8% attack per transferred status effect buff for 2 turns."
+      "All allies get 8% attack per transferred status effect buff for 2 turns.",
+      "The caster regenerates 800 HP over 2 turns."
      ]
     }
    ]
@@ -62798,8 +62803,8 @@
     {
      "id": "stylish_hit",
      "lines": [
-      "Deals 320% damage to the target.",
-      "If the target has less than 50% health remaining, deals 384% damage instead.",
+      "Deals 335% damage to the target.",
+      "If the target has less than 50% health remaining, deals 400% damage instead.",
       "Dispels buffs from all enemies."
      ]
     }

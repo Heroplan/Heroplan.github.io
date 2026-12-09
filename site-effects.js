@@ -2074,7 +2074,7 @@
             ctx.translate(x, p.y);
             ctx.rotate(p.rot);
             ctx.globalAlpha = alpha;
-            if (drawCustomSpriteAt(0, 0, size * 1.8, 0, alpha)) {
+            if (!drawCustomSpriteAt(0, 0, size * 1.8, 0, alpha)) {
                 ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
             }
             ctx.restore();

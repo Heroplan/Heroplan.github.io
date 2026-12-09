@@ -1,5 +1,31 @@
 // render.js: 负责将数据渲染到页面上，主要是英雄列表和详情模态框。
 
+/**
+ * 官方 `PassiveSkillIcon.Configure` 的两层底：
+ *   · `displayAsTrait=true` ⇒ 圆形 `passive_trait_backround`（trait 优先）；
+ *   · `passiveSkillType="Resist"` 且 id 不含 `"all"` ⇒ `resist_shield`；
+ *   · 其余 ⇒ 原图标直接当底层。
+ * 数据来自 `data/PassiveSkillIconFlags.json`；档缺失时 trait 用内置两个 id 兜底，
+ * resist 退回旧的前缀判断（仅作兼容，不再作为主口径）。
+ */
+function isTraitPassiveSkill(key) {
+    if (!key) return false;
+    return (typeof TraitPassiveSkillIds !== 'undefined')
+        && TraitPassiveSkillIds
+        && typeof TraitPassiveSkillIds.has === 'function'
+        && TraitPassiveSkillIds.has(key);
+}
+
+function isResistPassiveSkill(key) {
+    if (!key || isTraitPassiveSkill(key)) return false;
+    if (typeof ResistPassiveSkillIds !== 'undefined'
+        && ResistPassiveSkillIds
+        && typeof ResistPassiveSkillIds.has === 'function') {
+        return ResistPassiveSkillIds.has(key);
+    }
+    return String(key).startsWith('resist_');
+}
+
 /** 结果区真正的滚动容器：标题栏下方的 body；旧结构没有 body 时回退到外层。 */
 function getResultsScrollElement() {
     return uiElements.resultsScrollBody || uiElements.resultsWrapper;
@@ -2097,8 +2123,17 @@ function renderDetailsInModal(hero, context = {}) {
                 let baseIconHtml = '';    // 底层图标 (30x30)
                 let overlayIconHtml = ''; // 顶层叠加图标 (18x18)
 
-                if (skillKey.startsWith('resist_')) {
-                    // --- Resist 技能 ---
+                if (isTraitPassiveSkill(skillKey)) {
+                    // --- Trait 被动（官方 displayAsTrait=true）---
+                    // 底层是圆形 trait 底，上层仍是原被动图标（与 Resist 盾同两层结构）
+                    const traitPath = 'imgs/passive_icon/passive_trait_backround.webp';
+
+                    baseIconHtml = `<img loading="lazy" src="${traitPath}" decoding="async" class="hero-avatar-passive-icon" alt="${skillKey}" title="${skillTitle}">`;
+
+                    overlayIconHtml = `<img loading="lazy" src="${originalIconPath}" decoding="async" class="hero-avatar-passive-overlay-icon" alt="" title="${skillTitle}" onerror="this.style.display='none'">`;
+
+                } else if (isResistPassiveSkill(skillKey)) {
+                    // --- 普通 Resist 被动（官方 passiveSkillType="Resist" 且不含 all）---
                     const shieldPath = 'imgs/passive_icon/resist_shield.webp';
 
                     // 基础层是盾牌
@@ -2604,7 +2639,7 @@ function renderDetailsInModal(hero, context = {}) {
 
     // 被动技能 / 家族奖励的**大图标**（图标 40px、名字 `.big-skill-name`）：
     //   图标名走 `PassiveSkillIconCollection`（`data/PassiveSkillIconCollection.json`，由 `utils.js::loadData` 取）；
-    //   `resist_*` 仍是「盾牌底 + 原图标」两层。
+    //   底层标记走 `data/PassiveSkillIconFlags.json`：trait → 圆底，普通 Resist → 盾底，其余原图。
     //   没有图标定义 / `NULL_SPRITE` 占位 ⇒ 返回 ''（调用方只剩名字，不留破图）。
     const bigPassiveIconHTML = (key) => {
         if (!key) return '';
@@ -2612,7 +2647,14 @@ function renderDetailsInModal(hero, context = {}) {
         const iconName = coll ? coll[key] : null;
         if (!iconName || iconName === 'NULL_SPRITE') return '';
         const src = `imgs/passive_icon/${iconName}.webp`;
-        if (String(key).startsWith('resist_')) {
+        if (isTraitPassiveSkill(key)) {
+            // 官方 isTrait → 圆形 trait 底 + 原被动图标；优先于下面的 resist_ 盾牌分支
+            return `<span class="big-passive-icon-wrap">`
+                + `<img loading="lazy" src="imgs/passive_icon/passive_trait_backround.webp" decoding="async" class="big-skill-icon" alt="${key}">`
+                + `<img loading="lazy" src="${src}" decoding="async" class="big-passive-overlay-icon" alt="" onerror="this.style.display='none'">`
+                + `</span>`;
+        }
+        if (isResistPassiveSkill(key)) {
             return `<span class="big-passive-icon-wrap">`
                 + `<img loading="lazy" src="imgs/passive_icon/resist_shield.webp" decoding="async" class="big-skill-icon" alt="${key}">`
                 + `<img loading="lazy" src="${src}" decoding="async" class="big-passive-overlay-icon" alt="" onerror="this.style.display='none'">`

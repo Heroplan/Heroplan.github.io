@@ -806,6 +806,20 @@ let HERO_DYNAMIC_PARAMS_BALANCED = null;
 let PassiveSkillIconCollection = {};
 
 /**
+ * 被动图标底层标记，来自 `data/PassiveSkillIconFlags.json`
+ * （`7.提取被动图标映射表.bat` 从 `battleConfig.passiveSkills[]` 的
+ *  `displayAsTrait` / `passiveSkillType` 提取）：
+ *   · trait  = `displayAsTrait=true` ⇒ 官方用圆形 `passive_trait_backround`；
+ *   · resist = `passiveSkillType="Resist"` 且 id 不含 `"all"` ⇒ 官方用 `resist_shield`。
+ * 两者互斥，trait 优先。`resist` 为 null 表示档未到，调用方退回旧的前缀判断。
+ */
+let TraitPassiveSkillIds = new Set([
+    'resist_all_attack_effects',
+    'resist_all_defense_effects'
+]);
+let ResistPassiveSkillIds = null;
+
+/**
  * 官方动态伤害重算：`floor(攻击 × 分子 / (1000 × 分母)) × 回合`。
  * 用整数取模而不是浮点除法：整点值（`攻击×分子` 正好被 `1000×分母` 整除）在浮点下可能算成
  * `x.9999999996`，`Math.floor` 会少 1。攻击链里 `分母` 来自递增伤害的 `Σw`，普通千分比是 1。
@@ -857,7 +871,9 @@ async function loadData(lang) {
             // 平衡正文那批数值的同款参数表；允许缺失
             fetch(av('data/heroes_dynamic_balanced.json')).catch(() => null),
             // 被动图标映射（语言无关，随数据档一起取）
-            fetch(av('data/PassiveSkillIconCollection.json')).catch(() => null)
+            fetch(av('data/PassiveSkillIconCollection.json')).catch(() => null),
+            // 被动图标底层标记（语言无关；缺失时 trait 用内置兜底、resist 退回前缀判断）
+            fetch(av('data/PassiveSkillIconFlags.json')).catch(() => null)
         ]);
         // 语言表先失败时数据档的 reject 没人接 ⇒ 挂个空 catch 防 unhandledrejection（await 处仍会正常抛）
         dataReady.catch(() => {});
@@ -875,7 +891,7 @@ async function loadData(lang) {
         _skillsHydrated = false;
         _skillsEnsure = null;           // memo 与新档同生命周期（见上面的声明处注释）
 
-        const [orderRes, charsRes, typesRes, srcRes, enNameRes, costumeRes, dynRes, dynBalRes, iconMapRes] = await dataReady;
+        const [orderRes, charsRes, typesRes, srcRes, enNameRes, costumeRes, dynRes, dynBalRes, iconMapRes, flagsRes] = await dataReady;
         const orderDoc = await orderRes.json();
         const charsDoc = await charsRes.json();
         const typesDoc = await typesRes.json();
@@ -908,6 +924,16 @@ async function loadData(lang) {
             console.warn('[utils] data/PassiveSkillIconCollection.json 未取到，被动图标将全部缺省',
                 iconMapRes ? iconMapRes.status : 'fetch 失败');
             PassiveSkillIconCollection = {};
+        }
+        if (flagsRes && flagsRes.ok) {
+            const _flags = await flagsRes.json();
+            const _ids = (v) => (Array.isArray(v) ? v.filter(x => typeof x === 'string' && x) : []);
+            TraitPassiveSkillIds = new Set(_ids(_flags && _flags.trait));
+            ResistPassiveSkillIds = new Set(_ids(_flags && _flags.resist));
+        } else {
+            // 旧缓存没有这份档：trait 用内置兜底，resist 交给 render.js 的前缀兜底
+            console.warn('[utils] data/PassiveSkillIconFlags.json 未取到，resist 底层退回前缀判断',
+                flagsRes ? flagsRes.status : 'fetch 失败');
         }
 
         // ③ family → source

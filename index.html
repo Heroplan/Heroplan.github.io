@@ -15,7 +15,7 @@
          ⚠ 别再往这里加档：preload 默认 High，加多了会挤掉 defer 脚本链（Low）的带宽，
          脚本链晚到 ⇒ 启动反而更慢（语言表/小数据档预载均实测零和或负收益）。
          其余数据档由 utils.js::loadData 与语言表并行发起。 -->
-    <script src="./asset_ver.js?v=20261209d"></script>
+    <script src="./asset_ver.js?v=20261209j"></script>
     <script>
         (function () {
             if (!window.AV) return;
@@ -413,7 +413,7 @@
     </script>
     <!-- 一律使用系统字体（见 style.css 的 font-family 栈）；跨源 Web 字体渲染阻塞且 font swap 造成 CLS，勿引入。 -->
     <link rel="stylesheet" href="theme.css?v=20261201a">
-    <link rel="stylesheet" href="style.css?v=20261209l">
+    <link rel="stylesheet" href="style.css?v=20261209t">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPVF61FMD9"></script>
     <script>
@@ -587,6 +587,34 @@
                                         <span class="theme-fx-switch" aria-hidden="true"></span>
                                         <span data-lang-key="effectBgEnable">使用背景</span>
                                     </label>
+                                    <div class="theme-fx-custom-bg">
+                                        <label class="theme-fx-bg-toggle" for="theme-fx-custom-bg-enabled">
+                                            <input type="checkbox" id="theme-fx-custom-bg-enabled" aria-controls="theme-fx-custom-bg-body">
+                                            <span class="theme-fx-switch" aria-hidden="true"></span>
+                                            <span data-lang-key="effectCustomBgEnable">自定义背景</span>
+                                        </label>
+                                        <div class="theme-fx-custom-bg-body" id="theme-fx-custom-bg-body" hidden>
+                                            <label for="theme-fx-custom-bg-select" data-lang-key="effectCustomBgSelect">选择背景图片</label>
+                                            <select id="theme-fx-custom-bg-select" class="theme-fx-custom-bg-select"></select>
+                                            <div class="theme-fx-custom-bg-actions">
+                                                <button type="button" id="theme-fx-custom-bg-import" class="theme-fx-custom-bg-import" data-lang-key="effectCustomBgImport">导入图片</button>
+                                                <button type="button" id="theme-fx-custom-bg-delete" class="theme-fx-custom-bg-delete" data-lang-key="effectCustomBgDelete" hidden>删除当前图片</button>
+                                            </div>
+                                            <input type="file" id="theme-fx-custom-bg-file" accept="image/jpeg,image/png,image/webp" hidden>
+                                            <div class="theme-fx-custom-bg-status" id="theme-fx-custom-bg-status" role="status" aria-live="polite" hidden></div>
+                                            <div class="theme-fx-custom-bg-note" data-lang-key="effectCustomBgLocalOnly">图片仅保存在当前浏览器</div>
+                                        </div>
+                                    </div>
+                                    <div class="theme-fx-bg-fit">
+                                        <label for="theme-fx-bg-fit" data-lang-key="effectBgFit">显示方式</label>
+                                        <select id="theme-fx-bg-fit" class="theme-fx-bg-fit-select">
+                                            <option value="cover" data-lang-key="effectBgFitCover">铺满裁切</option>
+                                            <option value="contain" data-lang-key="effectBgFitContain">完整显示</option>
+                                            <option value="stretch" data-lang-key="effectBgFitStretch">拉伸填满</option>
+                                            <option value="tile" data-lang-key="effectBgFitTile">平铺</option>
+                                            <option value="center" data-lang-key="effectBgFitCenter">原始尺寸</option>
+                                        </select>
+                                    </div>
                                     <div class="theme-fx-bg-head">
                                         <label for="theme-fx-bg-range" data-lang-key="effectBgOpacity">背景不透明度</label>
                                         <output id="theme-fx-bg-value" for="theme-fx-bg-range">22%</output>
@@ -600,13 +628,32 @@
                                         <span class="theme-fx-switch" aria-hidden="true"></span>
                                         <span data-lang-key="effectEnable">特效开关</span>
                                     </label>
+    <div class="theme-fx-custom-fx" id="theme-fx-custom-fx" hidden>
+                                        <label class="theme-fx-bg-toggle" for="theme-fx-custom-fx-enabled">
+                                            <input type="checkbox" id="theme-fx-custom-fx-enabled" aria-controls="theme-fx-custom-fx-body">
+                                            <span class="theme-fx-switch" aria-hidden="true"></span>
+                                            <span data-lang-key="effectCustomFx">自定义主特效</span>
+                                        </label>
+                                        <div class="theme-fx-custom-fx-body" id="theme-fx-custom-fx-body" hidden>
+                                            <div class="theme-fx-custom-fx-hint" data-lang-key="effectCustomFxHint">导入图片会替换当前特效主体</div>
+                                            <label for="theme-fx-custom-fx-select" data-lang-key="effectCustomFxSelect">选择特效图片</label>
+                                            <select id="theme-fx-custom-fx-select" class="theme-fx-custom-fx-select"></select>
+                                            <div class="theme-fx-custom-fx-actions">
+                                                <button type="button" id="theme-fx-custom-fx-import" class="theme-fx-custom-fx-import" data-lang-key="effectCustomBgImport">导入图片</button>
+                                                <button type="button" id="theme-fx-custom-fx-delete" class="theme-fx-custom-fx-delete" data-lang-key="effectCustomBgDelete" hidden>删除当前图片</button>
+                                            </div>
+                                            <input type="file" id="theme-fx-custom-fx-file" accept="image/jpeg,image/png,image/webp" hidden>
+                                            <div class="theme-fx-custom-fx-status" id="theme-fx-custom-fx-status" role="status" aria-live="polite" hidden></div>
+                                            <div class="theme-fx-custom-fx-note" data-lang-key="effectCustomBgLocalOnly">图片仅保存在当前浏览器</div>
+                                        </div>
+                                    </div>
                                     <div class="theme-fx-tuning-row">
                                         <div class="theme-fx-bg-head">
                                             <label for="theme-fx-opacity-range" data-lang-key="effectOpacity">特效不透明度</label>
                                             <output id="theme-fx-opacity-value" for="theme-fx-opacity-range">100%</output>
                                             <button type="button" id="theme-fx-opacity-reset" class="theme-fx-bg-reset" data-lang-key="effectBgReset">默认</button>
                                         </div>
-                                        <input type="range" id="theme-fx-opacity-range" class="theme-fx-bg-range theme-fx-tuning-range" min="0" max="100" step="1" value="100" style="--fx-slider-fill:100%">
+                                        <input type="range" id="theme-fx-opacity-range" class="theme-fx-bg-range theme-fx-tuning-range" min="0" max="200" step="1" value="100" style="--fx-slider-fill:50%">
                                     </div>
                                     <div class="theme-fx-tuning-row">
                                         <div class="theme-fx-bg-head">
@@ -711,7 +758,7 @@
                 </div>
                 <div id="team-tags-summary-section">
                     <div id="team-tags-summary-header" role="button" tabindex="0" aria-expanded="true" aria-controls="team-tags-summary-container">
-                        <span data-lang-key="summaryTagsTitle">技能标签汇总</span>
+                        <span data-lang-key="summaryTagsTitle">技能类别汇总</span>
                         <span class="collapse-arrow" aria-hidden="true"></span>
                     </div>
                     <div id="team-tags-summary-container"></div>
@@ -1381,7 +1428,7 @@
     <script src="./utils.js?v=20261201h" defer></script>
     <script src="./state.js?v=20261201f" defer></script>
     <script src="./theme-config.js?v=20261201a" defer></script>
-    <script src="./site-effects.js?v=20261209c" defer></script>
+    <script src="./site-effects.js?v=20261209x" defer></script>
     <script src="./ui.js?v=20261209g" defer></script>
     <script src="./filters.js?v=20261201c" defer></script>
     <script src="./render.js?v=20261209d" defer></script>
@@ -1395,7 +1442,7 @@
     <script type="application/x-lazy-view" data-view="lottery" src="./lottery-ui.js?v=20261203f"></script>
     <script type="application/x-lazy-view" data-view="team" src="./team-simulator.js?v=20261209b"></script>
     <script type="application/x-lazy-view" data-view="chat" src="./chat-simulator.js?v=20261201a"></script>
-    <script src="./import-export.js?v=20261209d" defer></script>
+    <script src="./import-export.js?v=20261209j" defer></script>
     <script src="./main.js?v=20261209f" defer></script>
     <!-- 游戏存档（.eva1）导入：由「打开游戏英雄列表」按钮触发 -->
     <input type="file" id="eva1-importer-input" accept=".eva1" hidden>

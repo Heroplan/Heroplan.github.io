@@ -4099,6 +4099,330 @@ html{
 .theme-fx-bg.is-off .theme-fx-bg-range{
   opacity:.5;
 }
+.theme-fx-custom-bg{
+  margin:10px 2px 0;
+  padding-top:9px;
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+.theme-fx-bg-toggle input:disabled + .theme-fx-switch{
+  opacity:.45;
+}
+.theme-fx-custom-bg-body{
+  margin:0 2px;
+}
+.theme-fx-custom-bg-body label{
+  display:block;
+  margin:0 0 5px;
+  font-size:.72rem;
+  line-height:1.3;
+  color:var(--md-sys-color-on-surface-variant);
+}
+.theme-fx-custom-bg-select{
+  display:block;
+  width:100%;
+  min-height:34px;
+  padding:6px 8px;
+  border:1px solid var(--md-sys-color-outline);
+  border-radius:9px;
+  background-color:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-on-surface);
+  font:inherit;
+  font-size:.74rem;
+  line-height:1.25;
+  cursor:pointer;
+  text-overflow:ellipsis;
+}
+.theme-fx-custom-bg-select:hover{
+  border-color:var(--md-sys-color-primary);
+}
+.theme-fx-custom-bg-select:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:1px;
+}
+.theme-fx-custom-bg-select:disabled{
+  cursor:not-allowed;
+  opacity:.6;
+}
+.theme-fx-custom-bg-select option{
+  background-color:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-on-surface);
+}
+.theme-fx-custom-bg-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:7px;
+}
+.theme-fx-custom-bg-import,
+.theme-fx-custom-bg-delete{
+  min-height:30px;
+  min-width:0;
+  padding:4px 9px;
+  border:1px solid var(--md-sys-color-outline);
+  border-radius:8px;
+  background:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-primary);
+  font:inherit;
+  font-size:.72rem;
+  line-height:1.25;
+  cursor:pointer;
+}
+.theme-fx-custom-bg-import:hover,
+.theme-fx-custom-bg-delete:hover{
+  border-color:var(--md-sys-color-primary);
+  background:color-mix(in srgb, var(--md-sys-color-primary) 8%, var(--md-sys-color-surface-container-high));
+}
+.theme-fx-custom-bg-import:focus-visible,
+.theme-fx-custom-bg-delete:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:1px;
+}
+.theme-fx-custom-bg-import:disabled,
+.theme-fx-custom-bg-delete:disabled{
+  cursor:not-allowed;
+  opacity:.5;
+}
+.theme-fx-custom-bg-delete{
+  margin-left:auto;
+  color:var(--md-sys-color-error);
+  border-color:color-mix(in srgb, var(--md-sys-color-error) 45%, var(--md-sys-color-outline));
+}
+.theme-fx-custom-bg-delete:hover{
+  border-color:var(--md-sys-color-error);
+  background:color-mix(in srgb, var(--md-sys-color-error) 9%, var(--md-sys-color-surface-container-high));
+}
+.theme-fx-custom-bg-delete[hidden]{
+  display:none !important;
+}
+.theme-fx-custom-bg-status{
+  margin:6px 2px 0;
+  font-size:.68rem;
+  line-height:1.4;
+  color:var(--md-sys-color-error);
+}
+.theme-fx-custom-bg-status[hidden]{
+  display:none !important;
+}
+.theme-fx-custom-bg-note{
+  margin:4px 2px 0;
+  font-size:.66rem;
+  line-height:1.35;
+  color:var(--md-sys-color-on-surface-variant);
+  opacity:.8;
+}
+.theme-fx-custom-fx{
+  margin:10px 2px 0;
+  padding-top:9px;
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+.theme-fx-custom-fx[hidden]{
+  display:none !important;
+}
+.theme-fx-custom-fx-head{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin:0 2px 7px;
+}
+.theme-fx-custom-fx-head > span:first-child{
+  font-size:.78rem;
+  line-height:1.3;
+  font-weight:600;
+  color:var(--md-sys-color-on-surface);
+}
+.theme-fx-custom-fx-hint{
+  font-size:.66rem;
+  line-height:1.35;
+  color:var(--md-sys-color-on-surface-variant);
+  opacity:.82;
+}
+.theme-fx-custom-fx-body{
+  margin:0 2px;
+}
+.theme-fx-custom-fx-body > label,
+.theme-fx-custom-fx-motion label{
+  display:block;
+  margin:0 0 5px;
+  font-size:.72rem;
+  line-height:1.3;
+  color:var(--md-sys-color-on-surface-variant);
+}
+.theme-fx-custom-fx-select,
+.theme-fx-custom-fx-motion-select{
+  display:block;
+  width:100%;
+  min-height:34px;
+  padding:6px 8px;
+  border:1px solid var(--md-sys-color-outline);
+  border-radius:9px;
+  background-color:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-on-surface);
+  font:inherit;
+  font-size:.74rem;
+  line-height:1.25;
+  cursor:pointer;
+  text-overflow:ellipsis;
+}
+.theme-fx-custom-fx-select:hover,
+.theme-fx-custom-fx-motion-select:hover{
+  border-color:var(--md-sys-color-primary);
+}
+.theme-fx-custom-fx-select:focus-visible,
+.theme-fx-custom-fx-motion-select:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:1px;
+}
+.theme-fx-custom-fx-select:disabled,
+.theme-fx-custom-fx-motion-select:disabled{
+  cursor:not-allowed;
+  opacity:.6;
+}
+.theme-fx-custom-fx-select option,
+.theme-fx-custom-fx-motion-select option{
+  background-color:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-on-surface);
+}
+.theme-fx-custom-fx-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:7px;
+}
+.theme-fx-custom-fx-import,
+.theme-fx-custom-fx-delete{
+  min-height:30px;
+  min-width:0;
+  max-width:100%;
+  padding:4px 9px;
+  border:1px solid var(--md-sys-color-outline);
+  border-radius:8px;
+  background:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-primary);
+  font:inherit;
+  font-size:.72rem;
+  line-height:1.25;
+  white-space:normal;
+  cursor:pointer;
+}
+.theme-fx-custom-fx-import:hover,
+.theme-fx-custom-fx-delete:hover{
+  border-color:var(--md-sys-color-primary);
+  background:color-mix(in srgb, var(--md-sys-color-primary) 8%, var(--md-sys-color-surface-container-high));
+}
+.theme-fx-custom-fx-import:focus-visible,
+.theme-fx-custom-fx-delete:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:1px;
+}
+.theme-fx-custom-fx-import:disabled,
+.theme-fx-custom-fx-delete:disabled{
+  cursor:not-allowed;
+  opacity:.5;
+}
+.theme-fx-custom-fx-delete{
+  margin-left:auto;
+  color:var(--md-sys-color-error);
+  border-color:color-mix(in srgb, var(--md-sys-color-error) 45%, var(--md-sys-color-outline));
+}
+.theme-fx-custom-fx-delete:hover{
+  border-color:var(--md-sys-color-error);
+  background:color-mix(in srgb, var(--md-sys-color-error) 9%, var(--md-sys-color-surface-container-high));
+}
+.theme-fx-custom-fx-delete[hidden]{
+  display:none !important;
+}
+.theme-fx-custom-fx-status{
+  margin:6px 2px 0;
+  font-size:.68rem;
+  line-height:1.4;
+  color:var(--md-sys-color-on-surface-variant);
+  opacity:.82;
+}
+.theme-fx-custom-fx-status.is-error{
+  color:var(--md-sys-color-error);
+  opacity:1;
+}
+.theme-fx-custom-fx-status[hidden]{
+  display:none !important;
+}
+.theme-fx-custom-fx-note{
+  margin:4px 2px 0;
+  font-size:.66rem;
+  line-height:1.35;
+  color:var(--md-sys-color-on-surface-variant);
+  opacity:.8;
+}
+.theme-fx-custom-fx-motion{
+  margin:9px 2px 0;
+  padding-top:8px;
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+@media (max-width:520px){
+  .theme-fx-custom-fx-actions{
+    align-items:stretch;
+  }
+  .theme-fx-custom-fx-import,
+  .theme-fx-custom-fx-delete{
+    flex:1 1 100%;
+  }
+  .theme-fx-custom-fx-delete{
+    margin-left:0;
+  }
+}
+.theme-fx-bg-fit{
+  margin:10px 2px 0;
+  padding-top:9px;
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+.theme-fx-bg-fit label{
+  display:block;
+  margin:0 0 5px;
+  font-size:.72rem;
+  line-height:1.3;
+  color:var(--md-sys-color-on-surface-variant);
+}
+.theme-fx-bg-fit-select{
+  display:block;
+  width:100%;
+  min-height:34px;
+  padding:6px 8px;
+  border:1px solid var(--md-sys-color-outline);
+  border-radius:9px;
+  background-color:var(--md-sys-color-surface-container-high);
+  color:var(--md-sys-color-on-surface);
+  font:inherit;
+  font-size:.74rem;
+  line-height:1.25;
+  cursor:pointer;
+}
+.theme-fx-bg-fit-select:hover{
+  border-color:var(--md-sys-color-primary);
+}
+.theme-fx-bg-fit-select:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:1px;
+}
+.theme-fx-bg-fit-select:disabled{
+  cursor:not-allowed;
+  opacity:.6;
+}
+.theme-fx-bg.is-off .theme-fx-bg-fit{
+  opacity:.5;
+}
+/* 关闭“使用背景”后，开关下方的自定义背景、显示方式和不透明度一起收起。 */
+.theme-fx-bg.is-off > .theme-fx-custom-bg,
+.theme-fx-bg.is-off > .theme-fx-bg-fit,
+.theme-fx-bg.is-off > .theme-fx-bg-head,
+.theme-fx-bg.is-off > .theme-fx-bg-range{
+  display:none !important;
+}
+/* 关闭“特效开关”后，下方的主特效和透明度/速度/密度设置一起收起。 */
+.theme-fx-tuning.is-off .theme-fx-custom-fx,
+.theme-fx-tuning.is-off .theme-fx-tuning-row{
+  display:none !important;
+}
 .theme-fx-bg-range:disabled,
 .theme-fx-bg-reset:disabled{
   cursor:not-allowed;
@@ -4284,6 +4608,17 @@ html.site-fx-on #lang-options{
   background-repeat:no-repeat;
 }
 
+/* 背景显示方式统一由 JS 写 --fx-bg-*，覆盖上面四处 cover/center/no-repeat；
+   tile 用原图尺寸重复，stretch 用 100% 100%，contain/center 保留完整图。 */
+html.site-fx-on body,
+html.site-fx-on dialog.modal-dialog:is(#modal,#filters-modal,#help-modal,#import-settings-modal,#export-settings-modal,#multi-select-modal,#lb-talent-help-modal,#summon-summary-modal,#image-modal,#elemental-modal,#redeem-codes-modal),
+html.site-fx-on .theme-picker-menu,
+html.site-fx-on #lang-options{
+  background-size:var(--fx-bg-size,cover);
+  background-position:var(--fx-bg-position,center);
+  background-repeat:var(--fx-bg-repeat,no-repeat);
+}
+
 /* 对话框/主页卡片的“子表面”：大面板保留 42% 表面色、标签保留 70%，
    这样原画不只停在弹窗外框，卡片内部也能透出一层纹理；文字仍压在高比例主题色上。 */
 html.site-fx-on dialog.modal-dialog :is(
@@ -4317,7 +4652,8 @@ html.site-fx-on .hero-card{
 /* 2026-12-08：特效设置关闭时收起底图/速度/密度；特殊页面与工具面板的遗留实色底也铺原画。
    这些区域在各自页面里多用纯白/浅灰填充，不跟着弹窗外框透出原画，单独降到 40–42% 表面色。 */
 .theme-fx-bg[hidden],
-.theme-fx-tuning[hidden]{display:none !important}
+.theme-fx-tuning[hidden],
+.theme-fx-custom-bg-body[hidden]{display:none !important}
 
 html.site-fx-on #filters-modal :is(
   .filter-card,

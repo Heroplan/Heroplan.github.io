@@ -7,6 +7,11 @@
  *   · 每颗粒子的透明度按 `y / 视口高` 衰减 ⇒ 从上至下渐隐，底部完全透明；
  *   · 每种特效对应一张 herocard 原画；底图开关打开时，body 与所有对话框用同一张图铺底，
  *     浓度由 `site_fx_bg` 控制，面板里的滑杆实时预览；开关状态写 `site_fx_bg_on`；
+ *   · “自定义背景”打开后可用下拉框从 imgs/herocard 中另选原画覆盖当前特效的默认底图，
+ *     也可以导入本机图片；导入图存 IndexedDB（Cookie 只记 `user:` 开头的引用），
+ *     选择写 `site_fx_custom_bg`，开关写 `site_fx_custom_bg_on`；关闭后回到当前特效默认图；
+ *   · 背景显示方式写 `site_fx_bg_fit`：cover / contain / stretch / tile / center，
+ *     统一写 `--fx-bg-size/repeat/position`，body、对话框与主题浮层共用；
  *   · 飘落速度/粒子密度/粒子不透明度分别写 `site_fx_speed` / `site_fx_density` / `site_fx_opacity`；
  *   · 特效选择与背景原画分开记：`site_fx` 控制当前粒子/全局关闭，`site_fx_card` 保留当前背景；
  *     顶部“关闭特效”是全局开关；下方“特效开关”和“使用背景”独立记忆，切换特效时不会被强制恢复；
@@ -14,7 +19,8 @@
  *     闪电在顶部随机折线落下，蜘蛛从视口顶部吊丝直坠后爬回顶部，其余为飘落类；
  *   · 省电：标签页隐藏停 rAF、DPR 上限 2、粒子数随视口面积缩放（手机自然减量）。
  *
- * 对外接口：window.SiteEffects.get() / .set(id, {persist:false}) / .setBg(pct) / .setBgEnabled(bool)
+ * 对外接口：window.SiteEffects.get() / .set(id, {persist:false}) / .setBg(pct) / .setBgEnabled(bool) / .setBgFit(mode)
+ *           / .setCustomBg(file) / .setCustomBgEnabled(bool)
  *           / .setSpeed(pct) / .setDensity(pct) / .setOpacity(pct)
  *
  * 粒子算法参考（均为 MIT 许可）：
@@ -30,6 +36,12 @@
     var CARD_COOKIE = 'site_fx_card';
     var BG_COOKIE = 'site_fx_bg';
     var BG_ON_COOKIE = 'site_fx_bg_on';
+    var BG_FIT_COOKIE = 'site_fx_bg_fit';
+    var CUSTOM_BG_COOKIE = 'site_fx_custom_bg';
+    var CUSTOM_BG_ON_COOKIE = 'site_fx_custom_bg_on';
+    var CUSTOM_FX_COOKIE = 'site_fx_custom_fx';
+    var CUSTOM_FX_ON_COOKIE = 'site_fx_custom_fx_on';
+    var CUSTOM_FX_MOTION_COOKIE = 'site_fx_custom_fx_motion';
     var FX_ON_COOKIE = 'site_fx_on';
     var SPEED_COOKIE = 'site_fx_speed';
     var DENSITY_COOKIE = 'site_fx_density';
@@ -39,11 +51,55 @@
     var SPEED_DEFAULT = 100;
     var DENSITY_DEFAULT = 100;
     var OPACITY_DEFAULT = 100;
+    var OPACITY_MIN = 0;
+    var OPACITY_MAX = 200;
     var SPEED_MIN = 50;
     var SPEED_MAX = 200;
     var DENSITY_MIN = 30;
     var DENSITY_MAX = 200;
     var CARD_DIR = 'imgs/herocard/';
+
+    /* 用户导入的背景图存 IndexedDB；Cookie 里只保存 `user:<id>` 引用，避免超长 data URL
+       塞进 Cookie。导入图会先等比缩到最长边 2560px 再转 WebP，20MB 原图也够用。 */
+    var USER_BG_PREFIX = 'user:';
+    var USER_BG_DB_NAME = 'heroplan_custom_bg';
+    var USER_BG_DB_VERSION = 1;
+    var USER_BG_STORE = 'images';
+    var USER_BG_MAX_BYTES = 20 * 1024 * 1024;
+    var USER_BG_MAX_DIM = 2560;
+    var USER_BG_QUALITY = 0.85;
+    var USER_BG_TYPE_RE = /^image\/(jpeg|png|webp)$/i;
+    var USER_BG_EXT_RE = /\.(jpe?g|png|webp)$/i;
+
+    /* 自定义特效图：独立库，避免和背景图混在一起；作为主特效粒子绘制。
+       只接受本机导入，Cookie 记 `fx:<id>`；最长边 1024 足够粒子尺寸，也省内存。 */
+    var USER_FX_PREFIX = 'fx:';
+    var USER_FX_DB_NAME = 'heroplan_custom_fx';
+    var USER_FX_DB_VERSION = 1;
+    var USER_FX_STORE = 'images';
+    var USER_FX_MAX_BYTES = 20 * 1024 * 1024;
+    var USER_FX_MAX_DIM = 1024;
+    var USER_FX_QUALITY = 0.92;
+
+    /* 自定义特效的运动方式：飘落 / 上升 / 横向飞过 / 原地漂浮。 */
+    var CUSTOM_FX_MOTION_DEFAULT = 'fall';
+    var CUSTOM_FX_MOTIONS = {
+        fall: 1,
+        rise: 1,
+        drift: 1,
+        float: 1
+    };
+
+    /* 背景显示方式：CSS 变量统一挂到 <html>，body/对话框/主题浮层共用。
+       tile 用原图尺寸重复；center 用原图尺寸居中；stretch 才会非等比拉伸。 */
+    var BG_FIT_DEFAULT = 'cover';
+    var BG_FITS = {
+        cover:   { size: 'cover',      repeat: 'no-repeat', position: 'center' },
+        contain: { size: 'contain',    repeat: 'no-repeat', position: 'center' },
+        stretch: { size: '100% 100%',  repeat: 'no-repeat', position: 'center' },
+        tile:    { size: 'auto',       repeat: 'repeat',    position: 'left top' },
+        center:  { size: 'auto',       repeat: 'no-repeat', position: 'center' }
+    };
 
     /* 每种特效对应的 herocard 原画。顺序不决定 UI 顺序，UI 顺序写在 index.html。 */
     var EFFECTS = {
@@ -66,6 +122,123 @@
         spider: { card: 'herocard_rodent.webp' }
     };
 
+    /* imgs/herocard 下全部可用于自定义背景的原画。
+       浏览器不能枚举静态目录，这里保留清单；新增原画时同步补一行即可。
+       下拉框只接受清单内的文件名，避免 Cookie 被改写成任意路径。 */
+    var CUSTOM_BG_FILES = [
+        'herocard_american_football.webp',
+        'herocard_astral.webp',
+        'herocard_ballerina.webp',
+        'herocard_bard.webp',
+        'herocard_beachparty.webp',
+        'herocard_beauty_beast.webp',
+        'herocard_beowulf.webp',
+        'herocard_blue_alt.webp',
+        'herocard_blue_cute.webp',
+        'herocard_blue.webp',
+        'herocard_castle.webp',
+        'herocard_champions.webp',
+        'herocard_christmas.webp',
+        'herocard_circus.webp',
+        'herocard_construct.webp',
+        'herocard_dryad.webp',
+        'herocard_elemental.webp',
+        'herocard_fables.webp',
+        'herocard_faun.webp',
+        'herocard_fleurdesang.webp',
+        'herocard_fluffygargoyle.webp',
+        'herocard_fortune.webp',
+        'herocard_fox.webp',
+        'herocard_gargoyle.webp',
+        'herocard_garrison_guard.webp',
+        'herocard_ghost.webp',
+        'herocard_goblin.webp',
+        'herocard_green_alt.webp',
+        'herocard_green_cute.webp',
+        'herocard_green.webp',
+        'herocard_guardian.webp',
+        'herocard_guestip1_blue.webp',
+        'herocard_guestip1_green.webp',
+        'herocard_guestip1_purple.webp',
+        'herocard_guestip1_red.webp',
+        'herocard_guestip1_yellow.webp',
+        'herocard_harpy.webp',
+        'herocard_journey.webp',
+        'herocard_kalevala.webp',
+        'herocard_kingdom.webp',
+        'herocard_knights.webp',
+        'herocard_lunar.webp',
+        'herocard_magic_carpet.webp',
+        'herocard_magic.webp',
+        'herocard_mahayoddha.webp',
+        'herocard_masquerade.webp',
+        'herocard_mighty_pet.webp',
+        'herocard_mimic_training_blue.webp',
+        'herocard_mimic_training_green.webp',
+        'herocard_mimic_training_purple.webp',
+        'herocard_mimic_training_red.webp',
+        'herocard_mimic_training_yellow.webp',
+        'herocard_monsterisland.webp',
+        'herocard_moths.webp',
+        'herocard_musketeer.webp',
+        'herocard_mystery.webp',
+        'herocard_ninja.webp',
+        'herocard_nutcracker.webp',
+        'herocard_outlaw.webp',
+        'herocard_owl.webp',
+        'herocard_pirate.webp',
+        'herocard_purple_alt.webp',
+        'herocard_purple_cute.webp',
+        'herocard_purple.webp',
+        'herocard_red_alt.webp',
+        'herocard_red_cute.webp',
+        'herocard_red.webp',
+        'herocard_rodent.webp',
+        'herocard_ronin.webp',
+        'herocard_s2atlantis.webp',
+        'herocard_s2lagoon.webp',
+        'herocard_s2oriental.webp',
+        'herocard_s3menacing.webp',
+        'herocard_s3mountains.webp',
+        'herocard_s3stronghold.webp',
+        'herocard_s4.webp',
+        'herocard_s5moon.webp',
+        'herocard_s5sun.webp',
+        'herocard_scoundrel.webp',
+        'herocard_shadow.webp',
+        'herocard_shark.webp',
+        'herocard_slayers.webp',
+        'herocard_slime.webp',
+        'herocard_spring.webp',
+        'herocard_stainedglass_blue.webp',
+        'herocard_stainedglass_green.webp',
+        'herocard_stainedglass_purple.webp',
+        'herocard_stainedglass_red.webp',
+        'herocard_stainedglass_yellow.webp',
+        'herocard_stylish_blue.webp',
+        'herocard_stylish_green.webp',
+        'herocard_stylish_purple.webp',
+        'herocard_stylish_red.webp',
+        'herocard_stylish_yellow.webp',
+        'herocard_styx.webp',
+        'herocard_summer.webp',
+        'herocard_tales1.webp',
+        'herocard_tales2.webp',
+        'herocard_temple.webp',
+        'herocard_titan_hunter.webp',
+        'herocard_trainer.webp',
+        'herocard_valentines.webp',
+        'herocard_vampires.webp',
+        'herocard_vegetable.webp',
+        'herocard_villains.webp',
+        'herocard_wild_cat.webp',
+        'herocard_wild_west.webp',
+        'herocard_wonderland.webp',
+        'herocard_yellow_alt.webp',
+        'herocard_yellow_cute.webp',
+        'herocard_yellow.webp'
+    ].sort();
+
     var VALID = { none: 1 };
     for (var effectId in EFFECTS) {
         if (Object.prototype.hasOwnProperty.call(EFFECTS, effectId)) VALID[effectId] = 1;
@@ -75,6 +248,9 @@
     var backgroundId = 'none';
     var bgPct = BG_DEFAULT;
     var bgEnabled = true;
+    var bgFit = BG_FIT_DEFAULT;
+    var customBgEnabled = false;
+    var customBgFile = '';
     var fxEnabled = true;
     var speedPct = SPEED_DEFAULT;
     var densityPct = DENSITY_DEFAULT;
@@ -85,6 +261,38 @@
     var bgSlider = null;
     var bgValue = null;
     var bgReset = null;
+    var bgFitSelect = null;
+    var customBgSwitch = null;
+    var customBgSelect = null;
+    var customBgBody = null;
+    var customBgImport = null;
+    var customBgDelete = null;
+    var customBgFileInput = null;
+    var customBgStatus = null;
+    var userBgEntries = {};       // token -> {record, url}
+    var userBgDbPromise = null;
+    var userBgLoadPromise = null;
+    var userBgBusy = false;
+
+    var customFxFile = '';
+    var customFxMotion = CUSTOM_FX_MOTION_DEFAULT;
+    var customFxEnabled = false;
+    var customFxImage = null;
+    var customFxAspect = 1;
+    var customFxPanel = null;
+    var customFxToggle = null;
+    var customFxBody = null;
+    var customFxSelect = null;
+    var customFxImport = null;
+    var customFxDelete = null;
+    var customFxFileInput = null;
+    var customFxStatus = null;
+    var customFxMotionSelect = null;
+    var customFxMotionRow = null;
+    var userFxEntries = {};       // token -> {record, url}
+    var userFxDbPromise = null;
+    var userFxLoadPromise = null;
+    var userFxBusy = false;
     var speedSlider = null;
     var speedValue = null;
     var speedReset = null;
@@ -108,6 +316,7 @@
     var meteorTimer = 0;
     var sparks = [];
     var flashes = [];
+    var fireworkRockets = [];
     var bubblePops = [];
     var fireworkTimer = 0;
     var spiderBabies = [];
@@ -170,6 +379,17 @@
         } catch (e) { }
     }
 
+    /** 取当前语言 i18n 文案；i18n 是页面级 `window.i18n[state.currentLang]`，不在 Lang.t 的表里。
+        语言表尚未加载时用传入的中文兜底。 */
+    function tr(key, fallback) {
+        try {
+            var lang = window.state && window.state.currentLang;
+            var dict = window.i18n && window.i18n[lang];
+            if (dict && typeof dict[key] === 'string') return dict[key];
+        } catch (e) { }
+        return fallback || key;
+    }
+
     function normalize(id) {
         return (id && VALID[id] === 1) ? id : 'none';
     }
@@ -178,6 +398,10 @@
         var n = parseInt(value, 10);
         if (!isFinite(n)) return BG_DEFAULT;
         return Math.max(0, Math.min(100, n));
+    }
+
+    function normalizeBgFit(value) {
+        return (value && Object.prototype.hasOwnProperty.call(BG_FITS, value)) ? value : BG_FIT_DEFAULT;
     }
 
     function normalizePct(value, min, max, fallback) {
@@ -195,12 +419,53 @@
     }
 
     function normalizeOpacity(value) {
-        return normalizePct(value, 0, 100, OPACITY_DEFAULT);
+        return normalizePct(value, OPACITY_MIN, OPACITY_MAX, OPACITY_DEFAULT);
     }
 
     function normalizeBgOn(value) {
         if (value === null || value === undefined || value === '') return true;
         return value !== '0' && value !== 'false';
+    }
+
+    function normalizeCustomOn(value) {
+        return value === '1' || value === 'true';
+    }
+
+    function isUserBgToken(value) {
+        return typeof value === 'string' && /^user:bg_[a-z0-9_]+$/i.test(value);
+    }
+
+    function normalizeCustomFile(value) {
+        if (value && CUSTOM_BG_FILES.indexOf(value) !== -1) return value;
+        return isUserBgToken(value) ? value : '';
+    }
+
+    function userBgIdOf(token) {
+        return token.slice(USER_BG_PREFIX.length);
+    }
+
+    function isUserFxToken(value) {
+        return typeof value === 'string' && /^fx:[a-z0-9_]+$/i.test(value);
+    }
+
+    function normalizeCustomFxFile(value) {
+        return isUserFxToken(value) ? value : '';
+    }
+
+    function normalizeCustomFxMotion(value) {
+        return (value && Object.prototype.hasOwnProperty.call(CUSTOM_FX_MOTIONS, value))
+            ? value : CUSTOM_FX_MOTION_DEFAULT;
+    }
+
+    function userFxIdOf(token) {
+        return token.slice(USER_FX_PREFIX.length);
+    }
+
+    /** 打开自定义背景但还没选过图时，先用当前特效的默认原画，视觉上不跳图。 */
+    function defaultCustomBgFile() {
+        var fx = EFFECTS[backgroundId];
+        if (fx && CUSTOM_BG_FILES.indexOf(fx.card) !== -1) return fx.card;
+        return CUSTOM_BG_FILES[0] || '';
     }
 
     /** 从上至下渐隐：顶部 5% 淡入（避免凭空冒出），之后按 (1 - y/H)^1.05 衰减。 */
@@ -341,6 +606,27 @@
         return c;
     }
 
+    /* 透明度滑杆允许到 200%：默认 100% 不改变粒子 alpha，超过 100% 时把
+       每帧写入的 globalAlpha 按倍率放大（上限 1），而不是只改整块画布的 CSS opacity。 */
+    function installOpacityScaler(context) {
+        var proto = Object.getPrototypeOf(context);
+        var desc = proto && Object.getOwnPropertyDescriptor(proto, 'globalAlpha');
+        if (!desc || !desc.get || !desc.set) return;
+        Object.defineProperty(context, 'globalAlpha', {
+            configurable: true,
+            enumerable: true,
+            get: function () {
+                return desc.get.call(context);
+            },
+            set: function (value) {
+                var n = Number(value);
+                if (!isFinite(n)) n = 1;
+                desc.set.call(context, Math.max(0, Math.min(1, n * opacityFactor)));
+            }
+        });
+        context.globalAlpha = 1;
+    }
+
     function ensureCanvas() {
         if (canvas) return;
         canvas = document.createElement('canvas');
@@ -350,6 +636,7 @@
         canvas.setAttribute('popover', 'manual');
         document.body.appendChild(canvas);
         ctx = canvas.getContext('2d');
+        installOpacityScaler(ctx);
         glowSprite = makeGlowSprite('255, 255, 255', 0.95);
         meteorLightSprite = makeGlowSprite('110, 150, 210', 0.95);
         snowLightSprite = makeSnowflakeSprite(false);
@@ -1331,6 +1618,7 @@
         meteorTimer = 0;
         sparks = [];
         flashes = [];
+        fireworkRockets = [];
         bubblePops = [];
         fireworkTimer = 0;
         spiderBabies = [];
@@ -1725,11 +2013,8 @@
         });
     }
 
-    function spawnFirework(initial) {
-        var palette = document.documentElement.classList.contains('dark-theme') ? FIREWORK_DARK : FIREWORK_LIGHT;
-        var color = palette[(Math.random() * palette.length) | 0];
-        var bx = rand(W * 0.12, W * 0.88);
-        var by = initial ? rand(H * 0.12, H * 0.5) : rand(H * 0.08, H * 0.42);
+    /** 烟花爆炸：只负责炸开的火花和闪光，升空阶段由 fireworkRockets 处理。 */
+    function explodeFirework(x, y, color) {
         var d = density();
         var count = Math.round(rand(55, 80) * Math.max(0.55, Math.min(1.1, d)));
         var baseSpeed = rand(110, 280) * Math.min(1, Math.max(0.6, W / 1200));
@@ -1737,10 +2022,10 @@
             var ang = rand(0, Math.PI * 2);
             var sp = rand(0.35, 1) * baseSpeed;
             sparks.push({
-                x: bx,
-                y: by,
-                px: bx,
-                py: by,
+                x: x,
+                y: y,
+                px: x,
+                py: y,
                 vx: Math.cos(ang) * sp,
                 vy: Math.sin(ang) * sp,
                 life: 0,
@@ -1751,7 +2036,23 @@
                 grav: rand(45, 70)
             });
         }
-        flashes.push({ x: bx, y: by, life: 0, ttl: 0.24, color: color });
+        flashes.push({ x: x, y: y, life: 0, ttl: 0.24, color: color });
+    }
+
+    /** 从页面底部发射一枚烟花；到达高点后再爆炸。 */
+    function spawnFirework(initial) {
+        var palette = document.documentElement.classList.contains('dark-theme') ? FIREWORK_DARK : FIREWORK_LIGHT;
+        var color = palette[(Math.random() * palette.length) | 0];
+        var targetY = rand(H * 0.10, H * 0.40);
+        var startY = initial ? H + rand(4, 90) : H + rand(8, 44);
+        fireworkRockets.push({
+            x: rand(W * 0.12, W * 0.88),
+            y: startY,
+            targetY: targetY,
+            vx: rand(-15, 15),
+            vy: -rand(360, 520),
+            color: color
+        });
     }
 
     function drawSnow(dt, dark) {
@@ -1773,7 +2074,9 @@
             ctx.translate(x, p.y);
             ctx.rotate(p.rot);
             ctx.globalAlpha = alpha;
-            ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+            if (drawCustomSpriteAt(0, 0, size * 1.8, 0, alpha)) {
+                ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+            }
             ctx.restore();
         }
         ctx.globalAlpha = 1;
@@ -1801,6 +2104,7 @@
 
     function drawPetal(p, alpha) {
         var size = p.s * 2.3;
+        if (drawCustomSpriteAt(p.x, p.y, size * 1.6, p.rot, alpha)) return;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
@@ -1824,6 +2128,7 @@
             if (p.x < -60) p.x = W + 40;
             var alpha = p.a * fadeAt(p.y);
             if (alpha <= 0.01) continue;
+            if (drawCustomSpriteAt(p.x, p.y, Math.max(24, p.len * 2.2), Math.atan2(p.vy, p.vx), alpha)) continue;
             var tx = p.x - p.vx * (p.len / p.vy);
             var ty = p.y - p.len;
             ctx.globalAlpha = alpha;
@@ -2061,7 +2366,10 @@
 
             var gs = 36;
             ctx.globalAlpha = alpha * 0.95;
-            ctx.drawImage(dark ? glowSprite : meteorLightSprite, p.x - gs / 2, p.y - gs / 2, gs, gs);
+            // 自定义主特效：尾巴已经画好，只把流星头部换成用户图片。
+            if (!drawCustomSpriteAt(p.x, p.y, Math.max(48, p.width * 22), Math.atan2(p.vy, p.vx), alpha)) {
+                ctx.drawImage(dark ? glowSprite : meteorLightSprite, p.x - gs / 2, p.y - gs / 2, gs, gs);
+            }
         }
         ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = 1;
@@ -2090,6 +2398,7 @@
             var alpha = p.a * fadeAt(p.y);
             if (alpha <= 0.01) continue;
             var size = p.s * 2.9;
+            if (drawCustomSpriteAt(p.x, p.y, size, p.rot, alpha)) continue;
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
@@ -2115,6 +2424,7 @@
             var alpha = p.a * fadeAt(p.y);
             if (alpha <= 0.01) continue;
             var size = p.s * sizeFactor;
+            if (drawCustomSpriteAt(p.x, p.y, size, p.rot, alpha)) continue;
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
@@ -2142,6 +2452,7 @@
             if (alpha <= 0.01) continue;
             // 糖纸圆形糖画在画布中心更“瘦”，稍微放大一点，和 J 型糖棍混在一起才不被压住。
             var size = p.s * (p.sprite % 2 ? 4.15 : 3.6);
+            if (drawCustomSpriteAt(p.x, p.y, size, p.rot, alpha)) continue;
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
@@ -2168,6 +2479,7 @@
             var alpha = p.a * fadeAt(p.y);
             if (alpha <= 0.01) continue;
             var size = p.s * 2.6;
+            if (drawCustomSpriteAt(p.x, p.y, size, p.rot, alpha)) continue;
             var pulse = 0.93 + 0.07 * Math.sin(p.phase * 2.2);
             ctx.save();
             ctx.translate(p.x, p.y);
@@ -2209,6 +2521,7 @@
             ctx.lineTo(p.x, y);
             ctx.stroke();
             ctx.globalAlpha = alpha;
+            if (drawCustomSpriteAt(p.x, y, w, Math.sin(p.phase) * 0.04, alpha, p.vx > 0)) continue;
             ctx.save();
             ctx.translate(p.x, y);
             ctx.rotate(Math.sin(p.phase) * 0.04);
@@ -2359,6 +2672,7 @@
             var h = w * (150 / 180);
             var frameIndex = Math.abs(Math.floor(p.phase * 4.6));
             var frame = frames[p.vx < 0 ? (frames.length - (frameIndex % frames.length)) % frames.length : frameIndex % frames.length];
+            if (drawCustomSpriteAt(p.x, y, w, Math.sin(p.phase) * 0.035, alpha, p.vx < 0)) continue;
             ctx.save();
             ctx.translate(p.x, y);
             ctx.rotate(Math.sin(p.phase) * 0.035);
@@ -2406,6 +2720,7 @@
             var w = Math.min(p.s * 9.8, W * 0.12);
             var h = w * (88 / 128);
             var frame = frames[Math.abs(Math.floor(p.phase * 4.4)) % 4];
+            if (drawCustomSpriteAt(p.x, y, w, Math.sin(p.phase) * 0.06 + p.vy * 0.001 * (p.vx < 0 ? 1 : -1), alpha, p.vx < 0)) continue;
             ctx.save();
             ctx.translate(p.x, y);
             ctx.rotate(Math.sin(p.phase) * 0.06 + p.vy * 0.001 * (p.vx < 0 ? 1 : -1));
@@ -2626,6 +2941,11 @@
             // 倒吊：丝线连到朝上的尾部（旋转后腹部的上端），头朝下。
             ctx.lineTo(p.x, Math.max(0, p.y + bodyBob - s * 1.15));
             ctx.stroke();
+            // 自定义主特效：丝线已经画好，只把蜘蛛本体换成用户图片。
+            if (drawCustomSpriteAt(p.x, p.y + bodyBob, s * 4.8, Math.sin(p.phase) * 0.06, alpha)) {
+                ctx.restore();
+                continue;
+            }
             ctx.globalAlpha = alpha;
             ctx.translate(p.x, p.y + bodyBob);
             // 蜘蛛整体翻转 180°，腹部朝上、头朝下。
@@ -2747,6 +3067,7 @@
                 continue;
             }
             if (alpha <= 0.01) continue;
+            if (drawCustomSpriteAt(x, p.y, size * 1.8, 0, alpha)) continue;
             ctx.globalAlpha = alpha;
             ctx.drawImage(sprite, x - size / 2, p.y - size / 2, size, size);
         }
@@ -2771,6 +3092,7 @@
             else if (p.x > W + 40) p.x = -25;
             var alpha = p.a * fadeAt(p.y);
             if (alpha <= 0.01) continue;
+            if (drawCustomSpriteAt(p.x, p.y, p.w * 2.4, p.rot, alpha)) continue;
             var rgba = palette[p.color];
             ctx.save();
             ctx.translate(p.x, p.y);
@@ -2795,12 +3117,67 @@
     function drawFireworks(dt, dark) {
         fireworkTimer -= dt;
         if (fireworkTimer <= 0) {
-            if (sparks.length < 300) spawnFirework(false);
+            if (sparks.length < 300 && fireworkRockets.length < 3) spawnFirework(false);
             fireworkTimer = rand(0.4, 0.9);
         }
 
         ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
         var i;
+
+        // 升空阶段：底部发射的烟花主体。自定义主特效只替换这里的光点，爆炸部分不变。
+        for (i = fireworkRockets.length - 1; i >= 0; i--) {
+            var rocket = fireworkRockets[i];
+            rocket.x += rocket.vx * dt;
+            rocket.y += rocket.vy * dt;
+            rocket.vy += 72 * dt;
+            var rocketAlpha = fadeAt(rocket.y);
+            if (rocketAlpha <= 0.01) {
+                if (rocket.y > H + 20) fireworkRockets.splice(i, 1);
+                continue;
+            }
+            var rc = rocket.color;
+            var tailLength = Math.min(105, Math.max(24, -rocket.vy * 0.14));
+            ctx.lineCap = 'round';
+            ctx.globalAlpha = Math.min(0.36, rocketAlpha * 0.26);
+            ctx.strokeStyle = 'rgba(' + rc[0] + ',' + rc[1] + ',' + rc[2] + ',.55)';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(rocket.x, rocket.y);
+            ctx.lineTo(rocket.x - rocket.vx * 0.18, rocket.y + tailLength);
+            ctx.stroke();
+            ctx.globalAlpha = Math.min(0.95, rocketAlpha * 0.78);
+            ctx.strokeStyle = 'rgba(' + rc[0] + ',' + rc[1] + ',' + rc[2] + ',.92)';
+            ctx.lineWidth = 3.4;
+            ctx.beginPath();
+            ctx.moveTo(rocket.x, rocket.y);
+            ctx.lineTo(rocket.x - rocket.vx * 0.18, rocket.y + tailLength);
+            ctx.stroke();
+
+            // 光点主体：有自定义图时只画导入图，没有时画原本的彩色光点。
+            if (!drawCustomSpriteAt(rocket.x, rocket.y, 64, 0, rocketAlpha)) {
+                var rg = ctx.createRadialGradient(rocket.x, rocket.y, 0, rocket.x, rocket.y, 26);
+                rg.addColorStop(0, 'rgba(255,255,255,' + (0.98 * rocketAlpha).toFixed(3) + ')');
+                rg.addColorStop(0.28, 'rgba(' + rc[0] + ',' + rc[1] + ',' + rc[2] + ',' + (0.88 * rocketAlpha).toFixed(3) + ')');
+                rg.addColorStop(1, 'rgba(' + rc[0] + ',' + rc[1] + ',' + rc[2] + ',0)');
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = rg;
+                ctx.beginPath();
+                ctx.arc(rocket.x, rocket.y, 26, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = rocketAlpha;
+                ctx.fillStyle = 'rgba(255,255,255,.98)';
+                ctx.beginPath();
+                ctx.arc(rocket.x, rocket.y, 4.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            if (rocket.y <= rocket.targetY || rocket.vy >= 0) {
+                explodeFirework(rocket.x, rocket.y, rc);
+                fireworkRockets.splice(i, 1);
+            }
+        }
+        ctx.globalAlpha = 1;
+
         for (i = flashes.length - 1; i >= 0; i--) {
             var f = flashes[i];
             f.life += dt;
@@ -2862,6 +3239,65 @@
         ctx.globalAlpha = 1;
     }
 
+    /** 自定义主特效：用导入图作为粒子本体；只替换主粒子，内置特效（蜘蛛丝/流星尾等）完全不动。 */
+    function drawCustomFx(dt, dark) {
+        if (!customFxImage) return;
+        var iw = customFxImage.naturalWidth || customFxImage.width || 1;
+        var ih = customFxImage.naturalHeight || customFxImage.height || 1;
+        var ratio = customFxAspect || (ih / iw);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.imageSmoothingEnabled = true;
+        for (var i = 0; i < items.length; i++) {
+            var p = items[i];
+            p.phase += p.freq * dt * 2;
+            var w = p.s;
+            var h = w * ratio;
+            if (h > 168) { h = 168; w = h / ratio; }
+            var alpha = p.a;
+            if (customFxMotion === 'rise') {
+                p.y += p.vy * dt;
+                p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.35) * dt;
+                p.rot += p.vr * dt * 0.35;
+                if (p.y < -h) {
+                    p.y = H + h + rand(0, H * 0.25);
+                    p.x = rand(-20, W + 20);
+                }
+                alpha *= Math.max(0, Math.min(1, p.y / (H * 0.18)));
+            } else if (customFxMotion === 'drift') {
+                p.x += p.vx * dt;
+                p.y = p.baseY + Math.sin(p.phase) * p.sway;
+                p.rot += p.vr * dt * 0.5;
+                if (p.dir > 0 && p.x > W + w) p.x = -w;
+                else if (p.dir < 0 && p.x < -w) p.x = W + w;
+                alpha *= Math.max(0, Math.min(1, Math.min(p.x + w, W - p.x) / (W * 0.12)));
+            } else if (customFxMotion === 'float') {
+                p.x += (p.vx + Math.sin(p.phase) * 5) * dt;
+                p.y = p.baseY + Math.cos(p.phase * 0.83) * p.sway;
+                p.rot += p.vr * dt * 0.3;
+                if (p.x < -w) p.x = W + w;
+                else if (p.x > W + w) p.x = -w;
+            } else {
+                p.y += p.vy * dt;
+                p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.3) * dt;
+                p.rot += p.vr * dt;
+                if (p.y > H + h) {
+                    p.y = -h - rand(0, H * 0.25);
+                    p.x = rand(-20, W + 20);
+                }
+                alpha *= Math.max(0, Math.min(1, (H - p.y) / (H * 0.18)));
+            }
+            alpha = Math.max(0, Math.min(1, alpha));
+            if (alpha <= 0.01) continue;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(customFxImage, -w / 2, -h / 2, w, h);
+            ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+    }
+
     function frame(ts) {
         if (!running) return;
         var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
@@ -2873,6 +3309,19 @@
 
         ctx.clearRect(0, 0, W, H);
         ctx.globalAlpha = 1;
+        var menuClip = currentFxMenuClip();
+        ctx.save();
+        if (menuClip) {
+            // 外圈整屏 + 内圈反向菜单矩形，用非零环绕规则挖空菜单区域。
+            ctx.beginPath();
+            ctx.rect(0, 0, W, H);
+            ctx.moveTo(menuClip.x, menuClip.y);
+            ctx.lineTo(menuClip.x, menuClip.y + menuClip.h);
+            ctx.lineTo(menuClip.x + menuClip.w, menuClip.y + menuClip.h);
+            ctx.lineTo(menuClip.x + menuClip.w, menuClip.y);
+            ctx.closePath();
+            ctx.clip();
+        }
         var dark = document.documentElement.classList.contains('dark-theme');
         if (current === 'snow') drawSnow(dt, dark);
         else if (current === 'sakura') drawSakura(dt);
@@ -2894,6 +3343,7 @@
         else if (current === 'seagull') drawGull(dt, dark);
         else if (current === 'spider') drawSpiders(dt, dark);
 
+        ctx.restore();
         rafId = window.requestAnimationFrame(frame);
     }
 
@@ -2902,7 +3352,7 @@
         resizeCanvas(true);
         if (canvas) {
             canvas.style.display = 'block';
-            canvas.style.opacity = opacityFactor.toFixed(3);
+            canvas.style.opacity = '1';
         }
         running = true;
         lastTs = 0;
@@ -2981,6 +3431,702 @@
         var tuneWrap = document.querySelector('.theme-fx-tuning');
         if (bgWrap) bgWrap.hidden = !hasBackground;
         if (tuneWrap) tuneWrap.hidden = !hasParticles;
+        syncCustomFxControls();
+    }
+
+    /* ---------- 用户导入背景：IndexedDB 存图，Cookie 只存 user:<id> 引用 ---------- */
+
+    function openUserBgDb() {
+        if (userBgDbPromise) return userBgDbPromise;
+        userBgDbPromise = new Promise(function (resolve, reject) {
+            if (!window.indexedDB) {
+                reject(new Error('IndexedDB unavailable'));
+                return;
+            }
+            var req;
+            try {
+                req = window.indexedDB.open(USER_BG_DB_NAME, USER_BG_DB_VERSION);
+            } catch (e) {
+                reject(e);
+                return;
+            }
+            req.onupgradeneeded = function () {
+                var db = req.result;
+                if (!db.objectStoreNames.contains(USER_BG_STORE)) {
+                    db.createObjectStore(USER_BG_STORE, { keyPath: 'id' });
+                }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error || new Error('IndexedDB open failed')); };
+        });
+        return userBgDbPromise;
+    }
+
+    function userBgList() {
+        return openUserBgDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+                var tx = db.transaction(USER_BG_STORE, 'readonly');
+                var store = tx.objectStore(USER_BG_STORE);
+                var out = [];
+                var req = store.openCursor();
+                req.onsuccess = function () {
+                    var cursor = req.result;
+                    if (cursor) {
+                        out.push(cursor.value);
+                        cursor.continue();
+                    } else {
+                        resolve(out);
+                    }
+                };
+                req.onerror = function () { reject(req.error || new Error('IndexedDB read failed')); };
+            });
+        });
+    }
+
+    function userBgPut(record) {
+        return openUserBgDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+                var tx = db.transaction(USER_BG_STORE, 'readwrite');
+                tx.oncomplete = function () { resolve(record); };
+                tx.onerror = function () { reject(tx.error || new Error('IndexedDB write failed')); };
+                tx.onabort = function () { reject(tx.error || new Error('IndexedDB write aborted')); };
+                tx.objectStore(USER_BG_STORE).put(record);
+            });
+        });
+    }
+
+    function userBgRemove(id) {
+        return openUserBgDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+                var tx = db.transaction(USER_BG_STORE, 'readwrite');
+                tx.oncomplete = function () { resolve(); };
+                tx.onerror = function () { reject(tx.error || new Error('IndexedDB delete failed')); };
+                tx.onabort = function () { reject(tx.error || new Error('IndexedDB delete aborted')); };
+                tx.objectStore(USER_BG_STORE).delete(id);
+            });
+        });
+    }
+
+    function openUserFxDb() {
+        if (userFxDbPromise) return userFxDbPromise;
+        userFxDbPromise = new Promise(function (resolve, reject) {
+            if (!window.indexedDB) {
+                reject(new Error('IndexedDB unavailable'));
+                return;
+            }
+            var req;
+            try {
+                req = window.indexedDB.open(USER_FX_DB_NAME, USER_FX_DB_VERSION);
+            } catch (e) {
+                reject(e);
+                return;
+            }
+            req.onupgradeneeded = function () {
+                var db = req.result;
+                if (!db.objectStoreNames.contains(USER_FX_STORE)) {
+                    db.createObjectStore(USER_FX_STORE, { keyPath: 'id' });
+                }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error || new Error('IndexedDB open failed')); };
+        });
+        return userFxDbPromise;
+    }
+
+    function userFxList() {
+        return openUserFxDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+                var tx = db.transaction(USER_FX_STORE, 'readonly');
+                var store = tx.objectStore(USER_FX_STORE);
+                var out = [];
+                var req = store.openCursor();
+                req.onsuccess = function () {
+                    var cursor = req.result;
+                    if (cursor) {
+                        out.push(cursor.value);
+                        cursor.continue();
+                    } else {
+                        resolve(out);
+                    }
+                };
+                req.onerror = function () { reject(req.error || new Error('IndexedDB read failed')); };
+            });
+        });
+    }
+
+    function userFxPut(record) {
+        return openUserFxDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+                var tx = db.transaction(USER_FX_STORE, 'readwrite');
+                tx.oncomplete = function () { resolve(record); };
+                tx.onerror = function () { reject(tx.error || new Error('IndexedDB write failed')); };
+                tx.onabort = function () { reject(tx.error || new Error('IndexedDB write aborted')); };
+                tx.objectStore(USER_FX_STORE).put(record);
+            });
+        });
+    }
+
+    function userFxRemove(id) {
+        return openUserFxDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+                var tx = db.transaction(USER_FX_STORE, 'readwrite');
+                tx.oncomplete = function () { resolve(); };
+                tx.onerror = function () { reject(tx.error || new Error('IndexedDB delete failed')); };
+                tx.onabort = function () { reject(tx.error || new Error('IndexedDB delete aborted')); };
+                tx.objectStore(USER_FX_STORE).delete(id);
+            });
+        });
+    }
+
+    function isSupportedUserBg(file) {
+        if (!file) return false;
+        var typeOk = USER_BG_TYPE_RE.test(file.type || '');
+        var extOk = USER_BG_EXT_RE.test(file.name || '');
+        return typeOk || extOk;
+    }
+
+    function userBgName(name) {
+        return String(name || 'image')
+            .replace(/[\u0000-\u001f\u007f]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 100) || 'image';
+    }
+
+    function userBgDisplayName(name) {
+        var base = userBgName(name).replace(/\.[^.]+$/, '');
+        return base.length > 42 ? base.slice(0, 39) + '…' : base;
+    }
+
+    /** 先让 <img> 按 EXIF 方向解码，再等比缩到最长边 maxDim，最后转成 WebP Blob。
+        背景图用 2560；特效图用 1024，粒子尺寸下足够清晰。 */
+    function prepareUserImage(file, maxDim, quality) {
+        return new Promise(function (resolve, reject) {
+            var srcUrl = URL.createObjectURL(file);
+            var img = new Image();
+            var settled = false;
+            function fail(err) {
+                if (settled) return;
+                settled = true;
+                try { URL.revokeObjectURL(srcUrl); } catch (e) { }
+                reject(err || new Error('image decode failed'));
+            }
+            img.onload = function () {
+                if (settled) return;
+                var w = img.naturalWidth || img.width;
+                var h = img.naturalHeight || img.height;
+                if (!w || !h) { fail(new Error('empty image')); return; }
+                var scale = Math.min(1, maxDim / Math.max(w, h));
+                var cw = Math.max(1, Math.round(w * scale));
+                var ch = Math.max(1, Math.round(h * scale));
+                var canvas = document.createElement('canvas');
+                canvas.width = cw;
+                canvas.height = ch;
+                var ctx = canvas.getContext('2d');
+                try {
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, cw, ch);
+                } catch (e) {
+                    fail(e);
+                    return;
+                }
+                try { URL.revokeObjectURL(srcUrl); } catch (e) { }
+                settled = true;
+                if (!canvas.toBlob) { reject(new Error('canvas toBlob unavailable')); return; }
+                canvas.toBlob(function (blob) {
+                    if (!blob) reject(new Error('image encode failed'));
+                    else resolve({ blob: blob, width: cw, height: ch });
+                }, 'image/webp', quality);
+            };
+            img.onerror = function () { fail(new Error('image decode failed')); };
+            img.src = srcUrl;
+        });
+    }
+
+    function prepareUserBg(file) {
+        return prepareUserImage(file, USER_BG_MAX_DIM, USER_BG_QUALITY);
+    }
+
+    function prepareUserFx(file) {
+        return prepareUserImage(file, USER_FX_MAX_DIM, USER_FX_QUALITY);
+    }
+
+    function importUserBg(file) {
+        if (!file || userBgBusy) return;
+        if (!isSupportedUserBg(file) || file.size > USER_BG_MAX_BYTES) {
+            setCustomBgStatus('effectCustomBgImportFailed', true, '导入失败：请选择 20MB 以内的 JPG、PNG 或 WebP 图片');
+            return;
+        }
+        userBgBusy = true;
+        setCustomBgStatus('', false);
+        syncCustomBgControls();
+        // 首次导入时顺手申请持久化存储，降低浏览器回收 IndexedDB 的概率。
+        try {
+            if (navigator.storage && typeof navigator.storage.persist === 'function') {
+                navigator.storage.persist().catch(function () { });
+            }
+        } catch (e) { }
+        ensureUserBgLoaded().then(function () {
+            return prepareUserBg(file);
+        }).then(function (prepared) {
+            var id = 'bg_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            var record = {
+                id: id,
+                name: userBgName(file.name),
+                type: prepared.blob.type || 'image/webp',
+                width: prepared.width,
+                height: prepared.height,
+                bytes: prepared.blob.size,
+                createdAt: Date.now(),
+                blob: prepared.blob
+            };
+            return userBgPut(record).then(function () { return record; });
+        }).then(function (record) {
+            var token = USER_BG_PREFIX + record.id;
+            userBgEntries[token] = { record: record, url: URL.createObjectURL(record.blob) };
+            rebuildCustomBgOptions();
+            customBgFile = token;
+            writeCookie(CUSTOM_BG_COOKIE, token);
+            customBgEnabled = true;
+            writeCookie(CUSTOM_BG_ON_COOKIE, '1');
+            syncBgControls();
+            applyCard(backgroundId);
+            revealCustomBg();
+        }).catch(function (err) {
+            console.warn('[site-effects] 导入自定义背景失败', err);
+            setCustomBgStatus('effectCustomBgImportFailed', true, '导入失败：请选择 20MB 以内的 JPG、PNG 或 WebP 图片');
+        }).then(function () {
+            userBgBusy = false;
+            syncCustomBgControls();
+        });
+    }
+
+    function deleteCurrentUserBg() {
+        if (userBgBusy || !isUserBgToken(customBgFile)) return;
+        var token = customBgFile;
+        var entry = userBgEntries[token];
+        if (!entry) return;
+        if (!window.confirm(tr('effectCustomBgDeleteConfirm', '删除这张自定义背景图片？'))) return;
+        userBgBusy = true;
+        syncCustomBgControls();
+        userBgRemove(entry.record.id).then(function () {
+            setCustomBgStatus('', false);
+            try { URL.revokeObjectURL(entry.url); } catch (e) { }
+            delete userBgEntries[token];
+            customBgFile = defaultCustomBgFile();
+            writeCookie(CUSTOM_BG_COOKIE, customBgFile || '');
+            rebuildCustomBgOptions();
+            syncBgControls();
+            applyCard(backgroundId);
+        }).catch(function (err) {
+            console.warn('[site-effects] 删除自定义背景失败', err);
+            setCustomBgStatus('effectCustomBgDeleteFailed', true, '删除失败，请重试');
+        }).then(function () {
+            userBgBusy = false;
+            syncCustomBgControls();
+        });
+    }
+
+    function loadUserBgRecords() {
+        if (userBgLoadPromise) return userBgLoadPromise;
+        userBgLoadPromise = userBgList().then(function (records) {
+            records = (records || []).filter(function (record) {
+                return record && record.id && record.blob;
+            }).sort(function (a, b) {
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+            for (var oldToken in userBgEntries) {
+                if (!Object.prototype.hasOwnProperty.call(userBgEntries, oldToken)) continue;
+                try { URL.revokeObjectURL(userBgEntries[oldToken].url); } catch (e) { }
+            }
+            userBgEntries = {};
+            records.forEach(function (record) {
+                var token = USER_BG_PREFIX + record.id;
+                userBgEntries[token] = { record: record, url: URL.createObjectURL(record.blob) };
+            });
+            rebuildCustomBgOptions();
+            if (isUserBgToken(customBgFile) && !userBgEntries[customBgFile]) {
+                customBgFile = defaultCustomBgFile();
+                writeCookie(CUSTOM_BG_COOKIE, customBgFile || '');
+            }
+            syncCustomBgControls();
+            applyCard(backgroundId);
+        }).catch(function (err) {
+            console.warn('[site-effects] 读取自定义背景库失败', err);
+            if (isUserBgToken(customBgFile)) {
+                customBgFile = defaultCustomBgFile();
+                writeCookie(CUSTOM_BG_COOKIE, customBgFile || '');
+                syncCustomBgControls();
+                applyCard(backgroundId);
+            }
+        });
+        return userBgLoadPromise;
+    }
+
+    function ensureUserBgLoaded() {
+        return loadUserBgRecords();
+    }
+
+    /* ---------- 自定义特效：主特效粒子用导入图，原有内置特效（含蜘蛛丝/流星尾）不动 ---------- */
+
+    function customFxFileLabel(token) {
+        var entry = userFxEntries[token];
+        return '★ ' + (entry && entry.record ? userBgDisplayName(entry.record.name) : 'image');
+    }
+
+    function setCustomFxStatus(key, isError, fallback) {
+        if (!customFxStatus) return;
+        if (!key) {
+            customFxStatus.hidden = true;
+            customFxStatus.textContent = '';
+            customFxStatus.removeAttribute('data-lang-key');
+            customFxStatus.classList.remove('is-error');
+            return;
+        }
+        customFxStatus.textContent = tr(key, fallback);
+        customFxStatus.setAttribute('data-lang-key', key);
+        customFxStatus.classList.toggle('is-error', !!isError);
+        customFxStatus.hidden = false;
+        if (isError) revealCustomFx();
+    }
+
+    function rebuildCustomFxOptions() {
+        if (!customFxSelect) return;
+        while (customFxSelect.firstChild) customFxSelect.removeChild(customFxSelect.firstChild);
+        var tokens = Object.keys(userFxEntries);
+        tokens.sort(function (a, b) {
+            var ra = userFxEntries[a].record || {};
+            var rb = userFxEntries[b].record || {};
+            return (rb.createdAt || 0) - (ra.createdAt || 0);
+        });
+        if (!tokens.length) {
+            var empty = document.createElement('option');
+            empty.value = '';
+            empty.disabled = true;
+            empty.textContent = tr('effectCustomFxEmpty', '还没有导入特效图片');
+            customFxSelect.appendChild(empty);
+        } else {
+            tokens.forEach(function (token) {
+                var option = document.createElement('option');
+                option.value = token;
+                option.textContent = customFxFileLabel(token);
+                var entry = userFxEntries[token];
+                if (entry && entry.record) option.title = entry.record.name;
+                customFxSelect.appendChild(option);
+            });
+        }
+        if (customFxFile && selectHasValue(customFxSelect, customFxFile)) {
+            customFxSelect.value = customFxFile;
+        } else if (!customFxFile && tokens.length) {
+            customFxSelect.value = tokens[0];
+        }
+    }
+
+    /** 把当前选中的自定义特效图解码成可 drawImage 的 Image。 */
+    function customFxActive() {
+        return !!customFxEnabled && !!customFxImage && current !== 'none' && current !== 'custom';
+    }
+
+    /** 把自定义主特效图以指定尺寸/旋转画在画布上；返回是否已接管主图形。 */
+    function drawCustomSpriteAt(x, y, w, rot, alpha, flipX) {
+        if (!customFxActive()) return false;
+        var ratio = customFxAspect || 1;
+        var h = w * ratio;
+        if (h > 220) { h = 220; w = h / ratio; }
+        if (h < 8) { h = 8; w = h / ratio; }
+        ctx.save();
+        ctx.translate(x, y);
+        if (rot) ctx.rotate(rot);
+        if (flipX) ctx.scale(-1, 1);
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.drawImage(customFxImage, -w / 2, -h / 2, w, h);
+        ctx.restore();
+        return true;
+    }
+
+    function applyCustomFxImage() {
+        customFxImage = null;
+        if (!isUserFxToken(customFxFile)) {
+            syncCustomFxControls();
+            return;
+        }
+        var entry = userFxEntries[customFxFile];
+        if (!entry) {
+            syncCustomFxControls();
+            return;
+        }
+        var token = customFxFile;
+        var img = new Image();
+        img.decoding = 'async';
+        img.onload = function () {
+            if (customFxFile !== token) return;
+            customFxImage = img;
+            customFxAspect = (img.naturalHeight || img.height || 1) / (img.naturalWidth || img.width || 1);
+            setCustomFxStatus('', false);
+            if (customFxActive()) {
+                seed();
+                if (fxEnabled && opacityPct > 0) start();
+            }
+            syncCustomFxControls();
+        };
+        img.onerror = function () {
+            if (customFxFile !== token) return;
+            customFxImage = null;
+            setCustomFxStatus('effectCustomFxMissing', true, '当前特效图片不在本机，请重新导入');
+            syncCustomFxControls();
+        };
+        img.src = entry.url;
+    }
+
+    function setCustomFxFile(token, persist) {
+        var next = normalizeCustomFxFile(token);
+        if (!next || !userFxEntries[next]) return;
+        customFxFile = next;
+        if (persist) writeCookie(CUSTOM_FX_COOKIE, next);
+        setCustomFxStatus('', false);
+        applyCustomFxImage();
+        syncCustomFxControls();
+    }
+
+    function setCustomFxEnabled(enabled, persist) {
+        customFxEnabled = !!enabled;
+        if (persist) writeCookie(CUSTOM_FX_ON_COOKIE, customFxEnabled ? '1' : '0');
+        if (current !== 'none') {
+            seed();
+            if (customFxEnabled && !customFxFile) {
+                setCustomFxStatus('effectCustomFxEmpty', false, '还没有导入特效图片');
+            } else {
+                setCustomFxStatus('', false);
+            }
+            if (fxEnabled && opacityPct > 0) start();
+        }
+        syncCustomFxControls();
+        if (customFxEnabled) revealCustomFx();
+    }
+
+    function importUserFx(file) {
+        if (!file || userFxBusy) return;
+        if (!isSupportedUserBg(file) || file.size > USER_FX_MAX_BYTES) {
+            setCustomFxStatus('effectCustomBgImportFailed', true, '导入失败：请选择 20MB 以内的 JPG、PNG 或 WebP 图片');
+            return;
+        }
+        userFxBusy = true;
+        setCustomFxStatus('', false);
+        syncCustomFxControls();
+        try {
+            if (navigator.storage && typeof navigator.storage.persist === 'function') {
+                navigator.storage.persist().catch(function () { });
+            }
+        } catch (e) { }
+        ensureUserFxLoaded().then(function () {
+            return prepareUserFx(file);
+        }).then(function (prepared) {
+            var id = 'fx_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            var record = {
+                id: id,
+                name: userBgName(file.name),
+                type: prepared.blob.type || 'image/webp',
+                width: prepared.width,
+                height: prepared.height,
+                bytes: prepared.blob.size,
+                createdAt: Date.now(),
+                blob: prepared.blob
+            };
+            return userFxPut(record).then(function () { return record; });
+        }).then(function (record) {
+            var token = USER_FX_PREFIX + record.id;
+            userFxEntries[token] = { record: record, url: URL.createObjectURL(record.blob) };
+            customFxFile = token;
+            customFxEnabled = true;
+            writeCookie(CUSTOM_FX_COOKIE, token);
+            writeCookie(CUSTOM_FX_ON_COOKIE, '1');
+            rebuildCustomFxOptions();
+            applyCustomFxImage();
+            syncCustomFxControls();
+            if (current !== 'none') {
+                seed();
+                if (fxEnabled && opacityPct > 0) start();
+            }
+            revealCustomFx();
+        }).catch(function (err) {
+            console.warn('[site-effects] 导入自定义特效失败', err);
+            setCustomFxStatus('effectCustomBgImportFailed', true, '导入失败：请选择 20MB 以内的 JPG、PNG 或 WebP 图片');
+        }).then(function () {
+            userFxBusy = false;
+            syncCustomFxControls();
+        });
+    }
+
+    function deleteCurrentUserFx() {
+        if (userFxBusy || !isUserFxToken(customFxFile)) return;
+        var token = customFxFile;
+        var entry = userFxEntries[token];
+        if (!entry) return;
+        if (!window.confirm(tr('effectCustomFxDeleteConfirm', '删除这张自定义特效图片？'))) return;
+        userFxBusy = true;
+        syncCustomFxControls();
+        userFxRemove(entry.record.id).then(function () {
+            try { URL.revokeObjectURL(entry.url); } catch (e) { }
+            delete userFxEntries[token];
+            var tokens = Object.keys(userFxEntries);
+            customFxFile = tokens[0] || '';
+            writeCookie(CUSTOM_FX_COOKIE, customFxFile);
+            customFxImage = null;
+            rebuildCustomFxOptions();
+            if (customFxFile) applyCustomFxImage();
+            else {
+                setCustomFxStatus('effectCustomFxEmpty', false, '还没有导入特效图片');
+            }
+            if (current !== 'none') {
+                seed();
+                if (fxEnabled && opacityPct > 0) start();
+            }
+            syncCustomFxControls();
+        }).catch(function (err) {
+            console.warn('[site-effects] 删除自定义特效失败', err);
+            setCustomFxStatus('effectCustomBgDeleteFailed', true, '删除失败，请重试');
+        }).then(function () {
+            userFxBusy = false;
+            syncCustomFxControls();
+        });
+    }
+
+    function loadUserFxRecords() {
+        if (userFxLoadPromise) return userFxLoadPromise;
+        userFxLoadPromise = userFxList().then(function (records) {
+            records = (records || []).filter(function (record) {
+                return record && record.id && record.blob;
+            }).sort(function (a, b) {
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+            for (var oldToken in userFxEntries) {
+                if (!Object.prototype.hasOwnProperty.call(userFxEntries, oldToken)) continue;
+                try { URL.revokeObjectURL(userFxEntries[oldToken].url); } catch (e) { }
+            }
+            userFxEntries = {};
+            records.forEach(function (record) {
+                var token = USER_FX_PREFIX + record.id;
+                userFxEntries[token] = { record: record, url: URL.createObjectURL(record.blob) };
+            });
+            rebuildCustomFxOptions();
+            if (isUserFxToken(customFxFile) && !userFxEntries[customFxFile]) {
+                customFxFile = '';
+                writeCookie(CUSTOM_FX_COOKIE, '');
+            }
+            if (!customFxFile && Object.keys(userFxEntries).length) {
+                customFxFile = Object.keys(userFxEntries)[0];
+                writeCookie(CUSTOM_FX_COOKIE, customFxFile);
+            }
+            applyCustomFxImage();
+            syncCustomFxControls();
+            if (customFxActive()) {
+                seed();
+                if (fxEnabled && opacityPct > 0) start();
+            }
+        }).catch(function (err) {
+            console.warn('[site-effects] 读取自定义特效库失败', err);
+            setCustomFxStatus('effectCustomFxMissing', true, '当前特效图片不在本机，请重新导入');
+        });
+        return userFxLoadPromise;
+    }
+
+    function ensureUserFxLoaded() {
+        return loadUserFxRecords();
+    }
+
+    function syncCustomFxControls() {
+        if (customFxPanel) customFxPanel.hidden = current === 'none';
+        if (customFxToggle) customFxToggle.checked = !!customFxEnabled;
+        if (customFxBody) customFxBody.hidden = !customFxEnabled;
+        if (customFxSelect) {
+            customFxSelect.disabled = userFxBusy || !customFxEnabled || !Object.keys(userFxEntries).length;
+            if (customFxFile && selectHasValue(customFxSelect, customFxFile)) {
+                customFxSelect.value = customFxFile;
+            }
+        }
+        if (customFxImport) customFxImport.disabled = userFxBusy || !customFxEnabled;
+        if (customFxDelete) {
+            var hasUserFile = isUserFxToken(customFxFile) && !!userFxEntries[customFxFile];
+            customFxDelete.hidden = !hasUserFile || !customFxEnabled;
+            customFxDelete.disabled = userFxBusy;
+        }
+        syncCustomFxVisibility();
+    }
+
+    /* 主题菜单在画布下方，不能靠 visibility 把整张特效画布隐藏；改为在每帧绘制时
+       把菜单矩形从画布中挖空。这样打开设置时特效仍继续播放，也不会盖住设置控件。 */
+    function currentFxMenuClip() {
+        var menu = document.getElementById('theme-picker-menu');
+        if (!menu || menu.classList.contains('hidden')) return null;
+        var r = menu.getBoundingClientRect();
+        if (!r.width || !r.height) return null;
+        var pad = 10;
+        var x1 = Math.max(0, r.left - pad);
+        var y1 = Math.max(0, r.top - pad);
+        var x2 = Math.min(W, r.right + pad);
+        var y2 = Math.min(H, r.bottom + pad);
+        if (x2 <= x1 || y2 <= y1) return null;
+        return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+    }
+
+    function syncCustomFxVisibility() {
+        if (!canvas) return;
+        // 不再隐藏整块画布；菜单区域的挖空在 frame() 里按当前菜单位置实时计算。
+        canvas.style.visibility = '';
+    }
+
+    function revealCustomFx() {
+        if (!customFxPanel) return;
+        window.requestAnimationFrame(function () {
+            if (customFxPanel.hidden) return;
+            try {
+                customFxPanel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (e) {
+                // 老浏览器不支持 scrollIntoView 参数时退回手动滚动。
+                var panel = document.getElementById('theme-panel-effects');
+                if (!panel) return;
+                var panelRect = panel.getBoundingClientRect();
+                var bodyRect = customFxPanel.getBoundingClientRect();
+                var overflow = bodyRect.bottom - (panelRect.bottom - 6);
+                if (overflow > 0) panel.scrollTop += overflow;
+            }
+        });
+    }
+
+    function initCustomFxControls() {
+        customFxPanel = document.getElementById('theme-fx-custom-fx');
+        customFxToggle = document.getElementById('theme-fx-custom-fx-enabled');
+        customFxBody = document.getElementById('theme-fx-custom-fx-body');
+        customFxSelect = document.getElementById('theme-fx-custom-fx-select');
+        customFxImport = document.getElementById('theme-fx-custom-fx-import');
+        customFxDelete = document.getElementById('theme-fx-custom-fx-delete');
+        customFxFileInput = document.getElementById('theme-fx-custom-fx-file');
+        customFxStatus = document.getElementById('theme-fx-custom-fx-status');
+        rebuildCustomFxOptions();
+        if (customFxToggle) {
+            customFxToggle.addEventListener('change', function () {
+                setCustomFxEnabled(this.checked, true);
+            });
+        }
+        if (customFxSelect) {
+            customFxSelect.addEventListener('change', function () {
+                setCustomFxFile(this.value, true);
+            });
+        }
+        if (customFxImport && customFxFileInput) {
+            customFxImport.addEventListener('click', function () {
+                if (!customFxImport.disabled) customFxFileInput.click();
+            });
+            customFxFileInput.addEventListener('change', function () {
+                var file = this.files && this.files[0];
+                this.value = '';
+                if (file) importUserFx(file);
+            });
+        }
+        if (customFxDelete) {
+            customFxDelete.addEventListener('click', deleteCurrentUserFx);
+        }
     }
 
     function cardUrl(id) {
@@ -2989,7 +4135,25 @@
         return new URL(CARD_DIR + fx.card, document.baseURI).href;
     }
 
-    /** 把当前特效的 herocard 原画挂到 <html> 的 --fx-card 上；CSS 负责铺满 body 和所有对话框。 */
+    function customCardUrl() {
+        if (!customBgEnabled || !customBgFile) return '';
+        if (isUserBgToken(customBgFile)) {
+            var entry = userBgEntries[customBgFile];
+            return entry ? entry.url : '';
+        }
+        return new URL(CARD_DIR + customBgFile, document.baseURI).href;
+    }
+
+    function customFileLabel(file) {
+        if (isUserBgToken(file)) {
+            var entry = userBgEntries[file];
+            return '★ ' + (entry && entry.record ? userBgDisplayName(entry.record.name) : 'image');
+        }
+        return file.replace(/^herocard_/, '').replace(/\.webp$/i, '').replace(/_/g, ' ');
+    }
+
+    /** 把当前特效的 herocard 原画挂到 <html> 的 --fx-card 上；CSS 负责铺满 body 和所有对话框。
+       自定义背景开启且选到有效文件时，用它覆盖当前特效的默认原画。 */
     function applyCard(id) {
         var root = document.documentElement;
         if (current === 'none' || !bgEnabled || !id || id === 'none' || !EFFECTS[id]) {
@@ -2997,7 +4161,12 @@
             root.style.removeProperty('--fx-card');
             return;
         }
-        var url = cardUrl(id);
+        var url = customCardUrl() || cardUrl(id);
+        if (!url) {
+            root.classList.remove('site-fx-on');
+            root.style.removeProperty('--fx-card');
+            return;
+        }
         root.style.setProperty('--fx-card', 'url("' + url.replace(/"/g, '%22') + '")');
         root.classList.add('site-fx-on');
         // 提前把原画拉进缓存，切到详情/筛选弹窗时不至于先白一下。
@@ -3019,6 +4188,19 @@
         }
         if (bgValue) bgValue.textContent = pct + '%';
         if (persist) writeCookie(BG_COOKIE, String(pct));
+    }
+
+    /** 背景显示方式：只改 CSS 变量，当前背景图不重新加载。 */
+    function applyBgFit(value, persist) {
+        var fit = normalizeBgFit(value);
+        var spec = BG_FITS[fit];
+        bgFit = fit;
+        var root = document.documentElement;
+        root.style.setProperty('--fx-bg-size', spec.size);
+        root.style.setProperty('--fx-bg-repeat', spec.repeat);
+        root.style.setProperty('--fx-bg-position', spec.position);
+        if (bgFitSelect) bgFitSelect.value = fit;
+        if (persist) writeCookie(BG_FIT_COOKIE, fit);
     }
 
     function applySpeed(value, persist) {
@@ -3054,11 +4236,11 @@
         var pct = normalizeOpacity(value);
         opacityPct = pct;
         opacityFactor = pct / 100;
-        if (canvas) canvas.style.opacity = opacityFactor.toFixed(3);
+        if (canvas) canvas.style.opacity = '1';
         if (opacitySlider) {
             opacitySlider.value = String(pct);
             opacitySlider.setAttribute('aria-valuetext', pct + '%');
-            opacitySlider.style.setProperty('--fx-slider-fill', pct + '%');
+            opacitySlider.style.setProperty('--fx-slider-fill', (pct / OPACITY_MAX * 100) + '%');
         }
         if (opacityValue) opacityValue.textContent = pct + '%';
         if (persist) writeCookie(OPACITY_COOKIE, String(pct));
@@ -3091,6 +4273,8 @@
     function syncFxControls() {
         fxSwitch = document.getElementById('theme-fx-enabled');
         if (fxSwitch) fxSwitch.checked = !!fxEnabled;
+        var tuning = document.querySelector('.theme-fx-tuning');
+        if (tuning) tuning.classList.toggle('is-off', !fxEnabled);
     }
 
     function setFxEnabled(enabled, persist) {
@@ -3115,6 +4299,43 @@
             bgSlider.setAttribute('aria-disabled', String(!bgEnabled));
         }
         if (bgReset) bgReset.disabled = !bgEnabled;
+        if (bgFitSelect) {
+            bgFitSelect.value = bgFit;
+            bgFitSelect.disabled = !bgEnabled;
+        }
+        syncCustomBgControls();
+    }
+
+    function selectHasValue(select, value) {
+        if (!select || !value) return false;
+        for (var i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === value) return true;
+        }
+        return false;
+    }
+
+    function syncCustomBgControls() {
+        if (customBgSwitch) {
+            customBgSwitch.checked = !!customBgEnabled;
+            customBgSwitch.disabled = !bgEnabled;
+        }
+        var wrap = document.querySelector('.theme-fx-custom-bg');
+        if (wrap) wrap.classList.toggle('is-off', !customBgEnabled || !bgEnabled);
+        if (customBgBody) customBgBody.hidden = !customBgEnabled;
+        if (customBgSelect) {
+            if (customBgFile && selectHasValue(customBgSelect, customBgFile)) {
+                customBgSelect.value = customBgFile;
+            }
+            customBgSelect.disabled = !customBgEnabled || !bgEnabled || userBgBusy;
+        }
+        if (customBgImport) {
+            customBgImport.disabled = !customBgEnabled || !bgEnabled || userBgBusy;
+        }
+        if (customBgDelete) {
+            var hasUserFile = isUserBgToken(customBgFile) && !!userBgEntries[customBgFile];
+            customBgDelete.hidden = !hasUserFile;
+            customBgDelete.disabled = !customBgEnabled || !bgEnabled || userBgBusy;
+        }
     }
 
     function setBgEnabled(enabled, persist) {
@@ -3129,6 +4350,7 @@
         bgSlider = document.getElementById('theme-fx-bg-range');
         bgValue = document.getElementById('theme-fx-bg-value');
         bgReset = document.getElementById('theme-fx-bg-reset');
+        bgFitSelect = document.getElementById('theme-fx-bg-fit');
         if (bgSlider) {
             bgSlider.addEventListener('input', function () {
                 applyBg(this.value, false);
@@ -3142,11 +4364,142 @@
                 applyBg(BG_DEFAULT, true);
             });
         }
+        if (bgFitSelect) {
+            bgFitSelect.addEventListener('change', function () {
+                applyBgFit(this.value, true);
+            });
+        }
         var box = document.getElementById('theme-fx-bg-enabled');
         if (box) {
             box.addEventListener('change', function () {
                 setBgEnabled(this.checked, true);
             });
+        }
+    }
+
+    function setCustomBgFile(file, persist) {
+        var next = normalizeCustomFile(file);
+        if (!next) return;
+        if (isUserBgToken(next) && !userBgEntries[next]) return;
+        customBgFile = next;
+        if (persist) writeCookie(CUSTOM_BG_COOKIE, next);
+        setCustomBgStatus('', false);
+        syncCustomBgControls();
+        applyCard(backgroundId);
+    }
+
+    function setCustomBgEnabled(enabled, persist) {
+        customBgEnabled = !!enabled;
+        if (customBgEnabled && !normalizeCustomFile(customBgFile)) {
+            customBgFile = defaultCustomBgFile();
+            if (persist && customBgFile) writeCookie(CUSTOM_BG_COOKIE, customBgFile);
+        }
+        if (persist) writeCookie(CUSTOM_BG_ON_COOKIE, customBgEnabled ? '1' : '0');
+        // syncBgControls 会同步自定义背景区的启用态、下拉框和视觉。
+        syncBgControls();
+        applyCard(backgroundId);
+        if (customBgEnabled) revealCustomBg();
+    }
+
+    /** 打开自定义背景/导入图片后，把整个背景设置区（自定义图、显示方式、不透明度）
+        滚进可视范围，避免新增的模式选择被主题弹窗底部裁掉。 */
+    function revealCustomBg() {
+        if (!customBgBody) return;
+        window.requestAnimationFrame(function () {
+            var panel = document.getElementById('theme-panel-effects');
+            if (!panel || customBgBody.hidden) return;
+            var anchor = document.querySelector('.theme-fx-bg') || customBgBody;
+            var panelRect = panel.getBoundingClientRect();
+            if (panelRect.height <= 0) return;
+            var bodyRect = anchor.getBoundingClientRect();
+            var overflow = bodyRect.bottom - (panelRect.bottom - 6);
+            if (overflow > 0) panel.scrollTop += overflow;
+        });
+    }
+
+    function setCustomBgStatus(key, isError, fallback) {
+        if (!customBgStatus) return;
+        if (!key) {
+            customBgStatus.hidden = true;
+            customBgStatus.textContent = '';
+            customBgStatus.removeAttribute('data-lang-key');
+            customBgStatus.classList.remove('is-error');
+            return;
+        }
+        customBgStatus.textContent = tr(key, fallback);
+        customBgStatus.setAttribute('data-lang-key', key);
+        customBgStatus.classList.toggle('is-error', !!isError);
+        customBgStatus.hidden = false;
+        if (isError) revealCustomBg();
+    }
+
+    function rebuildCustomBgOptions() {
+        if (!customBgSelect) return;
+        while (customBgSelect.firstChild) customBgSelect.removeChild(customBgSelect.firstChild);
+        for (var i = 0; i < CUSTOM_BG_FILES.length; i++) {
+            var file = CUSTOM_BG_FILES[i];
+            var option = document.createElement('option');
+            option.value = file;
+            option.textContent = customFileLabel(file);
+            customBgSelect.appendChild(option);
+        }
+        var tokens = Object.keys(userBgEntries);
+        tokens.sort(function (a, b) {
+            var ra = userBgEntries[a].record || {};
+            var rb = userBgEntries[b].record || {};
+            return (rb.createdAt || 0) - (ra.createdAt || 0);
+        });
+        if (tokens.length) {
+            var separator = document.createElement('option');
+            separator.value = '';
+            separator.disabled = true;
+            separator.textContent = '──────────';
+            customBgSelect.appendChild(separator);
+            tokens.forEach(function (token) {
+                var userOption = document.createElement('option');
+                userOption.value = token;
+                userOption.textContent = customFileLabel(token);
+                var entry = userBgEntries[token];
+                if (entry && entry.record) userOption.title = entry.record.name;
+                customBgSelect.appendChild(userOption);
+            });
+        }
+        if (customBgFile && selectHasValue(customBgSelect, customBgFile)) {
+            customBgSelect.value = customBgFile;
+        }
+    }
+
+    function initCustomBgControls() {
+        customBgSwitch = document.getElementById('theme-fx-custom-bg-enabled');
+        customBgSelect = document.getElementById('theme-fx-custom-bg-select');
+        customBgBody = document.getElementById('theme-fx-custom-bg-body');
+        customBgImport = document.getElementById('theme-fx-custom-bg-import');
+        customBgDelete = document.getElementById('theme-fx-custom-bg-delete');
+        customBgFileInput = document.getElementById('theme-fx-custom-bg-file');
+        customBgStatus = document.getElementById('theme-fx-custom-bg-status');
+        rebuildCustomBgOptions();
+        if (customBgSelect) {
+            customBgSelect.addEventListener('change', function () {
+                setCustomBgFile(this.value, true);
+            });
+        }
+        if (customBgSwitch) {
+            customBgSwitch.addEventListener('change', function () {
+                setCustomBgEnabled(this.checked, true);
+            });
+        }
+        if (customBgImport && customBgFileInput) {
+            customBgImport.addEventListener('click', function () {
+                if (!customBgImport.disabled) customBgFileInput.click();
+            });
+            customBgFileInput.addEventListener('change', function () {
+                var file = this.files && this.files[0];
+                this.value = '';
+                if (file) importUserBg(file);
+            });
+        }
+        if (customBgDelete) {
+            customBgDelete.addEventListener('click', deleteCurrentUserBg);
         }
     }
 
@@ -3252,27 +4605,111 @@
             });
         }
         initBgControls();
+        initCustomBgControls();
+        initCustomFxControls();
         initMotionControls();
         initOpacityControls();
         initFxControls();
         bgEnabled = normalizeBgOn(readCookie(BG_ON_COOKIE));
         fxEnabled = normalizeBgOn(readCookie(FX_ON_COOKIE));
+        bgFit = normalizeBgFit(readCookie(BG_FIT_COOKIE));
         applyBg(readCookie(BG_COOKIE), false);
+        applyBgFit(bgFit, false);
         applySpeed(readCookie(SPEED_COOKIE), false);
         applyDensity(readCookie(DENSITY_COOKIE), false);
         applyOpacity(readCookie(OPACITY_COOKIE), false);
         current = normalize(readCookie(COOKIE));
         backgroundId = normalize(readCookie(CARD_COOKIE));
-        if (backgroundId === 'none' && current !== 'none') backgroundId = current;
+        if (backgroundId === 'custom') backgroundId = 'none';
+        if (backgroundId === 'none' && current !== 'none' && current !== 'custom') backgroundId = current;
+        customBgEnabled = normalizeCustomOn(readCookie(CUSTOM_BG_ON_COOKIE));
+        customBgFile = normalizeCustomFile(readCookie(CUSTOM_BG_COOKIE));
+        customFxFile = normalizeCustomFxFile(readCookie(CUSTOM_FX_COOKIE));
+        customFxEnabled = normalizeCustomOn(readCookie(CUSTOM_FX_ON_COOKIE));
+        customFxMotion = normalizeCustomFxMotion(readCookie(CUSTOM_FX_MOTION_COOKIE));
+        if (customBgEnabled && !customBgFile) {
+            // 只在开关打开时才落默认图；关闭状态不预先绑定当前特效，
+            // 这样之后切换特效再打开开关，会从新特效的默认原画开始。
+            customBgFile = defaultCustomBgFile();
+            if (customBgFile) writeCookie(CUSTOM_BG_COOKIE, customBgFile);
+        }
         syncButtons();
         syncEffectControls();
         syncBgControls();
         syncFxControls();
         applyCard(backgroundId);
+        loadUserBgRecords();
+        loadUserFxRecords();
+        var themeMenu = document.getElementById('theme-picker-menu');
+        if (themeMenu && window.MutationObserver) {
+            new MutationObserver(syncCustomFxVisibility).observe(themeMenu, {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+        }
+        syncCustomFxVisibility();
         watchDialogs();
         document.addEventListener('pointerdown', onGiantPointerDown, true);
         document.addEventListener('click', onGiantClick, true);
         if (current !== 'none' && opacityPct > 0 && fxEnabled) start();
+    }
+
+    /* 设置导入导出用：读取当前自定义背景/特效的原始记录，交给导入导出脚本转成可传输的数据。 */
+    function readCustomAssetForTransfer(token) {
+        var isBg = isUserBgToken(token);
+        var isFx = isUserFxToken(token);
+        if (!isBg && !isFx) return Promise.resolve(null);
+        var load = isBg ? ensureUserBgLoaded() : ensureUserFxLoaded();
+        return load.then(function () {
+            var entry = (isBg ? userBgEntries : userFxEntries)[token];
+            if (!entry || !entry.record || !entry.record.blob) return null;
+            var record = entry.record;
+            return {
+                kind: isBg ? 'bg' : 'fx',
+                token: token,
+                name: record.name || 'image',
+                type: record.type || record.blob.type || 'image/webp',
+                width: record.width || 0,
+                height: record.height || 0,
+                bytes: record.bytes || record.blob.size || 0,
+                createdAt: record.createdAt || 0,
+                blob: record.blob
+            };
+        });
+    }
+
+    /* 设置导入导出用：把传输过来的 Blob 写回 IndexedDB，并保留 Cookie 里的 token。 */
+    function writeCustomAssetFromTransfer(asset) {
+        if (!asset || typeof asset !== 'object') return Promise.reject(new Error('invalid asset'));
+        var token = String(asset.token || '');
+        var isBg = isUserBgToken(token);
+        var isFx = isUserFxToken(token);
+        if (!isBg && !isFx) return Promise.reject(new Error('invalid asset token'));
+        var blob = asset.blob;
+        if (!(blob instanceof Blob)) return Promise.reject(new Error('invalid asset blob'));
+        var type = String(blob.type || asset.type || 'image/webp').toLowerCase();
+        if (!/^image\/(jpeg|png|webp)$/.test(type)) return Promise.reject(new Error('invalid asset type'));
+        var maxBytes = isBg ? USER_BG_MAX_BYTES : USER_FX_MAX_BYTES;
+        if (blob.size > maxBytes) return Promise.reject(new Error('asset too large'));
+        var id = isBg ? userBgIdOf(token) : token.slice(USER_FX_PREFIX.length);
+        var record = {
+            id: id,
+            name: userBgName(asset.name || 'image'),
+            type: type,
+            width: Math.max(1, Number(asset.width) || 1),
+            height: Math.max(1, Number(asset.height) || 1),
+            bytes: blob.size,
+            createdAt: Number(asset.createdAt) || Date.now(),
+            blob: blob
+        };
+        return (isBg ? userBgPut(record) : userFxPut(record)).then(function () {
+            var entries = isBg ? userBgEntries : userFxEntries;
+            if (entries[token] && entries[token].url) {
+                try { URL.revokeObjectURL(entries[token].url); } catch (e) { }
+            }
+            entries[token] = { record: record, url: URL.createObjectURL(record.blob) };
+            return token;
+        });
     }
 
     window.SiteEffects = {
@@ -3280,16 +4717,35 @@
         set: function (id, options) { setEffect(id, options); },
         setBg: function (value, options) { applyBg(value, !options || options.persist !== false); },
         setBgEnabled: function (enabled, options) { setBgEnabled(enabled, !options || options.persist !== false); },
+        setBgFit: function (value, options) { applyBgFit(value, !options || options.persist !== false); },
+        setCustomBg: function (file, options) { setCustomBgFile(file, !options || options.persist !== false); },
+        setCustomBgEnabled: function (enabled, options) { setCustomBgEnabled(enabled, !options || options.persist !== false); },
+        setCustomFx: function (file, options) { setCustomFxFile(file, !options || options.persist !== false); },
+        setCustomFxEnabled: function (enabled, options) { setCustomFxEnabled(enabled, !options || options.persist !== false); },
         setFxEnabled: function (enabled, options) { setFxEnabled(enabled, !options || options.persist !== false); },
         setSpeed: function (value, options) { applySpeed(value, !options || options.persist !== false); },
         setDensity: function (value, options) { applyDensity(value, !options || options.persist !== false); },
         setOpacity: function (value, options) { applyOpacity(value, !options || options.persist !== false); },
+        readCustomAsset: readCustomAssetForTransfer,
+        writeCustomAsset: writeCustomAssetFromTransfer,
         _debug: function () {
             return {
                 effect: current,
                 background: backgroundId,
                 bgPct: bgPct,
                 bgEnabled: bgEnabled,
+                bgFit: bgFit,
+                customBgEnabled: customBgEnabled,
+                customBgFile: customBgFile,
+                userBackgrounds: Object.keys(userBgEntries).length,
+                userBgBusy: userBgBusy,
+                customFxFile: customFxFile,
+                customFxEnabled: customFxEnabled,
+                customFxActive: customFxActive(),
+                customFxMotion: customFxMotion,
+                customFxImage: customFxImage ? { w: customFxImage.naturalWidth || customFxImage.width, h: customFxImage.naturalHeight || customFxImage.height } : null,
+                userEffects: Object.keys(userFxEntries).length,
+                userFxBusy: userFxBusy,
                 fxEnabled: fxEnabled,
                 speedPct: speedPct,
                 densityPct: densityPct,
@@ -3323,6 +4779,7 @@
                     return p.vx < 0 ? 'left' : 'right';
                 }) : [],
                 sparks: sparks.length,
+                fireworkRockets: fireworkRockets.length,
                 spiderBabies: spiderBabies.length,
                 babyStates: spiderBabies.reduce(function (acc, p) {
                     acc[p.state] = (acc[p.state] || 0) + 1;

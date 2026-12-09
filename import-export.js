@@ -70,9 +70,10 @@ function initializeImportModalListeners() {
 
 // 设置项里不是 Cookie 的聚合数据源（收藏/队伍/收藏颜色）。
 const DATA_SOURCE_KEYS = new Set(['heroFavorites', 'savedTeams', 'favoriteColors']);
-const EXPORT_FILE_MAX_BYTES = 5 * 1024 * 1024;
-const IMPORT_CODE_MAX_CHARS = 2 * 1024 * 1024;
-const IMPORT_JSON_MAX_CHARS = 8 * 1024 * 1024;
+const EXPORT_FILE_MAX_BYTES = 12 * 1024 * 1024;
+const IMPORT_CODE_MAX_CHARS = 8 * 1024 * 1024;
+const IMPORT_JSON_MAX_CHARS = 16 * 1024 * 1024;
+const CUSTOM_ASSET_DATA_MAX_CHARS = 12 * 1024 * 1024;
 
 // 站内偏好 Cookie 白名单。除这些固定项，还会补上筛选/弹窗动态生成的 *_state。
 const OTHER_SETTING_COOKIE_KEYS = [
@@ -85,6 +86,9 @@ const OTHER_SETTING_COOKIE_KEYS = [
     'listViewMode',
     'heroCardZoom',
     'site_fx', 'site_fx_card', 'site_fx_bg', 'site_fx_bg_on',
+    'site_fx_bg_fit',
+    'site_fx_custom_bg', 'site_fx_custom_bg_on',
+    'site_fx_custom_fx', 'site_fx_custom_fx_on', 'site_fx_custom_fx_motion',
     'site_fx_on', 'site_fx_opacity', 'site_fx_speed', 'site_fx_density',
     'modal_settings_state', 'modal_custom_talent_state', 'modal_skill_tags_state',
     'lotterySoundEnabled', 'lotteryAnimationMode', 'lotteryShowAllHistory'
@@ -128,6 +132,7 @@ function collectImportedOtherKeys(imported) {
     return Object.keys(imported).filter(key =>
         !DATA_SOURCE_KEYS.has(key)
         && key !== 'otherSettings'
+        && key !== 'customAssets'
         && isSafeImportedCookieName(key)
     );
 }
@@ -194,6 +199,168 @@ function normalizeCookieValue(value) {
     return null;
 }
 
+/** 读取 Blob 为 data URL，供设置代码携带自定义背景/特效图片。 */
+function blobToDataURL(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(reader.error || new Error('read blob failed'));
+        reader.readAsDataURL(blob);
+    });
+}
+
+/** 解码图片 Blob；自定义图片导出前可能需要缩小，避免导入代码超过长度限制。 */
+function loadImageFromBlob(blob) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+            try { URL.revokeObjectURL(url); } catch (e) { }
+            resolve(img);
+        };
+        img.onerror = () => {
+            try { URL.revokeObjectURL(url); } catch (e) { }
+            reject(new Error('image decode failed'));
+        };
+        img.src = url;
+    });
+}
+
+function canvasToWebpBlob(canvas, quality) {
+    return new Promise((resolve, reject) => {
+        if (!canvas.toBlob) {
+            reject(new Error('canvas toBlob unavailable'));
+            return;
+        }
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('image encode failed')), 'image/webp', quality);
+    });
+}
+
+/** 自定义背景导出到 2048、主特效导出到 768；足够使用，也避免设置代码过大。 */
+async function prepareCustomAssetForExport(asset) {
+    if (!asset || !asset.blob || !asset.blob.size) return null;
+    const isBg = asset.kind === 'bg';
+    const maxDim = isBg ? 2048 : 768;
+    const quality = isBg ? 0.82 : 0.86;
+    const width = Number(asset.width) || 0;
+    const height = Number(asset.height) || 0;
+    // 小图直接保留原始质量和尺寸，避免二次压缩。
+    if (asset.blob.size <= 1200 * 1024 && (!width || !height || Math.max(width, height) <= maxDim)) {
+        return asset;
+    }
+    try {
+        const img = await loadImageFromBlob(asset.blob);
+        const w = img.naturalWidth || img.width || width;
+        const h = img.naturalHeight || img.height || height;
+        if (!w || !h) return asset;
+        const scale = Math.min(1, maxDim / Math.max(w, h));
+        const cw = Math.max(1, Math.round(w * scale));
+        const ch = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return asset;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, cw, ch);
+        const out = await canvasToWebpBlob(canvas, quality);
+        if (!out || out.size >= asset.blob.size) return asset;
+        return Object.assign({}, asset, {
+            blob: out,
+            type: 'image/webp',
+            width: cw,
+            height: ch,
+            bytes: out.size
+        });
+    } catch (e) {
+        console.warn('[import-export] 导出图片预处理失败，使用原始图片', e);
+        return asset;
+    }
+}
+
+/** 导出当前正在引用的自定义背景/特效图片；未使用自定义图片时不写入额外数据。 */
+async function collectCustomAssetsForExport() {
+    if (!window.SiteEffects || typeof window.SiteEffects.readCustomAsset !== 'function') return [];
+    const tokens = [
+        getCookie('site_fx_custom_bg'),
+        getCookie('site_fx_custom_fx')
+    ];
+    const assets = [];
+    const seen = new Set();
+    for (const token of tokens) {
+        if (!token || seen.has(token)) continue;
+        seen.add(token);
+        try {
+            const raw = await window.SiteEffects.readCustomAsset(token);
+            if (!raw || !raw.blob) continue;
+            const prepared = await prepareCustomAssetForExport(raw);
+            if (!prepared || !prepared.blob) continue;
+            const data = await blobToDataURL(prepared.blob);
+            if (!data || data.length > CUSTOM_ASSET_DATA_MAX_CHARS) {
+                console.warn('[import-export] 自定义图片过大，未加入导出', token);
+                continue;
+            }
+            assets.push({
+                kind: prepared.kind,
+                token: prepared.token,
+                name: prepared.name,
+                type: prepared.type || prepared.blob.type || 'image/webp',
+                width: prepared.width || 0,
+                height: prepared.height || 0,
+                createdAt: prepared.createdAt || 0,
+                data
+            });
+        } catch (e) {
+            console.warn('[import-export] 读取自定义图片失败', token, e);
+        }
+    }
+    return assets;
+}
+
+/** 把导出数据里的 data URL 还原成 Blob；只接受 jpg/png/webp。 */
+function dataUrlToImageBlob(dataUrl) {
+    const match = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=\s]+)$/i.exec(String(dataUrl || ''));
+    if (!match) return null;
+    const binary = atob(match[2].replace(/\s/g, ''));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: match[1].toLowerCase() });
+}
+
+/** 写回导入代码里的自定义背景/特效图片，保留 Cookie 指向的 token。 */
+async function restoreImportedCustomAssets(assets) {
+    if (!Array.isArray(assets) || !window.SiteEffects || typeof window.SiteEffects.writeCustomAsset !== 'function') return 0;
+    let restored = 0;
+    for (const asset of assets.slice(0, 8)) {
+        if (!asset || typeof asset !== 'object') continue;
+        const kind = asset.kind === 'bg' ? 'bg' : asset.kind === 'fx' ? 'fx' : '';
+        const token = String(asset.token || '');
+        if (!kind || !token) continue;
+        if (kind === 'bg' && !/^user:bg_/i.test(token)) continue;
+        if (kind === 'fx' && !/^fx:/i.test(token)) continue;
+        if (typeof asset.data !== 'string' || asset.data.length > CUSTOM_ASSET_DATA_MAX_CHARS) continue;
+        try {
+            const blob = dataUrlToImageBlob(asset.data);
+            if (!blob || !blob.size) continue;
+            await window.SiteEffects.writeCustomAsset({
+                kind,
+                token,
+                name: typeof asset.name === 'string' ? asset.name : 'image',
+                type: blob.type,
+                width: Number(asset.width) || 0,
+                height: Number(asset.height) || 0,
+                createdAt: Number(asset.createdAt) || 0,
+                blob
+            });
+            restored++;
+        } catch (e) {
+            console.warn('[import-export] 恢复自定义图片失败', token, e);
+        }
+    }
+    return restored;
+}
+
 /** 队伍脚本是懒加载的；导入/导出碰队伍数据前先补上，避免 getSavedTeams 未定义。 */
 function ensureTeamStorageReady() {
     if (typeof getSavedTeams === 'function' && typeof decodeTeamsFromBinary === 'function') {
@@ -236,8 +403,8 @@ function parseImportCode(raw) {
     return null;
 }
 
-/** 导出 payload：所有值保持字符串，和旧格式兼容。 */
-function buildExportPayload(selectedKeys) {
+/** 导出 payload：所有值保持字符串，和旧格式兼容；自定义图片额外放入 customAssets。 */
+async function buildExportPayload(selectedKeys) {
     const payload = {};
 
     if (selectedKeys.has('heroFavorites')) {
@@ -260,6 +427,9 @@ function buildExportPayload(selectedKeys) {
             const value = getCookie(key);
             if (value !== null) payload[key] = value;
         });
+        // 自定义背景/主特效的图片本体不在 Cookie 里，单独带上当前引用的图片。
+        const customAssets = await collectCustomAssetsForExport();
+        if (customAssets.length) payload.customAssets = customAssets;
     }
 
     return payload;
@@ -398,7 +568,7 @@ function openImportModal() {
 /**
  * 处理“生成导出代码”按钮的点击事件。
  */
-function handleGenerateExportCode() {
+async function handleGenerateExportCode() {
     const langDict = i18n[state.currentLang] || {};
     const content = document.getElementById('export-settings-modal-content');
     if (!content) return;
@@ -411,7 +581,7 @@ function handleGenerateExportCode() {
         return;
     }
 
-    const settingsToExport = buildExportPayload(selectedKeys);
+    const settingsToExport = await buildExportPayload(selectedKeys);
     if (Object.keys(settingsToExport).length === 0) {
         alert(langDict.noDataToExport);
         return;
@@ -540,7 +710,7 @@ async function handleAnalyzeImportCode() {
  * 把已解析的导入数据写回 localStorage / Cookie。
  * 返回追加模式下的新增数量，供成功提示复用。
  */
-function applyImportedSettings(imported, selectedKeys, mode) {
+async function applyImportedSettings(imported, selectedKeys, mode) {
     const counters = { favorites: 0, teams: 0, colors: 0 };
     const has = key => Object.prototype.hasOwnProperty.call(imported, key);
 
@@ -596,6 +766,10 @@ function applyImportedSettings(imported, selectedKeys, mode) {
     }
 
     if (selectedKeys.has('otherSettings')) {
+        // 先恢复图片本体，再写 Cookie 里的 token，避免刷新后找不到图片。
+        if (Array.isArray(imported.customAssets)) {
+            await restoreImportedCustomAssets(imported.customAssets);
+        }
         collectImportedOtherKeys(imported).forEach(key => {
             if (!has(key)) return;
             const value = normalizeCookieValue(imported[key]);
@@ -635,7 +809,7 @@ async function handleImportConfirm() {
 
     let counters;
     try {
-        counters = applyImportedSettings(state._tempImportedSettings, selectedKeys, mode);
+        counters = await applyImportedSettings(state._tempImportedSettings, selectedKeys, mode);
     } catch (e) {
         console.error('[import-export] 应用导入设置失败', e);
         alert(langDict.importError);

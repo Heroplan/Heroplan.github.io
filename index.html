@@ -415,25 +415,66 @@
     <link rel="stylesheet" href="theme.css?v=20261201a">
     <link rel="stylesheet" href="style.css?v=20261209u">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPVF61FMD9"></script>
+    <!-- 统计脚本延迟加载：首次交互或 load 后 6s 才注入 gtag.js / hm.js -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-LPVF61FMD9', {
-            cookie_domain: 'none',
-            cookie_flags: 'SameSite=None;Secure'
-        });
-    </script>
-    <script>
-        /* 统计脚本不参与首屏渲染 ⇒ 放在 head 末尾，并等页面 load 完再注入，
-           免得跟数据/立绘抢带宽；`_hmt` 数组先行，hm.js 加载后会自己消费。 */
-        var _hmt = _hmt || [];
-        window.addEventListener("load", function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?d9d317ef382dafc61c3891f01c561672";
-            document.head.appendChild(hm);
-        }, { once: true });
+        (function () {
+            var GA_ID = 'G-LPVF61FMD9';
+            var HM_SRC = 'https://hm.baidu.com/hm.js?d9d317ef382dafc61c3891f01c561672';
+            var FALLBACK_MS = 6000; // load 后兜底毫秒数；0 = 只在交互后加载
+            var started = false;
+
+            // 先建队列：外链脚本到达前，gtag()/_hmt.push() 的调用不会丢
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', GA_ID, {
+                cookie_domain: 'none',
+                cookie_flags: 'SameSite=None;Secure'
+            });
+            window._hmt = window._hmt || [];
+
+            // 省流模式 / 2G 不加载统计
+            var conn = navigator.connection;
+            if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return;
+
+            function inject() {
+                if (started) return;
+                started = true;
+                var g = document.createElement('script');
+                g.async = true;
+                g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+                document.head.appendChild(g);
+                var h = document.createElement('script');
+                h.async = true;
+                h.src = HM_SRC;
+                document.head.appendChild(h);
+            }
+
+            // 等空闲帧再注入，避免和这次交互的渲染抢主线程
+            function injectWhenIdle() {
+                if ('requestIdleCallback' in window) requestIdleCallback(inject, { timeout: 2000 });
+                else setTimeout(inject, 300);
+            }
+
+            // 首次交互触发（capture + passive，不干扰页面自身监听）
+            var EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+            function onFirstInput() {
+                for (var i = 0; i < EVENTS.length; i++) {
+                    window.removeEventListener(EVENTS[i], onFirstInput, true);
+                }
+                injectWhenIdle();
+            }
+            for (var i = 0; i < EVENTS.length; i++) {
+                window.addEventListener(EVENTS[i], onFirstInput, { passive: true, capture: true });
+            }
+
+            // 始终无交互时，load 后按 FALLBACK_MS 兜底
+            if (FALLBACK_MS > 0) {
+                window.addEventListener('load', function () {
+                    setTimeout(inject, FALLBACK_MS);
+                }, { once: true });
+            }
+        })();
     </script>
 
 </head>

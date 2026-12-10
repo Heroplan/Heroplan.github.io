@@ -1469,7 +1469,51 @@
     <script src="./utils.js?v=20261209b" defer></script>
     <script src="./state.js?v=20261201f" defer></script>
     <script src="./theme-config.js?v=20261201a" defer></script>
-    <script src="./site-effects.js?v=20261209z" defer></script>
+    <!-- 特效脚本按需加载：没选过特效（site_fx 空或 none）就不下载。
+         type 非 JS MIME ⇒ 浏览器只当数据块存着；真要用了再由下面的 loader 按同一 src（含 ?v= 戳）注入。 -->
+    <script type="application/x-lazy-fx" src="./site-effects.js?v=20261209z"></script>
+    <script>
+        (function () {
+            var lazy = document.querySelector('script[type="application/x-lazy-fx"]');
+            if (!lazy) return;
+
+            function cookie(name) {
+                var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+                try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
+            }
+
+            var loaded = false;
+            var pending = '';
+
+            function load() {
+                if (loaded) return;
+                loaded = true;
+                var s = document.createElement('script');
+                s.src = lazy.getAttribute('src');
+                s.onload = function () {
+                    if (pending && window.SiteEffects) window.SiteEffects.set(pending);
+                    pending = '';
+                };
+                s.onerror = function () { loaded = false; };
+                document.head.appendChild(s);
+            }
+
+            // 设置面板里第一次点某个特效时才算真要用，此刻补加载
+            document.addEventListener('click', function (ev) {
+                var t = ev.target;
+                if (!t || !t.closest || window.SiteEffects) return;
+                var btn = t.closest('#theme-fx-grid [data-fx]');
+                if (!btn) return;
+                var id = btn.getAttribute('data-fx');
+                if (!id || id === 'none') return;
+                pending = id;
+                load();
+            }, true);
+
+            var fx = cookie('site_fx');
+            if (fx && fx !== 'none') load();
+        })();
+    </script>
     <script src="./ui.js?v=20261209g" defer></script>
     <script src="./filters.js?v=20261209a" defer></script>
     <script src="./render.js?v=20261209e" defer></script>

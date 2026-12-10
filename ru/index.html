@@ -15,7 +15,7 @@
          ⚠ 别再往这里加档：preload 默认 High，加多了会挤掉 defer 脚本链（Low）的带宽，
          脚本链晚到 ⇒ 启动反而更慢（语言表/小数据档预载均实测零和或负收益）。
          其余数据档由 utils.js::loadData 与语言表并行发起。 -->
-    <script src="./asset_ver.js?v=20261209m"></script>
+    <script src="./asset_ver.js?v=20261210a"></script>
     <script>
         (function () {
             if (!window.AV) return;
@@ -417,12 +417,12 @@
     <link rel="stylesheet" href="theme.css?v=20261201a">
     <link rel="stylesheet" href="style.css?v=20261209u">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
-    <!-- 统计脚本延迟加载：首次交互或 load 后 6s 才注入 gtag.js / hm.js -->
+    <!-- 统计脚本延迟加载：首次交互或 load 后 10s 才注入 gtag.js / hm.js -->
     <script>
         (function () {
             var GA_ID = 'G-LPVF61FMD9';
             var HM_SRC = 'https://hm.baidu.com/hm.js?d9d317ef382dafc61c3891f01c561672';
-            var FALLBACK_MS = 6000; // load 后兜底毫秒数；0 = 只在交互后加载
+            var FALLBACK_MS = 10000; // load 后兜底毫秒数；0 = 只在交互后加载
             var started = false;
 
             // 先建队列：外链脚本到达前，gtag()/_hmt.push() 的调用不会丢

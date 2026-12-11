@@ -320,6 +320,7 @@
     var bubblePops = [];
     var fireworkTimer = 0;
     var spiderBabies = [];
+    var ground = { kind: '', cell: 8, n: 0, h: null, maxH: 0, ripples: [], marks: [], lastW: 0, lastH: 0, heat: null, heatTimer: 0, budget: 0, level: 0, started: false, variation: null, segMin: 2, segCap: 0, segN: null, segTop: null, segC: null, pending: null, colorCanvas: null, colorCtx: null, colorDirty: true, colorAt: 0 };
     var lightningBolts = [];
     var lightningTimer = 0;
     var lightningFlash = null;
@@ -468,11 +469,11 @@
         return CUSTOM_BG_FILES[0] || '';
     }
 
-    /** 从上至下渐隐：顶部 5% 淡入（避免凭空冒出），之后按 (1 - y/H)^1.05 衰减。 */
+    /** 从上至下渐隐：顶部 5% 淡入；接近地面时保留一部分可见度，落下的花瓣/叶子不至于在触地前消失。 */
     function fadeAt(y) {
         if (y <= 0 || y >= H) return 0;
         var t = y / H;
-        return Math.min(1, t / 0.05) * Math.pow(1 - t, 1.05);
+        return Math.min(1, t / 0.05) * Math.max(0.52, Math.pow(1 - t, 0.55));
     }
 
     function makeGlowSprite(rgb, coreAlpha) {
@@ -1344,9 +1345,11 @@
      *  张嘴向下伸粉红舌头、左侧波浪尾；保留 emoji 的圆润 3D 观感。 */
     function makeGhostSprite(dark, pose) {
         var c = document.createElement('canvas');
-        c.width = 180;
-        c.height = 150;
+        // 2× 超采样：逻辑坐标仍是 180×150，实际画布 360×300，缩小显示时边缘更圆润。
+        c.width = 360;
+        c.height = 300;
         var g = c.getContext('2d');
+        g.scale(2, 2);
         g.translate(80, 75);
         var outline = dark ? 'rgba(190, 220, 255, .42)' : 'rgba(105, 96, 150, .38)';
         var body = g.createLinearGradient(-20, -64, 18, 60);
@@ -1369,22 +1372,30 @@
 
         // 主身体：参考幽灵 emoji 的圆拱形，身体两侧自然下垂、底部放松张开；
         // 不收腰、不做裙撑。底边由多段软波浪组成，并随帧轻微上下起伏。
+        // 下摆比早期版本略长 6px，让下半身更从容；进深的 150px 画布仍留有边距。
+        var hemY = 60;
         var hemPhase = (pose + 1) * Math.PI;
         var hemWaves = [
-            [55, 65, 47, 56],
-            [39, 47, 31, 58],
-            [23, 68, 15, 56],
-            [7, 46, -1, 58],
-            [-9, 67, -17, 56],
-            [-25, 47, -33, 58],
-            [-41, 66, -49, 56]
+            [55, 71, 47, 62],
+            [39, 53, 31, 64],
+            [23, 74, 15, 62],
+            [7, 52, -1, 64],
+            [-9, 73, -17, 62],
+            [-25, 53, -33, 64],
+            [-41, 72, -49, 62]
         ];
         g.fillStyle = body;
         g.beginPath();
-        g.moveTo(2, -64);
-        g.bezierCurveTo(35, -64, 58, -42, 58, -12);
-        g.bezierCurveTo(59, -2, 61, 14, 61, 26);
-        g.bezierCurveTo(62, 44, 63, 49, 63, 54);
+        // 头部用真正的半圆（半径 60，圆心在肩部高度），像篮球一样圆；
+        // 两侧再从球的“赤道”垂下，像一块布搭在球上，避免子弹头/圆锥感。
+        var flareA = 10 * Math.PI / 180;
+        var flareCos = Math.cos(flareA), flareSin = Math.sin(flareA);
+        var shoulderXR = 2 + 58 * flareCos;
+        var shoulderY = -8 - 58 * flareSin;
+        var hemR = shoulderXR + Math.tan(flareA) * (hemY - shoulderY);
+        var hemL = 4 - hemR;
+        g.moveTo(shoulderXR, shoulderY);
+        g.lineTo(hemR, hemY);
         for (var hw = 0; hw < hemWaves.length; hw++) {
             var wv = hemWaves[hw];
             var waveOff = Math.sin(hemPhase + hw * 2.0) * 5.2;
@@ -1393,10 +1404,9 @@
         }
         var lastOff = Math.sin(hemPhase + 12.0) * 5.2;
         var lastX = Math.cos(hemPhase + 10.2) * 2.6;
-        g.quadraticCurveTo(-57 + lastX, 48 + lastOff, -63, 54);
-        g.bezierCurveTo(-63, 48, -62, 32, -62, 26);
-        g.bezierCurveTo(-62, 14, -60, -2, -56, -12);
-        g.bezierCurveTo(-55, -42, -29, -64, 2, -64);
+        g.quadraticCurveTo(-62 + lastX, 54 + lastOff, hemL, hemY);
+        g.lineTo(2 - 58 * flareCos, shoulderY);
+        g.arc(2, -8, 58, Math.PI + flareA, 2 * Math.PI - flareA, false);
         g.closePath();
         g.fill();
         g.strokeStyle = outline;
@@ -1461,12 +1471,21 @@
 
     /**
      * 幽灵眼睛：每只幽灵独立随机。
-     * type 0 = 圆眼，type 1 = 向嘴巴中间指的箭头眼。
-     * 左箭头 >，右箭头 <；4 种组合都允许（双圆、双箭头、左右混合）。
+     * type 0 = 圆眼，1 = 向嘴巴中间指的箭头眼，2 = 单横，3 = 双横，4 = 交叉，5 = 红色心形，6 = 向上箭头，
+     * 7 = 横线右端带圆点，8 = 横线左端带圆点。
+     * 双横 / 交叉 / 心形 / 向上箭头 / 圆点横线只成对出现（左右同款），圆眼、箭头、单横仍可左右混搭。
      */
     function drawGhostEyes(g, leftType, rightType, dark) {
         var ink = dark ? 'rgba(42, 27, 66, .98)' : 'rgba(45, 32, 66, .98)';
         var shine = 'rgba(255, 255, 255, .9)';
+
+        // 成对眼型：任意一边抽到，就把两边都改成同款，保证“=”/“×”/心形/“^”/圆点横线不会单眼出现。
+        function pairOnly(t) { return t === 3 || t === 4 || t === 5 || t === 6 || t === 7 || t === 8; }
+        if (pairOnly(leftType) || pairOnly(rightType)) {
+            var forced = pairOnly(leftType) ? leftType : rightType;
+            leftType = forced;
+            rightType = forced;
+        }
 
         function roundEye(cx) {
             g.fillStyle = ink;
@@ -1491,10 +1510,120 @@
             g.stroke();
         }
 
-        if (leftType === 1) arrowEye(85, 79);
-        else roundEye(83);
-        if (rightType === 1) arrowEye(121, 127);
-        else roundEye(125);
+        // 横线眼：一条或两条短横，粗细和长度按眼睛开口大小对齐圆眼。
+        function dashEye(cx, cy, half, weight) {
+            g.strokeStyle = ink;
+            g.lineWidth = weight;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(cx - half, cy);
+            g.lineTo(cx + half, cy);
+            g.stroke();
+        }
+
+        // 交叉眼：两条对角线组成一个 X，中心与圆眼对齐。
+        function crossEye(cx) {
+            g.strokeStyle = ink;
+            g.lineWidth = 4.6;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(cx - 6.4, 36.4);
+            g.lineTo(cx + 6.4, 49.6);
+            g.moveTo(cx + 6.4, 36.4);
+            g.lineTo(cx - 6.4, 49.6);
+            g.stroke();
+        }
+
+        // 红色心形眼：两只心尖朝下，红渐变 + 一点高光，比圆眼略大一圈更醒目。
+        function heartEye(cx) {
+            var grad = g.createLinearGradient(cx, 30, cx, 52);
+            grad.addColorStop(0, dark ? 'rgba(255, 108, 138, .99)' : 'rgba(255, 82, 116, .99)');
+            grad.addColorStop(1, dark ? 'rgba(226, 28, 70, .99)' : 'rgba(210, 18, 58, .99)');
+            g.fillStyle = grad;
+            g.beginPath();
+            g.moveTo(cx, 52);
+            g.bezierCurveTo(cx - 12.4, 42, cx - 10.6, 30.9, cx - 4.5, 30.9);
+            g.bezierCurveTo(cx - 1.4, 30.9, cx, 33.6, cx, 36);
+            g.bezierCurveTo(cx, 33.6, cx + 1.4, 30.9, cx + 4.5, 30.9);
+            g.bezierCurveTo(cx + 10.6, 30.9, cx + 12.4, 42, cx, 52);
+            g.closePath();
+            g.fill();
+            g.fillStyle = 'rgba(255, 255, 255, .55)';
+            g.beginPath();
+            g.ellipse(cx - 5, 35.6, 2.3, 3.2, -0.35, 0, Math.PI * 2);
+            g.fill();
+        }
+
+        // 向上箭头眼“^”：两笔折线，尖顶朝上，像眯眼笑。
+        function caretEye(cx) {
+            g.strokeStyle = ink;
+            g.lineWidth = 4.8;
+            g.lineCap = 'round';
+            g.lineJoin = 'round';
+            g.beginPath();
+            g.moveTo(cx - 7, 48.8);
+            g.lineTo(cx, 36.4);
+            g.lineTo(cx + 7, 48.8);
+            g.stroke();
+        }
+
+        // 圆点横线眼“￢”：一条横线，横线末端同一水平上接一个较大的实心圆点。
+        // dotRight = true 时圆点在右端，false 时在左端；两只眼睛用同一个值，保证朝向一致。
+        function dotDashEye(cx, dotRight) {
+            var y = 40;
+            var dir = dotRight ? 1 : -1;
+            var dotX = cx + dir * 5;
+            g.strokeStyle = ink;
+            g.lineWidth = 4.8;
+            g.lineCap = 'round';
+            g.save();
+            g.beginPath();
+            g.rect(cx - 16, y - 12, 32, 24);
+            g.arc(dotX, y, 6.2, 0, Math.PI * 2, true);
+            g.clip('evenodd');
+            g.beginPath();
+            g.moveTo(cx - dir * 9, y);
+            g.lineTo(dotX, y);
+            g.stroke();
+            g.restore();
+            g.fillStyle = ink;
+            g.beginPath();
+            g.arc(dotX, y, 6.2, 0, Math.PI * 2);
+            g.fill();
+        }
+
+        function oneEye(type, cx, isLeft) {
+            if (type === 1) {
+                if (isLeft) arrowEye(85, 79);
+                else arrowEye(121, 127);
+            } else if (type === 2) {
+                dashEye(cx, 43, 8, 5.2);
+            } else if (type === 3) {
+                dashEye(cx, 38.2, 7.4, 4.2);
+                dashEye(cx, 47.8, 7.4, 4.2);
+            } else if (type === 4) {
+                crossEye(cx);
+            } else if (type === 5) {
+                heartEye(cx);
+            } else if (type === 6) {
+                caretEye(cx);
+            } else if (type === 7) {
+                dotDashEye(cx, true);
+            } else if (type === 8) {
+                dotDashEye(cx, false);
+            } else {
+                roundEye(cx);
+            }
+        }
+
+        oneEye(leftType, 83, true);
+        oneEye(rightType, 125, false);
+    }
+
+    /** 把存储/调试传进来的眼型收敛到 0–8，旧数据或异常值一律按圆眼处理。 */
+    function ghostEyeType(value) {
+        var n = value | 0;
+        return n >= 0 && n <= 8 ? n : 0;
     }
     /** 海鸥：极简侧面剪影。细长身体、小头短喙；近翼大、远翼小，两片尖翼
      *  一前一后展开，像参考图里的白色海鸥；不画眼睛和羽毛。 */
@@ -1629,6 +1758,7 @@
         suppressGiantClick = false;
         suppressGiantClickUntil = 0;
         if (current === 'none' || !W || !H) return;
+        resetGround(current);
 
         var d = density();
         var i;
@@ -1878,18 +2008,23 @@
                 ghostDirs[gdr] = gdt;
             }
             for (i = 0; i < ghn; i++) {
-                // 每 4 只幽灵洗牌一轮四种眼型组合，避免独立 50/50 时
-                // 8 只里经常一只双圆眼都抽不到。每轮仍随机排列。
-                if (i % 4 === 0) {
-                    ghostEyeDeck = [[0, 0], [0, 1], [1, 0], [1, 1]];
-                    for (var ge = 3; ge > 0; ge--) {
+                // 每 10 只幽灵一轮固定组合：双横 / 交叉 / 心形 / 向上箭头 / 圆点横线都是左右同款成对，
+                // 圆眼、箭头、单横保留混搭。每轮洗牌，保证每种眼型都能轮到。
+                if (ghostEyeDeck.length < 1) {
+                    ghostEyeDeck = [
+                        [0, 0], [0, 1], [1, 1],
+                        [2, 0],
+                        [3, 3], [4, 4], [5, 5], [6, 6],
+                        [7, 7], [8, 8]
+                    ];
+                    for (var ge = ghostEyeDeck.length - 1; ge > 0; ge--) {
                         var gr = (Math.random() * (ge + 1)) | 0;
                         var gt = ghostEyeDeck[ge];
                         ghostEyeDeck[ge] = ghostEyeDeck[gr];
                         ghostEyeDeck[gr] = gt;
                     }
                 }
-                var ghostEyes = ghostEyeDeck[i % 4];
+                var ghostEyes = ghostEyeDeck.pop();
                 var ghy = rand(H * 0.10, H * 0.70);
                 var gx = ghn > 1
                     ? ((i + 0.5) * W / ghn) + rand(-W * 0.05, W * 0.05)
@@ -2055,20 +2190,463 @@
         });
     }
 
-    function drawSnow(dt, dark) {
-        var sprite = dark ? snowDarkSprite : snowLightSprite;
+    /* ---------------- 底部堆积（落叶 / 花瓣 / 雪 / 礼花 / 糖果 / 积水） ---------------- */
+    var GROUND_STYLES = {
+        dandelion: { shape: 'fluff', top: 'rgba(250,248,240,.95)', bottom: 'rgba(212,204,188,.92)', rim: 'rgba(255,255,255,.85)', mark: 'rgba(255,253,246,.9)' },
+        sakura: { shape: 'petal', top: 'rgba(255,214,226,.95)', bottom: 'rgba(226,150,176,.92)', rim: 'rgba(255,238,244,.85)', mark: 'rgba(255,188,210,.9)' },
+        bamboo: { shape: 'leaf', top: 'rgba(150,190,120,.95)', bottom: 'rgba(86,128,74,.92)', rim: 'rgba(205,232,175,.75)', mark: 'rgba(118,168,88,.95)' },
+        maple: { shape: 'leaf', top: 'rgba(228,142,82,.95)', bottom: 'rgba(168,76,42,.92)', rim: 'rgba(255,192,140,.75)', mark: 'rgba(214,112,58,.95)' },
+        ginkgo: { shape: 'leaf', top: 'rgba(242,208,104,.95)', bottom: 'rgba(194,148,48,.92)', rim: 'rgba(255,236,164,.8)', mark: 'rgba(238,194,74,.95)' },
+        snow: { shape: 'flake', top: 'rgba(252,253,255,.96)', bottom: 'rgba(214,226,246,.92)', rim: 'rgba(255,255,255,.9)', mark: 'rgba(255,255,255,.95)', darkTop: 'rgba(246,250,255,.94)', darkBottom: 'rgba(190,208,238,.9)' },
+        confetti: { shape: 'confetti', top: 'rgba(96,86,120,.22)', bottom: 'rgba(58,50,78,.32)', rim: 'rgba(255,255,255,.28)', mark: '', markColors: ['#ff6b8a', '#ffd166', '#6bd5ff', '#9d8cff', '#7ee08a'] },
+        candy: { shape: 'candy', top: 'rgba(240,150,180,.94)', bottom: 'rgba(188,86,128,.92)', rim: 'rgba(255,222,236,.8)', mark: '', markColors: ['#ff8fb3', '#ffd166', '#7be0d2', '#c79bff'] },
+        rain: { shape: 'water', top: 'rgba(150,185,225,.52)', bottom: 'rgba(88,122,172,.64)', rim: 'rgba(214,234,252,.72)', mark: '', darkTop: 'rgba(162,198,240,.5)', darkBottom: 'rgba(58,90,140,.66)', darkRim: 'rgba(226,243,255,.78)' }
+    };
+
+    function resetGround(kind) {
+        var style = GROUND_STYLES[kind];
+        if (!style) { ground.kind = ''; ground.n = 0; ground.h = null; return; }
+        var maxH = Math.max(14, H * 0.05);
+        // 横向固定 500 份，份数足够细，落点之间的差别才看得出来。
+        var cell = Math.max(1.5, W / 500);
+        var n = Math.ceil(W / cell) + 4;
+        var keep = ground.kind === kind && ground.h && ground.n;
+        if (keep && ground.n === n && Math.abs(ground.lastW - W) < 1 && Math.abs(ground.maxH - maxH) < 1) return;
+        var old = ground.h, oldCell = ground.cell, oldN = ground.n;
+        var h = new Float32Array(n);
+        if (keep && old) {
+            for (var i = 0; i < n; i++) {
+                var f = (i * cell) / oldCell;
+                var j = Math.min(oldN - 2, Math.max(0, Math.floor(f)));
+                var t = Math.min(1, Math.max(0, f - j));
+                h[i] = old[j] * (1 - t) + old[j + 1] * t;
+            }
+        }
+        ground.kind = kind;
+        ground.cell = cell;
+        ground.n = n;
+        ground.h = h;
+        ground.maxH = maxH;
+        ground.lastW = W;
+        ground.lastH = H;
+        ground.heat = new Float32Array(n);
+        var vv = new Float32Array(n);
+        for (i = 0; i < n; i++) vv[i] = 0.55 + Math.random() * 0.9;
+        for (var pass = 0; pass < 3; pass++) {
+            for (i = 1; i < n - 1; i++) vv[i] = vv[i] * 0.56 + (vv[i - 1] + vv[i + 1]) * 0.22;
+        }
+        ground.variation = vv;
+        // 按“堆积增长的高度”分层：每格自己攒落点涨幅，攒够一层高度就记一层、取一次随机色。
+        // 每格各攒各的，层的起止高度天然错开，不会整条横带共用一层颜色。
+        var segMin = Math.max(3, maxH / 14);
+        var segCap = Math.ceil(maxH / segMin) + 2;
+        ground.segMin = segMin;
+        ground.segCap = segCap;
+        ground.segN = new Int16Array(n);
+        ground.segTop = new Float32Array(n * segCap);
+        ground.segC = new Uint8Array(n * segCap);
+        ground.pending = new Float32Array(n);
+        if (keep && old && style.markColors) {
+            for (i = 0; i < n; i++) {
+                var hh = h[i];
+                var top0 = 0;
+                while (top0 < hh - 0.05 && ground.segN[i] < segCap) {
+                    var nt = Math.min(hh, top0 + segMin);
+                    var si = i * segCap + ground.segN[i];
+                    ground.segTop[si] = nt;
+                    ground.segC[si] = (Math.random() * style.markColors.length) | 0;
+                    ground.segN[i]++;
+                    top0 = nt;
+                }
+            }
+        }
+        ground.colorDirty = true;
+        ground.heatTimer = 0;
+        ground.budget = 0;
+        ground.level = 0;
+        ground.started = false;
+        ground.ripples = [];
+        ground.marks = [];
+        var markN = Math.round(Math.min(190, W / 6.5));
+        for (i = 0; i < markN; i++) {
+            ground.marks.push({
+                x: rand(-24, W + 24),
+                depth: Math.pow(Math.random(), 1.7) * maxH * 0.58,
+                r: rand(1.0, 2.8),
+                rot: rand(0, Math.PI * 2),
+                a: rand(0.45, 0.82),
+                c: style.markColors ? style.markColors[(Math.random() * style.markColors.length) | 0] : style.mark
+            });
+        }
+    }
+
+    function groundBias(x) {
+        // 水面必须完全持平，不参与其它堆积的起伏。
+        if (ground.kind === 'rain') return 0;
+        // 起伏：三层不同波长的缓波，让顶面有高低差，而不是一条直线。
+        return (Math.sin(x * 0.013 + 1.3) * 0.45 +
+                Math.sin(x * 0.037 + 0.4) * 0.25 +
+                Math.sin(x * 0.071 + 2.1) * 0.18 +
+                Math.sin(x * 0.19 + 0.7) * 0.12) * ground.maxH * 0.13;
+    }
+
+    function groundHeightAt(x) {
+        var h = ground.h;
+        if (!h) return 0;
+        var f = x / ground.cell;
+        var i = Math.floor(f);
+        var v;
+        if (i < 0) v = h[0];
+        else if (i >= ground.n - 1) v = h[ground.n - 1];
+        else {
+            var t = f - i;
+            v = h[i] * (1 - t) + h[i + 1] * t;
+        }
+        if (v <= 0.12) return v;
+        // 越厚的地方起伏越明显；薄薄一层时保持贴近地面，不影响"从无到有"。
+        var k = Math.min(1, v / 6);
+        return Math.min(ground.maxH, v + groundBias(x) * k);
+    }
+
+    /** 给某一格压入一层：层顶是当前高度，层色各自随机；返回色号，失败返回 -1。 */
+    function groundPushSeg(i, top) {
+        var style = GROUND_STYLES[ground.kind];
+        var cols = style && style.markColors;
+        var segN = ground.segN;
+        if (!cols || !cols.length || !segN) return -1;
+        var cap = ground.segCap;
+        var cnt = segN[i];
+        if (cnt >= cap) return -1;
+        var idx = i * cap + cnt;
+        var prev = cnt > 0 ? ground.segC[idx - 1] : 255;
+        var pick = (Math.random() * cols.length) | 0;
+        // 每格各自随机，只避开紧挨着的下一层，避免上下同色糊成一层。
+        for (var t = 0; t < 3; t++) {
+            if (pick !== prev) break;
+            pick = (Math.random() * cols.length) | 0;
+        }
+        ground.segTop[idx] = top;
+        ground.segC[idx] = pick;
+        segN[i] = cnt + 1;
+        return pick;
+    }
+
+    function groundDeposit(x, weight) {
+        if (!ground.h) return;
+        // 积水不按落点堆小丘：有一颗雨滴落地，水面就开始整体上涨。
+        if (ground.kind === 'rain') {
+            ground.started = true;
+            ground.heatTimer = 0.8;
+            return;
+        }
+        var idx = Math.round(x / ground.cell);
+        // 单品只影响自己落点所在的那 1 格，不再向左右摊开。
+        var r = 0;
+        // 每片只在自己落点周围很窄的一小段加薄薄一层：一片几乎看不出来，十片叠在同一处才明显。
+        var amt = ground.maxH * 0.005 * (weight || 1);
+        var rw = 0.78 + Math.random() * 0.44;
+        for (var k = -r; k <= r; k++) {
+            var i = idx + k;
+            if (i < 0 || i >= ground.n) continue;
+            var vf = ground.variation ? ground.variation[i] : 1;
+            var add = amt * Math.cos((k / (r + 1)) * Math.PI * 0.5) * vf * rw;
+            var prevH = ground.h[i];
+            var nextH = Math.min(ground.maxH, prevH + add);
+            ground.h[i] = nextH;
+            if (ground.segN && nextH > prevH) {
+                // 这一格自己攒涨幅：攒够一层的高度才落一层新颜色，各格互不影响。
+                ground.pending[i] += nextH - prevH;
+                if (ground.pending[i] >= ground.segMin) {
+                    var h0 = Math.max(0, nextH - ground.pending[i]);
+                    var c = groundPushSeg(i, nextH);
+                    ground.pending[i] = 0;
+                    if (c >= 0 && ground.colorCanvas && !ground.colorDirty) groundPaintSeg(i, h0, nextH, c);
+                }
+            }
+        }
+    }
+
+    function groundRipple(x) {
+        if (ground.kind !== 'rain') return;
+        // 还没积起水时，雨点只算落在地上，不产生水面波纹。
+        if (groundHeightAt(x) < 2.5) return;
+        if (ground.ripples.length > 26) ground.ripples.shift();
+        ground.ripples.push({ x: x, y: H - groundHeightAt(x), r: 1.4, life: 1 });
+    }
+
+    function groundSettle(dt) {
+        var h = ground.h;
+        if (!h) return;
+        var maxH = ground.maxH;
+        if (!ground.heat || ground.heat.length !== ground.n) ground.heat = new Float32Array(ground.n);
+        // 积水速率单独放慢：200% 密度 + 200% 速度时约 1 小时堆满，100%/100% 约 4 小时。
+        var rate = (maxH * ground.n) / 14400;
+        // 速度已经在主循环的 dt 里乘过一次，这里只再乘密度。
+        var boost = densityFactor;
+        if (ground.kind === 'rain') {
+            if (ground.started && ground.heatTimer > 0) {
+                ground.heatTimer -= dt;
+                ground.level += rate * boost * dt / ground.n;
+                if (ground.level > maxH) ground.level = maxH;
+                if (ground.level < 0) ground.level = 0;
+                for (var q = 0; q < ground.n; q++) h[q] = ground.level;
+            }
+        } else {
+            // 落叶/花瓣/礼花/糖果：只按落点加薄薄一小片，不再按时间铺满整片热区。
+            ground.heatTimer = 0;
+            ground.budget = 0;
+        }
+        // 超过 5% 的部分向两侧摊开，峰顶保持在高度上限，旁边仍保留起伏。
+        for (var i = 0; i < ground.n; i++) {
+            if (h[i] > maxH) {
+                var ex = h[i] - maxH;
+                h[i] = maxH;
+                if (i > 0) h[i - 1] += ex * 0.5;
+                if (i < ground.n - 1) h[i + 1] += ex * 0.5;
+            }
+        }
+        // 不做整片横向抹平，避免一堆叶子被摊成一整条连续的厚带。
+        // 最后一次硬性封顶：多出来的部分直接舍弃，保证任何一帧都不超过 5%。
+        for (i = 0; i < ground.n; i++) {
+            if (h[i] > maxH) h[i] = maxH;
+        }
+        for (i = ground.ripples.length - 1; i >= 0; i--) {
+            var rp = ground.ripples[i];
+            rp.r += dt * 34;
+            rp.life -= dt * 1.25;
+            if (rp.life <= 0) ground.ripples.splice(i, 1);
+        }
+    }
+
+    function groundPath() {
+        var h = ground.h;
+        if (!h) return false;
+        var step = Math.max(2, Math.round(ground.cell / 2));
+        ctx.beginPath();
+        ctx.moveTo(-6, H + 4);
+        for (var x = -6; x <= W + 6; x += step) {
+            ctx.lineTo(x, H - groundHeightAt(x));
+        }
+        ctx.lineTo(W + 6, H + 4);
+        ctx.closePath();
+        return true;
+    }
+
+    function drawGroundMarks(style) {
+        for (var i = 0; i < ground.marks.length; i++) {
+            var m = ground.marks[i];
+            var surf = H - groundHeightAt(m.x);
+            var y = surf + m.depth;
+            if (surf >= H - 0.5 || y > H + 4) continue;
+            ctx.save();
+            ctx.translate(m.x, y);
+            ctx.rotate(m.rot);
+            ctx.globalAlpha = m.a;
+            ctx.fillStyle = m.c || style.mark;
+            if (style.shape === 'leaf') {
+                ctx.beginPath();
+                ctx.ellipse(0, 0, m.r * 1.9, m.r * 0.72, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = m.a * 0.5;
+                ctx.strokeStyle = 'rgba(40,26,12,.5)';
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(-m.r * 1.6, 0);
+                ctx.lineTo(m.r * 1.6, 0);
+                ctx.stroke();
+            } else if (style.shape === 'petal') {
+                ctx.beginPath();
+                ctx.ellipse(0, 0, m.r * 1.55, m.r * 0.82, 0, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (style.shape === 'fluff') {
+                ctx.globalAlpha = m.a * 0.8;
+                ctx.strokeStyle = m.c || style.mark;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                for (var a = 0; a < 6; a++) {
+                    var ang = (a / 6) * Math.PI * 2;
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(Math.cos(ang) * m.r * 2.2, Math.sin(ang) * m.r * 2.2);
+                }
+                ctx.stroke();
+            } else if (style.shape === 'flake') {
+                ctx.beginPath();
+                ctx.arc(0, 0, m.r * 0.8, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (style.shape === 'confetti') {
+                ctx.fillRect(-m.r, -m.r * 0.62, m.r * 2, m.r * 1.24);
+            } else if (style.shape === 'candy') {
+                ctx.beginPath();
+                ctx.arc(0, 0, m.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = m.a * 0.55;
+                ctx.fillStyle = 'rgba(255,255,255,.8)';
+                ctx.beginPath();
+                ctx.arc(-m.r * 0.3, -m.r * 0.3, m.r * 0.34, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+    }
+
+    function drawGroundRipples(dark) {
+        for (var i = 0; i < ground.ripples.length; i++) {
+            var rp = ground.ripples[i];
+            for (var k = 0; k < 2; k++) {
+                var rr = rp.r * (1 - k * 0.45);
+                ctx.globalAlpha = Math.max(0, rp.life) * (0.78 - k * 0.26);
+                ctx.strokeStyle = dark ? 'rgba(232,246,255,.95)' : 'rgba(72,112,162,.55)';
+                ctx.lineWidth = 1.6 - k * 0.5;
+                ctx.beginPath();
+                // 只画水面上的下半圈，避免整只椭圆浮在水面上方。
+                ctx.ellipse(rp.x, rp.y, rr, rr * 0.34, 0, 0, Math.PI);
+                ctx.stroke();
+            }
+        }
+        ctx.globalAlpha = 1;
+    }
+
+    /** 在贴图上画一层：层区间 h0~h1，颜色 c；顺带把上方起伏余量也铺成这层色，避免露底色。 */
+    function groundPaintSeg(i, h0, h1, c) {
+        var style = GROUND_STYLES[ground.kind];
+        var cols = style && style.markColors;
+        var g = ground.colorCtx;
+        if (!cols || !g) return;
+        var x = i * ground.cell;
+        g.fillStyle = cols[c];
+        g.fillRect(x - 0.6, H - h1, ground.cell + 1.2, (h1 - h0) + 0.5);
+        g.fillRect(x - 0.6, 0, ground.cell + 1.2, Math.max(0, H - h1));
+    }
+
+    /** 糖果/礼花：每格按自己堆积增长的高度分层，每层随机色，整条横带不共用颜色。 */
+    function buildGroundColors(style) {
+        var cols = style.markColors;
+        if (!cols || !cols.length || !ground.segN) return;
+        if (!ground.colorCanvas) ground.colorCanvas = document.createElement('canvas');
+        var cv = ground.colorCanvas;
+        var dpr2 = Math.min(window.devicePixelRatio || 1, 2);
+        var cw = Math.max(1, Math.round(W * dpr2));
+        var ch = Math.max(1, Math.round(H * dpr2));
+        if (cv.width !== cw || cv.height !== ch) {
+            cv.width = cw;
+            cv.height = ch;
+        }
+        var c = cv.getContext('2d');
+        c.setTransform(dpr2, 0, 0, dpr2, 0, 0);
+        c.clearRect(0, 0, W, H);
+        ground.colorCtx = c;
+        var cap = ground.segCap;
+        var cell = ground.cell;
+        for (var i = 0; i < ground.n; i++) {
+            var cnt = ground.segN[i];
+            if (!cnt) continue;
+            var x = i * cell;
+            var prevTop = 0;
+            for (var s = 0; s < cnt; s++) {
+                var si = i * cap + s;
+                var top = ground.segTop[si];
+                var ci = ground.segC[si];
+                var y0 = H - top;
+                var y1 = H - prevTop;
+                if (y1 - y0 > 0.03) {
+                    c.fillStyle = cols[ci];
+                    c.fillRect(x - 0.6, y0, cell + 1.2, (y1 - y0) + 0.4);
+                }
+                prevTop = top;
+            }
+            // 最后一层之上（含顶面起伏的余量）铺最后一层的颜色。
+            c.fillStyle = cols[ground.segC[i * cap + cnt - 1]];
+            c.fillRect(x - 0.6, 0, cell + 1.2, Math.max(0, H - prevTop));
+        }
+        ground.colorAt = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        ground.colorDirty = false;
+    }
+
+    function drawGroundColors(style) {
+        var cols = style.markColors;
+        if (!cols || !cols.length || !ground.segN) return;
+        if (ground.colorDirty || !ground.colorCanvas) buildGroundColors(style);
+        if (!ground.colorCanvas) return;
+        ctx.globalAlpha = style.shape === 'confetti' ? 0.92 : 0.98;
+        ctx.drawImage(ground.colorCanvas, 0, 0, W, H);
+        ctx.globalAlpha = 1;
+    }
+
+    function drawGround(dt, dark) {
+        if (!ground.h || !ground.n) return;
+        var style = GROUND_STYLES[ground.kind];
+        if (!style) return;
+        groundSettle(dt);
+        var any = false;
+        for (var i = 0; i < ground.n; i++) {
+            if (ground.h[i] > 0.9) { any = true; break; }
+        }
+        if (!any) return;
+        ctx.save();
+        ctx.globalAlpha = 1;
+        if (!groundPath()) { ctx.restore(); return; }
+        var topC = dark && style.darkTop ? style.darkTop : style.top;
+        var botC = dark && style.darkBottom ? style.darkBottom : style.bottom;
+        var rimC = dark && style.darkRim ? style.darkRim : style.rim;
+        var grad = ctx.createLinearGradient(0, H - ground.maxH, 0, H);
+        grad.addColorStop(0, topC);
+        grad.addColorStop(1, botC);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        if (style.markColors && (style.shape === 'candy' || style.shape === 'confetti')) {
+            drawGroundColors(style);
+        }
+        drawGroundMarks(style);
+        ctx.restore();
+        // 顶面亮边只描有堆积的一段：没有堆积的地方断开，避免拉出整条直线。
+        var step = Math.max(2, Math.round(ground.cell / 2));
+        ctx.beginPath();
+        var penDown = false;
+        for (var x = -6; x <= W + 6; x += step) {
+            var y = H - groundHeightAt(x);
+            if (H - y < 0.7) {
+                penDown = false;
+                continue;
+            }
+            if (!penDown) { ctx.moveTo(x, y + 0.5); penDown = true; }
+            else ctx.lineTo(x, y + 0.5);
+        }
+        ctx.strokeStyle = rimC;
+        ctx.lineWidth = 1.2;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        if (ground.kind === 'rain') drawGroundRipples(dark);
+        ctx.restore();
+    }
+
+    if (location.search.indexOf('fxdebug') >= 0) {
+        window.__fxGround = {
+            reset: resetGround,
+            deposit: groundDeposit,
+            settle: groundSettle,
+            heightAt: groundHeightAt,
+            draw: drawGround,
+            state: ground
+        };
+    }
+
+    function drawSnow(dt, dark) {        var sprite = dark ? snowDarkSprite : snowLightSprite;
         for (var i = 0; i < items.length; i++) {
             var p = items[i];
             p.y += p.vy * dt;
             p.phase += p.freq * dt;
             p.rot += p.vr * dt;
-            if (p.y > H + 10) {
+            var x = p.x + Math.sin(p.phase) * p.sway;
+            if (p.y > H - groundHeightAt(x) - 2) {
+                groundDeposit(x, 0.18);
                 p.y = -10;
                 p.x = rand(-30, W + 30);
+                continue;
             }
             var alpha = p.a * fadeAt(p.y);
             if (alpha <= 0.01) continue;
-            var x = p.x + Math.sin(p.phase) * p.sway;
             var size = p.r * 7.8;
             ctx.save();
             ctx.translate(x, p.y);
@@ -2089,9 +2667,11 @@
             p.x += (p.vx + Math.sin(p.phase) * 14) * dt;
             p.y += p.vy * dt;
             p.rot += p.vr * dt;
-            if (p.y > H + 12) {
+            if (p.y > H - groundHeightAt(p.x) - 2) {
+                groundDeposit(p.x, 0.7);
                 p.y = -12;
                 p.x = rand(-30, W + 30);
+                continue;
             }
             if (p.x < -30) p.x = W + 20;
             else if (p.x > W + 30) p.x = -20;
@@ -2121,11 +2701,14 @@
             var p = items[i];
             p.x += p.vx * dt;
             p.y += p.vy * dt;
-            if (p.y > H + 24) {
+            if (p.x < -60) p.x = W + 40;
+            if (p.y > H - groundHeightAt(p.x)) {
+                groundRipple(p.x);
+                groundDeposit(p.x, 0.15);
                 p.y = -24;
                 p.x = rand(-40, W + 40);
+                continue;
             }
-            if (p.x < -60) p.x = W + 40;
             var alpha = p.a * fadeAt(p.y);
             if (alpha <= 0.01) continue;
             if (drawCustomSpriteAt(p.x, p.y, Math.max(24, p.len * 2.2), Math.atan2(p.vy, p.vx), alpha)) continue;
@@ -2390,9 +2973,11 @@
                 p.rot = -DANDELION_MAX_TILT;
                 p.vr = Math.abs(p.vr || 0.08);
             }
-            if (p.y > H + 24) {
+            if (p.y > H - groundHeightAt(p.x) - 3) {
+                groundDeposit(p.x, 0.55);
                 p.y = -24;
                 p.x = rand(-30, W + 30);
+                continue;
             }
             if (p.x > W + 40) p.x = -30;
             var alpha = p.a * fadeAt(p.y);
@@ -2415,9 +3000,11 @@
             p.x += (p.vx + Math.sin(p.phase) * 11) * dt;
             p.y += p.vy * dt;
             p.rot += p.vr * dt;
-            if (p.y > H + 24) {
+            if (p.y > H - groundHeightAt(p.x) - 2) {
+                groundDeposit(p.x, 1.0);
                 p.y = -24;
                 p.x = rand(-30, W + 30);
+                continue;
             }
             if (p.x < -40) p.x = W + 25;
             else if (p.x > W + 40) p.x = -25;
@@ -2442,9 +3029,11 @@
             p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.35) * dt;
             p.y += p.vy * dt;
             p.rot += p.vr * dt;
-            if (p.y > H + 24) {
+            if (p.y > H - groundHeightAt(p.x) - 2) {
+                groundDeposit(p.x, 1.0);
                 p.y = -24;
                 p.x = rand(-30, W + 30);
+                continue;
             }
             if (p.x < -40) p.x = W + 25;
             else if (p.x > W + 40) p.x = -25;
@@ -2684,7 +3273,7 @@
             ctx.translate(-w / 2, -h / 2);
             ctx.scale(w / 180, h / 150);
             ctx.globalCompositeOperation = 'source-over';
-            drawGhostEyes(ctx, p.eyeLeft === 1 ? 1 : 0, p.eyeRight === 1 ? 1 : 0, dark);
+            drawGhostEyes(ctx, ghostEyeType(p.eyeLeft), ghostEyeType(p.eyeRight), dark);
             ctx.restore();
             ctx.restore();
         }
@@ -2824,6 +3413,17 @@
             // 落地后头朝爬行方向：向右爬转 +90°，向左爬转 -90°；下落时保留翻滚角。
             ctx.rotate(crawl ? (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : p.rot);
             ctx.globalAlpha = 1;
+            var bodyY = s * 0.12 + (crawl ? Math.sin(p.gait * 1.15) * 0.35 : 0);
+            // 腿只画在身体轮廓外，避免半透明时腿根透进肚子。
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(-s * 2.2, -s * 2.2, s * 4.4, s * 4.4);
+            ctx.ellipse(0, bodyY, s * 0.55, s * 0.68, 0, 0, Math.PI * 2, true);
+            ctx.clip('evenodd');
+            ctx.beginPath();
+            ctx.rect(-s * 2.2, -s * 2.2, s * 4.4, s * 4.4);
+            ctx.arc(0, -s * 0.56, s * 0.4, 0, Math.PI * 2, true);
+            ctx.clip('evenodd');
             ctx.strokeStyle = legInk;
             ctx.lineWidth = Math.max(0.55, s * 0.16);
             ctx.lineCap = 'round';
@@ -2843,11 +3443,11 @@
                     ctx.stroke();
                 }
             }
+            ctx.restore();
             ctx.fillStyle = ink;
+            // 同一条路径一次填充，避免腹部在头部里二次叠色。
             ctx.beginPath();
-            ctx.ellipse(0, s * 0.12 + (crawl ? Math.sin(p.gait * 1.15) * 0.35 : 0), s * 0.55, s * 0.68, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
+            ctx.ellipse(0, bodyY, s * 0.55, s * 0.68, 0, 0, Math.PI * 2);
             ctx.arc(0, -s * 0.56, s * 0.4, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = 'rgba(255, 76, 92, .95)';
@@ -2951,6 +3551,16 @@
             // 蜘蛛整体翻转 180°，腹部朝上、头朝下。
             ctx.rotate(Math.PI + Math.sin(p.phase) * 0.06 + (crawl ? Math.sin(p.gait) * 0.018 : 0));
 
+            // 腿只画在身体轮廓外，避免半透明时腿根透进肚子。
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(-s * 2.6, -s * 2.6, s * 5.2, s * 5.2);
+            ctx.ellipse(0, s * 0.18, s * 0.82, s * 1.02, 0, 0, Math.PI * 2, true);
+            ctx.clip('evenodd');
+            ctx.beginPath();
+            ctx.rect(-s * 2.6, -s * 2.6, s * 5.2, s * 5.2);
+            ctx.arc(0, -s * 0.72, s * 0.48, 0, Math.PI * 2, true);
+            ctx.clip('evenodd');
             ctx.strokeStyle = legInk;
             ctx.lineWidth = 1.2;
             ctx.lineCap = 'round';
@@ -2966,11 +3576,12 @@
                     ctx.stroke();
                 }
             }
+            ctx.restore();
             ctx.fillStyle = ink;
+            // 腹部与头部用同一条路径一次填充，重叠处不会二次叠色，
+            // 半透明时不会在头部里透出被遮住的腹部。
             ctx.beginPath();
             ctx.ellipse(0, s * 0.18, s * 0.82, s * 1.02, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
             ctx.arc(0, -s * 0.72, s * 0.48, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = 'rgba(255, 76, 92, .95)';
@@ -3084,9 +3695,11 @@
             p.x += (p.vx + Math.sin(p.phase) * 22) * dt;
             p.y += p.vy * dt;
             p.rot += p.vr * dt;
-            if (p.y > H + 24) {
+            if (p.y > H - groundHeightAt(p.x) - 2) {
+                groundDeposit(p.x, 1.0);
                 p.y = -24;
                 p.x = rand(-30, W + 30);
+                continue;
             }
             if (p.x < -40) p.x = W + 25;
             else if (p.x > W + 40) p.x = -25;
@@ -3342,6 +3955,7 @@
         else if (current === 'ghost') drawGhost(dt, dark);
         else if (current === 'seagull') drawGull(dt, dark);
         else if (current === 'spider') drawSpiders(dt, dark);
+        if (GROUND_STYLES[current]) drawGround(dt, dark);
 
         ctx.restore();
         rafId = window.requestAnimationFrame(frame);
@@ -4773,7 +5387,8 @@
                     return { x: Math.round(p.x), y: Math.round(p.y), s: +p.s.toFixed(1) };
                 }) : [],
                 ghostEyes: current === 'ghost' ? items.slice(0, 10).map(function (p) {
-                    return { l: p.eyeLeft === 1 ? 'arrow' : 'round', r: p.eyeRight === 1 ? 'arrow' : 'round' };
+                    var names = ['round', 'arrow', 'dash', 'double', 'cross', 'heart', 'caret', 'dotR', 'dotL'];
+                    return { l: names[ghostEyeType(p.eyeLeft)], r: names[ghostEyeType(p.eyeRight)] };
                 }) : [],
                 ghostDirs: current === 'ghost' ? items.slice(0, 20).map(function (p) {
                     return p.vx < 0 ? 'left' : 'right';
@@ -4817,8 +5432,10 @@
             og.drawImage(src, 0, 0, out.width, out.height);
             if (kind === 'ghost') {
                 og.save();
-                og.scale(3, 3);
-                drawGhostEyes(og, leftEye === 1 ? 1 : 0, typeof rightEye === 'number' ? (rightEye === 1 ? 1 : 0) : 1, dark);
+                // 幽灵帧是 2× 超采样（360×300），out 又是帧的 3×，
+                // 所以 180 逻辑坐标到 out 像素的倍率是 6。
+                og.scale(6, 6);
+                drawGhostEyes(og, ghostEyeType(leftEye), typeof rightEye === 'number' ? ghostEyeType(rightEye) : 1, dark);
                 og.restore();
             }
             return out.toDataURL('image/png');
@@ -4831,6 +5448,13 @@
         init();
     }
 })();
+
+
+
+
+
+
+
 
 
 

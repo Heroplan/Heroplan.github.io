@@ -69,6 +69,8 @@
     }
 
     var fams = bucket.includedFamilies || [];
+    // 官方 GetBucketOddTextKey：includedFamilies 只在 Count==1 时取 First 拼一段；
+    // 多家族（如 Pickup 的 classic+moon）保留无 family 的通用 key。
     if (fams.length === 1) key += "." + lower(fams[0]);
 
     if (nonEmpty(bucket.includedTrainerTypes)) key += ".trainer";
@@ -95,7 +97,29 @@
   var V1_FEATURED_KEY = {
     ShadowSummon: "odds.hero_featured_shadow_summon_5",
     TitanHunterSummon: "odds.hero_featured_titan_hunter_5",
-    PickupSummon: "odds.hero_featured_pickup_summon_5",
+    // Pickup 官方走 V2 通用桶（IEC isFeatured），没有池专属 featured 文案；
+    // 旧值 odds.hero_featured_pickup_summon_5 在 20 个 odds_*.json 里都不存在，会渲染 MISSING。
+    PickupSummon: "odds.hero_featured_5",
+  };
+
+  // 官方 V1 专属池的逐桶文案（GetBucketOddsLines override 硬编码，非按稀有度归组）：
+  //   Shadow @0x2AB2BD4：
+  //     0/1/2 → odds.hero_3/4/5（63.9/23.7/1.4）
+  //     3/4/5 → odds.hero_event_shadow_3/4/5（7.1/2.8/0.5）
+  //     6     → odds.hero_featured_shadow_summon_5（0.6）
+  //   Titan @0x2AFA758：
+  //     0/1/2 → odds.hero_3/4/5（71/26.5/1.5）
+  //     3     → odds.hero_featured_titan_hunter_5（1%）
+  var V1_FIXED_BUCKET_KEYS = {
+    ShadowSummon: [
+      "odds.hero_3", "odds.hero_4", "odds.hero_5",
+      "odds.hero_event_shadow_3", "odds.hero_event_shadow_4", "odds.hero_event_shadow_5",
+      "odds.hero_featured_shadow_summon_5",
+    ],
+    TitanHunterSummon: [
+      "odds.hero_3", "odds.hero_4", "odds.hero_5",
+      "odds.hero_featured_titan_hunter_5",
+    ],
   };
 
   // 抽中传奇后额外抽的「描述行」key（官方各 product GetBucketOddsLines override 硬编码，
@@ -110,6 +134,8 @@
   function v1BucketTextKey(bucket, ctx, idx) {
     var product = ctx.product || {};
     var pt = product.productType;
+    var fixed = V1_FIXED_BUCKET_KEYS[pt];
+    if (fixed && fixed[bucket.index]) return fixed[bucket.index];
     var rarity = bucket.rarity || bucketRarityFromEntries(bucket, idx);
     var dragon = ctx.gameMode === 1 || /Dragon/.test(pt || "");
     if (bucket.isFeatured || (ctx.featuredIdx >= 0 && bucket.index === ctx.featuredIdx)) {
@@ -158,7 +184,8 @@
     if (!built) return null;
     var ctx = built.ctx, buckets = built.buckets;
     var oddsText = opts.oddsText || {};
-    var isV1 = /^(ShadowSummon|TitanHunterSummon|PickupSummon)$/.test(ctx.product.productType);
+    var isV1 = /^(ShadowSummon|TitanHunterSummon)$/.test(ctx.product.productType)
+      || (ctx.product.productType === "PickupSummon" && Array.isArray(ctx.product.bucketWeights) && ctx.product.bucketWeights.length > 0);
     var rawBuckets = (!isV1 && ctx.iec && ctx.iec.bucketIncludedEntryConfigs) || null;
 
     var sum = 0;
@@ -257,11 +284,55 @@
     // 抽中传奇后额外抽（官方 GetBucketsInfo 的 bonus_pull 脚注 + 各 product 描述行）。
     var product = ctx.product;
     var bonus = engine.bonusByLotteryId[product._bulkOf || product.id] || engine.bonusByLotteryId[product.id];
-    if (bonus && (bonus.chancePerMil || 0) >= 1) {
+    if (bonus) {
       var luckyIdx = bonus.luckyPullBucketIndexes || [];
-      var chance = bonus.chancePerMil || 0, amount = bonus.pullAmount || 1;
-      var footnoteKey = null;
-      if (rawBuckets) {
+      var weights = Array.isArray(bonus.bonusPullAmountWeights) ? bonus.bonusPullAmountWeights : [];
+      var weightSum = 0;
+      for (var wi = 0; wi < weights.length; wi++) weightSum += weights[wi] || 0;
+      // 官方 LotteryBonusPullConfiguration.BonusPullChancePerMil：
+      // 1000 * (sum - weights[0]) / sum，整数除法。注意它不是 LuckyChancePerMil。
+      // 高塔/挑战的 [800,200] 因此是 20% 概率获得 1 次额外抽，而不是 100%。
+      var bonusChance = weightSum > 0
+        ? Math.floor(1000 * (weightSum - (weights[0] || 0)) / weightSum)
+        : 0;
+      // 官方 LuckyChancePerMil 是奖励抽内部走传奇桶的条件概率，暗影 300 = 30%。
+      var luckyChance = bonus.luckyChancePerMil != null ? bonus.luckyChancePerMil : 0;
+      var amountVariants = [];
+      for (var av = 0; av < weights.length; av++) {
+        if (weights[av] > 0) amountVariants.push(av);
+      }
+      // 官方 MaxBonusPullAmount：最大非零抽数；不是 bonus.pullAmount。
+      var amount = 0;
+      for (var mi = weights.length - 1; mi >= 0; mi--) {
+        if (weights[mi] > 0) { amount = mi; break; }
+      }
+      if (!(amount >= 1)) amount = bonus.pullAmount >= 1 ? bonus.pullAmount : 1;
+      var nonZeroAfterZero = 0;
+      for (var vi = 1; vi < weights.length; vi++) if (weights[vi] > 0) nonZeroAfterZero++;
+      var showsAmountOdds = weightSum > 0 && nonZeroAfterZero !== 1;
+      var hasLucky = luckyChance > 0 && luckyIdx.length > 0;
+      var dk = "odds.bonus_pull." + (product.sourceProductId || product.id);
+      if (!(dk in oddsText)) dk = BONUS_PULL_DESC_KEY[product.productType] || null;
+
+      // 官方 LotteryBonusPullConfiguration.OddsTextKey 的参数顺序：
+      // {0}=BonusPullChancePerMil, {1}=MaxBonusPullAmount,
+      // {2}=LuckyChancePerMil, {3}=1000-LuckyChancePerMil。
+      // Temple/Astral/Black/Goblin/Shadow/Tower/Challenge 的 product 专属模板都按此填充；
+      // 之前只给 Shadow 出描述行，导致其余奖池缺少官方额外传奇说明。
+      if (hasLucky && dk && (dk in oddsText)) {
+        var dparams = [
+          formatPerMil(bonusChance), amount,
+          formatPerMil(luckyChance), formatPerMil(1000 - luckyChance),
+        ];
+        // 旧 productType 回退模板不是 OddsTextKey 文法，单独适配。
+        if (dk === "odds.hero_event_shadow.bonus_pull") {
+          dparams = [amount, formatPerMil(luckyChance), formatPerMil(1000 - luckyChance)];
+        } else if (dk === "odds.hero_black_summon.bonus_pull") {
+          dparams = [];
+        }
+        lines.push({ key: dk, params: dparams, percent: null, weight: 0, bucketIndexes: [], asterisks: [], missing: false, isDescription: true });
+      } else if (hasLucky && rawBuckets && bonusChance >= 1 && showsAmountOdds) {
+        // 仅在没有 product 专属描述键、且官方确实显示“多种抽数”时使用桶脚注。
         var luckyRaw = rawBuckets.filter(function (x) { return luckyIdx.indexOf(x.index) >= 0; });
         var rarities = [];
         luckyRaw.forEach(function (x) { var r = RARITY_LOWER[x.rarity]; if (r && rarities.indexOf(r) < 0) rarities.push(r); });
@@ -269,25 +340,14 @@
         var allEvent = luckyRaw.length > 0 && luckyRaw.every(function (x) { return (x.includedOrigins || []).indexOf(assoc) >= 0; });
         var prefix = (assoc && allEvent) ? "event." : "";
         var fk = "odds.asterisk.info.bonus_pull." + prefix + rarities.join("_");
-        if (fk in oddsText) footnoteKey = fk;
-      }
-      if (footnoteKey) {
-        // 通用脚注：挂 lucky 桶，编号接在桶脚注之后。
-        var fn = asterList.length + 1;
-        asterList.push({ key: footnoteKey, params: [formatPerMil(chance), amount], bucketIndexes: luckyIdx.slice() });
-        lines.forEach(function (l) {
-          if (l.bucketIndexes.some(function (i) { return luckyIdx.indexOf(i) >= 0; }) && l.asterisks.indexOf(fn) < 0) {
-            l.asterisks.push(fn); l.asterisks.sort(function (a, b) { return a - b; });
-          }
-        });
-      } else {
-        // 回落描述行（V1 暗影/黑色生日等）：key 按 product，参数按模板占位符语义。
-        var dk = BONUS_PULL_DESC_KEY[product.productType];
-        if (dk && dk in oddsText) {
-          var dtpl = oddsText[dk], dparams = [];
-          if (dtpl.indexOf("{2}") >= 0) dparams = [amount, formatPerMil(chance), formatPerMil(1000 - chance)];
-          else if (dtpl.indexOf("{0}") >= 0) dparams = [formatPerMil(chance)];
-          lines.push({ key: dk, params: dparams, percent: null, weight: 0, bucketIndexes: [], asterisks: [], missing: false, isDescription: true });
+        if (fk in oddsText) {
+          var fn = asterList.length + 1;
+          asterList.push({ key: fk, params: [formatPerMil(bonusChance), amount], bucketIndexes: luckyIdx.slice() });
+          lines.forEach(function (l) {
+            if (l.bucketIndexes.some(function (i) { return luckyIdx.indexOf(i) >= 0; }) && l.asterisks.indexOf(fn) < 0) {
+              l.asterisks.push(fn); l.asterisks.sort(function (a, b) { return a - b; });
+            }
+          });
         }
       }
     }

@@ -1643,22 +1643,26 @@
             });
         }
 
-        // 奖励传奇（BonusPullConfig）触发机会
+        // 奖励传奇（BonusPullConfig）：官方 AddLuckyOrPityBonusPulls 每次奖励抽独立判定，
+        // 这里按实际奖励抽结果统计“奖励抽中 5★”的比例，不再用触发次数×pullAmount 当分母。
         let bonusLegendary = null;
-        const bonusCfg = engine.bonusByLotteryId[poolConfig.id];
+        // 历史统计的 poolConfig 可能是 _bulk 变体（id 带 _bulk / _30_bulk），奖励配置
+        // 只挂在基产品 id 上；不按 _bulkOf 回退会让批量池的奖励传奇统计整段消失。
+        const bonusCfg = engine.bonusByLotteryId[poolConfig.id]
+            || (poolConfig._bulkOf && engine.bonusByLotteryId[poolConfig._bulkOf]);
         if (bonusCfg) {
-            const minRarity = bonusCfg.triggersOnMinCharacterRarity || 0;
-            const eventOnly = !!bonusCfg.triggersOnEventCharactersOnly;
-            const product = poolConfig._official || {};
-            let triggers = 0;
-            mainResults.forEach(r => {
-                const h = state.heroesByIdMap.get(r.id) || (engine.idx.get(r.id));
-                if (!h || h.rarity < minRarity) return;
-                if (eventOnly && String(h.origin) !== String(product.associatedEvent)) return;
-                triggers++;
-            });
-            const amount = bonusCfg.pullAmount || 1;
-            bonusLegendary = { success: count('bonus'), triggers: triggers * amount };
+            const bonusResults = allResults.filter(r => r.bucket === 'bonus');
+            if (bonusResults.length) {
+                let legendaryBonus = 0;
+                bonusResults.forEach(r => {
+                    // 历史记录保存的是 heroSnapshot（heroId），不是引擎原始 r.id。
+                    const hid = r.id || r.heroId || (r.hero && (r.hero.heroId || r.hero.id));
+                    const h = state.heroesByIdMap.get(hid) || (engine.idx.get(hid));
+                    const rarity = h ? h.rarity : (r.hero && r.hero.rarity);
+                    if (rarity === 5) legendaryBonus++;
+                });
+                bonusLegendary = { success: legendaryBonus, triggers: bonusResults.length };
+            }
         }
         return {
             totalHeroesDrawn: allResults.length,
@@ -1731,6 +1735,14 @@
     function migrateLegacyHeroKeys(hero) {
         if (!hero || typeof hero !== 'object') return hero;
         if (hero.rarity === undefined && hero.star !== undefined) hero.rarity = hero.star;
+        // 旧版历史快照可能只有 heroId/trainerId，没有 rarity；用当前英雄表回填，
+        // 否则奖励传奇统计会把这些 5★ 当成 rarity=0，历史显示 0%。
+        if (hero.rarity === undefined) {
+            const lookupId = hero.heroId || hero.trainerId || (typeof hero.heroId === 'string' ? hero.heroId : null);
+            const live = (lookupId && state.heroesByIdMap && state.heroesByIdMap.get(lookupId))
+                || (lookupId && engine && engine.idx && engine.idx.get(lookupId));
+            if (live && live.rarity != null) hero.rarity = live.rarity;
+        }
         if (hero.elementId === undefined && hero.colorId !== undefined) hero.elementId = hero.colorId;
         if (hero.element === undefined && hero.color !== undefined) hero.element = hero.color;
         return hero;

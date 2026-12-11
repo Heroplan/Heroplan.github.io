@@ -114,12 +114,20 @@
     if (cutOffStart != null && cutOffStart > 0 && d < cutOffStart) return false;
     return true;
   };
-  HeroIndex.prototype.availableCostumeCount = function (parentId, time, cutOffStart) {
+  HeroIndex.prototype.availableCostumeCount = function (parentId, time, cutOffStart, productTag) {
     const list = this.costumesForParent[parentId] || [];
     let n = 0;
     for (const cid of list) {
       const c = this.get(cid);
-      if (c && this.canBeReceived(c, time, cutOffStart)) n++;
+      if (!c || !this.canBeReceived(c, time, cutOffStart)) continue;
+      // 官方 GetAvailableCostumeConfigs(character, lotteryStartTime, lotteryProduct)：
+      // costume.SummonExclusiveTag 必须为 None(0) 或等于产品标签；不能把所有
+      // 衣柜服装都算进 minParentCharacterCostumeCount。
+      if (productTag != null) {
+        const tag = enumVal(ExclusiveTag, c.summonExclusiveTag, 0);
+        if (tag !== 0 && tag !== productTag) continue;
+      }
+      n++;
     }
     return n;
   };
@@ -210,6 +218,10 @@
     if (isTrainer(hero)) {
       const tt = bucket.includedTrainerTypes;
       if (isNullOrEmpty(tt)) return false;
+      // 官方 IsCharacterIncluded（0x2A55FBC-0x2A56030）trainer 分支：
+      // includedTrainerTypes.Contains(character.TrainerType)，与站点原实现一致。
+      // （HasRainbowTrainerType 是另一个 helper，用于提前判断“彩虹教练”配置，
+      //   不是这里的入选谓词，不能拿来替换。）
       return tt.indexOf(hero.trainerType) >= 0;
     }
 
@@ -234,7 +246,7 @@
 
     if (minCostume >= 1) {
       const parentId = idx.isCostume(hero) ? hero.parentHeroId : hero.id;
-      if (idx.availableCostumeCount(parentId, time, 0) < minCostume) return false;
+      if (idx.availableCostumeCount(parentId, time, 0, sourceProduct ? enumVal(ExclusiveTag, sourceProduct.summonExclusiveTag, 0) : null) < minCostume) return false;
     }
 
     const d = parseTime(hero.canBeReceivedDate);
@@ -316,7 +328,9 @@
     return pick ? pick.e : null;
   }
   function activeEntry(entries, time) {
-    return firstActiveEntry(entries, time) || chooseBestEntry(entries, time);
+    // 严格按官方 GetActiveLottery：只认当前档期；没有当前档期时，
+    // 预览下一条未来档，而不是继续挂已结束的上一档（否则会显示过期 featured）。
+    return firstActiveEntry(entries, time) || nextFutureEntry(entries, time) || chooseBestEntry(entries, time);
   }
   // 事件池（EpicHeroSummon / Tower / Alliance / Challenge）没有“过去条目”时，
   // 允许直接预览**最早的下一条未来事件**：否则超过 chooseBestEntry 的 30 天前瞻窗
@@ -343,7 +357,7 @@
     ];
     const matches = [];
     for (const list of pools) for (const e of list) if (e.id === eventId) matches.push(e);
-    return firstActiveEntry(matches, time) || chooseBestEntry(matches, time) || nextFutureEntry(matches, time);
+    return firstActiveEntry(matches, time) || nextFutureEntry(matches, time) || chooseBestEntry(matches, time);
   }
 
   // ---------- 引擎 ----------
@@ -379,7 +393,13 @@
     }
     if (p.sourceProductId && this.getProduct(p.sourceProductId)) {
       const base = this.getProduct(p.sourceProductId);
-      return Object.assign({}, base, { id: p.id, amount: p.amount, gemPrice: p.gemPrice, sourceProductId: p.sourceProductId, _bulkOf: base.id });
+      // sourceProductId 只有“同类型批量档”才是 bulk 关系：amount/gemPrice 变体继承
+      // 基产品的池字段。Reroll / ExtraPull 这类独立产品也带 sourceProductId，
+      // 但 productType、IEC、桶权重都自成一套，不能换成基产品，否则整池会串到
+      // Legends/SuperElemental 主池（hotm reroll / *_extra 的历史问题）。
+      if (base.productType === p.productType) {
+        return Object.assign({}, base, { id: p.id, amount: p.amount, gemPrice: p.gemPrice, sourceProductId: p.sourceProductId, _bulkOf: base.id });
+      }
     }
     return p;
   };
@@ -405,6 +425,22 @@
   Engine.prototype.featuredBucketIndex = function (iec) {
     if (!iec) return -1;
     for (const b of iec.bucketIncludedEntryConfigs) if (b.isFeatured) return b.index;
+    return -1;
+  };
+
+  // V1 池没有 IEC（桶权重直接挂在 products.bucketWeights），但官方产品仍定义
+  // FeaturedBucketIndex：ShadowSummon=6（0x2AB2BCC）、TitanHunterSummon=3（0x2AFA750）。
+  // 不补这一步时 featuredIdx=-1，精选桶会被当成普通 5★ 桶合并进传奇概率行。
+  Engine.prototype.resolveFeaturedBucketIndex = function (product, iec) {
+    const fromIec = this.featuredBucketIndex(iec);
+    if (fromIec >= 0) return fromIec;
+    const pt = product && product.productType;
+    if (pt === "ShadowSummon") return 6;
+    if (pt === "TitanHunterSummon") return 3;
+    // Pickup 的精选桶固定是末桶（官方 FillBuckets 也按 buckets.length-1 回退）。
+    if (pt === "PickupSummon" && Array.isArray(product.bucketWeights) && product.bucketWeights.length) {
+      return product.bucketWeights.length - 1;
+    }
     return -1;
   };
 
@@ -466,6 +502,16 @@
   Engine.prototype.getExpectedFeatured = function (product, active, time) {
     const pt = product.productType;
     const entry = active && active.entry;
+    // 官方 RerollSummonProductDefinition.GetExpectedFeaturedEntryIdsOrNull @0x2AB17B0
+    // 直接委托 SourceProductDefinition；Reroll 自己没有档期，不能返回空 featured。
+    if (pt === "RerollSummon" && product.sourceProductId) {
+      const source = this.resolveProduct(product.sourceProductId);
+      if (source && source.id !== product.id) {
+        const sourceActive = this.getActiveLottery(source, time);
+        const sourceExpected = this.getExpectedFeatured(source, sourceActive, time);
+        if (sourceExpected && sourceExpected.length) return sourceExpected;
+      }
+    }
     if (pt === "EpicHeroSummon") return this.epicHeroFeatured(product, time);
     if (pt === "SeasonalPremiumSummon") return (product.featuredHeroes || []).slice();
     if (pt === "EpicDragonSummon") return this.rotationFeatured(active && active.config, time, "featuredEntityRotation");
@@ -597,25 +643,39 @@
     if (product0._aggregate && entry && entry.productId && this.getProduct(entry.productId)) {
       product = this.resolveProduct(entry.productId);
     }
-    let effectiveTime = time;
+    // 官方 FillBuckets(config, purchaseTime, buckets, startOverride)：
+    //   - GetSafeDonationCurrentHeroes 用 purchaseTime（成员资格/解锁时间）
+    //   - IsCharacterIncluded / 年龄闸 / 服装数用 lotteryStartTime（当期开池时间）
+    // 站点过去把两者都固定成 entry.startDate，活动进行中会把成员冻结在开池日，
+    // 新解锁英雄永远进不了池。这里拆成 purchaseTime + effectiveTime 两个时间：
+    // 当期正在进行的档期用当前时间做成员过滤；尚未开始的未来档仍用 startDate
+    // 预览（否则未来英雄会被 canBeReceivedDate 挡掉）。
+    let lotteryStartTime = time;
     if (entry) {
       const st = parseTime(entry.startDate != null ? entry.startDate : entry.startTime);
-      if (st != null) effectiveTime = st;
+      if (st != null) lotteryStartTime = st;
     } else if (opts.overrideTime != null && opts.overrideTime > 0) {
-      effectiveTime = opts.overrideTime;
+      lotteryStartTime = opts.overrideTime;
     }
-    const expectedFeatured = this.getExpectedFeatured(product, active, effectiveTime);
+    let purchaseTime = time;
+    if (entry) {
+      if (!scheduleActive(entry, time)) purchaseTime = lotteryStartTime;
+    } else if (opts.overrideTime != null && opts.overrideTime > 0) {
+      purchaseTime = opts.overrideTime;
+    }
+    const effectiveTime = lotteryStartTime;
+    const expectedFeatured = this.getExpectedFeatured(product, active, purchaseTime);
     const advertised = this.getAdvertised(product, expectedFeatured);
     const runtimeFilter = this.getRuntimeFilter(product, active, effectiveTime);
-    const monthlyEvent = getActiveUniqueEvent(this.events, effectiveTime, EventType.MonthlyHero);
+    const monthlyEvent = getActiveUniqueEvent(this.events, purchaseTime, EventType.MonthlyHero);
     const excludedOrigin = monthlyEvent ? monthlyEvent.excludedOrigin : null;
     const iec = this.getIec(product);
     const sourceProduct = resolveCostumeSummonTag(product.sourceProductId ? this.getProduct(product.sourceProductId) : product, this.lottery);
     const gameMode = product.productType === "EpicDragonSummon" ? GameMode.Dragon : GameMode.Classic;
     return {
-      poolId, product, active, entry, time, effectiveTime, expectedFeatured, advertised,
+      poolId, product, active, entry, time, purchaseTime, effectiveTime, expectedFeatured, advertised,
       runtimeFilter, excludedOrigin, iec, sourceProduct, gameMode,
-      featuredIdx: this.featuredBucketIndex(iec),
+      featuredIdx: this.resolveFeaturedBucketIndex(product, iec),
     };
   };
 
@@ -639,11 +699,11 @@
   };
 
   Engine.prototype.buildV2Buckets = function (ctx, opts) {
-    const { iec, product, sourceProduct, effectiveTime, excludedOrigin, expectedFeatured, runtimeFilter, featuredIdx } = ctx;
+    const { iec, product, sourceProduct, purchaseTime, effectiveTime, excludedOrigin, expectedFeatured, runtimeFilter, featuredIdx } = ctx;
     if (!iec) return null;
     const buckets = iec.bucketIncludedEntryConfigs.map(b => ({ index: b.index, weight: b.weight || 0, rarity: b.rarity, isFeatured: !!b.isFeatured, entries: [] }));
     const fctx = makeFilterContext({ iec, sourceProduct, time: effectiveTime, excludedOrigin, expectedFeatured, runtimeFilter, idx: this.idx, sharedBonusFamilies: this.sharedBonusFamilies });
-    const heroes = getSafeDonationCurrentHeroes(this.idx, effectiveTime, fctx.included, 0);
+    const heroes = getSafeDonationCurrentHeroes(this.idx, purchaseTime, fctx.included, 0);
     for (const hero of heroes) {
       const bi = fctx.bucketIndex(hero);
       if (bi < 0) continue;
@@ -679,6 +739,44 @@
     }
   };
 
+  // 用某个具体产品自己的 IEC 建桶。主池 / extra / bonus 产品共用这一条链，
+  // 避免把 *_extra 产品的 sourceProductId 当 bulk 换成主产品后读错 IEC。
+  Engine.prototype.buildProductBuckets = function (product, ctx, opts) {
+    if (!product) return null;
+    const iec = this.getIec(product);
+    if (!iec || !Array.isArray(iec.bucketIncludedEntryConfigs) || !iec.bucketIncludedEntryConfigs.length) return null;
+    const buckets = iec.bucketIncludedEntryConfigs.map(b => ({ index: b.index, weight: b.weight || 0, rarity: b.rarity, isFeatured: !!b.isFeatured, entries: [] }));
+    const sourceProduct = resolveCostumeSummonTag(product.sourceProductId ? this.getProduct(product.sourceProductId) : product, this.lottery);
+    const fctx = makeFilterContext({
+      iec, sourceProduct, time: ctx.effectiveTime, excludedOrigin: ctx.excludedOrigin,
+      expectedFeatured: [], runtimeFilter: null, idx: this.idx, sharedBonusFamilies: this.sharedBonusFamilies,
+    });
+    const heroes = getSafeDonationCurrentHeroes(this.idx, ctx.purchaseTime, fctx.included, 0);
+    for (const hero of heroes) {
+      const bi = fctx.bucketIndex(hero);
+      if (bi < 0) continue;
+      const priority = this.getPreviewPriority(product, hero, ctx.advertised, bi, -1);
+      const bucket = buckets.find(b => b.index === bi);
+      if (bucket && bucket.weight >= 1) bucket.entries.push({ id: hero.id, priority });
+    }
+    for (const b of buckets) b.entries.sort((a, z) => z.priority - a.priority);
+    return { ctx, buckets, iec, product };
+  };
+
+  // 官方 LotteryBonusPullConfiguration.EffectiveBonusPullProductId：
+  // BonusPullProductId 非空就用它，否则回退 LotteryId。奖励抽的桶属于
+  // 该“奖励产品”，不是主产品；例如 SuperElemental / HOTM Reroll 的
+  // bonus 产品是 *_extra（教练 1-4★池），不能拿主池 3/4/5★ 桶发奖。
+  Engine.prototype.buildBonusBuckets = function (bonus, ctx, opts) {
+    const id = bonus.bonusPullProductId || bonus.lotteryId;
+    if (!id) return null;
+    const mainIds = [ctx.product.id, ctx.product._bulkOf].filter(Boolean);
+    if (mainIds.indexOf(id) >= 0) return null; // 奖励抽就在主池
+    const product = this.getProduct(id);
+    if (!product) return null;
+    return this.buildProductBuckets(product, ctx, opts);
+  };
+
   // 额外抽桶（官方 ExtraPullSummonProductDefinition.GetExtraPullBuckets）：
   // 桶来自 iec[GetExtraPullProductId(id)]＝iec[id+"_extra"]，权重取该 iec 桶 weight，
   // 成员走与主桶相同的过滤链（trainer 桶按 element/rarity/includedTrainerTypes 匹配）。
@@ -690,18 +788,13 @@
     const pullAmount = orig.extraBucketsPullAmount != null ? orig.extraBucketsPullAmount : product.extraBucketsPullAmount;
     if (!(pullAmount >= 1)) return null;
     // 额外桶 iec 优先按产品自身 id（reroll 等独立产品），回退基产品 id（真 bulk 变体）。
-    const extraIec = this.iecByLotteryId[product.id + "_extra"] || this.iecByLotteryId[(product._bulkOf || product.id) + "_extra"];
-    if (!extraIec || !extraIec.bucketIncludedEntryConfigs || !extraIec.bucketIncludedEntryConfigs.length) return null;
-    const buckets = extraIec.bucketIncludedEntryConfigs.map(b => ({ index: b.index, weight: b.weight || 0, rarity: b.rarity, isFeatured: false, entries: [] }));
-    const fctx = makeFilterContext({ iec: extraIec, sourceProduct: ctx.sourceProduct, time: ctx.effectiveTime, excludedOrigin: ctx.excludedOrigin, expectedFeatured: [], runtimeFilter: ctx.runtimeFilter, idx: this.idx, sharedBonusFamilies: this.sharedBonusFamilies });
-    const heroes = getSafeDonationCurrentHeroes(this.idx, ctx.effectiveTime, fctx.included, 0);
-    for (const hero of heroes) {
-      const bi = fctx.bucketIndex(hero);
-      if (bi < 0) continue;
-      const bucket = buckets.find(b => b.index === bi);
-      if (bucket && bucket.weight >= 1) bucket.entries.push({ id: hero.id, priority: 0 });
-    }
-    return { ctx, buckets, iec: extraIec, pullAmount };
+    const extraProduct = this.getProduct(product.id + "_extra")
+      || this.getProduct((product._bulkOf || product.id) + "_extra");
+    if (!extraProduct) return null;
+    const built = this.buildProductBuckets(extraProduct, ctx, opts);
+    if (!built) return null;
+    built.pullAmount = pullAmount;
+    return built;
   };
 
   // V1 三池
@@ -714,7 +807,7 @@
   };
 
   Engine.prototype.buildV1Buckets = function (ctx, opts) {
-    const { product, effectiveTime, expectedFeatured, featuredIdx } = ctx;
+    const { product, purchaseTime, expectedFeatured, featuredIdx } = ctx;
     const pt = product.productType;
     const weights = product.bucketWeights || [];
     const buckets = weights.map((w, i) => ({ index: i, weight: w, entries: [] }));
@@ -738,7 +831,7 @@
         && ((!h.parentHeroId && safeEquals(h.origin, "Season1"))
           || expectedFeatured.indexOf(h.id) >= 0
           || extra.indexOf(h.id) >= 0);
-      const heroes = getSafeDonationCurrentHeroes(this.idx, effectiveTime, inSummonPool, 0);
+      const heroes = getSafeDonationCurrentHeroes(this.idx, purchaseTime, inSummonPool, 0);
       for (const hero of heroes) {
         if (expectedFeatured.indexOf(hero.id) >= 0) {
           add(hero, featuredIdx >= 0 ? featuredIdx : buckets.length - 1, advertised === hero.id ? 3 : 2);
@@ -747,33 +840,44 @@
         }
       }
     } else if (pt === "ShadowSummon") {
-      const heroes = getSafeDonationCurrentHeroes(this.idx, effectiveTime, null, 0);
+      // 官方 FillBuckets 把 IsCharacterAssociated 作为
+      // GetSafeDonationCurrentHeroes 的谓词（vtable slot 129 @0x2AB34E8），
+      // 再用 IsHeroEligibleForSelection 做内层过滤；主池只收 Origin=ShadowQuest。
+      const heroes = getSafeDonationCurrentHeroes(this.idx, purchaseTime, (h) => this.isCharacterAssociated(product, h), 0);
       const extra = (entry && entry.includedHeroes) || [];
       for (const hero of heroes) {
         if (expectedFeatured.indexOf(hero.id) >= 0) {
-          add(hero, 6, ctx.advertised === hero.id ? 4 : 3);
+          add(hero, featuredIdx >= 0 ? featuredIdx : 6, ctx.advertised === hero.id ? 4 : 3);
         } else if (this.v1Eligible(hero, pt)) {
-          add(hero, hero.rarity, this.isCharacterAssociated(product, hero) ? 2 : 1);
+          add(hero, hero.rarity, 2);
         }
       }
       for (const id of extra) {
         const h = this.idx.get(id);
-        if (h && this.idx.canBeReceived(h, effectiveTime, 0)) add(h, h.rarity - 3, 0);
+        if (h && this.idx.canBeReceived(h, purchaseTime, 0)) add(h, h.rarity - 3, 0);
       }
     } else if (pt === "TitanHunterSummon") {
-      const heroes = getSafeDonationCurrentHeroes(this.idx, effectiveTime, null, 0);
+      // 官方 TitanHunterSummonProductDefinition.FillBuckets（0x2AFACCC）：
+      //   - entry.FeaturedEntities（JSON featuredHeroes）→ featured 桶，priority 4/3
+      //   - entry.IncludedHeroes → 普通桶 rarity-3，priority 0
+      //   - 没有当期 entry 时走 broad 分支：GetSafeDonationCurrentHeroes + Titan 谓词，
+      //     全部合格英雄按 rarity-3 进普通桶（不伪造 featured）。
       const featured = (entry && entry.featuredHeroes) || [];
       const extra = (entry && entry.includedHeroes) || [];
-      for (const hero of heroes) {
-        if (featured.indexOf(hero.id) >= 0) {
-          add(hero, featuredIdx >= 0 ? featuredIdx : buckets.length - 1, ctx.advertised === hero.id ? 4 : 3);
-        } else if (this.v1Eligible(hero, pt)) {
-          add(hero, hero.rarity - 3, this.isCharacterAssociated(product, hero) ? 2 : 1);
+      if (!entry) {
+        const broad = getSafeDonationCurrentHeroes(this.idx, purchaseTime, (h) => this.v1Eligible(h, pt), 0);
+        for (const h of broad) add(h, h.rarity - 3, 0);
+      } else {
+        for (const id of featured) {
+          const h = this.idx.get(id);
+          if (h && this.idx.canBeReceived(h, purchaseTime, 0)) {
+            add(h, featuredIdx >= 0 ? featuredIdx : buckets.length - 1, ctx.advertised === id ? 4 : 3);
+          }
         }
-      }
-      for (const id of extra) {
-        const h = this.idx.get(id);
-        if (h && this.idx.canBeReceived(h, effectiveTime, 0)) add(h, h.rarity - 3, 0);
+        for (const id of extra) {
+          const h = this.idx.get(id);
+          if (h && this.idx.canBeReceived(h, purchaseTime, 0)) add(h, h.rarity - 3, 0);
+        }
       }
     }
     this.addPlayerSelected(ctx, buckets, opts);
@@ -859,7 +963,7 @@
   Engine.prototype.getBonusSummons = function (ctx, buckets, weights, rng, results, summonCount, lastSummonedId, opts) {
     const product = ctx.product;
     const pt = product.productType;
-    const time = ctx.effectiveTime;
+    const time = ctx.time;
     const gameMode = ctx.gameMode;
     const doExtra = (bucketList, weightList, n, updateLast, kind, source, triggerOf) => {
       for (let k = 0; k < n; k++) {
@@ -934,10 +1038,20 @@
   Engine.prototype.doBonusPullConfig = function (bonus, ctx, buckets, weights, rng, results) {
     const luckyIdx = bonus.luckyPullBucketIndexes || [];
     const pityIdx = bonus.pityPullBucketIndexes || [];
-    const chance = bonus.chancePerMil || 0;
-    const amount = bonus.pullAmount || 1;
+    const triggerType = bonus.triggersOnReceivedEntityType;
+    if (triggerType && triggerType !== "Hero") return; // None = 不随英雄触发
+    // 官方 GetBonusPullBuckets：EffectiveBonusPullProductId 指向独立奖励产品
+    // （缺省回主池）。奖励抽的幸运/保底索引和桶权重都按该产品的桶计算。
+    const bonusBuilt = this.buildBonusBuckets(bonus, ctx, {});
+    const pullBuckets = bonusBuilt ? bonusBuilt.buckets : buckets;
+    const pullWeights = bonusBuilt ? pullBuckets.map(b => b.weight) : weights;
+    // 官方字段：LuckyChancePerMil（0x40）、BonusPullAmountWeights（0x28）。
+    // 旧站点字段 chancePerMil / pullAmount 仅作兼容回退。
+    const chance = bonus.luckyChancePerMil != null ? bonus.luckyChancePerMil : (bonus.chancePerMil || 0);
+    const hasLucky = chance > 0 && luckyIdx.length > 0;
     const minRarity = bonus.triggersOnMinCharacterRarity || 0;
     const eventOnly = !!bonus.triggersOnEventCharactersOnly;
+    const amountWeights = bonus.bonusPullAmountWeights;
     const triggers = results.filter(r => {
       if (r.bonus) return false;
       const h = this.idx.get(r.id);
@@ -945,22 +1059,64 @@
       if (eventOnly && !this.isCharacterAssociated(ctx.product, h)) return false;
       return true;
     });
-    for (const t of triggers) {
-      for (let k = 0; k < amount; k++) {
-        const luckyBuckets = luckyIdx.map(i => buckets[i]).filter(b => b && b.entries.length);
-        if (rng.nextBool(chance) && luckyBuckets.length) {
-          const b = luckyBuckets[rng.nextInt(luckyBuckets.length)];
-          const e = this.pickFromBucket(rng, b, null);
-          if (e) results.push({ id: e.id, bucketIndex: b.index, bonus: true, source: "lucky", kind: "bonus", triggerIndex: t.pullIndex });
-        } else {
-          const pityBuckets = pityIdx.map(i => buckets[i]).filter(b => b && b.entries.length);
-          if (pityBuckets.length) {
-            const b = pityBuckets[rng.nextInt(pityBuckets.length)];
-            const e = this.pickFromBucket(rng, b, null);
-            if (e) results.push({ id: e.id, bucketIndex: b.index, bonus: true, source: "pity", kind: "bonus", triggerIndex: t.pullIndex });
-          }
+
+    // 官方 GetEntriesInBuckets + WithoutCharacter：把指定桶的条目拍平成一个
+    // 候选列表，并剔除本次触发奖励抽的英雄；随后 Uniform 选英雄（不是先选桶）。
+    // 索引是 bucket.index，不是数组下标。
+    const collect = (indexes, excludeId) => {
+      const out = [];
+      for (const i of indexes) {
+        const b = pullBuckets.find(x => x.index === i);
+        if (!b || !b.entries) continue;
+        for (const e of b.entries) {
+          if (e.id !== excludeId) out.push({ id: e.id, bucketIndex: b.index });
         }
       }
+      return out;
+    };
+
+    for (const t of triggers) {
+      // 官方 AddBonusPulls：GetWeightedRandomIndex(BonusPullAmountWeights)
+      // 每个触发英雄独立算一次数量；权重下标即抽数。
+      let amount = bonus.pullAmount;
+      if (!(amount >= 1) && Array.isArray(amountWeights) && amountWeights.length) {
+        amount = getWeightedRandomIndex(rng, amountWeights);
+      }
+      if (!(amount >= 1)) continue;
+
+      if (hasLucky) {
+        const lucky = collect(luckyIdx, t.id);
+        const pity = collect(pityIdx, t.id);
+        for (let k = 0; k < amount; k++) {
+          const useLucky = rng.nextBool(chance);
+          const list = useLucky ? lucky : pity;
+          if (!list.length) continue;
+          const e = list[rng.nextInt(list.length)];
+          results.push({
+            id: e.id, bucketIndex: e.bucketIndex, bonus: true,
+            source: useLucky ? "lucky" : "pity", kind: "bonus", triggerIndex: t.pullIndex,
+          });
+        }
+      } else {
+        // 官方 AddBucketBonusPulls：按 BonusPullBucketWeights 选桶，再
+        // PickFromSummonBucket；连续奖励抽会更新 lastSummonedId。
+        let last = null;
+        for (let k = 0; k < amount; k++) {
+          const bi = getWeightedRandomIndex(rng, pullWeights);
+          if (bi < 0) break;
+          const b = pullBuckets.find(x => x.index === bi) || pullBuckets[bi];
+          if (!b) continue;
+          const e = this.pickFromBucket(rng, b, last);
+          if (!e) continue;
+          results.push({
+            id: e.id, bucketIndex: b.index, bonus: true,
+            source: "bucket", kind: "bonus", triggerIndex: t.pullIndex,
+          });
+          last = e.id;
+        }
+      }
+      // 官方 TriggersOncePerPurchase：一次购买只允许第一只合格英雄触发。
+      if (bonus.triggersOncePerPurchase) break;
     }
   };
 
@@ -991,7 +1147,7 @@
   // 官方 TryAddBonusRollTextKeys：月英/秘密英雄奖励抽的概率行（独立 "Bonus Draw" 段）。
   // 返回 [{ kind, key, chancePerMil, heroId }]，heroId 取候选首个（官方 First），名称由 UI 本地化。
   Engine.prototype.getBonusRollOdds = function (ctx) {
-    const product = ctx.product, time = ctx.effectiveTime, gameMode = ctx.gameMode;
+    const product = ctx.product, time = ctx.time, gameMode = ctx.gameMode;
     const dragon = gameMode === GameMode.Dragon;
     const out = [];
     if (this.hasHotmBonusRoll(product)) {
@@ -1016,7 +1172,7 @@
   // （hasHotm==false 且当期月英活动存在 ⇒ "不包含当前的月度英雄"）。两者皆不可用合并 no_both 键。
   // 与 getBonusRollOdds（可用奖励抽）互补：可用的出概率行，不可用的出免责说明，二者不并存。
   Engine.prototype.getBonusRollDisclaimers = function (ctx) {
-    const product = ctx.product, time = ctx.effectiveTime, gameMode = ctx.gameMode;
+    const product = ctx.product, time = ctx.time, gameMode = ctx.gameMode;
     const suf = gameMode === GameMode.Dragon ? ".dragon" : "";
     const cotm = getActiveMonthlyCharacterEvent(this.events, ctx.time, gameMode);
     const mystery = getActiveUniqueEvent(this.events, time, EventType.MysteryHero);

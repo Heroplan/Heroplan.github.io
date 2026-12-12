@@ -4078,8 +4078,8 @@ html{
   position:absolute;
   left:2px;
   top:2px;
-  width:13px;
-  height:13px;
+  width:15px;
+  height:15px;
   border-radius:50%;
   background:var(--md-sys-color-surface);
   box-shadow:0 1px 2px rgba(0,0,0,.24);
@@ -4987,3 +4987,112 @@ html.skill-quick-search-off #modal :is(#modal-skill-effects-section, #modal-fami
   overflow-wrap:anywhere;
 }
 
+/* ============================================================
+   详情页「本体 / 服装」快速切换（日期两侧箭头；顺序 = 游戏衣柜顺序）
+   ============================================================ */
+/* 日期行：箭头放在日期框**外**，左右各一个固定宽度的槽位 ——
+   没有上一只 / 下一只时槽位照留（只是不放按钮），日期文字不会左右跳。 */
+#modal .modal-release-date-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+/* 桌面：头像下的日期 chip 保持原样，箭头只在框外两侧 */
+#modal .details-top-left .modal-release-date-row-rail{margin:0}
+/* 桌面用头像下那一行；名字块里那行只在平板 / 手机出现（与原有显隐规则一致） */
+#modal .hero-title-block .modal-release-date-row-title{display:none}
+
+/* 日期文字定宽居中：同一英雄各套服装的日期格式一致，定宽后连文字本身都不动 */
+#modal .modal-release-date .modal-release-date-text{
+  display:inline-block;
+  flex:0 0 auto;
+  min-width:7em;
+  white-space:nowrap;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+
+/* 箭头槽位：左右各一个固定宽度（没按钮也占位） */
+#modal .hero-variant-arrow-slot{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+}
+
+#modal .hero-variant-arrow{
+  -webkit-appearance:none;
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:24px;
+  height:24px;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  cursor:pointer;
+  color:var(--md-sys-color-primary);
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease,transform .12s ease;
+}
+#modal .modal-release-date-row .hero-variant-arrow img{
+  display:block;
+  width:15px;
+  height:15px;
+  max-height:none;
+  object-fit:contain;
+  pointer-events:none;
+}
+#modal .hero-variant-arrow.prev img{transform:scaleX(-1)}
+/* RTL：箭头方向跟着阅读方向翻（右槽=上一只朝右，左槽=下一只朝左） */
+html[dir="rtl"] #modal .hero-variant-arrow.prev img{transform:none}
+html[dir="rtl"] #modal .hero-variant-arrow.next img{transform:scaleX(-1)}
+#modal .hero-variant-arrow:hover{background-color:var(--md-sys-color-primary-container)}
+#modal .hero-variant-arrow:active{transform:scale(.9)}
+#modal .hero-variant-arrow:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:1px;
+}
+
+/* 平板 / 手机：日期行搬到名字块最后一行；日期本身只当一行小字，不做色块
+   （含特效底图模式的半透明表面），箭头仍在日期框外。 */
+@container sheet (max-width:1023px){
+  #modal.detail-sheet .details-top-left .modal-release-date-row-rail{display:none}
+  #modal.detail-sheet .cy-rail .hero-title-block .modal-release-date-row-title{
+    display:flex;
+    width:fit-content;
+    max-width:100%;
+    margin:.36rem auto 0;
+  }
+  #modal.detail-sheet .cy-rail .hero-title-block .modal-release-date-title{
+    display:block;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+  }
+  html.site-fx-on #modal.detail-sheet .cy-rail .hero-title-block .modal-release-date-title,
+  #modal.detail-sheet .cy-rail .hero-title-block .modal-release-date-title{
+    background-color:transparent !important;
+    background-image:none !important;
+  }
+}
+/* 超窄手机（≤359px）：头像 + 名字并排时名字列只剩 ~112px，日期行放不下两侧箭头，
+   改为「头像 / 名字 / 属性」竖排，日期行拿整行宽度 —— 否则左箭头会压到头像上。 */
+@container sheet (max-width:359px){
+  #modal.detail-sheet .cy-rail{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"avatar" "title" "stats";
+    justify-items:center;
+  }
+  #modal.detail-sheet .cy-rail .hero-avatar-container-modal{width:120px;max-width:120px}
+  #modal.detail-sheet .cy-rail .hero-title-block{width:100%}
+  #modal.detail-sheet .cy-rail .cy-stats{width:100%}
+}

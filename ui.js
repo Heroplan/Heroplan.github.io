@@ -924,6 +924,7 @@ let _detailsOpenSeq = 0;
 
 async function openDetailsModal(hero, context = {}) {
     state.modalContext = context; // 在打开模态框时存储上下文
+    state.modalContext.hero = hero; // 语言/显示项切换时重渲染要拿到「当前这只」
     const seq = ++_detailsOpenSeq;
 
     // ① **先上屏**：技能正文与延后词表都是「延后加载」的（2.6~4MB/语言，见 utils.js），
@@ -972,6 +973,44 @@ async function openDetailsModal(hero, context = {}) {
 
 function closeDetailsModal() {
     if (!uiElements.modal.classList.contains('hidden') && !uiElements.modal.classList.contains('closing')) history.back();
+}
+
+/**
+ * 详情页「本体 / 服装」快速切换（日期两侧箭头）。
+ *
+ * 只换英雄 + 原地重渲染，不重新走 `openDetailsModal`：
+ * 弹窗骨架、上下文（如抽奖汇总的 `onClose`）都保持原样。
+ * 地址栏用 **replaceState**（而非 pushState）—— 连续翻服装属于同一页里的浏览，
+ * 关闭详情时一次 `history.back()` 仍直接回列表，不会退十几次。
+ * @param {string} heroId - 目标英雄的规范身份键（`heroId`）
+ */
+function switchHeroDetailVariant(heroId) {
+    if (!heroId) return;
+    const target = (state.allHeroes || []).find(h => h && h.heroId === heroId);
+    if (!target || typeof renderDetailsInModal !== 'function') return;
+
+    state.modalContext = state.modalContext || {};
+    state.modalContext.hero = target;
+
+    const view = (typeof currentMainViewName === 'function')
+        ? currentMainViewName()
+        : (history.state && history.state.view) || 'list';
+    if (typeof heroUrl === 'function') {
+        history.replaceState(
+            { modal: 'details', hero: heroId, view: view },
+            '',
+            heroUrl(heroId, true)
+        );
+    }
+
+    renderDetailsInModal(target, state.modalContext);
+
+    const modal = uiElements.modal;
+    if (modal) {
+        modal.scrollTop = 0;
+        const layout = modal.querySelector('.cy-layout');
+        if (layout) layout.scrollTop = 0;
+    }
 }
 
 function openFiltersModal(options = {}) {

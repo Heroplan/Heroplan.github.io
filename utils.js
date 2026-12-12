@@ -1483,8 +1483,13 @@ function refreshLocalizedDates() {
         setText('soul-exchange-date-display', soulExchange.Date);
     }
     // 详情页：发布日期那份（头像下 / 名字下各一份，同一个 data 属性）
+    // ⚠ 日期两侧可能有「本体 / 服装」切换箭头 ⇒ 只改文字节点，别用 textContent 把按钮冲掉
     document.querySelectorAll('[data-release-date]').forEach(function (n) {
         const iso = n.getAttribute('data-release-date');
-        if (iso) n.textContent = '📅 ' + formatLocalDate(iso);
+        if (!iso) return;
+        const text = '📅 ' + formatLocalDate(iso);
+        const textEl = n.querySelector('.modal-release-date-text');
+        if (textEl) textEl.textContent = text;
+        else n.textContent = text;
     });
 }

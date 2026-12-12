@@ -2022,6 +2022,42 @@ function getSafeColorKey(colorValue) {
 }
 
 /**
+ * 本体 / 服装快速切换链：把「本体 + 它的全部服装」按**发布时间**排成一条链。
+ *
+ * 排序口径与 `utils.js::loadData` 里的服装槽位（costumeOrd）完全一致
+ * （发布日期 → 英雄 ID），所以箭头顺序 = 游戏内衣柜的前后顺序。
+ * 未发布（`2200` 哨兵 / `hidden`）的服装默认不串进链里 —— 免得用箭头把隐藏内容翻出来；
+ * 用户在列表里主动打开「显示隐藏英雄」（`state.showHiddenHeroes`）时才一并纳入。
+ * 当前这只英雄永远保留在链里。
+ *
+ * @param {object} hero - 详情页英雄（可以是队伍快照，只要求有 `heroId`）
+ * @returns {{chain: object[], index: number}} 没有服装 / 找不到本体时 `chain` 为空
+ */
+function getHeroVariantChain(hero) {
+    const empty = { chain: [], index: -1 };
+    if (!hero || !hero.heroId) return empty;
+    const all = (typeof state !== 'undefined' && Array.isArray(state.allHeroes)) ? state.allHeroes : [];
+    if (!all.length) return empty;
+    // 队伍快照之类的对象可能没有 parentHeroId ⇒ 一律回查 `state.allHeroes` 里的原对象
+    const self = all.find(h => h && h.heroId === hero.heroId) || hero;
+    const baseId = self.parentHeroId || self.heroId;
+    if (!baseId) return empty;
+    const showHidden = !!(typeof state !== 'undefined' && state.showHiddenHeroes);
+    const chain = all.filter(h => {
+        if (!h || !h.heroId) return false;
+        if (h.heroId !== baseId && h.parentHeroId !== baseId) return false;
+        return h.heroId === self.heroId || showHidden || !h.hidden;
+    });
+    if (chain.length < 2) return empty;
+    const cmp = (typeof _cmpStr === 'function')
+        ? _cmpStr
+        : (a, b) => (String(a || '') > String(b || '') ? 1 : (String(a || '') < String(b || '') ? -1 : 0));
+    chain.sort((a, b) => cmp(a.releaseDate, b.releaseDate) || cmp(a.heroId, b.heroId));
+    const index = chain.findIndex(h => h.heroId === self.heroId);
+    return index < 0 ? empty : { chain, index };
+}
+
+/**
  * 在模态框中渲染英雄的详细信息。
  * @param {object} hero - 英雄对象。
  * @param {object} context - 上下文对象，主要用于队伍模拟器。
@@ -2604,6 +2640,32 @@ function renderDetailsInModal(hero, context = {}) {
         <h1 class="hero-main-name skill-type-tag" data-filter-type="name" data-filter-value="${cleanedFilterValue}" title="${langDict.filterBy} '${displayName.trim()}'">${displayName}</h1>
     `;
 
+    // ── 本体 / 服装快速切换：发布日期两侧的箭头（与游戏衣柜同序，见 getHeroVariantChain）──
+    // 左右各留一个**固定宽度的槽位**：没有前/后一只时槽位照留、只是不放按钮，
+    // 这样本体（只有右箭头）、中间服装（两个箭头）、最后一套（只有左箭头）切换时
+    // 日期文字都停在同一个位置，不会左右跳。
+    const _variant = getHeroVariantChain(hero);
+    const _variantPrev = (_variant.index > 0) ? _variant.chain[_variant.index - 1] : null;
+    const _variantNext = (_variant.index >= 0 && _variant.index < _variant.chain.length - 1)
+        ? _variant.chain[_variant.index + 1] : null;
+    const _variantArrowHTML = (target, dir) => {
+        // 没有服装/本体的英雄不渲染槽位，日期保持原样紧凑
+        if (_variant.chain.length < 2) return '';
+        let btn = '';
+        if (target) {
+            // 服装英雄的主名与本体相同（`heroes_name` 回退到父英雄）⇒ 带上称号/服装名，悬停才分得清是哪一套
+            const label = escapeHtml(
+                Array.from(new Set([target.name, target.fancy_name].filter(Boolean))).join(' · ')
+                || target.heroId || ''
+            );
+            const heroIdAttr = escapeHtml(target.heroId || '');
+            btn = `<button type="button" class="hero-variant-arrow ${dir}" data-hero-id="${heroIdAttr}" title="${label}" aria-label="${label}"><img loading="lazy" src="imgs/other/ArrowHead.webp" decoding="async" alt=""></button>`;
+        }
+        return `<span class="hero-variant-arrow-slot ${dir}">${btn}</span>`;
+    };
+    const variantPrevHTML = _variantArrowHTML(_variantPrev, 'prev');
+    const variantNextHTML = _variantArrowHTML(_variantNext, 'next');
+
     const uniqueSkillTypes = getSkillTagsForHero(hero);
     let heroTypesContent = '';
     // 检查是否显示技能类别
@@ -2893,7 +2955,7 @@ function renderDetailsInModal(hero, context = {}) {
                 <button class="close-btn" id="hide-details-btn" title="${langDict.closeBtnTitle}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.4 6.4l11.2 11.2"/><path d="M17.6 6.4L6.4 17.6"/></svg></button>
             </div>
         </div>
-        <div class="hero-title-block">${nameBlockHTML}${hero.fancy_name ? `<p class="hero-fancy-name">${hero.fancy_name}</p>` : ''}${hero['Release date'] ? `<p class="modal-release-date modal-release-date-title" data-release-date="${hero['Release date']}">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}</div>
+        <div class="hero-title-block">${nameBlockHTML}${hero.fancy_name ? `<p class="hero-fancy-name">${hero.fancy_name}</p>` : ''}${hero['Release date'] ? `<div class="modal-release-date-row modal-release-date-row-title">${variantPrevHTML}<p class="modal-release-date modal-release-date-title" data-release-date="${hero['Release date']}"><span class="modal-release-date-text">📅 ${formatLocalDate(hero['Release date'])}</span></p>${variantNextHTML}</div>` : ''}</div>
         <div class="details-body">
             <div class="details-top-left">
                 <div class="hero-avatar-container-modal ${avatarGlowClass}">
@@ -2910,7 +2972,7 @@ function renderDetailsInModal(hero, context = {}) {
                         ${aetherPowerIconHTML}
                     </div>
                 </div>
-                ${hero['Release date'] ? `<p class="hero-info-block modal-release-date modal-release-date-rail" data-release-date="${hero['Release date']}">📅 ${formatLocalDate(hero['Release date'])}</p>` : ''}
+                ${hero['Release date'] ? `<div class="modal-release-date-row modal-release-date-row-rail">${variantPrevHTML}<p class="hero-info-block modal-release-date modal-release-date-rail" data-release-date="${hero['Release date']}"><span class="modal-release-date-text">📅 ${formatLocalDate(hero['Release date'])}</span></p>${variantNextHTML}</div>` : ''}
             </div>
             <div class="details-top-right">
                 <h3 id="modal-core-stats-header">${langDict.modalCoreStats}${balancedToggleHTML(hero, 'stats')}</h3>
@@ -2957,6 +3019,18 @@ function renderDetailsInModal(hero, context = {}) {
     // 「切换平衡数据」按钮：每个按钮只切自己那一节（`data-section`）
     (modalContent.querySelectorAll ? modalContent.querySelectorAll('.balanced-toggle') : []).forEach(el => {
         el.addEventListener('click', () => toggleBalancedData(hero, el.getAttribute('data-section')));
+    });
+
+    // 本体 / 服装箭头：换英雄 → 重渲染 → 地址栏 replaceState（见 ui.js::switchHeroDetailVariant）
+    (modalContent.querySelectorAll ? modalContent.querySelectorAll('.hero-variant-arrow') : []).forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const targetId = el.getAttribute('data-hero-id');
+            if (targetId && typeof switchHeroDetailVariant === 'function') {
+                switchHeroDetailVariant(targetId);
+            }
+        });
     });
 
     // --- JS逻辑部分 ---

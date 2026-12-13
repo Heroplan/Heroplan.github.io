@@ -5096,3 +5096,72 @@ html[dir="rtl"] #modal .hero-variant-arrow.next img{transform:scaleX(-1)}
   #modal.detail-sheet .cy-rail .hero-title-block{width:100%}
   #modal.detail-sheet .cy-rail .cy-stats{width:100%}
 }
+/* ==== 减少动态效果：立绘光效与弹窗（2026-12-13）================================
+   prefers-reduced-motion: reduce 下严格不动：
+     1. 元素光效（.rays-background / circle_rays）不再强制旋转，保持静止；
+     2. 弹窗不做淡入淡出，开、关都同帧完成。
+
+   为什么不用 ::backdrop 画遮罩：
+   Chrome 把 ::backdrop 和 dialog 内容放在不同的绘制批次。只改 backdrop 的
+   background-color 时，弹窗内容已经上屏，暗底却要晚一两帧（实测 300ms 左右）
+   才出现，看起来就是“详情页先出来、遮罩后出现”的闪烁。
+   改用弹窗自身的绘制层当遮罩：详情页用超大 box-shadow，立绘盒内部透明，
+   另用 ::before 铺全屏暗底；两者都与弹窗内容同层，内容出现时暗底必然同帧出现，
+   不需要任何过渡。 */
+@media (prefers-reduced-motion: reduce){
+  .rays-background{
+    animation:none !important;
+  }
+  dialog.modal-dialog,
+  dialog.modal-dialog::backdrop{
+    transition:none !important;
+  }
+  dialog.modal-dialog.closing{
+    scale:1 !important;
+  }
+
+  /* 遮罩统一改由 box-shadow 绘制；::backdrop 保持全透明。 */
+  dialog.modal-dialog::backdrop{
+    background-color:transparent !important;
+  }
+  dialog.modal-dialog[open]{
+    box-shadow:0 0 0 100vmax rgba(0,0,0,0.6) !important;
+  }
+
+  /* 详情页：整框先透明，骨架/数据就绪后加 .detail-ready，
+     内容和 box-shadow 遮罩同帧出现，不再有“内容先、遮罩后”。 */
+  #modal[open]:not(.detail-ready){
+    opacity:0 !important;
+  }
+  #modal.detail-ready[open]{
+    opacity:1 !important;
+  }
+  #modal.detail-ready[open].closing{
+    opacity:0 !important;
+  }
+
+  /* 立绘：box-shadow 只能画在弹窗盒子外面，而 85vw/85vh 的立绘盒内部是透明的，
+     只靠 box-shadow 会让盒子里面露出未压暗的详情页，看起来像“遮罩没了”。
+     这里用弹窗自己的 ::before 铺一张全屏暗底（含盒子内部），
+     它和立绘同属一个绘制层，仍然和 .portrait-ready 同帧出现。 */
+  #image-modal[open]{
+    box-shadow:none !important;
+  }
+  #image-modal::before{
+    content:"";
+    position:absolute;
+    inset:-100vmax;
+    background-color:rgba(0,0,0,0.95);
+    pointer-events:none;
+    z-index:-1;
+  }
+  #image-modal[open]:not(.portrait-ready){
+    opacity:0 !important;
+  }
+  #image-modal.portrait-ready[open]{
+    opacity:1 !important;
+  }
+  #image-modal.portrait-ready[open].closing{
+    opacity:0 !important;
+  }
+}

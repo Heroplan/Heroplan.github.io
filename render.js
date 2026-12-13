@@ -1627,6 +1627,7 @@ async function createHeroAnimationPlayer(container, heroId, options = {}) {
         animIdx: -1, frameIdx: 0,
         playing: false, rafId: 0, lastT: 0, acc: 0,
         disposed: false,
+        frameWaiters: [],
     };
 
     // ---------- 几何 ----------
@@ -1885,6 +1886,11 @@ async function createHeroAnimationPlayer(container, heroId, options = {}) {
             S.frameIdx = (S.frameIdx + 1) % n;
         }
         drawFrame(anim.frames[S.frameIdx], currentBounds());
+        if (S.frameWaiters.length) {
+            const waiters = S.frameWaiters;
+            S.frameWaiters = [];
+            waiters.forEach(resolve => resolve());
+        }
         S.rafId = requestAnimationFrame(tick);
     }
 
@@ -1920,6 +1926,11 @@ async function createHeroAnimationPlayer(container, heroId, options = {}) {
     return {
         canvas: cv,
         pause,
+        // 等到下一次真正画完一帧（用于 showModal 后确认 canvas 已有内容）
+        waitForNextFrame() {
+            if (S.disposed) return Promise.resolve();
+            return new Promise(resolve => S.frameWaiters.push(resolve));
+        },
         dispose() {
             S.disposed = true;
             pause();
@@ -3692,6 +3703,8 @@ function renderDetailsInModal(hero, context = {}) {
 
                     // 清空之前的内容
                     imageModalContent.innerHTML = '';
+                    // 每次打开先复位首帧保护：等内容画好后再加 .portrait-ready
+                    imageModal.classList.remove('portrait-ready');
 
                     // ▼▼▼ 释放上一次可能残留的动态立绘播放器 ▼▼▼
                     disposeActiveAnimationPlayer();
@@ -3704,6 +3717,17 @@ function renderDetailsInModal(hero, context = {}) {
                         const animIndex = await loadHeroAnimationIndex();
                         hasAnimation = heroHasAnimation(animIndex, hero.heroId);
                     }
+
+                    // 立绘首帧保护：reduced-motion 下弹窗先透明，等内容画好再一起显示，
+                    // 避免 showModal() 第一帧只有 0.95 遮罩、canvas 还没合成而闪黑。
+                    let portraitReadyMarked = false;
+                    const markPortraitReady = () => {
+                        if (portraitReadyMarked) return;
+                        portraitReadyMarked = true;
+                        requestAnimationFrame(() => requestAnimationFrame(() => {
+                            imageModal.classList.add('portrait-ready');
+                        }));
+                    };
 
                     // ---------- 1. 搭好外层容器（背景卡 + 光效）----------
                     // 定义获取背景后缀的函数
@@ -3965,7 +3989,13 @@ function renderDetailsInModal(hero, context = {}) {
                                 this.style.opacity = '1';
                                 this.style.transition = 'opacity 0.3s ease';
                             }, 10);
+                            markPortraitReady();
                         };
+                        heroImage.onerror = markPortraitReady;
+                        // 已在缓存里时 onload 可能不再触发，直接标记
+                        if (heroImage.complete && heroImage.naturalWidth) {
+                            heroImage.onload.call(heroImage);
+                        }
                     }
 
                     // ---------- 3. 将外层容器挂到模态框并显示 ----------
@@ -3978,6 +4008,19 @@ function renderDetailsInModal(hero, context = {}) {
                     imageModal.classList.remove('hidden');
                     cancelModalClose(imageModal);
                     imageModal.showModal();
+                    // 动态立绘：等 showModal 后真正画完一帧，再给两帧合成时间，
+                    // 然后立绘和 0.95 暗底一起显示；避免 canvas 还没合成时先露出黑底。
+                    if (hasAnimation) {
+                        const player = _activeAnimationPlayer;
+                        if (player && typeof player.waitForNextFrame === 'function') {
+                            Promise.race([
+                                player.waitForNextFrame(),
+                                new Promise(resolve => setTimeout(resolve, 200))
+                            ]).then(markPortraitReady);
+                        } else {
+                            markPortraitReady();
+                        }
+                    }
                     // dialog 打开后才真正有布局尺寸；下一帧再按舞台短边校正一次光环
                     requestAnimationFrame(() => syncRaysToCard());
 

@@ -941,7 +941,13 @@ async function openDetailsModal(hero, context = {}) {
     }
     uiElements.modal.classList.remove('hidden');
     cancelModalClose(uiElements.modal);
+    // 减少动态效果下先让遮罩透明，等弹窗骨架渲染一帧后再显示 0.6 遮罩，
+    // 避免 showModal() 第一帧只有遮罩、内容还没合成而闪暗。
+    uiElements.modal.classList.remove('detail-ready');
     uiElements.modal.showModal();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        uiElements.modal.classList.add('detail-ready');
+    }));
     document.body.classList.add('modal-open');
     uiElements.modal.scrollTop = 0;
     const _detailLayout = uiElements.modal.querySelector('.cy-layout');

@@ -1114,15 +1114,17 @@ function updateDynamicDoTDisplay(hero, currentAttack) {
 
 /**
  * 关键字词表来自 `langs_json/highlight_<码>.json`，组名 → 渲染标记。
+ * ⚠ 站点自己的高亮一律用 `[##ui_*]` 命名空间（不是官方的 `[##element*]`）：
+ *   渲染器把它当作"自定义高亮"，**优先级高于官方颜色** —— 官方区间嵌在自定义区间里时让位。
  */
 const HIGHLIGHT_GROUP_MARKUP = {
-    elementblue: '[##elementblue]',
-    elementgreen: '[##elementgreen]',
-    elementpurple: '[##elementpurple]',
-    elementred: '[##elementred]',
-    elementyellow: '[##elementyellow]',
-    elementorange: '[##elementorange]',
-    special: '[#!]',
+    elementblue: '[##ui_elementblue]',
+    elementgreen: '[##ui_elementgreen]',
+    elementpurple: '[##ui_elementpurple]',
+    elementred: '[##ui_elementred]',
+    elementyellow: '[##ui_elementyellow]',
+    elementorange: '[##ui_elementorange]',
+    special: '[##ui_special]',
 };
 
 // 无词间空格、按子串匹配的文字系统（汉字/假名）；韩文靠词尾助词成词，多字词同样按子串匹配，
@@ -1146,6 +1148,278 @@ function highlightKey(str) {
 function escapeRegExp(str) {
     // $& 表示整个匹配到的字符串
     return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// ============================================================
+// 官方富文本标记 → HTML
+// ============================================================
+//
+// 官方字典里带颜色的区间有三种（`lang_markup.py` 的取证口径）：
+//   `[#RRGGBB]…[#]`       字面色值 —— 按官方原色渲染；
+//   `[##elementblue]…[#]` 命名 token —— 映射到主题的 `--term-*`（日间是深色版、夜间是官方亮色）；
+//   `[#!]…[#]`            默认标记（没有显式颜色）—— 走语义蓝 `--term-special`。
+// 闭标记统一是 `[#]`，官方也允许写 `[/#]`。
+//
+// 站点自己的高亮规则（关键词组 / 被动标题 / 括号注释）统一用 `[##ui_*]`：
+//   渲染器把它当成"自定义高亮"，**优先级最高** —— 官方色区间嵌在自定义区间里面时不再上色
+//   （用户 2026-12-14 口径：自定义高亮规则始终最高优先级）。
+// 关键词命中本身就是最内层 span（先插标记、后解析），天然赢过外层官方色。
+const MARKUP_TOKEN_RE = /\[[^\[\]\n]{0,40}\]/g;
+
+const MARKUP_NAMED_COLORS = {
+    // 元素色回到站点语义色板（用户口径：恢复之前的配色，官方 5 色换成站点元素色）。
+    // 烈火 → 红、冰雪 → 蓝、自然 → 绿、神圣 → 黄、暗黑 → 紫；日夜跟随主题。
+    elementred: 'var(--term-red)',
+    elementgreen: 'var(--term-green)',
+    elementblue: 'var(--term-blue)',
+    elementyellow: 'var(--term-yellow)',
+    elementpurple: 'var(--term-purple)',
+    elementorange: 'var(--term-orange)',
+    // 稀有度档位名
+    raritylegendary: 'var(--term-yellow)',
+    rarityepic: 'var(--term-purple)',
+    rarityrare: 'var(--term-blue)',
+    rarityuncommon: 'var(--term-green)',
+    raritycommon: 'inherit',
+    // 少量界面色 token（活动/卡面文案里出现，技能文本极少）
+    herocardred: 'var(--term-red)',
+    herocardgreen: 'var(--term-green)',
+    herocardblue: 'var(--term-blue)',
+    herocardpurple: 'var(--term-purple)',
+    specialpowerorange: 'var(--term-orange)',
+    teameditblue: 'var(--term-blue)',
+    fadedgrey: '#9AA0A6',
+    default: 'inherit',
+};
+
+// 站点自定义高亮（非官方）的颜色。
+// 注意：element* 关键词组里除了 5 个元素名，还混着「沉默/暴击/恶魔」这类红色词，
+// 所以这里仍走主题红，**不能**统一改成官方元素色；元素名落在同族官方色区间时由
+// renderSkillMarkup 改为继承父色（见其注释），从而和「烈火系」保持同色。
+const MARKUP_CUSTOM_COLORS = {
+    ui_elementred: 'var(--term-red)',
+    ui_elementgreen: 'var(--term-green)',
+    ui_elementblue: 'var(--term-blue)',
+    ui_elementyellow: 'var(--term-yellow)',
+    ui_elementpurple: 'var(--term-purple)',
+    ui_elementorange: 'var(--term-orange)',
+    ui_special: 'var(--term-special)',
+};
+
+// 官方词条里直接写死色值的区间。
+// 5 种官方元素色不再保留官方字面值，统一换成站点元素色变量（烈火=主题红，其余蓝/绿/黄/紫）；
+// 拟态兽档位浅色仍走主题变量（白底可读）。
+const MARKUP_HEX_COLORS = {
+    ff9f81: 'var(--term-red)',      // 烈火系
+    '41d8fe': 'var(--term-blue)',   // 冰雪系
+    '70e92f': 'var(--term-green)',  // 自然系
+    f2e33a: 'var(--term-yellow)',   // 神圣系
+    e290ff: 'var(--term-purple)',   // 暗黑系
+    ffc3ff: 'var(--term-purple)',   // 传奇
+    fff081: 'var(--term-yellow)',   // 史诗
+    b7d3e8: 'var(--term-blue)',     // 罕见
+    cccccc: '#9AA0A6',              // 普通
+};
+
+// `[#!]` 默认标记走语义蓝 `--term-special`（固定蓝色，不跟随主题色）。
+const MARKUP_SPECIAL_COLOR = 'var(--term-special)';
+
+/** 标记整串 → 类别；不是排版符返回 null（正文里的 `[1]` / `[a]` 不当标记）。 */
+function markupKind(tok) {
+    if (tok === '[!!underline!!]') return 'underline-open';
+    if (tok === '[!!]') return 'underline-close';
+    if (tok === '[#]' || tok === '[/#]') return 'close';
+    if (tok === '[#Dynamic]') return 'dynamic';
+    if (/^\[#[0-9A-Fa-f]{3,8}\]$/.test(tok)) return 'hex';
+    if (tok === '[#!]') return 'emph';
+    if (/^\[##[^\[\]]{1,24}\]$/.test(tok)) return 'named';
+    if (/^\[%?\]$|^\[%\d{1,4}\]$/.test(tok)) return 'layout';
+    if (/^\[[-<>]\]$/.test(tok)) return 'layout';
+    return null;
+}
+
+/** 颜色区间 → { color, custom }；`color` 为 null 表示"只去标记、不上色"。 */
+function markupColor(tok, kind) {
+    if (kind === 'hex') {
+        const hex = tok.slice(2, -1).toLowerCase();   // 去掉 `[#` 与 `]` ⇒ `41d8fe`
+        // 官方 UI 里的纯白是"高亮正文"（游戏底板是深色）。站点日间主题白底白字会消失
+        // ⇒ 纯白改成继承正文色。
+        if (hex === 'fff' || hex === 'ffffff' || hex === 'ffffffff') {
+            return { color: 'inherit', custom: false };
+        }
+        // 5 种元素色 → 站点元素色变量（数据侧已归一成 element* 标记，这里只作兜底）
+        if (MARKUP_HEX_COLORS[hex]) return { color: MARKUP_HEX_COLORS[hex], custom: false };
+        return { color: tok.slice(1, -1), custom: false };
+    }
+    if (kind === 'emph') return { color: MARKUP_SPECIAL_COLOR, custom: false, bold: true };
+    if (kind === 'named') {
+        const name = tok.slice(3, -1);
+        if (MARKUP_CUSTOM_COLORS[name]) return { color: MARKUP_CUSTOM_COLORS[name], custom: true };
+        if (MARKUP_NAMED_COLORS[name]) return { color: MARKUP_NAMED_COLORS[name], custom: false };
+        return { color: null, custom: false };   // 未收录的命名 token ⇒ 只去掉标记
+    }
+    return { color: null, custom: false };
+}
+
+/**
+ * 官方富文本 → HTML（成对解析，支持任意嵌套）。
+ *
+ * 栈条目：`'custom'`(自定义高亮) / `'span'`(官方色或下划线) / `'none'`(被压制的官方区间)
+ *          / `'dynamic'`(动态数值注记)。
+ * 自定义区间的**内部不放官方颜色**（等于把官方色压平），保证自定义高亮始终最高优先级；
+ * 反过来官方区间里的自定义色仍然正常渲染（最内层 span 赢）。
+ * 未闭合的区间在串尾自动收口，孤立的闭标记直接丢弃（跨 `\n` 拆行时会遇到）。
+ */
+function renderSkillMarkup(text) {
+    if (!text) return text;
+    let out = '';
+    let pos = 0;
+    let customDepth = 0;
+    const stack = [];                 // 见上方注释
+    MARKUP_TOKEN_RE.lastIndex = 0;
+    let m;
+    while ((m = MARKUP_TOKEN_RE.exec(text))) {
+        const tok = m[0];
+        const kind = markupKind(tok);
+        if (!kind) continue;          // 正文里的 [1] / [a] 之类 ⇒ 留在文本里
+        out += escapeHtml(text.slice(pos, m.index));
+        pos = m.index + tok.length;
+        if (kind === 'hex' || kind === 'emph' || kind === 'named') {
+            const info = markupColor(tok, kind);
+            if (info.custom) {
+                out += `<span class="skill-term-highlight" style="color:${info.color}">`;
+                stack.push('custom');
+                customDepth++;
+            } else if (info.color && customDepth === 0) {
+                // `[#!]` 默认标记额外加一点粗（600），普通官方色区间不加
+                const weight = info.bold ? ';font-weight:600' : '';
+                out += `<span style="color:${info.color}${weight}">`;
+                stack.push('span');
+            } else if (info.bold && info.color) {
+                // 自定义高亮压掉了官方颜色，但 `[#!]` 的加粗要保留（只出字重，不抢颜色）
+                out += '<span style="font-weight:600">';
+                stack.push('span');
+            } else {
+                stack.push('none');   // 自定义区间内 / 未收录 token ⇒ 只去标记
+            }
+        } else if (kind === 'dynamic') {
+            // `[#Dynamic] 值 [#]`：值前后空格留在 span 外（改写 textContent 时不能把空格吃掉），
+            // 值里若带 `值|…` 旧写法只取第一段。
+            const closeIdx = text.indexOf('[#]', pos);
+            if (closeIdx >= 0) {
+                const inner = text.slice(pos, closeIdx);
+                const lead = (inner.match(/^\s*/) || [''])[0];
+                const trail = (inner.match(/\s*$/) || [''])[0];
+                const value = inner.trim().split('|')[0].trim();
+                out += `${lead}<span class="dynamic-value">${escapeHtml(value)}</span>${trail}`;
+                pos = closeIdx + 3;
+                MARKUP_TOKEN_RE.lastIndex = pos;
+            } else {
+                out += '<span class="dynamic-value">';
+                stack.push('dynamic');
+            }
+        } else if (kind === 'underline-open') {
+            out += `<br><span class="skill-mark-underline" style="text-decoration: underline dashed ${MARKUP_NAMED_COLORS.elementorange};">`;
+            stack.push('underline');
+        } else if (kind === 'close') {
+            const t = stack.pop();
+            if (t === 'custom') customDepth--;
+            if (t && t !== 'none') out += '</span>';
+        } else if (kind === 'underline-close') {
+            // 从栈顶向下找最近的下划线块：中间未闭合的 span 一起收口（容错）
+            const idx = stack.lastIndexOf('underline');
+            if (idx >= 0) {
+                while (stack.length > idx) {
+                    const t = stack.pop();
+                    if (t === 'custom') customDepth--;
+                    if (t !== 'none') out += '</span>';
+                }
+            }
+        }
+        // layout / bullet ⇒ 丢弃（`[*]` 由行首逻辑处理，这里只在正文里出现）
+    }
+    out += escapeHtml(text.slice(pos));
+    // 串尾兜底收口
+    while (stack.length) {
+        const t = stack.pop();
+        if (t === 'custom') customDepth--;
+        if (t !== 'none') out += '</span>';
+    }
+    return out;
+}
+
+/**
+ * 数值高亮：只给**没有颜色上下文**的文本着色。
+ * 官方色区间（以及关键词/动态值）里的数字保持官方配色 —— 否则官方配色会被蓝字盖掉。
+ * 传入的是 `renderSkillMarkup` 产出的 HTML，按 `<span>` 栈判断当前是否处在着色区间里。
+ */
+function highlightNumbersInHtml(html, specialColor) {
+    if (!html) return html;
+    const TAG_RE = /<[^>]+>/g;
+    const COLOR_SPAN_OPEN = /<span[^>]*(?:style="[^"]*color:|class="dynamic-value")/i;
+    const stack = [];                 // true = 该 span 自带颜色
+    let out = '';
+    let pos = 0;
+    let prevVisible = '';             // 上一段可见字符（负数范围判定要用）
+    let m;
+    const colorize = (seg) => {
+        if (!seg) return '';
+        if (!/[\d]/.test(seg)) { prevVisible = seg.slice(-1); return seg; }
+        if (stack.some(Boolean)) { prevVisible = seg.slice(-1); return seg; }
+        const numberRegex = /([+-]?\d+[%]?)/g;
+        let res = '';
+        let last = 0;
+        let nm;
+        while ((nm = numberRegex.exec(seg))) {
+            const match = nm[0];
+            res += seg.slice(last, nm.index);
+            last = nm.index + match.length;
+            let color;
+            if (match.startsWith('-')) {
+                // 判断「300 -700」这种范围：跳过空格看前一个字符是不是数字
+                let k = nm.index - 1;
+                let prev = '';
+                while (k >= 0 && seg[k] === ' ') k--;
+                prev = k >= 0 ? seg[k] : prevVisible;
+                color = (prev >= '0' && prev <= '9') ? specialColor : '#ef3838ff';
+            } else {
+                color = specialColor;
+            }
+            res += `<span style="color: ${color};font-weight:600;">${match}</span>`;
+        }
+        res += seg.slice(last);
+        prevVisible = seg.slice(-1);
+        return res;
+    };
+    while ((m = TAG_RE.exec(html))) {
+        const seg = html.slice(pos, m.index);
+        out += colorize(seg);
+        const tag = m[0];
+        out += tag;
+        if (/^<span/i.test(tag)) {
+            // 动态值：颜色在 CSS 里（.dynamic-value），算"有着色" — 否则数字会被再套一层蓝
+            stack.push(COLOR_SPAN_OPEN.test(tag));
+        } else if (/^<\/span/i.test(tag)) {
+            stack.pop();
+        }
+        pos = m.index + tag.length;
+    }
+    out += colorize(html.slice(pos));
+    return out;
+}
+
+/** 过滤值 / 悬浮提示用的纯文本：把所有排版符剥掉（含 `[#Dynamic]` 的值保留）。 */
+function stripMarkupForPlainText(s) {
+    if (!s) return s;
+    return String(s)
+        .replace(/\[#Dynamic\]([^\[\]]*)\[#\]/g, (m, v) => v)
+        .replace(/\[#Dynamic\]/g, '')
+        .replace(/\[!!underline!!\]|\[!!\]/g, '')
+        .replace(/\[\/?#\]|\[#!\]|\[#[0-9A-Fa-f]{3,8}\]|\[##[^\[\]]{1,24}\]/g, '')
+        .replace(/\[%?\]|\[%\d{1,4}\]|\[[-<>]\]/g, '')
+        .replace(/\[\*+\]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
 }
 
 /**
@@ -1277,7 +1551,9 @@ function applyKeywordHighlighting(text, lang, filterType, noParen) {
     if ((filterType === 'effects' || filterType === 'passives' || filterType === 'familyBonus')) {
 
         const lengthLimit = (lang && lang.startsWith('en')) ? 75 : 30;
-        const hasColon = (text.endsWith(':') || text.endsWith('：')) && text.length < lengthLimit;
+        // 长度按**去掉排版符的正文**算：保留官方颜色后 `[#!]…[#]` 会把字数撑爆，标题行会识别不出来
+        const plainLength = stripMarkupForPlainText(text).length;
+        const hasColon = (text.endsWith(':') || text.endsWith('：')) && plainLength < lengthLimit;
 
         // --- 组合规则：同时满足 hasColon 且是 passives 或 familyBonus 的特殊情况 ---
         if (hasColon && (filterType === 'passives' || filterType === 'familyBonus')) {
@@ -1298,22 +1574,22 @@ function applyKeywordHighlighting(text, lang, filterType, noParen) {
                 const restOfText = text.substring(finalColonIndex + 1);
 
                 // 2. [内层高亮] 先对标题应用 orange 高亮
-                const passiveHighlightedTitle = `[##elementorange]${partToHighlight}[#]`;
+                const passiveHighlightedTitle = `[##ui_elementorange]${partToHighlight}[#]`;
 
-                // 3. [外层高亮] 再将拼接后的完整文本用 [#!] 包裹
-                highlightedPrefix = `[#!]${passiveHighlightedTitle}${restOfText}[#]`;
+                // 3. [外层高亮] 再将拼接后的完整文本用 [##ui_special]（自定义高亮，优先级最高）包裹
+                highlightedPrefix = `[##ui_special]${passiveHighlightedTitle}${restOfText}[#]`;
 
                 // 4. 停止后续所有处理
                 textToProcess = '';
             } else {
                 // 这是一个理论上的边缘情况，如果找不到冒号，则按普通 hasColon 处理
-                highlightedPrefix = `[#!]${text}[#]`;
+                highlightedPrefix = `[##ui_special]${text}[#]`;
                 textToProcess = '';
             }
         }
         // --- 单独规则：只满足 hasColon (通常是 effects) ---
         else if (hasColon) {
-            highlightedPrefix = `[##elementorange]${text}[#]`;
+            highlightedPrefix = `[##ui_elementorange]${text}[#]`;
             textToProcess = '';
         }
         // ★★★ 专属规则：只针对 effects，处理注释用的括号内容 ★★★
@@ -1367,9 +1643,9 @@ function applyKeywordHighlighting(text, lang, filterType, noParen) {
                     // 4. 构造最终的替换字符串，使用我们发明的 [!!underline!!] 自定义标记
                     textToProcess = precedingText.replace(/\s*$/, '') +
                         `[!!underline!!]` + // 自定义下划线块的开始标记
-                        `[##elementorange]*${openParen}[#]` +
+                        `[##ui_elementorange]*${openParen}[#]` +
                         content +
-                        `[##elementorange]${closeParen}[#]` +
+                        `[##ui_elementorange]${closeParen}[#]` +
                         trailingPeriod +
                         `[!!]`; // 自定义下划线块的结束标记
 
@@ -1397,7 +1673,7 @@ function applyKeywordHighlighting(text, lang, filterType, noParen) {
                 if (finalColonIndex > -1) {
                     const partToHighlight = text.substring(0, finalColonIndex + 1);
                     const restOfText = text.substring(finalColonIndex + 1);
-                    textToProcess = `[##elementorange]${partToHighlight}[#]${restOfText}`;
+                    textToProcess = `[##ui_elementorange]${partToHighlight}[#]${restOfText}`;
                     }
             }
 
@@ -1449,9 +1725,9 @@ function applyKeywordHighlighting(text, lang, filterType, noParen) {
 
                         textToProcess = precedingText.replace(/\s*$/, '') +
                             `[!!underline!!]` +
-                            `[##elementorange]*${openParen}[#]` +
+                            `[##ui_elementorange]*${openParen}[#]` +
                             content +
-                            `[##elementorange]${closeParen}[#]` +
+                            `[##ui_elementorange]${closeParen}[#]` +
                             trailingPeriod +
                             `[!!]`;
 
@@ -2239,29 +2515,16 @@ function renderDetailsInModal(hero, context = {}) {
         // (从头到尾只包含空格或星号)
         const starHeaderPattern = /^[\s*]+$/;
 
-        // ▼▼▼ 定义颜色映射表 ▼▼▼
-        // 颜色一律取 theme.css 的 `--term-*` 变量：日间是可读深色、夜间是原亮色，
-        // 且切主题时 inline 样式跟着变量走，不需要重渲染。
-        const colorNameMap = {
-            'purple': 'var(--term-purple)', // 暗黑系 (紫) / 史诗档名
-            'green': 'var(--term-green)',  // 自然系 (绿)
-            'red': 'var(--term-red)',    // 烈火系 (红，与负数同色)
-            'yellow': 'var(--term-yellow)', // 神圣系 (黄) / 稀有档名
-            'blue': 'var(--term-blue)',   // 冰雪系 (蓝) / 罕见档名
-            'orange': 'var(--term-orange)'   // 被动天赋 (橙) / 传奇档名
-        };
-        const specialColor = 'var(--term-special)'; // [#!] 词条使用的颜色
+        // 官方配色一律取 theme.css 的 `--term-*` 变量（日间深色版 / 夜间官方亮色），
+        // 切主题时 inline 样式跟着变量走，不需要重渲染。字面色值 `[#RRGGBB]` 用官方原色。
+        const specialColor = MARKUP_SPECIAL_COLOR; // [#!] 默认标记与数值高亮共用的语义蓝
 
-        // 检查是否启用了高亮技能词条
+        // 检查是否启用了高亮技能词条（关掉 = 不上关键词色、不上数值色；**官方配色照常渲染**）
         const shouldHighlight = getCookie('highlightSkillTerms') !== 'false';
 
-        // 过滤/悬浮提示用的"纯文本"：把 `[#Dynamic]…[#]` 注记剥成裸数值
-        // （否则标记会漏进 `data-filter-value` / `title`，动态伤害场景）。
-        // `[*]` 也要从筛选值/提示里去掉（否则 `data-filter-value` 会带出 `[*]보드의…` 这种残留）
-        const _plainItem = (s) => String(s)
-            .replace(/\[#Dynamic\]([^\[\]]*)\[#\]/g, (m, v) => v)
-            .replace(/\[\*+\]/g, '')
-            .trim();
+        // 过滤/悬浮提示用的"纯文本"：剥离全部排版符（`[#Dynamic]` 只留展示值，
+        //   否则 `[#e290ff]暗黑系[#]` 会漏进 `data-filter-value` / `title`）
+        const _plainItem = (s) => stripMarkupForPlainText(s);
 
         // `[*]` = **子行标记**（缩进 + 保留未着色的 `*`，见下方外层组装）；行首 `*` 才是"括号补充说明"的虚线标记。
         // `opts.noParen=true` ⇒ 括号注释由外层 `_renderEntryInner` 在**整条**范围内统一处理，
@@ -2279,8 +2542,8 @@ function renderDetailsInModal(hero, context = {}) {
                         const star = starMatch[1];      // 包含前导空格和星号
                         const content = starMatch[2];   // 星号后的内容（包括空格）
                         const orangeColor = 'var(--term-orange)';
-                        // 返回带样式的列表项，不进行其他高亮处理
-                        return `<li style="text-decoration: underline dashed ${orangeColor};"><span style="color: ${orangeColor};">${star}</span>${content}</li>`;
+                        // 返回带样式的列表项，不进行其他高亮处理（官方配色仍要解析）
+                        return `<li style="text-decoration: underline dashed ${orangeColor};"><span style="color: ${orangeColor};">${star}</span>${renderSkillMarkup(content)}</li>`;
                     }
                 }
             }
@@ -2294,105 +2557,19 @@ function renderDetailsInModal(hero, context = {}) {
                 return `<li>${compactStars}</li>`;
             }
 
-            // ▼▼▼ `[#Dynamic]…[#]` 注记：**在数值高亮之后**才换成 `<span class="dynamic-value">` ▼▼▼
-            //   （见下面 "HTML结构化逻辑" 之前那一段；放早了会被数值高亮套一层蓝色 inline 样式）
+            // ▼▼▼ `[#Dynamic]…[#]` 注记由 `renderSkillMarkup` 统一换成 `<span class="dynamic-value">` ▼▼▼
 
             // --- 文本美化处理 ---
+            // 顺序：关键词/标题自定义高亮（插 `[##ui_*]` 标记）→ 官方富文本解析成 HTML
+            //       → 数值高亮（只给**没有官方配色**的文本上色）。
+            //   官方配色不属于"高亮" ⇒ 高亮开关关掉也照常渲染；关键词/数值仍受开关控制。
             if (shouldHighlight) {
-
-                // 只有在用户启用高亮时，才执行“添加标签”的步骤
                 cleanItem = applyKeywordHighlighting(cleanItem, state.currentLang, filterType, noParen);
-
-                // 处理数字高亮
-                const numberRegex = /([+-]?\d+[%]?)/g;
-
-                // 1. 替换回调函数现在接收所有参数 (match, p1, offset, fullString)
-                //    - match: 匹配到的完整字符串 (例如 "-700")
-                //    - offset: 匹配开始的位置索引
-                //    - fullString: 整个被搜索的字符串
-                // 2. 增加了对 "范围" 的检查，防止 "300 -700" 中的 "-700" 被标红
-                //
-                cleanItem = cleanItem.replace(numberRegex, (match, p1, offset, fullString) => {
-
-                    // 判断匹配到的字符串是否以 '-' 开头
-                    if (match.startsWith('-')) {
-                        // 如果是负数，检查它是否是一个范围的一部分
-
-                        let precedingCharIndex = offset - 1;
-
-                        // 1. 向后跳过所有空格 (例如 "300 -700" 中的空格)
-                        while (precedingCharIndex >= 0 && fullString[precedingCharIndex] === ' ') {
-                            precedingCharIndex--;
-                        }
-
-                        // 2. 检查跳过空格后的第一个非空字符
-                        const precedingChar = fullString[precedingCharIndex];
-
-                        // 3. 如果该字符是数字 (e.g., "300 -700" 中的 '0')
-                        //    那么它是一个范围，不应该标红。
-                        if (precedingChar >= '0' && precedingChar <= '9') {
-                            // 这是范围的后半部分，使用标准蓝色
-                            return `<span style="color: ${specialColor};">${match}</span>`;
-                        }
-
-                        // 如果不是范围（例如，前面是空格、字母、或字符串开头），
-                        // 那么它是一个真正的负值 (e.g., "-30% 攻击")，应该标红
-                        return `<span style="color: #ef3838ff;">${match}</span>`;
-
-                    } else {
-                        // 否则 (正数)，使用原有的蓝色
-                        return `<span style="color: ${specialColor};">${match}</span>`;
-                    }
-                });
-                // ★★★ 步骤 1: 首先处理最外层的自定义“下划线”标记 ★★★
-                // 使用 .replace(/.../gs, ...) 来确保可以正确处理包含换行的内容
-                cleanItem = cleanItem.replace(/\[!!underline!!\](.*?)\[!!\]/gs, (match, innerText) => {
-                    // 将其转换为带 <br> 和虚线 span 的 HTML
-                    // 在 text-decoration 样式中，直接添加 orange 颜色
-                    const orangeColor = colorNameMap.orange;
-                    // text-decoration: underline(下划线) dashed(虚线) orangeColor(颜色)
-                    return `<br><span style="text-decoration: underline dashed ${orangeColor};">${innerText}</span>`;
-                });
-
-                // 步骤 2: 处理元素词条 (将 [##...] 标签转换为 <span> HTML)
-                // 定义只匹配“最内层”标签的正则表达式。
-                // 关键在于 [^\[\]]*，它匹配任何不包含 '[' 或 ']' 的内容。
-                const innermostElementPattern = /\[##element(purple|green|red|yellow|blue|orange)\]([^\[\]]*)\[#\]/;
-                const innermostSpecialPattern = /\[#!\]([^\[\]]*)\[#\]/;
-
-                // 只要字符串中还存在任何一个最内层标签，就持续循环。
-                while (innermostElementPattern.test(cleanItem) || innermostSpecialPattern.test(cleanItem)) {
-
-                    // 每次循环都先处理 element 标签
-                    cleanItem = cleanItem.replace(innermostElementPattern, (match, colorName, text) => {
-                        const color = colorNameMap[colorName] || 'inherit';
-                        // 将最内层的标签替换为HTML，这样外层标签的内容就变成了 "...<span>...</span>..."
-                        return `<span style="color: ${color};">${text}</span>`;
-                    });
-
-                    // 然后处理 special 标签
-                    cleanItem = cleanItem.replace(innermostSpecialPattern, (match, text) => {
-                        return `<span style="color: ${specialColor};">${text}</span>`;
-                    });
-                }
             }
-
-
-            // ▼▼▼ `[#Dynamic]…[#]` 注记 → `<span class="dynamic-value">` ▼▼▼
-            //   ⚠ **必须放在数值高亮之后**：数值高亮会在标记里面再套一层
-            //   `<span style="color:#2d81e2ff">`（inline 样式压过任何 CSS 选择器），
-            //   动态值就会变成"普通蓝色数字"。
-            //   这里把标记换成 span 时**顺手剥掉内层 span**，让 `.dynamic-value` 自己的橙色加粗生效；
-            //   数值**前后的空格留在 span 外面**，否则改写 textContent 时会把空格一起吃掉。
-            //   放在高亮开关之外：它不是"高亮"，无论开关都必须换掉。
-            cleanItem = cleanItem.replace(/\[#Dynamic\]([\s\S]*?)\[#\]/g, (m, v) => {
-                const lead = (v.match(/^\s*/) || [''])[0];
-                const trail = (v.match(/\s*$/) || [''])[0];
-                // 标记内容 = 展示值（兼容 `值|…` 的旧写法时只取第一段）；重算用的 (‰,回合) 在
-                // `data/heroes_dynamic.json` 里，DOM 只放玩家可见的那个数
-                const fields = v.trim().replace(/<\/?span[^>]*>/g, '').split('|');
-                return `${lead}<span class="dynamic-value">${fields[0].trim()}</span>${trail}`;
-            });
+            cleanItem = renderSkillMarkup(cleanItem);
+            if (shouldHighlight) {
+                cleanItem = highlightNumbersInHtml(cleanItem, specialColor);
+            }
 
 
             // --- HTML结构化逻辑 ---
@@ -2430,8 +2607,8 @@ function renderDetailsInModal(hero, context = {}) {
         // 我们导出的词条把「子行」并入同一字符串（`\n` + `[*]`）⇒ 先按行拆开、再逐行渲染：
         //   · `[*]` 行渲染成「橙色 *」的子行（与被动里 `*` 开头行的样式一致）；
         //   · 括号 `(...)` 仍留在同一行内（同词条）；
-        //   · 注意「`[##elementorange]…[#]` 内含 `[*]`」会导致高亮正则 `[^\[\]]*` 匹配失败、
-        //     颜色标记裸露成 `[##elementorange]…`（construct_bonechill_costume_bedrock）。
+        //   · 注意「`[##ui_elementorange]…[#]` 内含 `[*]`」会导致高亮正则 `[^\[\]]*` 匹配失败、
+        //     颜色标记裸露成 `[##ui_elementorange]…`（construct_bonechill_costume_bedrock）。
         // 我们导出的词条里，子行有两种承载方式：
         //   ① 并入同一字符串（`\n` + `[*]`）—— 如 passiveSkills[].text；
         //   ② 拆成**数组的独立元素**且以 `[*]` 开头 —— 如 familyBonus。
@@ -2466,20 +2643,25 @@ function renderDetailsInModal(hero, context = {}) {
             }
             return -1;
         };
+        // 行首/行尾判定用的"官方标记"识别（`[#]` / `[#!]` / `[#e290ff]` / `[##token]` / `[%…]`…）
+        const _TOKEN_AT = /^\[[^\[\]\n]{0,40}\]/;
         const _isLineTail = (s, i) => {
-            for (let k = i + 1; k < s.length; k++) {
+            for (let k = i + 1; k < s.length;) {
                 const c = s[k];
                 if (c === '\n') return true;
-                if (c === '.' || c === '。' || c === ' ' || c === '\t' || c === '\r') continue;
+                if (c === '.' || c === '。' || c === ' ' || c === '\t' || c === '\r') { k++; continue; }
+                // 句尾后可能还跟着官方闭标记（`[#]` 等）⇒ 跳过再判（2026-12-14 保留官方色标记）
+                const m = s.slice(k, k + 42).match(_TOKEN_AT);
+                if (m) { k += m[0].length; continue; }
                 return false;
             }
             return true;
         };
-        // 开括号算不算"在行首"：串首 / 前面是空白 / 本行它前面只有一个子行标记 `[*]`、`[**]` …
+        // 开括号算不算"在行首"：串首 / 前面只有空白 / 本行它前面只有子行标记 `[*]`、`[**]` …
+        //   / 以及官方颜色开标记（`[#e290ff]`、`[#!]`、`[##elementblue]`）——标记不算正文。
         const _isLineHead = (s, i) => {
-            if (i === 0 || /[\s]/.test(s[i - 1])) return true;
             const ls = s.lastIndexOf('\n', i - 1) + 1;
-            return /^\s*\[\*+\]\s*$/.test(s.slice(ls, i));
+            return /^\s*(?:\[\*+\]\s*)?(?:\[[^\[\]\n]{0,40}\]\s*)*$/.test(s.slice(ls, i));
         };
         // 一条词条 → [{kind:'text',text}, {kind:'paren',text,tail}]（保持原顺序）
         const _splitAnnotations = (s) => {

@@ -62,7 +62,8 @@
 
 html.dark-theme{
   /* Default theme: classic-blue / dark. */
-  --term-red:#EF3838;
+  /* 元素红（烈火）日夜统一用 #C62828，避免同一词条日深/夜亮两个观感。 */
+  --term-red:#C62828;
   --term-blue:#41D8FE;
   --term-green:#70E92F;
   --term-yellow:#F2E33A;

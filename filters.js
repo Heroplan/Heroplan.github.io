@@ -688,6 +688,25 @@ function openMultiSelectModal(filterType, title) {
 }
 
 /**
+ * 搜索前剥掉技能正文里的官方颜色标记。
+ *
+ * 数据现在保留 `[#41d8fe]冰雪系[#]` 这类官方区间；**正文渲染**需要它们，但**搜索**不需要，
+ * 否则 `[#…]` 会夹在词中间（`对[#41d8fe]冰雪系[#] 86%`），
+ * 一键搜索生成的 `(所有盟友获得对冰雪系 的防御 持续 回合)` 就永远匹配不到。
+ * 只剥标记、保留空白与文字，保证子串/分词结果和旧数据一致。
+ */
+function stripSkillMarkupForSearch(text) {
+    if (!text) return '';
+    return String(text)
+        .replace(/\[#Dynamic\]([^\[\]]*)\[#\]/g, '$1')
+        .replace(/\[#Dynamic\]/g, '')
+        .replace(/\[!!underline!!\]|\[!!\]/g, '')
+        .replace(/\[\/?#\]|\[#!\]|\[#[0-9A-Fa-f]{3,8}\]|\[##[^\[\]]{1,24}\]/g, '')
+        .replace(/\[%\d{1,4}\]|\[[-<>]\]/g, '')
+        .replace(/\[\*+\]/g, '');
+}
+
+/**
  * 解析复杂的文本查询，支持 AND, OR, NOT, ()。
  * @param {string|string[]} data - 要搜索的文本或文本数组。
  * @param {string} query - 用户的查询字符串。
@@ -1017,9 +1036,21 @@ function applyFiltersAndRender() {
                 if (!haystack.includes(searchTerms[0])) return false;
             }
         }
-        if (effectsFilter && !matchesComplexQuery(hero.effects, effectsFilter)) return false;
+        // 搜索前剥掉官方颜色标记（正文渲染仍保留）：否则 `[#…]` 夹在词中间，一键搜索永远匹配不到。
+        if (effectsFilter) {
+            const effectsText = Array.isArray(hero.effects)
+                ? hero.effects.map(stripSkillMarkupForSearch)
+                : stripSkillMarkupForSearch(hero.effects);
+            if (!matchesComplexQuery(effectsText, effectsFilter)) return false;
+        }
         // 被动：搜「正文 + 标题」（`passivesSearchPool` 由 utils.js 组装；老数据没有则退回正文）
-        if (passivesFilter && !matchesComplexQuery(hero.passivesSearchPool || hero.passives, passivesFilter)) return false;
+        if (passivesFilter) {
+            const rawPassives = hero.passivesSearchPool || hero.passives;
+            const passivesText = Array.isArray(rawPassives)
+                ? rawPassives.map(stripSkillMarkupForSearch)
+                : stripSkillMarkupForSearch(rawPassives);
+            if (!matchesComplexQuery(passivesText, passivesFilter)) return false;
+        }
         if (skillTypeFilter) {
             // 技能类别标签形如「状态-净化状态异常」；帮助中的示例只写类别词片段（如“净化”）。
             // 额外加入去前缀后的完整片段、分词与 CJK 子串，保证 `[净化]` 这类片段式完全匹配可用。

@@ -2,13 +2,13 @@
 window.AV = {
   "data/PassiveSkillIconCollection.json": "2bc3afe4",
   "data/PassiveSkillIconFlags.json": "d1bce9be",
-  "data/characters.json": "750cc0f6",
+  "data/characters.json": "ae60b1af",
   "data/characters_balanced.json": "b2679aab",
   "data/costume_bonuses.json": "3e74562f",
   "data/hero_order.json": "2286e658",
   "data/heroes_dynamic.json": "4ec2fab5",
   "data/heroes_dynamic_balanced.json": "c443b04d",
-  "data/heroes_skill_types.json": "5215fc88",
+  "data/heroes_skill_types.json": "70035877",
   "data/heroes_skills_ar.json": "dfb062a6",
   "data/heroes_skills_balanced_ar.json": "c443b04d",
   "data/heroes_skills_balanced_cn.json": "c443b04d",
@@ -372,5 +372,5 @@ window.AV = {
   "langs_json/speed_tc.json": "875803d7",
   "langs_json/speed_tr.json": "98bfbc0d",
   "lottery_display.json": "143446f1",
-  "lottery_official.json": "3f9a4042",
+  "lottery_official.json": "075fc63f",
 };

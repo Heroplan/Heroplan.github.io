@@ -280,7 +280,8 @@
      "lines": [
       "Causa 400% de dano a todos os inimigos.",
       "O dano aumenta em 75% por cada inimigo derrotado.",
-      "Cada aliado derrotado tem 50% de chance de ser revivido com 30% de PV. (Depois que um personagem é revivido por uma habilidade especial, o total de PV é -50% menor ao reviver com habilidades especiais subsequentes.\n[*]Depois que um personagem é revivido por uma habilidade especial, a chance de que ele reviva com habilidades especiais subsequentes é de -50%.)",
+      "Cada aliado derrotado tem 50% de chance de ser revivido com 35% de PV. (Depois que um personagem é revivido por uma habilidade especial, o total de PV é -50% menor ao reviver com habilidades especiais subsequentes.\n[*]Depois que um personagem é revivido por uma habilidade especial, a chance de que ele reviva com habilidades especiais subsequentes é de -50%.)",
+      "O invocador recupera 1750 PV por 5 turnos.",
       "Causa dano extra contra [##elementpurple]Trevas[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Menos de 40 de humildade:[#]",
+      "[#!]Menos de 35 de humildade:[#]",
       "[*]Causa 280% de dano a todos os inimigos.",
       "[*]Todos os inimigos refletem os reforços de efeito de status, aplicando-os a um personagem aleatório da equipe adversária por 3 turnos. (Apenas reforços dissipáveis são refletidos.)",
-      "[*]Todos os aliados contra-atacam com 80% do dano recebido por 3 turnos.",
-      "[#!] 40 ou mais de humildade:[#]",
+      "[*]Todos os aliados contra-atacam com 90% do dano recebido por 3 turnos.",
+      "[#!] 35 ou mais de humildade:[#]",
       "[*]Causa 320% de dano a todos os inimigos.",
       "[*]Todos os inimigos refletem os reforços de efeito de status, aplicando-os a um personagem aleatório da equipe adversária por 3 turnos. (Apenas reforços dissipáveis são refletidos.)",
-      "[*]Todos os aliados contra-atacam com 110% do dano recebido por 3 turnos."
+      "[*]Todos os aliados contra-atacam com 120% do dano recebido por 3 turnos."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Menos de 40 de humildade:[#]",
+      "[#!]Menos de 35 de humildade:[#]",
       "[*]Causa 440% de dano ao alvo.",
       "[*]O ataque afeta em sequência todos os inimigos adjacentes a qualquer inimigo atingido.",
       "[*]Todos os aliados ganham 30% de geração de mana por 4 turnos. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)",
-      "[*]Todos os aliados ativam Pele de Pedra, que reduz todo o dano causado ao aliado a 1 , mas é removido após 2 acertos. Este efeito não pode ser dissipado.",
-      "[#!] 40 ou mais de humildade:[#]",
+      "[*]Todos os aliados ativam Pele de Pedra, que reduz todo o dano causado ao aliado a 1 , mas é removido após 3 acertos. Este efeito não pode ser dissipado.",
+      "[#!] 35 ou mais de humildade:[#]",
       "[*]Esta habilidade especial nunca erra o alvo.",
       "[*]Causa 500% de dano ao alvo.",
       "[*]O ataque afeta em sequência todos os inimigos adjacentes a qualquer inimigo atingido.",
       "[*]Todos os aliados ganham 40% de geração de mana por 4 turnos. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)",
-      "[*]Todos os aliados ativam Pele de Pedra, que reduz todo o dano causado ao aliado a 1 , mas é removido após 3 acertos. Este efeito não pode ser dissipado."
+      "[*]Todos os aliados ativam Pele de Pedra, que reduz todo o dano causado ao aliado a 1 , mas é removido após 4 acertos. Este efeito não pode ser dissipado."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Dança graciosa",
-     "text": "Quando um aliado está [#!]dançando[#] e este personagem usa a habilidade especial, reforça a vida de todos os aliados em [#!] 400 [#]. A vida reforçada pode exceder o limite de PV."
+     "text": "Quando um aliado está [#!]dançando[#], reforça a vida de todos os aliados em [#!] 50 [#] ao fim de cada turno. A vida reforçada pode exceder o limite de PV."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Reforça a vida do invocador e dos aliados próximos em 1300 com [#!]Aura Espiritual[#].\n[*] O reforço de vida é reduzido em [#!] -100 [#] por cada mal removido.\n[*] Os males persistentes e inexpurgáveis também são removidos.",
-      "Os aliados próximos dançam a [#!]Dança da Fortuna Flamejante[#] por 4 turnos.\n[*][#!]Dança da Fortuna Flamejante[#]\n[**] 50% de ataque.\n[**] O dano causado aumenta em 20%. O efeito é de 30% contra alvos de [##elementgreen]Natureza[#].\n[**] O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de [##elementblue]Gelo[#].\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Reforça a vida do invocador e dos aliados próximos em 1000 com [#!]Aura Espiritual[#].\n[*] [#!]Aura espiritual[#] remove com segurança os males de status antes de reforçar a vida, inclusive males de status inexpurgáveis e persistentes.\n[*] O reforço de vida aumenta em [#!] +100 [#] por cada mal removido do aliado, até o limite de [#!] +300 [#] de vida.",
+      "Os aliados próximos dançam a [#!]Dança da Fortuna[#] por 4 turnos.\n[*][#!]Dança da Fortuna[#]\n[**] 60% de ataque.\n[**] 50% de defesa.\n[**] 20% de geração de mana.\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Dança graciosa",
-     "text": "Quando um aliado está [#!]dançando[#] e este personagem usa a habilidade especial, reforça a vida de todos os aliados em [#!] 400 [#]. A vida reforçada pode exceder o limite de PV."
+     "text": "Quando um aliado está [#!]dançando[#], reforça a vida de todos os aliados em [#!] 25 [#] ao fim de cada turno. A vida reforçada pode exceder o limite de PV."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Reforça a vida do invocador e dos aliados próximos em 400 com [#!]Aura Espiritual[#].\n[*] O reforço de vida é reduzido em [#!] -40 [#] por cada mal removido.\n[*] Os males persistentes e inexpurgáveis também são removidos.",
-      "Os aliados próximos dançam a [#!]Dança da Fortuna Flamejante[#] por 4 turnos.\n[*][#!]Dança da Fortuna Flamejante[#]\n[**] 30% de ataque.\n[**] O dano causado aumenta em 10%. O efeito é de 15% contra alvos de [##elementgreen]Natureza[#].\n[**] O dano recebido é reduzido em -10%. O efeito é de -15% contra habilidades especiais de [##elementblue]Gelo[#].\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Reforça a vida do invocador e dos aliados próximos em 280 com [#!]Aura Espiritual[#].\n[*] [#!]Aura espiritual[#] remove com segurança os males de status antes de reforçar a vida, inclusive males de status inexpurgáveis e persistentes.\n[*] O reforço de vida aumenta em [#!] +40 [#] por cada mal removido do aliado, até o limite de [#!] +120 [#] de vida.",
+      "Os aliados próximos dançam a [#!]Dança da Fortuna[#] por 4 turnos.\n[*][#!]Dança da Fortuna[#]\n[**] 45% de ataque.\n[**] 40% de defesa.\n[**] 15% de geração de mana.\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Dança feroz",
-     "text": "Quando algum aliado está [#!]dançando[#], a habilidade especial deste personagem causa [#!] 30% [#] mais dano."
+     "text": "Quando um aliado está [#!]dançando[#], causa [#!] 25 [#] de dano a todos os inimigos ao fim de cada turno."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Causa 400% do dano de [#!]Corte espiritual[#] ao alvo.\n[*] [#!]Corte espiritual[#] remove com segurança os reforços antes de causar dano, inclusive reforços persistentes e indissipáveis.\n[*] O dano é reduzido em [#!] -40% [#] por cada reforço removido.",
-      "Os aliados próximos dançam a [#!]Dança da Fortuna Vibrante[#] por 4 turnos.\n[*][#!]Dança da Fortuna Vibrante[#]\n[**] 40% de defesa.\n[**] O dano causado aumenta em 15%. O efeito é de 20% contra alvos de [##elementblue]Gelo[#].\n[**] O dano recebido é reduzido em -15%. O efeito é de -20% contra habilidades especiais de [##elementred]Fogo[#].\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Causa 280% do dano de [#!]Corte espiritual[#] ao alvo.\n[*] [#!]Corte Espiritual[#] remove com segurança os reforços antes de causar dano, inclusive reforços indissipáveis e persistentes e efeitos de dança.\n[*] O dano aumenta em [#!] +200 [#] por cada reforço removido do inimigo, até o limite de [#!] +600 [#] de dano.",
+      "Os aliados próximos dançam a [#!]Dança da Fortuna[#] por 4 turnos.\n[*][#!]Dança da Fortuna[#]\n[**] 45% de ataque.\n[**] 40% de defesa.\n[**] 15% de geração de mana.\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Dança feroz",
-     "text": "Quando algum aliado está [#!]dançando[#], a habilidade especial deste personagem causa [#!] 30% [#] mais dano."
+     "text": "Quando um aliado está [#!]dançando[#], causa [#!] 50 [#] de dano a todos os inimigos ao fim de cada turno."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Causa 700% do dano de [#!]Corte espiritual[#] ao alvo.\n[*] [#!]Corte espiritual[#] remove com segurança os reforços antes de causar dano, inclusive reforços persistentes e indissipáveis.\n[*] O dano é reduzido em [#!] -50% [#] por cada reforço removido.",
-      "Os aliados próximos dançam a [#!]Dança da Fortuna Vibrante[#] por 4 turnos.\n[*][#!]Dança da Fortuna Vibrante[#]\n[**] 50% de defesa.\n[**] O dano causado aumenta em 20%. O efeito é de 30% contra alvos de [##elementblue]Gelo[#].\n[**] O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de [##elementred]Fogo[#].\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Causa 550% do dano de [#!]Corte espiritual[#] ao alvo.\n[*] [#!]Corte Espiritual[#] remove com segurança os reforços antes de causar dano, inclusive reforços indissipáveis e persistentes e efeitos de dança.\n[*] O dano aumenta em [#!] +500 [#] por cada reforço removido do inimigo, até o limite de [#!] +1500 [#] de dano.",
+      "Os aliados próximos dançam a [#!]Dança da Fortuna[#] por 4 turnos.\n[*][#!]Dança da Fortuna[#]\n[**] 60% de ataque.\n[**] 50% de defesa.\n[**] 20% de geração de mana.\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Dança feroz",
-     "text": "Quando algum aliado está [#!]dançando[#], a habilidade especial deste personagem causa [#!] 30% [#] mais dano."
+     "text": "Quando um aliado está [#!]dançando[#], causa [#!] 50 [#] de dano a todos os inimigos ao fim de cada turno."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Causa 500% de dano de [#!]Corte espiritual[#] aos inimigos nas bordas da formação inimiga. Quando só há um inimigo, o dano é duplicado.\n[*] [#!]Corte espiritual[#] remove com segurança os reforços antes de causar dano, inclusive reforços persistentes e indissipáveis.\n[*] O dano é reduzido em [#!] -60% [#] por cada reforço removido.",
-      "Os aliados próximos dançam a [#!]Dança da Fortuna Fluida[#] por 4 turnos.\n[*][#!]Dança da Fortuna Fluida[#]\n[**] 44% de geração de mana.\n[**] O dano causado aumenta em 20%. O efeito é de 30% contra alvos de [##elementred]Fogo[#].\n[**] O dano recebido é reduzido em -20%. O efeito é de -30% contra habilidades especiais de [##elementgreen]Natureza[#].\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
+      "Causa 320% de dano de [#!]Corte espiritual[#] aos inimigos nas bordas da formação inimiga. Quando só há um inimigo, o dano é duplicado.\n[*] [#!]Corte Espiritual[#] remove com segurança os reforços antes de causar dano, inclusive reforços indissipáveis e persistentes e efeitos de dança.\n[*] O dano aumenta em [#!] +350 [#] por cada reforço removido do inimigo, até o limite de [#!] +1050 [#] de dano.",
+      "Os aliados próximos dançam a [#!]Dança da Fortuna[#] por 4 turnos.\n[*][#!]Dança da Fortuna[#]\n[**] 60% de ataque.\n[**] 50% de defesa.\n[**] 20% de geração de mana.\n[*] As [#!]Danças da Fortuna[#] se acumulam com outros efeitos de dança. (Todos os efeitos de status existentes são removidos quando o efeito de status Dança da Fortuna é adicionado, exceto outros efeitos de status de dança.\n[*] Dança da Fortuna concede imunidade a novos efeitos de status, exceto outros efeitos de dança.\n[*] O efeito de Dança da Fortuna não pode ser dissipado e é removido quando o invocador é derrotado.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Assombração vingativa",
-     "text": "Quando este personagem perde mais de [#!] 30% [#] do limite de vida de uma vez, os efeitos a seguir são ativados.\n[*] Este personagem lança [#!]Remoção total[#] em si mesmo. ([#!]Remoção total[#] remove todos os efeitos de status, acumulações e efeitos de [#!]Crescimento[#] e [#!]Atrofia[#]. Isso inclui efeitos e acumulações normalmente persistentes, indissipáveis ou inexpurgáveis.)\n[*]Este personagem assume a forma de [#!]fantasma vingativo[#] por [#!] 2 [#] turnos. Ao fim de cada turno, o fantasma vingativo causa [#!] 350% [#] de dano a um inimigo aleatório e dissipa [#!] 1 [#] reforço dele. Este efeito é [#!]persistente[#]. (Enquanto está na forma de [#!]Fantasma[#], o personagem não pode ganhar mana nem ser curado por habilidades especiais, mas é imune contra ataques normais, ataques de habilidades especiais, habilidades passivas que causem dano, efeitos de status e acumulações.\n[*] Imune a novos efeitos [#!]Crescimento[#], [#!]Atrofia[#] e [#!]Insanidade[#].\n[*]Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)"
+     "text": "Quando este personagem perde mais de [#!] 30% [#] do limite de vida de uma vez, os efeitos a seguir são ativados.\n[*] Este personagem lança [#!]Remoção total[#] em si mesmo. ([#!]Remoção total[#] remove todos os efeitos de status, acumulações e efeitos de [#!]Crescimento[#] e [#!]Atrofia[#]. Isso inclui efeitos e acumulações normalmente persistentes, indissipáveis ou inexpurgáveis.)\n[*]Este personagem assume a forma de [#!]fantasma vingativo[#] por [#!] 2 [#] turnos. Ao fim de cada turno, o fantasma vingativo causa [#!] 375% [#] de dano a um inimigo aleatório e dissipa [#!] 1 [#] reforço dele. Este efeito é [#!]persistente[#]. (Enquanto está na forma de [#!]Fantasma[#], o personagem não pode ganhar mana nem ser curado por habilidades especiais, mas é imune contra ataques normais, ataques de habilidades especiais, habilidades passivas que causem dano, efeitos de status e acumulações.\n[*] Imune a novos efeitos [#!]Crescimento[#], [#!]Atrofia[#] e [#!]Insanidade[#].\n[*]Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Resistência a redução de mana",
+     "text": "Este personagem é imune a [#!]reduções de mana[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Esta habilidade especial tem a chance de causar acertos [#!]críticos[#]. (A chance de causar um acerto crítico é baseada na chance crítica geral do herói ao causar dano. A chance é sempre de pelo menos [#!] 1% [#].\n[*]Os acertos críticos causados por esta habilidade especial:\n[*] Causam [#!] 50% [#] mais dano.Os acertos críticos reduzem o limite de vida dos inimigos. Este efeito é mais forte contra vida reforçada.)",
       "Causa 500% de dano a todos os inimigos.",
-      "Todos os inimigos ficam imunes a novos reforços de efeito de status por 5 turnos e recebem 500 de dano por cada reforço não aplicado. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
+      "Todos os inimigos ficam imunes a novos reforços de efeito de status por 5 turnos e recebem 600 de dano por cada reforço não aplicado. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
       "Aplica [#!]Remoção total[#] ao invocador. ([#!]Remoção total[#] remove todos os efeitos de status, acumulações e efeitos de [#!]Crescimento[#] e [#!]Atrofia[#]. Isso inclui efeitos e acumulações normalmente persistentes, indissipáveis ou inexpurgáveis.)",
-      "O invocador assume a forma de [#!]fantasma vingativo[#] por [#!] 2 [#] turnos. Ao fim de cada turno, o fantasma vingativo causa [#!] 350% [#] de dano a um inimigo aleatório e dissipa reforços dele. Este efeito é [#!]persistente[#]. (Enquanto está na forma de [#!]Fantasma[#], o personagem não pode ganhar mana nem ser curado por habilidades especiais, mas é imune contra ataques normais, ataques de habilidades especiais, habilidades passivas que causem dano, efeitos de status e acumulações.\n[*] Imune a novos efeitos [#!]Crescimento[#], [#!]Atrofia[#] e [#!]Insanidade[#].\n[*]Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)"
+      "O invocador assume a forma de [#!]fantasma vingativo[#] por [#!] 2 [#] turnos. Ao fim de cada turno, o fantasma vingativo causa [#!] 375% [#] de dano a um inimigo aleatório e dissipa reforços dele. Este efeito é [#!]persistente[#]. (Enquanto está na forma de [#!]Fantasma[#], o personagem não pode ganhar mana nem ser curado por habilidades especiais, mas é imune contra ataques normais, ataques de habilidades especiais, habilidades passivas que causem dano, efeitos de status e acumulações.\n[*] Imune a novos efeitos [#!]Crescimento[#], [#!]Atrofia[#] e [#!]Insanidade[#].\n[*]Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 20% [#] de ataque, [#!] 5% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 30% [#] de ataque, [#!] 10% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 90% [#] de ataque, [#!] 30% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 20% [#] de ataque, [#!] 5% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 30% [#] de ataque, [#!] 10% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 90% [#] de ataque, [#!] 30% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Resistência reforçada ao bloqueio de habilidades especiais",
      "text": "Este personagem é imune a males de status que impedem o uso de habilidades especiais e ganha [#!] 5% [#] de mana sempre que resiste."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Reduzir crescimento",
+     "text": "Sempre que este herói lança a própria [#!]habilidade especial[#], os efeitos [#!]Crescimento[#] de todos os inimigos são reduzidos em [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Ceifa[#] reforços do alvo.\n[*]A [#!]Ceifa[#] remove com segurança 2 reforços, acumulações positivas ou efeitos Crescimento de cada alvo. Isso inclui efeitos persistentes, reforços indissipáveis e efeitos de dança.\n[*] O invocador recebe 7% de vida reforçada por cada efeito removido. A vida reforçada pode exceder o limite de PV.\n[*] A remoção segura ignora os efeitos secundários, como dano ao remover, dos reforços de efeito de status removidos. Efeitos externos, como efeitos passivos e de família, ainda podem ser ativados.\n[*] Os efeitos Crescimento são removidos primeiro. Entre outros efeitos, o mais recente é removido primeiro.",
-      "O alvo recebe uma [#!]bomba pungente[#]. A [#!]bomba pungente[#] explode após [#!] 3 [#] turnos e causa [#!] 1600 [#] de dano ao alvo e aos aliados próximos. (A bomba pungente também explode quando é substituída ou o alvo é derrotado.)",
+      "O alvo recebe uma [#!]bomba pungente[#]. A [#!]bomba pungente[#] explode após [#!] 3 [#] turnos e causa [#!] 1700 [#] de dano ao alvo e aos aliados próximos. (A bomba pungente também explode quando é substituída ou o alvo é derrotado.)",
       "O alvo ganha -45% de defesa por 3 turnos.",
-      "Causa 420% de dano ao alvo."
+      "Causa 440% de dano ao alvo."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Causa 395% de dano ao alvo e 5 inimigos aleatórios.\n[*] Convoca um [#!]demônio Muda[#] para cada inimigo atingido.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] [#!]Demônio Muda[#]: [#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*] [#!]Demônio Broto[#]: [#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*] [#!]Megademônio Florescência[#]: [#!] 150% [#] de ataque, [#!] 70% [#] de vida\n[*] O demônio causa dano ao alvo a cada turno e desaparece após absorver a cura. A quantidade de cura necessária depende do limite de vida do alvo.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.",
+      "Causa 395% de dano ao alvo e 5 inimigos aleatórios.\n[*] Convoca um [#!]demônio Muda[#] para cada inimigo atingido.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] [#!]Demônio Muda[#]: [#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*] [#!]Demônio Broto[#]: [#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*] [#!]Megademônio Florescência[#]: [#!] 150% [#] de ataque, [#!] 70% [#] de vida\n[*] O demônio causa dano ao alvo a cada turno e desaparece após absorver a cura. A quantidade de cura necessária depende do limite de vida do alvo.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.",
       "Todos os alvos atingidos recebem -55% de precisão por 5 turnos. (A chance de errar também se aplica às habilidades especiais ofensivas.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 35% [#] de ataque, [#!] 10% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 60% [#] de ataque, [#!] 15% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 120% [#] de ataque, [#!] 50% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 35% [#] de ataque, [#!] 10% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 60% [#] de ataque, [#!] 15% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 120% [#] de ataque, [#!] 50% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Causa 330% de dano a todos os inimigos.\n[*] Causa mais 10% de dano por cada mal de status dos inimigos, até o limite de 400% de dano no total.",
-      "Todos os inimigos recebem -30% de defesa por 4 turnos.",
-      "Todos os inimigos ganham -30% de ataque por 4 turnos.",
+      "Todos os inimigos ganham -40% de ataque por 4 turnos.",
+      "Todos os inimigos recebem -35% de defesa por 4 turnos.",
       "Todos os inimigos ganham -30% de geração de mana por 4 turnos. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana ao receber dano",
      "text": "[*] Quando recebe dano direto de [#!]habilidades especiais[#] ou [#!]ataques normais[#], este personagem recebe uma pequena quantidade de mana.\n[*] Limite de [#!] 10% [#] de mana por turno."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Parar ataques em cadeia",
+     "text": "Habilidades especiais que se encadeiam ou causam vários ataques param neste personagem. Não para efeitos amigáveis."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Causa 310% de dano a todos os inimigos.",
       "[#!]Dádiva de Crescimento:[#] causa [#!]2x [#] mais dano adicional por cada ponto de ataque modificado. (O dano adicional é baseado no ataque modificado do invocador quando o dano é causado.\n[*] Limite de [#!] 600 [#] de dano adicional.\n[*] Os efeitos de status que afetam o dano causado não afetam o dano adicional\n[*] O atributo de defesa não afeta o dano adicional.\n[*] Os efeitos de status que afetam o atributo de ataque não afetam o dano adicional.)",
-      "Todos os inimigos resistem a novos ajudantes por 4 turnos.",
+      "Os inimigos não podem invocar novos ajudantes com a habilidade especial e recebem 400 de dano por cada tentativa de invocar um ajudante por 4 turnos.",
       "Nenhum inimigo pode reviver aliados ou a si mesmo por 4 turnos."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Convocador de Muda",
-     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
+     "text": "Convoca um [#!]demônio Muda[#] a cada turno para um inimigo aleatório.\n[*] O [#!]demônio Muda[#] se transforma em [#!]demônio Broto[#] após 3 turnos.\n[*] O [#!]demônio Broto[#] se transforma em [#!]megademônio Florescência[#] após 3 turnos.\n[*] Demônios não podem se transformar em megademônios quando o mesmo herói tem ajudantes.\n[*] Um [#!]demônio com evolução[#] não pode substituir outro demônio com evolução.\n[*][#!]Demônio Muda[#]:\n[*][#!] 50% [#] de ataque, [#!] 20% [#] de vida\n[*][#!]Demônio Broto[#]:\n[*][#!] 75% [#] de ataque, [#!] 25% [#] de vida\n[*][#!]Megademônio Florescência[#]:\n[*][#!] 150% [#] de ataque, [#!] 70% [#] de vida"
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

@@ -280,7 +280,8 @@
      "lines": [
       "Tüm düşmanlara% 400 hasar verir.",
       "Hasar, her yenilen düşman başına% 75 artar.",
-      "Her yenilen müttefik% 50 şansla% 30 SP ile dirilir. (Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde SP'si% -50 daha az olur.\n[*]Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde diriltilme şansı% -50 olur.)",
+      "Her yenilen müttefik% 50 şansla% 35 SP ile dirilir. (Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde SP'si% -50 daha az olur.\n[*]Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde diriltilme şansı% -50 olur.)",
+      "Eylemci 5 tur boyunca 1750 SP üretir",
       "[##elementpurple]Karanlığa[#] ekstra hasar verir."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!] 40 miktarından az Tevazuda:[#]",
+      "[#!] 35 miktarından az Tevazuda:[#]",
       "[*]Tüm düşmanlara% 280 hasar verir.",
       "[*]Tüm düşmanlar, 3 tur boyunca durum efekti bufflarını karşı takımdaki rastgele bir karaktere yansıtır. (Yalnızca bozulabilen bufflar yansıtılır.)",
-      "[*]Tüm müttefikler 3 tur boyunca alınan hasarı% 80 oranında kontratak yapar.",
-      "[#!] 40 veya daha fazla Tevazuda:[#]",
+      "[*]Tüm müttefikler 3 tur boyunca alınan hasarı% 90 oranında kontratak yapar.",
+      "[#!] 35 veya daha fazla Tevazuda:[#]",
       "[*]Tüm düşmanlara% 320 hasar verir.",
       "[*]Tüm düşmanlar, 3 tur boyunca durum efekti bufflarını karşı takımdaki rastgele bir karaktere yansıtır. (Yalnızca bozulabilen bufflar yansıtılır.)",
-      "[*]Tüm müttefikler 3 tur boyunca alınan hasarı% 110 oranında kontratak yapar."
+      "[*]Tüm müttefikler 3 tur boyunca alınan hasarı% 120 oranında kontratak yapar."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!] 40 miktarından az Tevazuda:[#]",
+      "[#!] 35 miktarından az Tevazuda:[#]",
       "[*]Hedefe% 440 hasar verir.",
       "[*]Saldırı, vurulan herhangi bir düşmana bitişik olan tüm düşmanlara etki eder.",
       "[*]Tüm müttefikler 4 tur boyunca% 30 mana yenilemesi alır. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)",
-      "[*]Tüm müttefikler, müttefike verilen tüm hasarı 1 'e düşüren Taş Derisini etkinleştirir ama 2 darbeden sonra Taş Derisi kaldırılır. Bu efekt bozulamaz.",
-      "[#!] 40 veya daha fazla Tevazuda:[#]",
+      "[*]Tüm müttefikler, müttefike verilen tüm hasarı 1 'e düşüren Taş Derisini etkinleştirir ama 3 darbeden sonra Taş Derisi kaldırılır. Bu efekt bozulamaz.",
+      "[#!] 35 veya daha fazla Tevazuda:[#]",
       "[*]Bu Özel Yetenek hedefini asla şaşırmaz.",
       "[*]Hedefe% 500 hasar verir.",
       "[*]Saldırı, vurulan herhangi bir düşmana bitişik olan tüm düşmanlara etki eder.",
       "[*]Tüm müttefikler 4 tur boyunca% 40 mana yenilemesi alır. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)",
-      "[*]Tüm müttefikler, müttefike verilen tüm hasarı 1 'e düşüren Taş Derisini etkinleştirir ama 3 darbeden sonra Taş Derisi kaldırılır. Bu efekt bozulamaz."
+      "[*]Tüm müttefikler, müttefike verilen tüm hasarı 1 'e düşüren Taş Derisini etkinleştirir ama 4 darbeden sonra Taş Derisi kaldırılır. Bu efekt bozulamaz."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Zarif Dansçı",
-     "text": "Bu karakter, Özel Yeteneğini uyguladığında herhangi bir müttefik [#!]Dans Ediyorsa[#] tüm müttefiklerin sağlığı [#!] 400 [#] artar. Güçlendirilmiş sağlık, maks. SP'yi geçebilir."
+     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] her turun sonunda tüm müttefiklerin sağlığı [#!] 50 [#] artar. Güçlendirilmiş sağlık, maks. SP'yi geçebilir."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "[#!]Ruh Aurası[#] ile eylemcinin ve civardaki müttefiklerin sağlığını 1300 artırır.\n[*] Sağlık artışı, kaldırılan her engel için [#!] -100 [#] azalır.\n[*] İnatçı ve Arındırılamayan engeller de kaldırılır.",
-      "Yakındaki müttefikler, 4 tur boyunca [#!]Ateşli Talih Dansı[#] yapar.\n[*][#!]Ateşli Talih Dansı[#]\n[**]% 50 saldırı.\n[**] Verilen hasar% 20 azalır. Efekt, [##elementgreen]Doğa[#] hedeflerine karşı% 30 etkilidir.\n[**] Alınan hasar% -20 azalır. Efekt, [##elementblue]Buz[#] Özel Yeteneklerine karşı% -30 etkilidir.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
+      "[#!]Ruh Aurası[#] ile eylemcinin ve civardaki müttefiklerin sağlığını 1000 artırır.\n[*] [#!]Ruh Aurası[#], İnatçı ve arındırılamayan durum engelleri dâhil olmak üzere durum engellerini güvenli bir şekilde kaldırır ve ardından sağlığı artırır.\n[*] Müttefikten kaldırılan her engel için sağlık artışı, en fazla [#!] +300 [#] sağlık olmak üzere [#!] +100 [#] artar.",
+      "Yakındaki müttefikler, 4 tur boyunca [#!]Talih Dansı[#] yapar.\n[*][#!]Talih Dansı[#]\n[**]% 60 saldırı.\n[**]% 50 savunma.\n[**]% 20 mana üretimi.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Zarif Dansçı",
-     "text": "Bu karakter, Özel Yeteneğini uyguladığında herhangi bir müttefik [#!]Dans Ediyorsa[#] tüm müttefiklerin sağlığı [#!] 400 [#] artar. Güçlendirilmiş sağlık, maks. SP'yi geçebilir."
+     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] her turun sonunda tüm müttefiklerin sağlığı [#!] 25 [#] artar. Güçlendirilmiş sağlık, maks. SP'yi geçebilir."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "[#!]Ruh Aurası[#] ile eylemcinin ve civardaki müttefiklerin sağlığını 400 artırır.\n[*] Sağlık artışı, kaldırılan her engel için [#!] -40 [#] azalır.\n[*] İnatçı ve Arındırılamayan engeller de kaldırılır.",
-      "Yakındaki müttefikler, 4 tur boyunca [#!]Ateşli Talih Dansı[#] yapar.\n[*][#!]Ateşli Talih Dansı[#]\n[**]% 30 saldırı.\n[**] Verilen hasar% 10 azalır. Efekt, [##elementgreen]Doğa[#] hedeflerine karşı% 15 etkilidir.\n[**] Alınan hasar% -10 azalır. Efekt, [##elementblue]Buz[#] Özel Yeteneklerine karşı% -15 etkilidir.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
+      "[#!]Ruh Aurası[#] ile eylemcinin ve civardaki müttefiklerin sağlığını 280 artırır.\n[*] [#!]Ruh Aurası[#], İnatçı ve arındırılamayan durum engelleri dâhil olmak üzere durum engellerini güvenli bir şekilde kaldırır ve ardından sağlığı artırır.\n[*] Müttefikten kaldırılan her engel için sağlık artışı, en fazla [#!] +120 [#] sağlık olmak üzere [#!] +40 [#] artar.",
+      "Yakındaki müttefikler, 4 tur boyunca [#!]Talih Dansı[#] yapar.\n[*][#!]Talih Dansı[#]\n[**]% 45 saldırı.\n[**]% 40 savunma.\n[**]% 15 mana üretimi.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Azılı Dansçı",
-     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] bu karakterin Özel Yeteneği, [#!]% 30 [#] daha fazla hasar verir."
+     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] her turun sonunda tüm düşmanlara [#!] 25 [#] hasar verir."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Hedefe% 400 [#!]Ruh Kesiği[#] hasarı verir.\n[*] [#!]Ruh Kesiği[#], hasar vermeden önce İnatçı ve bozulamaz buff'lar da dâhil olmak üzere buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, kaldırılan her bir buff için [#!]% -40 [#] azalır.",
-      "Yakındaki müttefikler, 4 tur boyunca [#!]Coşkun Talih Dansı[#] yapar.\n[*][#!]Coşkun Talih Dansı[#]\n[**]% 40 savunma.\n[**] Verilen hasar% 15 azalır. Efekt, [##elementblue]Buz[#] hedeflerine karşı% 20 etkilidir.\n[**] Alınan hasar% -15 azalır. Efekt, [##elementred]Ateş[#] Özel Yeteneklerine karşı% -20 etkilidir.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
+      "Hedefe% 280 [#!]Ruh Kesiği[#] hasarı verir.\n[*] [#!]Ruh Kesiği[#] hasar vermeden önce İnatçı ve bozulamaz buff'lar ile Dans efektleri dâhil tüm buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, düşmandan kaldırılan her buff için en fazla [#!] +600 [#] hasar olmak üzere [#!] +200 [#] artar.",
+      "Yakındaki müttefikler, 4 tur boyunca [#!]Talih Dansı[#] yapar.\n[*][#!]Talih Dansı[#]\n[**]% 45 saldırı.\n[**]% 40 savunma.\n[**]% 15 mana üretimi.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Azılı Dansçı",
-     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] bu karakterin Özel Yeteneği, [#!]% 30 [#] daha fazla hasar verir."
+     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] her turun sonunda tüm düşmanlara [#!] 50 [#] hasar verir."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Hedefe% 700 [#!]Ruh Kesiği[#] hasarı verir.\n[*] [#!]Ruh Kesiği[#], hasar vermeden önce İnatçı ve bozulamaz buff'lar da dâhil olmak üzere buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, kaldırılan her bir buff için [#!]% -50 [#] azalır.",
-      "Yakındaki müttefikler, 4 tur boyunca [#!]Coşkun Talih Dansı[#] yapar.\n[*][#!]Coşkun Talih Dansı[#]\n[**]% 50 savunma.\n[**] Verilen hasar% 20 azalır. Efekt, [##elementblue]Buz[#] hedeflerine karşı% 30 etkilidir.\n[**] Alınan hasar% -20 azalır. Efekt, [##elementred]Ateş[#] Özel Yeteneklerine karşı% -30 etkilidir.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
+      "Hedefe% 550 [#!]Ruh Kesiği[#] hasarı verir.\n[*] [#!]Ruh Kesiği[#] hasar vermeden önce İnatçı ve bozulamaz buff'lar ile Dans efektleri dâhil tüm buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, düşmandan kaldırılan her buff için en fazla [#!] +1500 [#] hasar olmak üzere [#!] +500 [#] artar.",
+      "Yakındaki müttefikler, 4 tur boyunca [#!]Talih Dansı[#] yapar.\n[*][#!]Talih Dansı[#]\n[**]% 60 saldırı.\n[**]% 50 savunma.\n[**]% 20 mana üretimi.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Azılı Dansçı",
-     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] bu karakterin Özel Yeteneği, [#!]% 30 [#] daha fazla hasar verir."
+     "text": "Herhangi bir müttefik [#!]Dans Ediyorsa[#] her turun sonunda tüm düşmanlara [#!] 50 [#] hasar verir."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Düşman oluşumunun kenarlarındaki düşmanlara% 500 [#!]Ruh Kesiği[#] hasarı verir. Sadece bir düşman varsa hasar iki katına çıkar.\n[*] [#!]Ruh Kesiği[#], hasar vermeden önce İnatçı ve bozulamaz buff'lar da dâhil olmak üzere buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, kaldırılan her bir buff için [#!]% -60 [#] azalır.",
-      "Yakındaki müttefikler, 4 tur boyunca [#!]Süzülen Talih Dansı[#] yapar.\n[*][#!]Süzülen Talih Dansı[#]\n[**]% 44 mana üretimi.\n[**] Verilen hasar% 20 azalır. Efekt, [##elementred]Ateş[#] hedeflerine karşı% 30 etkilidir.\n[**] Alınan hasar% -20 azalır. Efekt, [##elementgreen]Doğa[#] Özel Yeteneklerine karşı% -30 etkilidir.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
+      "Düşman oluşumunun kenarlarındaki düşmanlara% 320 [#!]Ruh Kesiği[#] hasarı verir. Sadece bir düşman varsa hasar iki katına çıkar.\n[*] [#!]Ruh Kesiği[#] hasar vermeden önce İnatçı ve bozulamaz buff'lar ile Dans efektleri dâhil tüm buff'ları güvenli bir şekilde kaldırır.\n[*] Hasar, düşmandan kaldırılan her buff için en fazla [#!] +1050 [#] hasar olmak üzere [#!] +350 [#] artar.",
+      "Yakındaki müttefikler, 4 tur boyunca [#!]Talih Dansı[#] yapar.\n[*][#!]Talih Dansı[#]\n[**]% 60 saldırı.\n[**]% 50 savunma.\n[**]% 20 mana üretimi.\n[*][#!]Talih Dansları[#], diğer Dans efektleriyle istiflenir. (Talih Dansı durum efekti eklendiğinde diğer Dans durum efektleri hariç tüm mevcut durum efektleri kaldırılır.\n[*]Talih Dansı, diğer Dans durum efektleri hariç olmak üzere yeni durum efektlerine karşı bağışıklık kazandırır.\n[*]Talih Dansı efekti bozulamaz. Bu efekt, eylemci yenildiğinde kaldırılır.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Kindar Musallat",
-     "text": "Bu karakter, bir defada maks. sağlığın [#!]% 30 [#] oranından daha fazlasını kaybettiğinde aşağıdaki efektler etkinleşir.\n[*]Bu karakter kendine [#!]Tam Kaldırma[#] uygular. ([#!]Tam Kaldırma[#], tüm durum efektlerini, istifleri, [#!]Büyüme[#] ve [#!]Soldurma[#] efektlerini kaldırır. İnatçı, başka bir şekilde bozulamayan ya da arındırılamayan durum efektlerini ve istifleri bile kaldırır.)\n[*]Bu karakter [#!] 2 [#] tur boyunca [#!]Kindar Hayalet[#] formuna dönüşür. Kindar Hayalet, her turun sonunda rastgele bir düşmana [#!]% 350 [#] hasar verir ve onun [#!] 1 [#] buff'ını bozar. Bu efekt [#!]İnatçıdır[#]. (Karakter, bir [#!]Hayalet[#] formundayken mana kazanamaz ve Özel Yeteneklerle iyileştirilemez ama normal saldırılara, Özel Yetenek saldırılarına, hasar veren pasif yeteneklere, durum efektlerine ve istiflere karşı bağışıklığı bulunur.\n[*] Yeni [#!]Büyüme[#], [#!]Soldurma[#] ve [#!]Delilik[#] efektlerine karşı bağışıklığı bulunur.\n[*]Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)"
+     "text": "Bu karakter, bir defada maks. sağlığın [#!]% 30 [#] oranından daha fazlasını kaybettiğinde aşağıdaki efektler etkinleşir.\n[*]Bu karakter kendine [#!]Tam Kaldırma[#] uygular. ([#!]Tam Kaldırma[#], tüm durum efektlerini, istifleri, [#!]Büyüme[#] ve [#!]Soldurma[#] efektlerini kaldırır. İnatçı, başka bir şekilde bozulamayan ya da arındırılamayan durum efektlerini ve istifleri bile kaldırır.)\n[*]Bu karakter [#!] 2 [#] tur boyunca [#!]Kindar Hayalet[#] formuna dönüşür. Kindar Hayalet, her turun sonunda rastgele bir düşmana [#!]% 375 [#] hasar verir ve onun [#!] 1 [#] buff'ını bozar. Bu efekt [#!]İnatçıdır[#]. (Karakter, bir [#!]Hayalet[#] formundayken mana kazanamaz ve Özel Yeteneklerle iyileştirilemez ama normal saldırılara, Özel Yetenek saldırılarına, hasar veren pasif yeteneklere, durum efektlerine ve istiflere karşı bağışıklığı bulunur.\n[*] Yeni [#!]Büyüme[#], [#!]Soldurma[#] ve [#!]Delilik[#] efektlerine karşı bağışıklığı bulunur.\n[*]Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Mana Azalmasına Karşı Direnç",
+     "text": "Bu karakterin, [#!]mana azalmalarına[#] karşı bağışıklığı bulunur."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Bu Özel Yetenek, [#!]kritik[#] darbe verme şansına sahiptir. (Kritik darbe vurma şansı, hasar verildiğinde Kahramanın genel kritik şansına bağlıdır. Şans, her zaman en az [#!]% 1 [#] oranındadır.\n[*]Bu Özel Yeteneğin neden olduğu kritik darbeler:\n[*][#!]% 50 [#] daha fazla hasar verir.Kritik darbeler, düşmanların maks. sağlığını azaltır. Bu efekt, güçlendirilmiş sağlığa karşı daha güçlüdür.)",
       "Tüm düşmanlara% 500 hasar verir.",
-      "Tüm düşmanların 5 tur boyunca yeni durum efekti buff'larına bağışıklığı bulunur ve denenen her buff için 500 hasar alırlar. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
+      "Tüm düşmanların 5 tur boyunca yeni durum efekti buff'larına bağışıklığı bulunur ve denenen her buff için 600 hasar alırlar. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
       "Eylemciye [#!]Tam Kaldırma[#] uygular. ([#!]Tam Kaldırma[#], tüm durum efektlerini, istifleri, [#!]Büyüme[#] ve [#!]Soldurma[#] efektlerini kaldırır. İnatçı, başka bir şekilde bozulamayan ya da arındırılamayan durum efektlerini ve istifleri bile kaldırır.)",
-      "Eylemci, [#!] 2 [#] tur boyunca [#!]Kindar Hayalet[#] formuna dönüşür. Kindar Hayalet, her turun sonunda rastgele bir düşmana [#!]% 350 [#] hasar verir ve onun buff'larını bozar. Bu efekt [#!]İnatçıdır[#]. (Karakter, bir [#!]Hayalet[#] formundayken mana kazanamaz ve Özel Yeteneklerle iyileştirilemez ama normal saldırılara, Özel Yetenek saldırılarına, hasar veren pasif yeteneklere, durum efektlerine ve istiflere karşı bağışıklığı bulunur.\n[*] Yeni [#!]Büyüme[#], [#!]Soldurma[#] ve [#!]Delilik[#] efektlerine karşı bağışıklığı bulunur.\n[*]Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)"
+      "Eylemci, [#!] 2 [#] tur boyunca [#!]Kindar Hayalet[#] formuna dönüşür. Kindar Hayalet, her turun sonunda rastgele bir düşmana [#!]% 375 [#] hasar verir ve onun buff'larını bozar. Bu efekt [#!]İnatçıdır[#]. (Karakter, bir [#!]Hayalet[#] formundayken mana kazanamaz ve Özel Yeteneklerle iyileştirilemez ama normal saldırılara, Özel Yetenek saldırılarına, hasar veren pasif yeteneklere, durum efektlerine ve istiflere karşı bağışıklığı bulunur.\n[*] Yeni [#!]Büyüme[#], [#!]Soldurma[#] ve [#!]Delilik[#] efektlerine karşı bağışıklığı bulunur.\n[*]Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 20 [#] saldırı, [#!]% 5 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 30 [#] saldırı, [#!]% 10 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 90 [#] saldırı, [#!]% 30 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 20 [#] saldırı, [#!]% 5 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 30 [#] saldırı, [#!]% 10 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 90 [#] saldırı, [#!]% 30 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Güçlü Özel Yetenek Engelleme Direnci",
      "text": "Bu karakterin, Özel Yetenek kullanımını önleyen durum engellerine karşı bağışıklığı bulunur. Ayrıca her direndiğinde [#!]% 5 [#] mana kazanır."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Büyümeyi Azalt",
+     "text": "Bu Kahraman [#!]Özel Yeteneğini[#] her kullandığında tüm düşmanların [#!]Büyüme[#] efektleri% [#!] -75 [#] azaltılır."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "Hedeften buff'ları [#!]hasat eder[#].\n[*][#!]Hasat[#] her bir hedeften 2 buff'ı, olumlu İstifi veya Büyüme efektini güvenle kaldırır. Buna İnatçı efektler, bozulamayan buff'lar ve Dans efektleri de dâhildir.\n[*]Eylemci, kaldırılan her efekt için% 7 artırılmış sağlık alır. Artırılmış sağlık, maks. SP'yi geçebilir.\n[*]Güvenli kaldırma, kaldırılan durum efekti buff'larındaki kaldırınca hasar alma gibi ikincil efektleri atlatır. Pasif yetenekler ve aile efektleri gibi dış efektler yine de etkinleşebilir.\n[*]İlk önce büyüme efektleri kaldırılır. Diğer efektlerde, en son uygulanan ilk önce kaldırılır.",
-      "Hedef bir [#!]Haşin Bomba[#] alır. [#!]Haşin Bomba[#], [#!] 3 [#] tur sonra patlayarak hedefe ve yakındaki müttefiklere [#!] 1600 [#] hasar verir. (Haşin Bomba, değiştirilirse veya hedef yenilgiye uğrarsa da patlar.)",
+      "Hedef bir [#!]Haşin Bomba[#] alır. [#!]Haşin Bomba[#], [#!] 3 [#] tur sonra patlayarak hedefe ve yakındaki müttefiklere [#!] 1700 [#] hasar verir. (Haşin Bomba, değiştirilirse veya hedef yenilgiye uğrarsa da patlar.)",
       "Hedef 3 tur boyunca% -45 savunma alır.",
-      "Hedefe% 420 hasar verir."
+      "Hedefe% 440 hasar verir."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Hedefe ve rastgele 5 düşmana% 395 hasar verir.\n[*]Vurulan her düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#], 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#], 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*] [#!]Fide Canavarı[#]: [#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*] [#!]Filiz Canavarı[#]: [#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*] [#!]Çiçek Açan Mega Canavar[#]: [#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık.\n[*]Canavar, her turda hedefine hasar verir. Canavar, şifa emdikten sonra ortadan kaybolur. Gereken şifa miktarı hedefin maks. sağlığına bağlıdır.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.",
+      "Hedefe ve rastgele 5 düşmana% 395 hasar verir.\n[*]Vurulan her düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#], 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#], 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*] [#!]Fide Canavarı[#]: [#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*] [#!]Filiz Canavarı[#]: [#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*] [#!]Çiçek Açan Mega Canavar[#]: [#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık.\n[*]Canavar, her turda hedefine hasar verir. Canavar, şifa emdikten sonra ortadan kaybolur. Gereken şifa miktarı hedefin maks. sağlığına bağlıdır.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.",
       "Vurulan tüm hedefler 5 tur boyunca% -55 isabetlilik alır. (Iskalama şansı saldırgan Özel Yetenekleri için de geçerlidir.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 35 [#] saldırı, [#!]% 10 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 60 [#] saldırı, [#!]% 15 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 120 [#] saldırı, [#!]% 50 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 35 [#] saldırı, [#!]% 10 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 60 [#] saldırı, [#!]% 15 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 120 [#] saldırı, [#!]% 50 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Tüm düşmanlara% 330 hasar verir.\n[*] Düşmanların üzerindeki her bir durum engeli için en fazla toplam% 400 hasar olmak üzere% 10 ek hasar verir.",
-      "Tüm düşmanlar 4 tur boyunca% -30 savunma alır.",
-      "Tüm düşmanlar 4 tur boyunca% -30 saldırı alır.",
+      "Tüm düşmanlar 4 tur boyunca% -40 saldırı alır.",
+      "Tüm düşmanlar 4 tur boyunca% -35 savunma alır.",
       "Tüm düşmanlar 4 tur boyunca% -30 mana yenilemesi alır. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Alınan Hasarda Mana",
      "text": "[*]Bu karakter, [#!]Özel Yeteneklerden[#] veya [#!]Normal Saldırılardan[#] doğrudan hasar aldığında az miktarda mana alır.\n[*] Tur başına en fazla [#!]% 10 [#] mana kazanılır."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Zincirleme Saldırıları Durdur",
+     "text": "Zincirleme çalışan veya birkaç kez saldıran Özel Yetenekler bu karakterde durur. Dostça efektler durmaz."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Tüm düşmanlara% 310 hasar verir.",
       "[#!]Büyüme Lütfu:[#] Her değiştirilen saldırı puanı için [#!]2x [#] ekstra hasar verir. (Ekstra hasar, hasar verildiğinde eylemcideki değiştirilmiş saldırıya göre verilir. En fazla [#!] 600 [#] ek ekstra hasar\n[*]Verilen hasarı etkileyen durum efektleri ekstra hasarı etkiler.\n[*]Savunma istatistiği, ekstra hasarı etkilemez.\n[*]Saldırı istatistiğini etkileyen durum efektleri, ekstra hasarı etkilemez.)",
-      "Tüm düşmanlar 4 tur boyunca yeni Hizmetkarlara direnir.",
+      "Hiçbir düşman, 4 tur boyunca Özel Yeteneğe sahip yeni Hizmetkarlar çağıramaz ve tüm düşmanlar çağırmaya çalıştığı her Hizmetkar için 400 hasar alır.",
       "4 tur boyunca hiçbir düşman, müttefiklerini ya da kendisini diriltemez."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fide Ulağı",
-     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
+     "text": "Her tur rastgele bir düşmana bir [#!]Fide Canavarı[#] çağırır.\n[*][#!]Fide Canavarı[#] 3 tur sonra bir [#!]Filiz Canavarına[#] evrilir.\n[*][#!]Filiz Canavarı[#] 3 tur sonra bir [#!]Çiçek Açan Mega Canavara[#] evrilir.\n[*]Aynı kahramanın üzerinde Hizmetkârlar varsa Canavarlar, Mega Canavarlara evrilemez.\n[*]Bir [#!]Evrilen Canavar[#], başka bir Evrilen Canavarla değiştirilemez.\n[*][#!]Fide Canavarı[#]:\n[*][#!]% 50 [#] saldırı, [#!]% 20 [#] sağlık.\n[*][#!]Filiz Canavarı[#]:\n[*][#!]% 75 [#] saldırı, [#!]% 25 [#] sağlık.\n[*][#!]Çiçek Açan Mega Canavar[#]:\n[*][#!]% 150 [#] saldırı, [#!]% 70 [#] sağlık."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

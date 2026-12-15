@@ -280,7 +280,8 @@
      "lines": [
       "Alla fiender tar 400% skada.",
       "Skadan ökar med 75% per besegrad fiende.",
-      "Varje besegrad allierad har 50% chans återupplivas med 30% hälsa. (När en karaktär återupplivas av en specialförmåga är karaktärens HP -50% lägre efter varje följande återupplivning med specialförmåga.\n[*]När en karaktär återupplivas av en specialförmåga är chansen att den återupplivas -50% under varje följande återupplivning med specialförmåga.)",
+      "Varje besegrad allierad har 50% chans återupplivas med 35% hälsa. (När en karaktär återupplivas av en specialförmåga är karaktärens HP -50% lägre efter varje följande återupplivning med specialförmåga.\n[*]När en karaktär återupplivas av en specialförmåga är chansen att den återupplivas -50% under varje följande återupplivning med specialförmåga.)",
+      "Anfallaren återfår 1750 hälsa under 5 rundor.",
       "Gör extra skada mot [##elementpurple]mörker[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Mindre än 40 ödmjukhet:[#]",
+      "[#!]Mindre än 35 ödmjukhet:[#]",
       "[*]Alla fiender tar 280% skada.",
       "[*]Alla fiender reflekterar statuseffektsbonusar till en slumpad karaktär i motståndarlaget i 3 rundor. (Endast bonusar som kan avbrytas reflekteras.)",
-      "[*]Alla allierade motattackerar med 80% av skadan de tagit emot i 3 rundor.",
-      "[#!] 40 eller mer ödmjukhet:[#]",
+      "[*]Alla allierade motattackerar med 90% av skadan de tagit emot i 3 rundor.",
+      "[#!] 35 eller mer ödmjukhet:[#]",
       "[*]Alla fiender tar 320% skada.",
       "[*]Alla fiender reflekterar statuseffektsbonusar till en slumpad karaktär i motståndarlaget i 3 rundor. (Endast bonusar som kan avbrytas reflekteras.)",
-      "[*]Alla allierade motattackerar med 110% av skadan de tagit emot i 3 rundor."
+      "[*]Alla allierade motattackerar med 120% av skadan de tagit emot i 3 rundor."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Mindre än 40 ödmjukhet:[#]",
+      "[#!]Mindre än 35 ödmjukhet:[#]",
       "[*]Skadar målet med 440%.",
       "[*]Attacken länkas vidare till alla fiender bredvid de som träffas.",
       "[*]Alla allierade genererar 30% mana i 4 rundor. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)",
-      "[*]Alla allierade aktiverar stenskinn som sänker all skada mot den allierade till 1 , men tas bort efter 2 träffar. Den här effekten kan inte avbrytas.",
-      "[#!] 40 eller mer ödmjukhet:[#]",
+      "[*]Alla allierade aktiverar stenskinn som sänker all skada mot den allierade till 1 , men tas bort efter 3 träffar. Den här effekten kan inte avbrytas.",
+      "[#!] 35 eller mer ödmjukhet:[#]",
       "[*]Den här specialförmågan missar aldrig.",
       "[*]Skadar målet med 500%.",
       "[*]Attacken länkas vidare till alla fiender bredvid de som träffas.",
       "[*]Alla allierade genererar 40% mana i 4 rundor. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)",
-      "[*]Alla allierade aktiverar stenskinn som sänker all skada mot den allierade till 1 , men tas bort efter 3 träffar. Den här effekten kan inte avbrytas."
+      "[*]Alla allierade aktiverar stenskinn som sänker all skada mot den allierade till 1 , men tas bort efter 4 träffar. Den här effekten kan inte avbrytas."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Elegant dansare",
-     "text": "Om allierade [#!]dansar[#] när den här karaktären använder sin specialförmåga ökar alla allierades hälsa med [#!] 400 [#]. Hälsan kan komma att överstiga maxhälsan."
+     "text": "Ökar alla allierades hälsa med [#!] 50 [#] i slutet av varje runda om någon allierad [#!]dansar[#]. Hälsan kan komma att överstiga maxhälsan."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Ökar hälsan för användaren och allierade i närheten med 1300 genom [#!]andeaura[#].\n[*] Hälsobonusen sänks med [#!] -100 [#] per borttagen negativ statuseffekt.\n[*] Envisa negativa statuseffekter och negativa statuseffekter som inte kan rensas tas också bort.",
-      "Allierade i närheten dansar den [#!]glödheta lyckodansen[#] i 4 rundor.\n[*][#!]Glödhet lyckodans[#]\n[**] 50% attack.\n[**] Gjord skada höjs med 20%. Effekten är 30% mot [##elementgreen]naturfiender[#].\n[**] Tagen skada sänks med -20%. Effekten är -30% mot specialförmågor baserade på [##elementblue]is[#].\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
+      "Ökar hälsan för användaren och allierade i närheten med 1000 genom [#!]andeaura[#].\n[*] [#!]Andeaura[#] tar riskfritt bort negativa statuseffekter innan hälsan ökas, inklusive envisa negativa statuseffekter och negativa statuseffekter som inte kan rensas.\n[*] Hälsobonusen ökas med [#!] +100 [#] per effekt som tas bort från den allierade, upp till [#!] +300 [#] hälsa.",
+      "Allierade i närheten dansar [#!]lyckodansen[#] i 4 rundor.\n[*][#!]Lyckodans[#]\n[**] 60% attack.\n[**] 50% försvar.\n[**] 20% manaskapande.\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Elegant dansare",
-     "text": "Om allierade [#!]dansar[#] när den här karaktären använder sin specialförmåga ökar alla allierades hälsa med [#!] 400 [#]. Hälsan kan komma att överstiga maxhälsan."
+     "text": "Ökar alla allierades hälsa med [#!] 25 [#] i slutet av varje runda om någon allierad [#!]dansar[#]. Hälsan kan komma att överstiga maxhälsan."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Ökar hälsan för användaren och allierade i närheten med 400 genom [#!]andeaura[#].\n[*] Hälsobonusen sänks med [#!] -40 [#] per borttagen negativ statuseffekt.\n[*] Envisa negativa statuseffekter och negativa statuseffekter som inte kan rensas tas också bort.",
-      "Allierade i närheten dansar den [#!]glödheta lyckodansen[#] i 4 rundor.\n[*][#!]Glödhet lyckodans[#]\n[**] 30% attack.\n[**] Gjord skada höjs med 10%. Effekten är 15% mot [##elementgreen]naturfiender[#].\n[**] Tagen skada sänks med -10%. Effekten är -15% mot specialförmågor baserade på [##elementblue]is[#].\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
+      "Ökar hälsan för användaren och allierade i närheten med 280 genom [#!]andeaura[#].\n[*] [#!]Andeaura[#] tar riskfritt bort negativa statuseffekter innan hälsan ökas, inklusive envisa negativa statuseffekter och negativa statuseffekter som inte kan rensas.\n[*] Hälsobonusen ökas med [#!] +40 [#] per effekt som tas bort från den allierade, upp till [#!] +120 [#] hälsa.",
+      "Allierade i närheten dansar [#!]lyckodansen[#] i 4 rundor.\n[*][#!]Lyckodans[#]\n[**] 45% attack.\n[**] 40% försvar.\n[**] 15% manaskapande.\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Energisk dansare",
-     "text": "Den här karaktärens specialförmåga gör [#!] 30%[#] mer skada när allierade [#!]dansar[#]."
+     "text": "Gör [#!] 25 [#] skada mot alla fiender i slutet av varje runda om någon allierad [#!]dansar[#]."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Gör 400% skada med [#!]andehugg[#] mot målet.\n[*] Innan [#!]andehugg[#] gör skada tar de säkert bort bonusar, inklusive envisa bonusar och bonusar som inte kan avbrytas.\n[*] Skadan sänks med [#!] -40%[#] per borttagen bonus.",
-      "Allierade i närheten dansar den [#!]livliga lyckodansen[#] i 4 rundor.\n[*][#!]Livlig lyckodans[#]\n[**] 40% försvar.\n[**] Gjord skada höjs med 15%. Effekten är 20% mot [##elementblue]isfiender[#].\n[**] Tagen skada sänks med -15%. Effekten är -20% mot specialförmågor baserade på [##elementred]eld[#].\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
+      "Gör 280% skada med [#!]andehugg[#] mot målet.\n[*] [#!]Andehugg[#] tar riskfritt bort bonusar innan de gör skada, inklusive envisa bonusar, bonusar som inte kan avbrytas och danseffekter.\n[*] Skadan stiger med [#!] +200 [#] per bonus som tas bort från fienden, upp till [#!] +600 [#] skada.",
+      "Allierade i närheten dansar [#!]lyckodansen[#] i 4 rundor.\n[*][#!]Lyckodans[#]\n[**] 45% attack.\n[**] 40% försvar.\n[**] 15% manaskapande.\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Energisk dansare",
-     "text": "Den här karaktärens specialförmåga gör [#!] 30%[#] mer skada när allierade [#!]dansar[#]."
+     "text": "Gör [#!] 50 [#] skada mot alla fiender i slutet av varje runda om någon allierad [#!]dansar[#]."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Gör 700% skada med [#!]andehugg[#] mot målet.\n[*] Innan [#!]andehugg[#] gör skada tar de säkert bort bonusar, inklusive envisa bonusar och bonusar som inte kan avbrytas.\n[*] Skadan sänks med [#!] -50%[#] per borttagen bonus.",
-      "Allierade i närheten dansar den [#!]livliga lyckodansen[#] i 4 rundor.\n[*][#!]Livlig lyckodans[#]\n[**] 50% försvar.\n[**] Gjord skada höjs med 20%. Effekten är 30% mot [##elementblue]isfiender[#].\n[**] Tagen skada sänks med -20%. Effekten är -30% mot specialförmågor baserade på [##elementred]eld[#].\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
+      "Gör 550% skada med [#!]andehugg[#] mot målet.\n[*] [#!]Andehugg[#] tar riskfritt bort bonusar innan de gör skada, inklusive envisa bonusar, bonusar som inte kan avbrytas och danseffekter.\n[*] Skadan stiger med [#!] +500 [#] per bonus som tas bort från fienden, upp till [#!] +1500 [#] skada.",
+      "Allierade i närheten dansar [#!]lyckodansen[#] i 4 rundor.\n[*][#!]Lyckodans[#]\n[**] 60% attack.\n[**] 50% försvar.\n[**] 20% manaskapande.\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Energisk dansare",
-     "text": "Den här karaktärens specialförmåga gör [#!] 30%[#] mer skada när allierade [#!]dansar[#]."
+     "text": "Gör [#!] 50 [#] skada mot alla fiender i slutet av varje runda om någon allierad [#!]dansar[#]."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Gör 500% [#!]andehuggskada[#] mot fiender i utkanten av fiendeformationen. Om det bara finns en fiende fördubblas skadan.\n[*] Innan [#!]andehugg[#] gör skada tar de säkert bort bonusar, inklusive envisa bonusar och bonusar som inte kan avbrytas.\n[*] Skadan sänks med [#!] -60%[#] per borttagen bonus.",
-      "Allierade i närheten dansar den [#!]flödande lyckodansen[#] i 4 rundor.\n[*][#!]Flödande lyckodans[#]\n[**] 44% manaskapande.\n[**] Gjord skada höjs med 20%. Effekten är 30% mot [##elementred]eldfiender[#].\n[**] Tagen skada sänks med -20%. Effekten är -30% mot specialförmågor baserade på [##elementgreen]natur[#].\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
+      "Gör 320% [#!]andehuggskada[#] mot fiender i utkanten av fiendeformationen. Om det bara finns en fiende fördubblas skadan.\n[*] [#!]Andehugg[#] tar riskfritt bort bonusar innan de gör skada, inklusive envisa bonusar, bonusar som inte kan avbrytas och danseffekter.\n[*] Skadan stiger med [#!] +350 [#] per bonus som tas bort från fienden, upp till [#!] +1050 [#] skada.",
+      "Allierade i närheten dansar [#!]lyckodansen[#] i 4 rundor.\n[*][#!]Lyckodans[#]\n[**] 60% attack.\n[**] 50% försvar.\n[**] 20% manaskapande.\n[*][#!]Lyckodanser[#] kan staplas med andra danseffekter. (Alla befintliga statuseffekter tas bort när lyckodansstatuseffekter läggs till, med undantag för andra dansstatuseffekter.\n[*] Lyckodansen ger immunitet mot alla nya statuseffekter utom andra dansstatuseffekter.\n[*]Lyckodanseffekten kan inte avbrytas. Effekten tas bort när användaren besegras.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Hämndlysten hemsökning",
-     "text": "När den här karaktären förlorar mer än [#!] 30%[#] maxhälsa på en och samma gång aktiveras följande effekter.\n[*]Den här karaktären använder [#!]fullständig borttagning[#] på sig själv. ([#!]Fullständig borttagning[#] tar bort alla statuseffekter, staplar och [#!]tillväxt-[#] och [#!]vittringseffekter[#]. Tar även bort statuseffekter och staplar som annars är envisa eller inte kan avbrytas eller rensas.)\n[*]Den här karaktären antar [#!]hämndlysten spökform[#] i [#!] 2 [#] rundor. I slutet av varje runda gör det hämndlystna spöket [#!] 350%[#] skada mot en slumpvald fiende och avbryter [#!] 1 [#] bonus hos den. Den här effekten är [#!]envis[#]. (När karaktären är i [#!]spökform[#] kan den inte få mana och kan inte heller läkas av specialförmågor, men är immun mot vanliga attacker, specialförmågeattacker, passiva attacker som gör skada, statuseffekter och staplar.\n[*] Immun mot nya [#!]tillväxt-[#], [#!]vittrings-[#] och [#!]vansinneseffekter[#].\n[*]Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)"
+     "text": "När den här karaktären förlorar mer än [#!] 30%[#] maxhälsa på en och samma gång aktiveras följande effekter.\n[*]Den här karaktären använder [#!]fullständig borttagning[#] på sig själv. ([#!]Fullständig borttagning[#] tar bort alla statuseffekter, staplar och [#!]tillväxt-[#] och [#!]vittringseffekter[#]. Tar även bort statuseffekter och staplar som annars är envisa eller inte kan avbrytas eller rensas.)\n[*]Den här karaktären antar [#!]hämndlysten spökform[#] i [#!] 2 [#] rundor. I slutet av varje runda gör det hämndlystna spöket [#!] 375%[#] skada mot en slumpvald fiende och avbryter [#!] 1 [#] bonus hos den. Den här effekten är [#!]envis[#]. (När karaktären är i [#!]spökform[#] kan den inte få mana och kan inte heller läkas av specialförmågor, men är immun mot vanliga attacker, specialförmågeattacker, passiva attacker som gör skada, statuseffekter och staplar.\n[*] Immun mot nya [#!]tillväxt-[#], [#!]vittrings-[#] och [#!]vansinneseffekter[#].\n[*]Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Motstå direkt manaminskning",
+     "text": "Den här karaktären är immun mot [#!]manaminskningar[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Den här specialförmågan har chansen att få in [#!]kritiska[#] träffar. (Chansen att få in en kritisk träff baseras på hjältens totala kritiska chans när skadan utdelas. Chansen är alltid minst [#!] 1%[#].\n[*]Kritiska träffar från den här specialförmågan:\n[*]Gör [#!] 50%[#] mer skada.Kritiska träffar minskar fienders maxhälsa. Effekten är starkare mot ökad hälsa.)",
       "Alla fiender tar 500% skada.",
-      "Alla fiender är immuna mot nya positiva statuseffekter i 5 rundor och tar 500 skada när de försöker få bonusar. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
+      "Alla fiender är immuna mot nya positiva statuseffekter i 5 rundor och tar 600 skada när de försöker få bonusar. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
       "Använder [#!]fullständig borttagning[#] på användaren. ([#!]Fullständig borttagning[#] tar bort alla statuseffekter, staplar och [#!]tillväxt-[#] och [#!]vittringseffekter[#]. Tar även bort statuseffekter och staplar som annars är envisa eller inte kan avbrytas eller rensas.)",
-      "Användaren antar [#!]hämndlysten spökform[#] i [#!] 2 [#] rundor. I slutet av varje runda gör det hämndlystna spöket [#!] 350%[#] skada mot en slumpvald fiende och avbryter bonusar hos den. Den här effekten är [#!]envis[#]. (När karaktären är i [#!]spökform[#] kan den inte få mana och kan inte heller läkas av specialförmågor, men är immun mot vanliga attacker, specialförmågeattacker, passiva attacker som gör skada, statuseffekter och staplar.\n[*] Immun mot nya [#!]tillväxt-[#], [#!]vittrings-[#] och [#!]vansinneseffekter[#].\n[*]Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)"
+      "Användaren antar [#!]hämndlysten spökform[#] i [#!] 2 [#] rundor. I slutet av varje runda gör det hämndlystna spöket [#!] 375%[#] skada mot en slumpvald fiende och avbryter bonusar hos den. Den här effekten är [#!]envis[#]. (När karaktären är i [#!]spökform[#] kan den inte få mana och kan inte heller läkas av specialförmågor, men är immun mot vanliga attacker, specialförmågeattacker, passiva attacker som gör skada, statuseffekter och staplar.\n[*] Immun mot nya [#!]tillväxt-[#], [#!]vittrings-[#] och [#!]vansinneseffekter[#].\n[*]Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 20%[#] attack, [#!] 5%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 30%[#] attack, [#!] 10%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 90%[#] attack, [#!] 30%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 20%[#] attack, [#!] 5%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 30%[#] attack, [#!] 10%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 90%[#] attack, [#!] 30%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Förstärkt motstånd mot blockering av specialförmåga",
      "text": "Karaktären är immun mot negativa statuseffekter som förhindrar användning av specialförmågor och får [#!] 5%[#] mana varje gång den motstår."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Minska tillväxt",
+     "text": "Varje gång den här hjälten använder sin [#!]specialförmåga[#] minskar alla fienders [#!]tillväxteffekter[#] med [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Skördar[#] bonusar från målet.\n[*][#!]Skörd[#] tar riskfritt bort 2 bonusar, positiva staplar eller tillväxteffekter från varje mål. Det här gäller envisa effekter, danseffekter och bonusar som inte kan avbrytas.\n[*]Användaren får 7% ökad hälsa per effekt som tas bort. Ökad hälsa kan överskrida maxhälsan.\n[*]Riskfri borttagning ignorerar sekundäreffekter, som skada vid borttagning, från de borttagna statuseffektsbonusarna. Externa effekter som passiva förmågor och familjeeffekter kan dock fortfarande aktiveras.\n[*]Tillväxteffekter tas bort först. För andra effekter tas de bort i turordning, med den senaste först.",
-      "Målet får en [#!]stinkbomb[#]. [#!]Stinkbomben[#] exploderar efter [#!] 3 [#] rundor och gör [#!] 1600 [#] skada mot målet och allierade i närheten. (Stinkbomben exploderar också om den ersätts eller om målet besegras.)",
+      "Målet får en [#!]stinkbomb[#]. [#!]Stinkbomben[#] exploderar efter [#!] 3 [#] rundor och gör [#!] 1700 [#] skada mot målet och allierade i närheten. (Stinkbomben exploderar också om den ersätts eller om målet besegras.)",
       "Målet får -45% försvar under 3 rundor.",
-      "Gör 420% skada mot målet."
+      "Gör 440% skada mot målet."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Gör 395% skada mot målet och 5 slumpmässiga fiender.\n[*]Åkallar ett [#!]groddodjur[#] på varje fiende som träffas.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*] [#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*] [#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*] [#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa.\n[*]Odjur skadar sina mål varje runda. Odjur försvinner efter att ha absorberat läkning. Mängden läkning som krävs beror på målets maxhälsa.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.",
+      "Gör 395% skada mot målet och 5 slumpmässiga fiender.\n[*]Åkallar ett [#!]groddodjur[#] på varje fiende som träffas.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*] [#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*] [#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*] [#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa.\n[*]Odjur skadar sina mål varje runda. Odjur försvinner efter att ha absorberat läkning. Mängden läkning som krävs beror på målets maxhälsa.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.",
       "Alla träffade mål får -55% träffsäkerhet i 5 rundor. (Chansen att missa gäller även offensiva specialförmågor.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 35%[#] attack, [#!] 10%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 60%[#] attack, [#!] 15%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 120%[#] attack, [#!] 50%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 35%[#] attack, [#!] 10%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 60%[#] attack, [#!] 15%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 120%[#] attack, [#!] 50%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Gör 330% skada på alla fiender.\n[*]Gör ytterligare 10% skada per negativ statuseffekt på alla fiender, upp till 400% skada sammanlagt.",
-      "Alla fiender får -30% försvar i 4 rundor.",
-      "Alla fiender får -30% attack i 4 rundor.",
+      "Alla fiender får -40% attack i 4 rundor.",
+      "Alla fiender får -35% försvar i 4 rundor.",
       "Alla fiender genererar -30% mana under 4 rundor. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana vid tagen skada",
      "text": "[*]När karaktären tar direkt skada från [#!]specialförmågor[#] eller [#!]vanliga attacker[#] får den en liten mängd mana.\n[*] Den kan få upp till [#!] 10%[#] mana per tur."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Stoppa kedjeanfall",
+     "text": "Specialförmågor som kedjar eller anfaller flera gånger slutar vid den här karaktären. Påverkar inte vänliga effekter."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Alla fiender tar 310% skada.",
       "[#!]Tillväxtfavör:[#] Gör [#!]2x [#] extra skada för varje modifierat attackpoäng. (Extra skada baseras på användarens modifierade attack när skadan görs.\n[*]Upp till [#!] 600 [#] extra skada.\n[*]Statuseffekter som påverkar utdelad skada påverkar extraskadan.\n[*]Försvarsattributet påverkar inte extraskadan.\n[*]Statuseffekter som påverkar attackattributet påverkar inte extraskadan.)",
-      "Alla fiender står emot nya undersåtar i 4 rundor.",
+      "Inga fiender kan åkalla nya undersåtar med specialförmågor och får 400 skada för varje undersåte de försöker åkalla i 4 rundor.",
       "Fienderna kan inte återuppliva sina allierade eller sig själva i 4 rundor."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Groddåkallare",
-     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
+     "text": "Åkallar ett [#!]groddodjur[#] på en slumpmässig fiende varje runda.\n[*][#!]Groddodjuret[#] utvecklas till ett [#!]skottodjur[#] efter 3 rundor.\n[*][#!]Skottodjuret[#] utvecklas till ett [#!]blomstermegaodjur[#] efter 3 rundor.\n[*]Odjur kan inte utvecklas till megaodjur om samma hjälte har undersåtar.\n[*]Ett [#!]utvecklande odjur[#] kan inte ersätta ett annat utvecklande odjur.\n[*][#!]Groddodjuret[#]:\n[*][#!] 50%[#] attack, [#!] 20%[#] hälsa.\n[*][#!]Skottodjuret[#]:\n[*][#!] 75%[#] attack, [#!] 25%[#] hälsa.\n[*][#!]Blomstermegaodjuret[#]:\n[*][#!] 150%[#] attack, [#!] 70%[#] hälsa."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

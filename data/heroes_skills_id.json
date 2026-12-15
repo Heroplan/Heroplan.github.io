@@ -280,7 +280,8 @@
      "lines": [
       "Menimbulkan kerusakan 400% pada semua musuh.",
       "Kerusakan bertambah 75% per musuh yang kalah.",
-      "Tiap sekutu yang kalah berpeluang 50% dibangkitkan dengan HP 30%. (Setelah karakter dibangkitkan dengan Keahlian Khusus, HP-nya menjadi -50% lebih sedikit di setiap kebangkitan Keahlian Khusus berikutnya.\n[*]Setelah karakter dibangkitkan dengan Keahlian Khusus, peluangnya untuk bangkit adalah -50% di setiap kebangkitan Keahlian Khusus berikutnya.)",
+      "Tiap sekutu yang kalah berpeluang 50% dibangkitkan dengan HP 35%. (Setelah karakter dibangkitkan dengan Keahlian Khusus, HP-nya menjadi -50% lebih sedikit di setiap kebangkitan Keahlian Khusus berikutnya.\n[*]Setelah karakter dibangkitkan dengan Keahlian Khusus, peluangnya untuk bangkit adalah -50% di setiap kebangkitan Keahlian Khusus berikutnya.)",
+      "Perapal meregenerasi 1750 HP selama 5 giliran.",
       "Kerusakan ekstra terhadap elemen [##elementpurple]Gelap[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Kerendahan Hati kurang dari 40:[#]",
+      "[#!]Kerendahan Hati kurang dari 35:[#]",
       "[*]Menimbulkan kerusakan 280% pada semua musuh.",
       "[*]Semua musuh memantulkan genjotan efek status ke karakter acak di tim lawan selama 3 giliran. (Hanya genjotan yang bisa dienyahkan yang dipantulkan.)",
-      "[*]Semua sekutu menyerang balik dengan 80% kerusakan yang diterima selama 3 giliran.",
-      "[#!]Kerendahan Hati 40 atau lebih:[#]",
+      "[*]Semua sekutu menyerang balik dengan 90% kerusakan yang diterima selama 3 giliran.",
+      "[#!]Kerendahan Hati 35 atau lebih:[#]",
       "[*]Menimbulkan kerusakan 320% pada semua musuh.",
       "[*]Semua musuh memantulkan genjotan efek status ke karakter acak di tim lawan selama 3 giliran. (Hanya genjotan yang bisa dienyahkan yang dipantulkan.)",
-      "[*]Semua sekutu menyerang balik dengan 110% kerusakan yang diterima selama 3 giliran."
+      "[*]Semua sekutu menyerang balik dengan 120% kerusakan yang diterima selama 3 giliran."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Kerendahan Hati kurang dari 40:[#]",
+      "[#!]Kerendahan Hati kurang dari 35:[#]",
       "[*]Menimbulkan kerusakan 440% pada sasaran.",
       "[*]Serangan berantai melalui semua musuh yang berada terdekat musuh yang terkena serangan itu.",
       "[*]Generasi mana semua sekutu menjadi 30% selama 4 giliran. (Hanya memengaruhi mana dari hasil perisai yang cocok atau mana yang diperoleh tim pertahanan di akhir giliran mereka.)",
-      "[*]Semua sekutu mengaktifkan Kulit Batu yang menurunkan semua kerusakan yang ditimbulkan pada sekutu menjadi 1 tetapi dihapus setelah 2 pukulan. Efek ini tidak bisa dienyahkan.",
-      "[#!]Kerendahan Hati 40 atau lebih:[#]",
+      "[*]Semua sekutu mengaktifkan Kulit Batu yang menurunkan semua kerusakan yang ditimbulkan pada sekutu menjadi 1 tetapi dihapus setelah 3 pukulan. Efek ini tidak bisa dienyahkan.",
+      "[#!]Kerendahan Hati 35 atau lebih:[#]",
       "[*]Keahlian Khusus ini tidak pernah meleset dari sasaran.",
       "[*]Menimbulkan kerusakan 500% pada sasaran.",
       "[*]Serangan berantai melalui semua musuh yang berada terdekat musuh yang terkena serangan itu.",
       "[*]Generasi mana semua sekutu menjadi 40% selama 4 giliran. (Hanya memengaruhi mana dari hasil perisai yang cocok atau mana yang diperoleh tim pertahanan di akhir giliran mereka.)",
-      "[*]Semua sekutu mengaktifkan Kulit Batu yang menurunkan semua kerusakan yang ditimbulkan pada sekutu menjadi 1 tetapi dihapus setelah 3 pukulan. Efek ini tidak bisa dienyahkan."
+      "[*]Semua sekutu mengaktifkan Kulit Batu yang menurunkan semua kerusakan yang ditimbulkan pada sekutu menjadi 1 tetapi dihapus setelah 4 pukulan. Efek ini tidak bisa dienyahkan."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Penari Anggun",
-     "text": "Jika ada sekutu yang [#!]Menari[#] saat karakter ini merapal Keahlian Khusus, meningkatkan kesehatan semua sekutu sebesar [#!] 400 [#]. Kesehatan yang ditingkatkan dapat melebihi HP maks."
+     "text": "Jika ada sekutu yang [#!]Menari[#], meningkatkan kesehatan semua sekutu sebesar [#!] 50 [#] di akhir tiap giliran. Kesehatan yang ditingkatkan dapat melebihi HP maks."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Meningkatkan kesehatan perapal dan sekutu terdekat sebesar 1300 dengan [#!]Aura Roh[#].\n[*] Genjotan kesehatan berkurang sebesar [#!] -100 [#] untuk setiap pelemahan yang dihapus.\n[*] Pelemahan Bandel dan yang tidak dapat dibersihkan juga dihapus.",
-      "Sekutu terdekat menari [#!]Tarian Hoki Berapi[#] selama 4 giliran.\n[*][#!]Tarian Hoki Berapi[#]\n[**] 50% serangan.\n[**] Kerusakan yang ditimbulkan meningkat 20%. Efeknya adalah 30% terhadap sasaran [##elementgreen]Alam[#].\n[**] Kerusakan yang diterima berkurang -20%. Efeknya adalah -30% terhadap Keahlian Khusus [##elementblue]Es[#].\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
+      "Meningkatkan kesehatan perapal dan sekutu terdekat sebesar 1000 dengan [#!]Aura Roh[#].\n[*] [#!]Aura Roh[#] dengan aman menghilangkan status pelemahan sebelum meningkatkan kesehatan, termasuk Bandel dan pelemahan status yang tidak bisa dibersihkan.\n[*] Peningkatan kesehatan bertambah [#!] +100 [#] untuk setiap pelemahan yang dihilangkan dari sekutu, hingga maks. [#!] +300 [#] kesehatan.",
+      "Sekutu terdekat menari [#!]Tarian Hoki[#] selama 4 giliran.\n[*][#!]Tarian Hoki[#]\n[**] 60% serangan.\n[**] Pertahanan 50%.\n[**] generasi mana 20%.\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Penari Anggun",
-     "text": "Jika ada sekutu yang [#!]Menari[#] saat karakter ini merapal Keahlian Khusus, meningkatkan kesehatan semua sekutu sebesar [#!] 400 [#]. Kesehatan yang ditingkatkan dapat melebihi HP maks."
+     "text": "Jika ada sekutu yang [#!]Menari[#], meningkatkan kesehatan semua sekutu sebesar [#!] 25 [#] di akhir tiap giliran. Kesehatan yang ditingkatkan dapat melebihi HP maks."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Meningkatkan kesehatan perapal dan sekutu terdekat sebesar 400 dengan [#!]Aura Roh[#].\n[*] Genjotan kesehatan berkurang sebesar [#!] -40 [#] untuk setiap pelemahan yang dihapus.\n[*] Pelemahan Bandel dan yang tidak dapat dibersihkan juga dihapus.",
-      "Sekutu terdekat menari [#!]Tarian Hoki Berapi[#] selama 4 giliran.\n[*][#!]Tarian Hoki Berapi[#]\n[**] 30% serangan.\n[**] Kerusakan yang ditimbulkan meningkat 10%. Efeknya adalah 15% terhadap sasaran [##elementgreen]Alam[#].\n[**] Kerusakan yang diterima berkurang -10%. Efeknya adalah -15% terhadap Keahlian Khusus [##elementblue]Es[#].\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
+      "Meningkatkan kesehatan perapal dan sekutu terdekat sebesar 280 dengan [#!]Aura Roh[#].\n[*] [#!]Aura Roh[#] dengan aman menghilangkan status pelemahan sebelum meningkatkan kesehatan, termasuk Bandel dan pelemahan status yang tidak bisa dibersihkan.\n[*] Peningkatan kesehatan bertambah [#!] +40 [#] untuk setiap pelemahan yang dihilangkan dari sekutu, hingga maks. [#!] +120 [#] kesehatan.",
+      "Sekutu terdekat menari [#!]Tarian Hoki[#] selama 4 giliran.\n[*][#!]Tarian Hoki[#]\n[**] 45% serangan.\n[**] Pertahanan 40%.\n[**] generasi mana 15%.\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Penari Ganas",
-     "text": "Jika ada sekutu yang [#!]Menari[#], Keahlian Khusus karakter ini menimbulkan kerusakan [#!] 30% [#] lebih banyak."
+     "text": "Jika ada sekutu yang [#!]Menari[#], menimbulkan [#!] 25 [#] kerusakan pada semua musuh di akhir tiap giliran."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Menimbulkan 400% [#!]Tebasan Roh[#] pada sasaran.\n[*] [#!]Tebasan Roh[#] menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan.\n[*] Kerusakan berkurang sebesar [#!] -40% [#] untuk setiap genjotan yang dihapus.",
-      "Sekutu terdekat menari [#!]Tarian Hoki Cemerlang[#] selama 4 giliran.\n[*][#!]Tarian Hoki Cemerlang[#]\n[**] Pertahanan 40%.\n[**] Kerusakan yang ditimbulkan meningkat 15%. Efeknya adalah 20% terhadap sasaran [##elementblue]Es[#].\n[**] Kerusakan yang diterima berkurang -15%. Efeknya adalah -20% terhadap Keahlian Khusus [##elementred]Api[#].\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
+      "Menimbulkan 280% [#!]Tebasan Roh[#] pada sasaran.\n[*] [#!]Tebasan Roh[#] menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan, dan efek Tarian.\n[*] Kerusakan bertambah [#!] +200 [#] untuk setiap genjotan yang dihilangkan dari musuh, hingga maks. [#!] +600 [#] kerusakan.",
+      "Sekutu terdekat menari [#!]Tarian Hoki[#] selama 4 giliran.\n[*][#!]Tarian Hoki[#]\n[**] 45% serangan.\n[**] Pertahanan 40%.\n[**] generasi mana 15%.\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Penari Ganas",
-     "text": "Jika ada sekutu yang [#!]Menari[#], Keahlian Khusus karakter ini menimbulkan kerusakan [#!] 30% [#] lebih banyak."
+     "text": "Jika ada sekutu yang [#!]Menari[#], menimbulkan [#!] 50 [#] kerusakan pada semua musuh di akhir tiap giliran."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Menimbulkan 700% [#!]Tebasan Roh[#] pada sasaran.\n[*] [#!]Tebasan Roh[#] menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan.\n[*] Kerusakan berkurang sebesar [#!] -50% [#] untuk setiap genjotan yang dihapus.",
-      "Sekutu terdekat menari [#!]Tarian Hoki Cemerlang[#] selama 4 giliran.\n[*][#!]Tarian Hoki Cemerlang[#]\n[**] Pertahanan 50%.\n[**] Kerusakan yang ditimbulkan meningkat 20%. Efeknya adalah 30% terhadap sasaran [##elementblue]Es[#].\n[**] Kerusakan yang diterima berkurang -20%. Efeknya adalah -30% terhadap Keahlian Khusus [##elementred]Api[#].\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
+      "Menimbulkan 550% [#!]Tebasan Roh[#] pada sasaran.\n[*] [#!]Tebasan Roh[#] menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan, dan efek Tarian.\n[*] Kerusakan bertambah [#!] +500 [#] untuk setiap genjotan yang dihilangkan dari musuh, hingga maks. [#!] +1500 [#] kerusakan.",
+      "Sekutu terdekat menari [#!]Tarian Hoki[#] selama 4 giliran.\n[*][#!]Tarian Hoki[#]\n[**] 60% serangan.\n[**] Pertahanan 50%.\n[**] generasi mana 20%.\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Penari Ganas",
-     "text": "Jika ada sekutu yang [#!]Menari[#], Keahlian Khusus karakter ini menimbulkan kerusakan [#!] 30% [#] lebih banyak."
+     "text": "Jika ada sekutu yang [#!]Menari[#], menimbulkan [#!] 50 [#] kerusakan pada semua musuh di akhir tiap giliran."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Menimbulkan 500% kerusakan [#!]Tebasan Roh[#] kepada musuh di tepi formasi musuh. Jika hanya ada satu musuh, kerusakannya ganda.\n[*] [#!]Tebasan Roh[#] menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan.\n[*] Kerusakan berkurang sebesar [#!] -60% [#] untuk setiap genjotan yang dihapus.",
-      "Sekutu terdekat menari [#!]Tarian Hoki Mengalir[#] selama 4 giliran.\n[*][#!]Tarian Hoki Mengalir[#]\n[**] generasi mana 44%.\n[**] Kerusakan yang ditimbulkan meningkat 20%. Efeknya adalah 30% terhadap sasaran [##elementred]Api[#].\n[**] Kerusakan yang diterima berkurang -20%. Efeknya adalah -30% terhadap Keahlian Khusus [##elementgreen]Alam[#].\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
+      "Menimbulkan 320% kerusakan [#!]Tebasan Roh[#] kepada musuh di tepi formasi musuh. Jika hanya ada satu musuh, kerusakannya ganda.\n[*] [#!]Tebasan Roh[#] menghapus genjotan dengan aman sebelum menimbulkan kerusakan, termasuk Bandel dan genjotan yang tidak bisa dienyahkan, dan efek Tarian.\n[*] Kerusakan bertambah [#!] +350 [#] untuk setiap genjotan yang dihilangkan dari musuh, hingga maks. [#!] +1050 [#] kerusakan.",
+      "Sekutu terdekat menari [#!]Tarian Hoki[#] selama 4 giliran.\n[*][#!]Tarian Hoki[#]\n[**] 60% serangan.\n[**] Pertahanan 50%.\n[**] generasi mana 20%.\n[*][#!]Tarian Hoki[#] bertumpuk dengan efek Tarian lainnya. (Semua efek status yang ada akan dihapus ketika efek status Tarian Hoki ditambahkan, kecuali efek status Tarian lainnya.\n[*]Tarian Hoki memberikan kekebalan terhadap efek status baru, kecuali efek status Tarian lainnya.\n[*]Efek Tarian Hoki tidak dapat dienyahkan. Efeknya dihapus saat perapal kalah.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Hantu Pendendam",
-     "text": "Saat karakter ini kehilangan lebih dari [#!] 30% [#] kesehatan maksimal sekaligus, efek berikut ini aktif.\n[*]Karakter ini merapal [#!]Penghapusan Penuh[#] pada dirinya sendiri. ([#!]Penghapusan Penuh[#] menghapus semua efek status, tumpukan, serta efek [#!]Bertumbuh[#] dan [#!]Layu[#]. Menghapus bahkan efek status dan tumpukan yang biasanya Bandel, tidak bisa dienyahkan, atau tidak bisa dibersihkan.)\n[*]Karakter ini berubah menjadi wujud [#!]Hantu Pendendam[#] selama [#!] 2 [#] giliran. Pada akhir setiap giliran, Hantu Pendendam menimbulkan [#!] 350% [#] kerusakan pada musuh acak dan mengenyahkan [#!] 1 [#] genjotan darinya. Efek ini [#!]Bandel[#]. (Saat berwujud [#!]Hantu[#], karakter tidak bisa meraih mana dan tidak bisa disembuhkan dengan Keahlian Khusus, tetapi kebal terhadap serangan normal, serangan Keahlian Khusus, kemampuan pasif yang menimbulkan kerusakan, efek status, dan tumpukan.\n[*] Kebal terhadap efek [#!]Bertumbuh[#], [#!]Layu[#], dan [#!]Kegilaan[#] baru.\n[*]Setiap upaya untuk mengenyahkan, membersihkan, atau merelokasi efek [#!]Bandel[#] mengurangi durasi sebesar 1 giliran atau mengurangi aktivasi yang tersisa sebanyak 1.)"
+     "text": "Saat karakter ini kehilangan lebih dari [#!] 30% [#] kesehatan maksimal sekaligus, efek berikut ini aktif.\n[*]Karakter ini merapal [#!]Penghapusan Penuh[#] pada dirinya sendiri. ([#!]Penghapusan Penuh[#] menghapus semua efek status, tumpukan, serta efek [#!]Bertumbuh[#] dan [#!]Layu[#]. Menghapus bahkan efek status dan tumpukan yang biasanya Bandel, tidak bisa dienyahkan, atau tidak bisa dibersihkan.)\n[*]Karakter ini berubah menjadi wujud [#!]Hantu Pendendam[#] selama [#!] 2 [#] giliran. Pada akhir setiap giliran, Hantu Pendendam menimbulkan [#!] 375% [#] kerusakan pada musuh acak dan mengenyahkan [#!] 1 [#] genjotan darinya. Efek ini [#!]Bandel[#]. (Saat berwujud [#!]Hantu[#], karakter tidak bisa meraih mana dan tidak bisa disembuhkan dengan Keahlian Khusus, tetapi kebal terhadap serangan normal, serangan Keahlian Khusus, kemampuan pasif yang menimbulkan kerusakan, efek status, dan tumpukan.\n[*] Kebal terhadap efek [#!]Bertumbuh[#], [#!]Layu[#], dan [#!]Kegilaan[#] baru.\n[*]Setiap upaya untuk mengenyahkan, membersihkan, atau merelokasi efek [#!]Bandel[#] mengurangi durasi sebesar 1 giliran atau mengurangi aktivasi yang tersisa sebanyak 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Tampik Pengurangan Mana",
+     "text": "Karakter ini kebal terhadap [#!]pengurangan mana[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Keahlian Khusus ini berpeluang menimbulkan pukulan [#!]kritis[#]. (Peluang menimbulkan pukulan kritis didasarkan pada peluang kritis keseluruhan dari Pahlawan saat kerusakan ditimbulkan. Peluang dijamin paling sedikit [#!] 1% [#].\n[*]Pukulan Kritis yang disebabkan oleh Keahlian Khusus ini:\n[*]Menimbulkan kerusakan [#!] 50% [#] lebih banyak.Serangan kritis mengurangi kesehatan maks. musuh. Efek ini lebih kuat terhadap peningkatan kesehatan.)",
       "Menimbulkan kerusakan 500% pada semua musuh.",
-      "Semua musuh kebal terhadap genjotan efek status baru selama 5 giliran, dan menerima 500 kerusakan untuk setiap upaya genjotan. Efek ini [#!]Bandel[#]. (Setiap upaya untuk mengenyahkan, membersihkan, atau merelokasi efek [#!]Bandel[#] mengurangi durasi sebesar 1 giliran atau mengurangi aktivasi yang tersisa sebanyak 1.)",
+      "Semua musuh kebal terhadap genjotan efek status baru selama 5 giliran, dan menerima 600 kerusakan untuk setiap upaya genjotan. Efek ini [#!]Bandel[#]. (Setiap upaya untuk mengenyahkan, membersihkan, atau merelokasi efek [#!]Bandel[#] mengurangi durasi sebesar 1 giliran atau mengurangi aktivasi yang tersisa sebanyak 1.)",
       "Merapal [#!]Penghapusan Penuh[#] pada perapal. ([#!]Penghapusan Penuh[#] menghapus semua efek status, tumpukan, serta efek [#!]Bertumbuh[#] dan [#!]Layu[#]. Menghapus bahkan efek status dan tumpukan yang biasanya Bandel, tidak bisa dienyahkan, atau tidak bisa dibersihkan.)",
-      "Perapal berubah menjadi wujud [#!]Hantu Pendendam[#] selama [#!] 2 [#] giliran. Pada akhir setiap giliran, Hantu Pendendam menimbulkan [#!] 350% [#] kerusakan pada musuh acak dan mengenyahkan genjotan darinya. Efek ini [#!]Bandel[#]. (Saat berwujud [#!]Hantu[#], karakter tidak bisa meraih mana dan tidak bisa disembuhkan dengan Keahlian Khusus, tetapi kebal terhadap serangan normal, serangan Keahlian Khusus, kemampuan pasif yang menimbulkan kerusakan, efek status, dan tumpukan.\n[*] Kebal terhadap efek [#!]Bertumbuh[#], [#!]Layu[#], dan [#!]Kegilaan[#] baru.\n[*]Setiap upaya untuk mengenyahkan, membersihkan, atau merelokasi efek [#!]Bandel[#] mengurangi durasi sebesar 1 giliran atau mengurangi aktivasi yang tersisa sebanyak 1.)"
+      "Perapal berubah menjadi wujud [#!]Hantu Pendendam[#] selama [#!] 2 [#] giliran. Pada akhir setiap giliran, Hantu Pendendam menimbulkan [#!] 375% [#] kerusakan pada musuh acak dan mengenyahkan genjotan darinya. Efek ini [#!]Bandel[#]. (Saat berwujud [#!]Hantu[#], karakter tidak bisa meraih mana dan tidak bisa disembuhkan dengan Keahlian Khusus, tetapi kebal terhadap serangan normal, serangan Keahlian Khusus, kemampuan pasif yang menimbulkan kerusakan, efek status, dan tumpukan.\n[*] Kebal terhadap efek [#!]Bertumbuh[#], [#!]Layu[#], dan [#!]Kegilaan[#] baru.\n[*]Setiap upaya untuk mengenyahkan, membersihkan, atau merelokasi efek [#!]Bandel[#] mengurangi durasi sebesar 1 giliran atau mengurangi aktivasi yang tersisa sebanyak 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 20% [#], kesehatan [#!] 5% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 30% [#], kesehatan [#!] 10% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 90% [#], kesehatan [#!] 30% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 20% [#], kesehatan [#!] 5% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 30% [#], kesehatan [#!] 10% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 90% [#], kesehatan [#!] 30% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Tampik Pemblokiran Keahlian Khusus yang Diberdayakan",
      "text": "Karakter ini kebal terhadap status pelemahan yang mencegah penggunaan Keahlian Khusus serta meraih [#!] 5% [#] mana tiap kali menampik."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Kurangi Pertumbuhan",
+     "text": "Setiap kali Pahlawan ini merapal [#!]Keahlian Khusus[#], efek [#!]Bertumbuh[#] semua musuh dikurangi sebesar [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Memanen[#] genjotan dari sasaran.\n[*][#!]Panen[#] dengan aman menghapus 2 genjotan, Tumpukan positif, atau efek Bertumbuh dari setiap sasaran. Ini termasuk efek Bandel, genjotan yang tidak bisa dienyahkan, dan efek Tarian.\n[*]Perapal menerima 7% peningkatan kesehatan untuk setiap efek yang dihapus. Peningkatan kesehatan dapat melebihi HP maks.\n[*]Penghapusan yang aman melewati efek sekunder, seperti kerusakan saat menghapus, dari genjotan efek status yang dihapus. Efek eksternal seperti keterampilan pasif dan efek keluarga masih bisa aktif.\n[*]Efek Bertumbuh dihapus terlebih dahulu. Efek lainnya dihapus dari yang terbaru.",
-      "Sasaran menerima [#!]Bom Bau Tajam[#]. [#!]Bom Bau Tajam[#] meledak setelah [#!] 3 [#] giliran dan menimbulkan [#!] 1600 [#] kerusakan pada sasaran dan sekutu terdekat. (Bom Bau Tajam juga akan meledak jika diganti atau jika sasaran kalah.)",
+      "Sasaran menerima [#!]Bom Bau Tajam[#]. [#!]Bom Bau Tajam[#] meledak setelah [#!] 3 [#] giliran dan menimbulkan [#!] 1700 [#] kerusakan pada sasaran dan sekutu terdekat. (Bom Bau Tajam juga akan meledak jika diganti atau jika sasaran kalah.)",
       "Sasaran mendapat -45% pertahanan selama 3 giliran.",
-      "Menimbulkan 420% kerusakan kepada sasaran."
+      "Menimbulkan 440% kerusakan kepada sasaran."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Menimbulkan 395% kerusakan pada sasaran dan 5 musuh acak.\n[*]Memanggil satu [#!]Iblis Benih[#] untuk setiap musuh yang terkena.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*] [#!]Iblis Benih[#]: [#!] 50% [#] serangan, [#!] 20% [#] kesehatan.\n[*] [#!]Iblis Tunas[#]: [#!] 75% [#] serangan, [#!] 25% [#] kesehatan.\n[*] [#!]Iblis Mega Mekar[#]: [#!] 150% [#] serangan, [#!] 70% [#] kesehatan.\n[*]Iblis merusak sasaran setiap giliran. Iblis menghilang setelah menyerap penyembuhan. Jumlah penyembuhan yang diperlukan tergantung kesehatan maks sasaran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.",
+      "Menimbulkan 395% kerusakan pada sasaran dan 5 musuh acak.\n[*]Memanggil satu [#!]Iblis Benih[#] untuk setiap musuh yang terkena.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*] [#!]Iblis Benih[#]: [#!] 50% [#] serangan, [#!] 20% [#] kesehatan.\n[*] [#!]Iblis Tunas[#]: [#!] 75% [#] serangan, [#!] 25% [#] kesehatan.\n[*] [#!]Iblis Mega Mekar[#]: [#!] 150% [#] serangan, [#!] 70% [#] kesehatan.\n[*]Iblis merusak sasaran setiap giliran. Iblis menghilang setelah menyerap penyembuhan. Jumlah penyembuhan yang diperlukan tergantung kesehatan maks sasaran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.",
       "Semua sasaran yang terkena mendapat akurasi -55% selama 5 giliran. (Peluang lolos juga berlaku untuk Keahlian Khusus menyerang.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 35% [#], kesehatan [#!] 10% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 60% [#], kesehatan [#!] 15% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 120% [#], kesehatan [#!] 50% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 35% [#], kesehatan [#!] 10% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 60% [#], kesehatan [#!] 15% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 120% [#], kesehatan [#!] 50% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Menimbulkan kerusakan 330% ke semua musuh.\n[*]Menimbulkan kerusakan tambahan 10% untuk setiap status pelemahan pada musuh, sampai total kerusakan 400%.",
-      "Semua musuh mendapat -30% pertahanan selama 4 giliran.",
-      "Semua musuh mendapat -30% serangan selama 4 giliran.",
+      "Semua musuh mendapat -40% serangan selama 4 giliran.",
+      "Semua musuh mendapat -35% pertahanan selama 4 giliran.",
       "Generasi mana semua musuh jadi -30% selama 4 giliran. (Hanya memengaruhi mana dari hasil perisai yang cocok atau mana yang diperoleh tim pertahanan di akhir giliran mereka.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana saat Kerusakand",
      "text": "[*]Saat karakter ini mengalami kerusakan langsung dari [#!]Keahlian Khusus[#] atau [#!]Serangan Normal[#], dia mendapat sejumlah kecil mana.\n[*] Maksimum [#!] [#!] 10% [#] mana diraih per giliran."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Hentikan Serangan Berantai",
+     "text": "Keahlian Khusus yang berantai atau menyerang beberapa kali berhenti di karakter ini. Tidak menghentikan efek dari sekutu."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Menimbulkan kerusakan 310% pada semua musuh.",
       "[#!]Anugerah Bertumbuh:[#] Menimbulkan [#!]2x [#] kerusakan ekstra untuk setiap titik serangan yang dimodifikasi. (Kerusakan ekstra didasarkan pada serangan yang dimodifikasi pada pengguna ketika kerusakan ditimbulkan.\n[*]Hingga maksimum [#!] 600 [#] kerusakan ekstra tambahan.\n[*]Efek status yang memengaruhi kerusakan yang ditimbulkan akan memengaruhi kerusakan ekstra.\n[*]Statistik pertahanan tidak memengaruhi kerusakan ekstra.\n[*]Efek status yang memengaruhi statistik serangan tidak memengaruhi kerusakan ekstra.)",
-      "Semua musuh menampik Antek baru selama 4 giliran.",
+      "Semua musuh tidak bisa memanggil Antek baru dengan Keahlian Khusus dan menerima 400 kerusakan untuk setiap Antek yang dicoba dipanggil selama 4 giliran.",
       "Semua musuh tidak bisa membangkitkan sekutu atau diri sendiri selama 4 giliran."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Pemanggil Benih",
-     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
+     "text": "Memanggil [#!]Iblis Benih[#] setiap giliran ke musuh acak.\n[*][#!]Iblis Benih[#] berubah menjadi [#!]Iblis Tunas[#] setelah 3 giliran.\n[*][#!]Iblis Tunas[#] berubah menjadi [#!]Iblis Mega Mekar[#] setelah 3 giliran.\n[*]Iblis tidak dapat berevolusi menjadi Iblis Mega jika ada Antek pada pahlawan yang sama.\n[*][#!]Iblis Evolusi[#] tidak bisa menggantikan Iblis Evolusi lainnya.\n[*][#!]Iblis Benih[#]:\n[*]serangan [#!] 50% [#], kesehatan [#!] 20% [#].\n[*][#!]Iblis Tunas[#]:\n[*]serangan [#!] 75% [#], kesehatan [#!] 25% [#].\n[*][#!]Iblis Mega Mekar[#]:\n[*]serangan [#!] 150% [#], kesehatan [#!] 70% [#]."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

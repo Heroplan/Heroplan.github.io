@@ -280,7 +280,8 @@
      "lines": [
       "Alle vijanden lijden 400% schade.",
       "De schade neemt toe met 75% per verslagen vijand.",
-      "Elke verslagen bondgenoot maakt 50% kans om terug te keren met 30% gezondheid. (Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de gezondheid -50% lager bij elke volgende speciale vaardigheden.\n[*]Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de kans om terug te keren voor dat personage -50% bij elke volgende terugkeer dankzij een speciale vaardigheid.)",
+      "Elke verslagen bondgenoot maakt 50% kans om terug te keren met 35% gezondheid. (Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de gezondheid -50% lager bij elke volgende speciale vaardigheden.\n[*]Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de kans om terug te keren voor dat personage -50% bij elke volgende terugkeer dankzij een speciale vaardigheid.)",
+      "De held geneest 1750 HP over 5 beurten.",
       "Extra schadelijk tegen [##elementpurple]Duisternis[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Minder dan 40 nederigheid:[#]",
+      "[#!]Minder dan 35 nederigheid:[#]",
       "[*]Alle vijanden lijden 280% schade.",
       "[*]Alle vijanden kaatsen gedurende 3 beurten oppeppers door statuseffecten terug naar een willekeurig personage van het andere team. (Alleen verwijderbare oppeppers worden weerkaatst.)",
-      "[*]Alle bondgenoten doen 3 beurten lang tegenaanvallen met 80% van de geleden schade.",
-      "[#!] 40 of meer nederigheid:[#]",
+      "[*]Alle bondgenoten doen 3 beurten lang tegenaanvallen met 90% van de geleden schade.",
+      "[#!] 35 of meer nederigheid:[#]",
       "[*]Alle vijanden lijden 320% schade.",
       "[*]Alle vijanden kaatsen gedurende 3 beurten oppeppers door statuseffecten terug naar een willekeurig personage van het andere team. (Alleen verwijderbare oppeppers worden weerkaatst.)",
-      "[*]Alle bondgenoten doen 3 beurten lang tegenaanvallen met 110% van de geleden schade."
+      "[*]Alle bondgenoten doen 3 beurten lang tegenaanvallen met 120% van de geleden schade."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Minder dan 40 nederigheid:[#]",
+      "[#!]Minder dan 35 nederigheid:[#]",
       "[*]Het doelwit lijdt 440% schade.",
       "[*]De aanvalsketen raakt alle vijanden die naast een geraakte vijand staan.",
       "[*]Alle bondgenoten recupereren 4 beurten lang 30% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)",
-      "[*]Alle bondgenoten activeren steenhuid die alle schade die aan de bondgenoot is aangebracht verlaagt tot 1 , maar deze wordt na 2 aanvallen verwijderd. Dit effect kan niet ongedaan worden gemaakt.",
-      "[#!] 40 of meer nederigheid:[#]",
+      "[*]Alle bondgenoten activeren steenhuid die alle schade die aan de bondgenoot is aangebracht verlaagt tot 1 , maar deze wordt na 3 aanvallen verwijderd. Dit effect kan niet ongedaan worden gemaakt.",
+      "[#!] 35 of meer nederigheid:[#]",
       "[*]Deze speciale vaardigheid mist nooit zijn doelen.",
       "[*]Het doelwit lijdt 500% schade.",
       "[*]De aanvalsketen raakt alle vijanden die naast een geraakte vijand staan.",
       "[*]Alle bondgenoten recupereren 4 beurten lang 40% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)",
-      "[*]Alle bondgenoten activeren steenhuid die alle schade die aan de bondgenoot is aangebracht verlaagt tot 1 , maar deze wordt na 3 aanvallen verwijderd. Dit effect kan niet ongedaan worden gemaakt."
+      "[*]Alle bondgenoten activeren steenhuid die alle schade die aan de bondgenoot is aangebracht verlaagt tot 1 , maar deze wordt na 4 aanvallen verwijderd. Dit effect kan niet ongedaan worden gemaakt."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Elegante danser",
-     "text": "Als bondgenoten [#!]dansen[#] wanneer dit personage zijn of haar speciale vaardigheid gebruikt, wordt de gezondheid van alle bondgenoten verhoogd met [#!] 400 [#]. De verhoogde gezondheid kan niet hoger zijn dan de maximale gezondheid."
+     "text": "Als bondgenoten [#!]dansen[#], wordt de gezondheid van alle bondgenoten aan het einde van elke beurt verhoogd met [#!] 50 [#]. De verhoogde gezondheid kan hoger zijn dan de maximale gezondheid."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Verhoogt de gezondheid van de spreukspreker en bondgenoten in de buurt met 1300 met [#!]geestaura[#].\n[*] De gezondheidsboost wordt verminderd met [#!] -100 [#] voor iedere verwijderde aandoening.\n[*] Hardnekkige en niet-zuiverbare aandoeningen worden ook verwijderd.",
-      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]Vurige fortuindans[#].\n[*][#!]Vurige fortuindans[#]\n[**] 50% aanvalskracht.\n[**] Toegebrachte schade wordt verhoogd met 20%. Het effect is 30% tegen [##elementgreen]natuurdoelwitten[#].\n[**] Geleden schade wordt verminderd met -20%. Het effect is -30% tegen speciale [##elementblue]ijsvaardigheden[#].\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
+      "Verhoogt de gezondheid van de spreukspreker en bondgenoten in de buurt met 1000 met [#!]geestaura[#].\n[*] [#!]Geestaura[#] verwijdert veilig statuseffecten alvorens de gezondheid te verhogen, inclusief hardnekkige en niet-zuiverbare statuseffecten.\n[*] De gezondheidsverhoging neemt toe met [#!] +100 [#] voor elk effect dat van de bondgenoot wordt verwijderd, tot een maximum van [#!] +300 [#] gezondheid.",
+      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]fortuindans[#].\n[*][#!]Fortuindans[#]\n[**] 60% aanvalskracht.\n[**] 50% verdediging.\n[**] 20% manarecuperatie.\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Elegante danser",
-     "text": "Als bondgenoten [#!]dansen[#] wanneer dit personage zijn of haar speciale vaardigheid gebruikt, wordt de gezondheid van alle bondgenoten verhoogd met [#!] 400 [#]. De verhoogde gezondheid kan niet hoger zijn dan de maximale gezondheid."
+     "text": "Als bondgenoten [#!]dansen[#], wordt de gezondheid van alle bondgenoten aan het einde van elke beurt verhoogd met [#!] 25 [#]. De verhoogde gezondheid kan hoger zijn dan de maximale gezondheid."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Verhoogt de gezondheid van de spreukspreker en bondgenoten in de buurt met 400 met [#!]geestaura[#].\n[*] De gezondheidsboost wordt verminderd met [#!] -40 [#] voor iedere verwijderde aandoening.\n[*] Hardnekkige en niet-zuiverbare aandoeningen worden ook verwijderd.",
-      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]Vurige fortuindans[#].\n[*][#!]Vurige fortuindans[#]\n[**] 30% aanvalskracht.\n[**] Toegebrachte schade wordt verhoogd met 10%. Het effect is 15% tegen [##elementgreen]natuurdoelwitten[#].\n[**] Geleden schade wordt verminderd met -10%. Het effect is -15% tegen speciale [##elementblue]ijsvaardigheden[#].\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
+      "Verhoogt de gezondheid van de spreukspreker en bondgenoten in de buurt met 280 met [#!]geestaura[#].\n[*] [#!]Geestaura[#] verwijdert veilig statuseffecten alvorens de gezondheid te verhogen, inclusief hardnekkige en niet-zuiverbare statuseffecten.\n[*] De gezondheidsverhoging neemt toe met [#!] +40 [#] voor elk effect dat van de bondgenoot wordt verwijderd, tot een maximum van [#!] +120 [#] gezondheid.",
+      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]fortuindans[#].\n[*][#!]Fortuindans[#]\n[**] 45% aanvalskracht.\n[**] 40% verdediging.\n[**] 15% manarecuperatie.\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Vurige danser",
-     "text": "Als bondgenoten [#!]dansen[#], brengt de speciale vaardigheid van dit personage [#!] 30% [#] meer schade toe."
+     "text": "Als bondgenoten [#!]dansen[#], wordt er aan het einde van elke beurt [#!] 25 [#] schade toegebracht aan alle vijanden."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Het doelwit lijdt 400% [#!]bezielde slag[#]-schade.\n[*] [#!]Bezielde slag[#] verwijdert oppeppers veilig voordat er schade wordt veroorzaakt, inclusief hardnekkige en niet-verwijderbare oppeppers.\n[*] Schade wordt verminderd met [#!] -40% [#] voor iedere verwijderde oppepper.",
-      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]Levendig fortuindans[#].\n[*][#!]Levendig fortuindans[#]\n[**] 40% verdediging.\n[**] Toegebrachte schade wordt verhoogd met 15%. Het effect is 20% tegen [##elementblue]ijsdoelwitten[#].\n[**] Geleden schade wordt verminderd met -15%. Het effect is -20% tegen speciale [##elementred]vuurvaardigheden[#].\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
+      "Het doelwit lijdt 280% [#!]bezielde slag[#]-schade.\n[*] [#!]bezielde slag[#] verwijdert veilig oppeppers alvorens schade aan te richten, inclusief hardnekkige en niet-verwijderbare oppeppers en dans-effecten.\n[*] De schade neemt toe met [#!] +200 [#] voor elke oppepper die van de vijand wordt verwijderd, tot een maximum van [#!] +600 [#] schade.",
+      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]fortuindans[#].\n[*][#!]Fortuindans[#]\n[**] 45% aanvalskracht.\n[**] 40% verdediging.\n[**] 15% manarecuperatie.\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Vurige danser",
-     "text": "Als bondgenoten [#!]dansen[#], brengt de speciale vaardigheid van dit personage [#!] 30% [#] meer schade toe."
+     "text": "Als bondgenoten [#!]dansen[#], wordt er aan het einde van elke beurt [#!] 50 [#] schade toegebracht aan alle vijanden."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Het doelwit lijdt 700% [#!]bezielde slag[#]-schade.\n[*] [#!]Bezielde slag[#] verwijdert oppeppers veilig voordat er schade wordt veroorzaakt, inclusief hardnekkige en niet-verwijderbare oppeppers.\n[*] Schade wordt verminderd met [#!] -50% [#] voor iedere verwijderde oppepper.",
-      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]Levendig fortuindans[#].\n[*][#!]Levendig fortuindans[#]\n[**] 50% verdediging.\n[**] Toegebrachte schade wordt verhoogd met 20%. Het effect is 30% tegen [##elementblue]ijsdoelwitten[#].\n[**] Geleden schade wordt verminderd met -20%. Het effect is -30% tegen speciale [##elementred]vuurvaardigheden[#].\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
+      "Het doelwit lijdt 550% [#!]bezielde slag[#]-schade.\n[*] [#!]bezielde slag[#] verwijdert veilig oppeppers alvorens schade aan te richten, inclusief hardnekkige en niet-verwijderbare oppeppers en dans-effecten.\n[*] De schade neemt toe met [#!] +500 [#] voor elke oppepper die van de vijand wordt verwijderd, tot een maximum van [#!] +1500 [#] schade.",
+      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]fortuindans[#].\n[*][#!]Fortuindans[#]\n[**] 60% aanvalskracht.\n[**] 50% verdediging.\n[**] 20% manarecuperatie.\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Vurige danser",
-     "text": "Als bondgenoten [#!]dansen[#], brengt de speciale vaardigheid van dit personage [#!] 30% [#] meer schade toe."
+     "text": "Als bondgenoten [#!]dansen[#], wordt er aan het einde van elke beurt [#!] 50 [#] schade toegebracht aan alle vijanden."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Doet 500% [#!]bezielde slag[#]-schade aan vijanden aan de randen van vijandelijke formaties. Als er maar één vijand is, wordt de schade verdubbeld.\n[*] [#!]Bezielde slag[#] verwijdert oppeppers veilig voordat er schade wordt veroorzaakt, inclusief hardnekkige en niet-verwijderbare oppeppers.\n[*] Schade wordt verminderd met [#!] -60% [#] voor iedere verwijderde oppepper.",
-      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]Vloeiende fortuindans[#].\n[*][#!]Vloeiende fortuindans[#]\n[**] 44% manarecuperatie.\n[**] Toegebrachte schade wordt verhoogd met 20%. Het effect is 30% tegen [##elementred]vuurdoelwitten[#].\n[**] Geleden schade wordt verminderd met -20%. Het effect is -30% tegen speciale [##elementgreen]natuurvaardigheden[#].\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
+      "Doet 320% [#!]bezielde slag[#]-schade aan vijanden aan de randen van vijandelijke formaties. Als er maar één vijand is, wordt de schade verdubbeld.\n[*] [#!]bezielde slag[#] verwijdert veilig oppeppers alvorens schade aan te richten, inclusief hardnekkige en niet-verwijderbare oppeppers en dans-effecten.\n[*] De schade neemt toe met [#!] +350 [#] voor elke oppepper die van de vijand wordt verwijderd, tot een maximum van [#!] +1050 [#] schade.",
+      "Bondgenoten in de buurt dansen 4 beurten lang de [#!]fortuindans[#].\n[*][#!]Fortuindans[#]\n[**] 60% aanvalskracht.\n[**] 50% verdediging.\n[**] 20% manarecuperatie.\n[*][#!]Fortuindansen[#] zijn cumulatief met andere danseffecten. (Alle huidige statuseffecten worden verwijderd als het statuseffect Fortuindans wordt toegevoegd, met uitzondering van andere dansstatuseffecten.\n[*]Fortuindans levert immuniteit op tegen nieuwe statuseffecten, met uitzondering van andere dansstatuseffecten.\n[*]Het fortuindanseffect kan niet ongedaan worden gemaakt. Het effect wordt verwijderd als de spreukspreker wordt verslagen.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Wraakzuchtige vervloeking",
-     "text": "Als dit personage meer dan [#!] 30% [#] van de maximale gezondheid tegelijk verliest, worden de volgende effecten geactiveerd.\n[*]Dit personage gebruikt [#!]volledige verwijdering[#] voor zichzelf. ([#!]Volledige verwijdering[#] verwijdert alle statuseffecten, cumulatieve effecten en [#!]groei[#]- en [#!]verwelkings[#]effecten. Verwijdert zelfs statuseffecten en cumulatieve effecten die normaliter niet ongedaan kunnen worden gemaakt of kunnen worden gezuiverd.)\n[*]Dit personage neemt [#!] 2 [#] beurten lang de [#!]Wraakzuchtige geestesvorm[#] aan. Aan het eind van elke beurt brengt wraakzuchtige geest [#!] 350% [#] schade toe aan een willekeurige vijand en verwijdert deze [#!] 1 [#] oppepper. Dit effect is [#!]hardnekkig[#]. (In [#!]geestesvorm[#] kan het personage geen mana recupereren en kan het niet door speciale vaardigheden worden genezen, maar is het immuun voor normale aanvallen, speciale aanvallen, passieve vaardigheden die schade toebrengen, statuseffecten en cumulatieve effecten.\n[*] Immuun voor nieuwe effecten van [#!]groei[#] en [#!]verwelking[#] en [#!]waanzin[#].\n[*]Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)"
+     "text": "Als dit personage meer dan [#!] 30% [#] van de maximale gezondheid tegelijk verliest, worden de volgende effecten geactiveerd.\n[*]Dit personage gebruikt [#!]volledige verwijdering[#] voor zichzelf. ([#!]Volledige verwijdering[#] verwijdert alle statuseffecten, cumulatieve effecten en [#!]groei[#]- en [#!]verwelkings[#]effecten. Verwijdert zelfs statuseffecten en cumulatieve effecten die normaliter niet ongedaan kunnen worden gemaakt of kunnen worden gezuiverd.)\n[*]Dit personage neemt [#!] 2 [#] beurten lang de [#!]Wraakzuchtige geestesvorm[#] aan. Aan het eind van elke beurt brengt wraakzuchtige geest [#!] 375% [#] schade toe aan een willekeurige vijand en verwijdert deze [#!] 1 [#] oppepper. Dit effect is [#!]hardnekkig[#]. (In [#!]geestesvorm[#] kan het personage geen mana recupereren en kan het niet door speciale vaardigheden worden genezen, maar is het immuun voor normale aanvallen, speciale aanvallen, passieve vaardigheden die schade toebrengen, statuseffecten en cumulatieve effecten.\n[*] Immuun voor nieuwe effecten van [#!]groei[#] en [#!]verwelking[#] en [#!]waanzin[#].\n[*]Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Weerstaat rechtstreekse manavermindering",
+     "text": "Dit personage is immuun voor [#!]manareductie[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Deze speciale vaardigheid heeft een kans om [#!]kritieke[#] treffers te maken. (De kans om een kritieke treffer te doen is gebaseerd op de algehele kritieke kans van de held wanneer de schade wordt toegebracht. De kans is altijd ten minste [#!] 1% [#].\n[*]Kritieke treffers veroorzaakt door deze speciale vaardigheid:\n[*]Breng [#!] 50% [#] meer schade toe.Kritieke treffers verminderen de maximale gezondheid van vijanden. Dit effect is sterker tegen verhoogde gezondheid.)",
       "Alle vijanden lijden 500% schade.",
-      "Alle vijanden zijn 5 beurten lang immuun voor nieuwe oppeppers van statuseffecten en krijgen 500 schade voor elke nieuwe oppepperpoging. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
+      "Alle vijanden zijn 5 beurten lang immuun voor nieuwe oppeppers van statuseffecten en krijgen 600 schade voor elke nieuwe oppepperpoging. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
       "Gebruikt [#!]volledige verwijdering[#] op de spreukspreker. ([#!]Volledige verwijdering[#] verwijdert alle statuseffecten, cumulatieve effecten en [#!]groei[#]- en [#!]verwelkings[#]effecten. Verwijdert zelfs statuseffecten en cumulatieve effecten die normaliter niet ongedaan kunnen worden gemaakt of kunnen worden gezuiverd.)",
-      "De spreukspreker neemt [#!] 2 [#] beurten lang de [#!]Wraakzuchtige geestesvorm[#] aan. Aan het eind van elke beurt brengt wraakzuchtige geest [#!] 350% [#] schade toe aan een willekeurige vijand en verwijdert oppeppers. Dit effect is [#!]hardnekkig[#]. (In [#!]geestesvorm[#] kan het personage geen mana recupereren en kan het niet door speciale vaardigheden worden genezen, maar is het immuun voor normale aanvallen, speciale aanvallen, passieve vaardigheden die schade toebrengen, statuseffecten en cumulatieve effecten.\n[*] Immuun voor nieuwe effecten van [#!]groei[#] en [#!]verwelking[#] en [#!]waanzin[#].\n[*]Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)"
+      "De spreukspreker neemt [#!] 2 [#] beurten lang de [#!]Wraakzuchtige geestesvorm[#] aan. Aan het eind van elke beurt brengt wraakzuchtige geest [#!] 375% [#] schade toe aan een willekeurige vijand en verwijdert oppeppers. Dit effect is [#!]hardnekkig[#]. (In [#!]geestesvorm[#] kan het personage geen mana recupereren en kan het niet door speciale vaardigheden worden genezen, maar is het immuun voor normale aanvallen, speciale aanvallen, passieve vaardigheden die schade toebrengen, statuseffecten en cumulatieve effecten.\n[*] Immuun voor nieuwe effecten van [#!]groei[#] en [#!]verwelking[#] en [#!]waanzin[#].\n[*]Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 20% [#] aanval, [#!] 5% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 30% [#] aanval, [#!] 10% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 90% [#] aanval, [#!] 30% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 20% [#] aanval, [#!] 5% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 30% [#] aanval, [#!] 10% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 90% [#] aanval, [#!] 30% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Versterkte weerstand tegen blokkeren van speciale vaardigheden",
      "text": "Dit personage is immuun voor statusaandoeningen die het gebruik van speciale vaardigheden voorkomen. Het krijgt bovendien elke keer als het weerstand biedt [#!] 5% [#] mana."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Vermindert groei",
+     "text": "Elke keer als deze held zijn of haar [#!]speciale vaardigheid[#] gebruikt, worden de [#!]groei[#]-effecten van alle vijanden verlaagd met [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Oogst[#] oppeppers van het doelwit.\n[*]Met [#!]oogsten[#] worden maximaal 2 oppeppers, positieve cumulatieve effecten of groei-effecten veilig verwijderd van elk doelwit. Dit is inclusief hardnekkige effecten, niet-verwijderbare oppeppers en danseffecten.\n[*]De spreukspreker ontvangt een boost van 7% gezondheid voor elk verwijderd effect. De verhoogde gezondheid kan hoger zijn dan de maximale gezondheid.\n[*]Veilig verwijderen omzeilt secundaire effecten, zoals schade bij verwijdering, die optreden bij het verwijderen van oppeppers door statuseffecten. Externe effecten zoals passieve vaardigheden en familie-effecten kunnen nog steeds actief zijn.\n[*]Groei-effecten worden het eerst verwijderd. Bij andere effecten wordt het laatste effect het eerst verwijderd.",
-      "Het doelwit krijgt een [#!]penetrante bom[#]. [#!]Penetrante bom[#] ontploft na [#!] 3 [#] beurten en brengt [#!] 1600 [#] schade toe aan het doelwit en bondgenoten in de buurt. (De penetrante bom explodeert ook als die vervangen wordt of als het doelwit verslagen wordt.)",
+      "Het doelwit krijgt een [#!]penetrante bom[#]. [#!]Penetrante bom[#] ontploft na [#!] 3 [#] beurten en brengt [#!] 1700 [#] schade toe aan het doelwit en bondgenoten in de buurt. (De penetrante bom explodeert ook als die vervangen wordt of als het doelwit verslagen wordt.)",
       "Het doelwit krijgt 3 beurten lang -45% verdediging.",
-      "Het doelwit lijdt 420% schade."
+      "Het doelwit lijdt 440% schade."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Brengt 395% schade toe aan het doelwit en 5 willekeurige vijanden.\n[*]Roept een [#!]zaailingdemon[#] aan voor elke geraakte vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*] [#!]Zaailingdemon[#]: [#!] 50% [#] aanvalskracht, [#!] 20% [#] gezondheid\n[*] [#!]Scheutdemon[#]: [#!] 75% [#] aanvalskracht, [#!] 25% [#] gezondheid\n[*] [#!]Bloesemmegademon[#]: [#!] 150% [#] aanvalskracht, [#!] 70% [#] gezondheid\n[*]Een demon brengt het doelwit elke beurt schade toe. Een demon verdwijnt na genezing te hebben geabsorbeerd. De vereiste hoeveelheid genezing hangt af van de maximale gezondheid van het doelwit.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.",
+      "Brengt 395% schade toe aan het doelwit en 5 willekeurige vijanden.\n[*]Roept een [#!]zaailingdemon[#] aan voor elke geraakte vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*] [#!]Zaailingdemon[#]: [#!] 50% [#] aanvalskracht, [#!] 20% [#] gezondheid\n[*] [#!]Scheutdemon[#]: [#!] 75% [#] aanvalskracht, [#!] 25% [#] gezondheid\n[*] [#!]Bloesemmegademon[#]: [#!] 150% [#] aanvalskracht, [#!] 70% [#] gezondheid\n[*]Een demon brengt het doelwit elke beurt schade toe. Een demon verdwijnt na genezing te hebben geabsorbeerd. De vereiste hoeveelheid genezing hangt af van de maximale gezondheid van het doelwit.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.",
       "Het getroffen doelwitten krijgen 5 beurten lang -55% trefzekerheid. (Miskansen gelden ook voor offensieve Speciale vaardigheden.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 35% [#] aanval, [#!] 10% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 60% [#] aanval, [#!] 15% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 120% [#] aanval, [#!] 50% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 35% [#] aanval, [#!] 10% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 60% [#] aanval, [#!] 15% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 120% [#] aanval, [#!] 50% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Brengt 330% schade toe aan alle vijanden.\n[*]Brengt 10% extra schade toe voor elke statusaandoening op vijanden, tot maximaal 400% schade in totaal.",
-      "Alle vijanden hebben 4 beurten lang -30% verdedigende kracht.",
-      "Alle vijanden krijgen 4 beurten lang -30% aanvalskracht.",
+      "Alle vijanden krijgen 4 beurten lang -40% aanvalskracht.",
+      "Alle vijanden hebben 4 beurten lang -35% verdedigende kracht.",
       "Alle vijanden recupereren 4 beurten lang -30% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana bij opgelopen schade",
      "text": "[*]Als dit personage directe schade oploopt door een [#!]speciale vaardigheid[#] of [#!]normale aanvallen[#], krijgt het een kleine hoeveelheid mana. Het kan maximaal [#!] 10% [#] mana per beurt krijgen."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Stopt kettingaanvallen",
+     "text": "Speciale vaardigheden die meerdere keren combinaties maken of aanvallen, stoppen bij dit personage. Stopt positieve effecten niet."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Alle vijanden lijden 310% schade.",
       "[#!]Groeigunst:[#] brengt [#!]2x [#] extra schade toe voor elk punt van aangepaste aanval. (Extra schade is gebaseerd op de aangepaste aanval van de spreukspreker wanneer de schade wordt toegebracht.\n[*]Tot maximaal [#!] 600 [#] extra schade.\n[*]Statuseffecten die invloed hebben op de toegebrachte schade, hebben invloed op de extra schade.\n[*]Verdedigingsstatistiek heeft geen invloed op de extra schade.\n[*]Statuseffecten die invloed hebben op aanvalsstatistiek, hebben geen invloed op de extra schade.)",
-      "Alle vijanden weerstaan 4 beurten lang nieuwe volgelingen.",
+      "Alle vijanden kunnen geen nieuwe volgelingen met speciale vaardigheid aanroepen en ontvangen 4 beurten lang 400 schade voor elke volgeling die ze proberen aan te roepen.",
       "Alle vijanden kunnen zichzelf of hun bondgenoten niet laten terugkeren gedurende 4 beurten."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Zaailingaanroeper",
-     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
+     "text": "Roept elke beurt een [#!]zaailingdemon[#] aan voor een willekeurige vijand.\n[*]De [#!]zaailingdemon[#] ontwikkelt zich tot een [#!]scheutdemon[#] na 3 beurten.\n[*]De [#!]scheutdemon[#] ontwikkelt zich tot een [#!]bloesemmegademon[#] na 3 beurten.\n[*]Demonen kunnen niet evolueren tot megademonen als dezelfde held volgelingen heeft.\n[*]Een [#!]evoluerende demon[#] kan niet vervangen worden door een andere evoluerende demon.\n[*][#!]Zaailingdemon[#]:\n[*][#!] 50% [#] aanval, [#!] 20% [#] gezondheid.\n[*][#!]Scheutdemon[#]:\n[*][#!] 75% [#] aanval, [#!] 25% [#] gezondheid.\n[*][#!]Bloesemmegademon[#]:\n[*][#!] 150% [#] aanval, [#!] 70% [#] gezondheid."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

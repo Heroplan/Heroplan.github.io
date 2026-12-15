@@ -280,7 +280,8 @@
      "lines": [
       "Verursacht 400% Schaden bei allen Gegnern.",
       "Für jeden besiegten Gegner wird der Schaden um 75% erhöht.",
-      "Jeder besiegte Verbündete hat eine Chance von 50%, mit 30% LP wiederbelebt zu werden. (Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, werden ihre LP bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit um -50% reduziert.\n[*]Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, liegt die Chance bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit bei -50%.)",
+      "Jeder besiegte Verbündete hat eine Chance von 50%, mit 35% LP wiederbelebt zu werden. (Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, werden ihre LP bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit um -50% reduziert.\n[*]Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, liegt die Chance bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit bei -50%.)",
+      "Der Wirker regeneriert 1750 LP über 5 Züge.",
       "Fügt [##elementpurple]Schatten[#] zusätzlichen Schaden zu."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Weniger als 40 Bescheidenheit:[#]",
+      "[#!]Weniger als 35 Bescheidenheit:[#]",
       "[*]Verursacht 280% Schaden bei allen Gegnern.",
       "[*]Alle Gegner werfen 3 Züge lang Statuseffektboni auf einen zufälligen Charakter des gegnerischen Teams zurück. (Nur entfernbare Boni werden zurückgeworfen.)",
-      "[*]Alle Verbündeten führen 3 Züge lang Gegenangriffe mit 80% des erlittenen Schadens aus.",
-      "[#!] 40 oder mehr Bescheidenheit:[#]",
+      "[*]Alle Verbündeten führen 3 Züge lang Gegenangriffe mit 90% des erlittenen Schadens aus.",
+      "[#!] 35 oder mehr Bescheidenheit:[#]",
       "[*]Verursacht 320% Schaden bei allen Gegnern.",
       "[*]Alle Gegner werfen 3 Züge lang Statuseffektboni auf einen zufälligen Charakter des gegnerischen Teams zurück. (Nur entfernbare Boni werden zurückgeworfen.)",
-      "[*]Alle Verbündeten führen 3 Züge lang Gegenangriffe mit 110% des erlittenen Schadens aus."
+      "[*]Alle Verbündeten führen 3 Züge lang Gegenangriffe mit 120% des erlittenen Schadens aus."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Weniger als 40 Bescheidenheit:[#]",
+      "[#!]Weniger als 35 Bescheidenheit:[#]",
       "[*]Fügt dem Ziel 440% Schaden zu.",
       "[*]Der Angriff geht durch alle Gegner hindurch, die sich direkt neben einem getroffenen Gegner befinden.",
       "[*]Alle Verbündeten erhalten 30% Manaregeneration für 4 Züge. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)",
-      "[*]Alle Verbündeten aktivieren Steinhaut, wodurch der gesamte Schaden, der dem Verbündeten zugefügt wird, auf 1 gesenkt wird; der Effekt wird jedoch nach 2 Treffern aufgehoben. Dieser Effekt kann nicht entfernt werden.",
-      "[#!] 40 oder mehr Bescheidenheit:[#]",
+      "[*]Alle Verbündeten aktivieren Steinhaut, wodurch der gesamte Schaden, der dem Verbündeten zugefügt wird, auf 1 gesenkt wird; der Effekt wird jedoch nach 3 Treffern aufgehoben. Dieser Effekt kann nicht entfernt werden.",
+      "[#!] 35 oder mehr Bescheidenheit:[#]",
       "[*]Diese Spezialfähigkeit verfehlt ihre Ziele nie.",
       "[*]Fügt dem Ziel 500% Schaden zu.",
       "[*]Der Angriff geht durch alle Gegner hindurch, die sich direkt neben einem getroffenen Gegner befinden.",
       "[*]Alle Verbündeten erhalten 40% Manaregeneration für 4 Züge. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)",
-      "[*]Alle Verbündeten aktivieren Steinhaut, wodurch der gesamte Schaden, der dem Verbündeten zugefügt wird, auf 1 gesenkt wird; der Effekt wird jedoch nach 3 Treffern aufgehoben. Dieser Effekt kann nicht entfernt werden."
+      "[*]Alle Verbündeten aktivieren Steinhaut, wodurch der gesamte Schaden, der dem Verbündeten zugefügt wird, auf 1 gesenkt wird; der Effekt wird jedoch nach 4 Treffern aufgehoben. Dieser Effekt kann nicht entfernt werden."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Anmutige Tänzerin",
-     "text": "Wenn Verbündete [#!]Tanzen[#], wenn dieser Charakter seine Spezialfähigkeit wirkt, wird das Leben aller Verbündeter um [#!] 400 [#] verstärkt. Verstärktes Leben kann die max. LP übersteigen."
+     "text": "Wenn ein Verbündeter [#!]tanzt[#], wird das Leben aller Verbündeten am Ende jeder Runde um [#!] 50 [#] verstärkt. Verstärktes Leben kann die max. LP übersteigen."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Verstärkt das Leben des Wirkers und naher Verbündeter um 1300 mit [#!]Geisteraura[#].\n[*] Für jede entfernte Statusänderung wird der Gesundheitsbonus um [#!] -100 [#] verringert.\n[*] Hartnäckige und nicht säuberbare Statusänderungen werden ebenfalls entfernt.",
-      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Feurigen Glückstanz[#].\n[*][#!]Feuriger Glückstanz[#]\n[**] 50% Angriff.\n[**] Verursachter Schaden wird um 20% erhöht. Gegen [##elementgreen]Natur[#]-Spezialfähigkeiten wirkt der Effekt zu 30%.\n[**] Erlittener Schaden wird um -20% verringert. Gegen [##elementblue]Eis[#]-Spezialfähigkeiten wirkt der Effekt zu -30%.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
+      "Verstärkt das Leben des Wirkers und naher Verbündeter um 1000 mit [#!]Geisteraura[#].\n[*] [#!]Geisteraura[#] entfernt negative Statusänderungen sicher, bevor die Gesundheit erhöht wird, einschließlich hartnäckiger und nicht reinigbarer negativer Statusänderungen.\n[*] Die Gesundheitserhöhung steigt um [#!] +100 [#] für jede beim Verbündeten entfernte negative Statusänderung, bis zu [#!] +300 [#] Gesundheit.",
+      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Glückstanz[#].\n[*][#!]Glückstanz[#]\n[**] 60% Angriff.\n[**] 50% Verteidigung.\n[**] 20% Manaregeneration.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Anmutige Tänzerin",
-     "text": "Wenn Verbündete [#!]Tanzen[#], wenn dieser Charakter seine Spezialfähigkeit wirkt, wird das Leben aller Verbündeter um [#!] 400 [#] verstärkt. Verstärktes Leben kann die max. LP übersteigen."
+     "text": "Wenn ein Verbündeter [#!]tanzt[#], wird das Leben aller Verbündeten am Ende jeder Runde um [#!] 25 [#] verstärkt. Verstärktes Leben kann die max. LP übersteigen."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Verstärkt das Leben des Wirkers und naher Verbündeter um 400 mit [#!]Geisteraura[#].\n[*] Für jede entfernte Statusänderung wird der Gesundheitsbonus um [#!] -40 [#] verringert.\n[*] Hartnäckige und nicht säuberbare Statusänderungen werden ebenfalls entfernt.",
-      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Feurigen Glückstanz[#].\n[*][#!]Feuriger Glückstanz[#]\n[**] 30% Angriff.\n[**] Verursachter Schaden wird um 10% erhöht. Gegen [##elementgreen]Natur[#]-Spezialfähigkeiten wirkt der Effekt zu 15%.\n[**] Erlittener Schaden wird um -10% verringert. Gegen [##elementblue]Eis[#]-Spezialfähigkeiten wirkt der Effekt zu -15%.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
+      "Verstärkt das Leben des Wirkers und naher Verbündeter um 280 mit [#!]Geisteraura[#].\n[*] [#!]Geisteraura[#] entfernt negative Statusänderungen sicher, bevor die Gesundheit erhöht wird, einschließlich hartnäckiger und nicht reinigbarer negativer Statusänderungen.\n[*] Die Gesundheitserhöhung steigt um [#!] +40 [#] für jede beim Verbündeten entfernte negative Statusänderung, bis zu [#!] +120 [#] Gesundheit.",
+      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Glückstanz[#].\n[*][#!]Glückstanz[#]\n[**] 45% Angriff.\n[**] 40% Verteidigung.\n[**] 15% Manaregeneration.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Wilder Tänzer",
-     "text": "Wenn Verbündete [#!]Tanzen[#], verursacht die Spezialfähigkeit dieses Charakters [#!] 30%[#] mehr Schaden."
+     "text": "Wenn ein Verbündeter [#!]tanzt[#], erleiden alle Gegner am Ende jeder Runde [#!] 25 [#] Schaden."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Fügt dem Ziel 400% [#!]Geisterhieb[#]-Schaden zu.\n[*] [#!]Geisterhieb[#] entfernt vor dem Verursachen von Schaden sicher Boni, einschließlich hartnäckiger und nicht bannbarer Boni.\n[*] Für jeden entfernten Bonus wird der Schaden um [#!] -40%[#] reduziert.",
-      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Lebhaften Glückstanz[#].\n[*][#!]Lebhafter Glückstanz[#]\n[**] 40% Verteidigung.\n[**] Verursachter Schaden wird um 15% erhöht. Gegen [##elementblue]Eis[#]-Spezialfähigkeiten wirkt der Effekt zu 20%.\n[**] Erlittener Schaden wird um -15% verringert. Gegen [##elementred]Feuer[#]-Spezialfähigkeiten wirkt der Effekt zu -20%.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
+      "Fügt dem Ziel 280% [#!]Geisterhieb[#]-Schaden zu.\n[*] [#!]Geisterhieb[#] entfernt Boni sicher, bevor Schaden verursacht wird, einschließlich hartnäckiger und nicht aufhebbarer Boni und Tanzeffekte.\n[*] Der Schaden erhöht sich um [#!] +200 [#] für jeden vom Gegner entfernten Bonus, bis zu [#!] +600 [#] Schaden.",
+      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Glückstanz[#].\n[*][#!]Glückstanz[#]\n[**] 45% Angriff.\n[**] 40% Verteidigung.\n[**] 15% Manaregeneration.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Wilder Tänzer",
-     "text": "Wenn Verbündete [#!]Tanzen[#], verursacht die Spezialfähigkeit dieses Charakters [#!] 30%[#] mehr Schaden."
+     "text": "Wenn ein Verbündeter [#!]tanzt[#], erleiden alle Gegner am Ende jeder Runde [#!] 50 [#] Schaden."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Fügt dem Ziel 700% [#!]Geisterhieb[#]-Schaden zu.\n[*] [#!]Geisterhieb[#] entfernt vor dem Verursachen von Schaden sicher Boni, einschließlich hartnäckiger und nicht bannbarer Boni.\n[*] Für jeden entfernten Bonus wird der Schaden um [#!] -50%[#] reduziert.",
-      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Lebhaften Glückstanz[#].\n[*][#!]Lebhafter Glückstanz[#]\n[**] 50% Verteidigung.\n[**] Verursachter Schaden wird um 20% erhöht. Gegen [##elementblue]Eis[#]-Spezialfähigkeiten wirkt der Effekt zu 30%.\n[**] Erlittener Schaden wird um -20% verringert. Gegen [##elementred]Feuer[#]-Spezialfähigkeiten wirkt der Effekt zu -30%.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
+      "Fügt dem Ziel 550% [#!]Geisterhieb[#]-Schaden zu.\n[*] [#!]Geisterhieb[#] entfernt Boni sicher, bevor Schaden verursacht wird, einschließlich hartnäckiger und nicht aufhebbarer Boni und Tanzeffekte.\n[*] Der Schaden erhöht sich um [#!] +500 [#] für jeden vom Gegner entfernten Bonus, bis zu [#!] +1500 [#] Schaden.",
+      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Glückstanz[#].\n[*][#!]Glückstanz[#]\n[**] 60% Angriff.\n[**] 50% Verteidigung.\n[**] 20% Manaregeneration.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Wilder Tänzer",
-     "text": "Wenn Verbündete [#!]Tanzen[#], verursacht die Spezialfähigkeit dieses Charakters [#!] 30%[#] mehr Schaden."
+     "text": "Wenn ein Verbündeter [#!]tanzt[#], erleiden alle Gegner am Ende jeder Runde [#!] 50 [#] Schaden."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Fügt Gegnern am Rand der gegnerischen Formation 500% [#!]Geisterhieb[#]-Schaden zu. Wenn nur ein Gegner übrig ist, wird der Schaden verdoppelt.\n[*] [#!]Geisterhieb[#] entfernt vor dem Verursachen von Schaden sicher Boni, einschließlich hartnäckiger und nicht bannbarer Boni.\n[*] Für jeden entfernten Bonus wird der Schaden um [#!] -60%[#] reduziert.",
-      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Fließenden Glückstanz[#].\n[*][#!]Fließender Glückstanz[#]\n[**] 44% Manaregeneration.\n[**] Verursachter Schaden wird um 20% erhöht. Gegen [##elementred]Feuer[#]-Spezialfähigkeiten wirkt der Effekt zu 30%.\n[**] Erlittener Schaden wird um -20% verringert. Gegen [##elementgreen]natur[#]-Spezialfähigkeiten wirkt der Effekt zu -30%.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
+      "Fügt Gegnern am Rand der gegnerischen Formation 320% [#!]Geisterhieb[#]-Schaden zu. Wenn nur ein Gegner übrig ist, wird der Schaden verdoppelt.\n[*] [#!]Geisterhieb[#] entfernt Boni sicher, bevor Schaden verursacht wird, einschließlich hartnäckiger und nicht aufhebbarer Boni und Tanzeffekte.\n[*] Der Schaden erhöht sich um [#!] +350 [#] für jeden vom Gegner entfernten Bonus, bis zu [#!] +1050 [#] Schaden.",
+      "Verbündete in der Nähe tanzen für 4 Runden den [#!]Glückstanz[#].\n[*][#!]Glückstanz[#]\n[**] 60% Angriff.\n[**] 50% Verteidigung.\n[**] 20% Manaregeneration.\n[*][#!]Glückstänze[#] sind mit anderen Tanzeffekten stapelbar. (Alle bestehenden Statuseffekte, die keine Tanzstatuseffekte sind, werden entfernt, wenn der Statuseffekt „Glückstanz“ hinzugefügt wird.\n[*]Glückstanz gewährt Immunität gegen neue Statuseffekte, die keine Tanzstatuseffekte sind.\n[*]Der Effekt des Glückstanzes kann nicht gebannt werden. Der Effekt wird entfernt, wenn der Wirker besiegt wird.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Rachsüchtiger Spuk",
-     "text": "Wenn dieser Charakter mehr als [#!] 30%[#] seines maximalen Lebens auf einmal verliert, werden die folgenden Effekte aktiviert.\n[*] Dieser Charakter wirkt [#!]Vollständige Entfernung[#] auf sich selbst. ([#!]Vollständige Entfernung[#] entfernt alle Statuseffekte, Stapel und [#!]Wachstum-[#] und [#!]Verfall-[#]Effekte. Entfernt auch Statuseffekte und Stapel, die hartnäckig sind oder sonst nicht entfernt oder gereinigt werden können.)\n[*]Der Wirker wechselt für [#!] 2 [#] Runden in die [#!]Rachsüchtiger-Geist[#]-Form. Am Ende jedes Zugs fügt der Rachsüchtige Geist einem zufälligen Gegner [#!] 350%[#] Schaden zu und entfernt [#!] 1 [#] Bonus. Dieser Effekt ist [#!]hartnäckig[#]. (Solange er in einer [#!]Geisterform[#] ist, kann der Charakter kein Mana erhalten und nicht durch Spezialfähigkeiten geheilt werden, ist aber immun gegen normale Angriffe, Spezialfähigkeiten-Angriffe, Schaden verursachende passive Effekte, Statuseffekte und Stapel.\n[*] Immun gegen neue [#!]Wachstums-[#], [#!]Verwelken[#] und [#!]Wahnsinn[#]-Effekte.\n[*]Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)"
+     "text": "Wenn dieser Charakter mehr als [#!] 30%[#] seines maximalen Lebens auf einmal verliert, werden die folgenden Effekte aktiviert.\n[*] Dieser Charakter wirkt [#!]Vollständige Entfernung[#] auf sich selbst. ([#!]Vollständige Entfernung[#] entfernt alle Statuseffekte, Stapel und [#!]Wachstum-[#] und [#!]Verfall-[#]Effekte. Entfernt auch Statuseffekte und Stapel, die hartnäckig sind oder sonst nicht entfernt oder gereinigt werden können.)\n[*]Der Wirker wechselt für [#!] 2 [#] Runden in die [#!]Rachsüchtiger-Geist[#]-Form. Am Ende jedes Zugs fügt der Rachsüchtige Geist einem zufälligen Gegner [#!] 375%[#] Schaden zu und entfernt [#!] 1 [#] Bonus. Dieser Effekt ist [#!]hartnäckig[#]. (Solange er in einer [#!]Geisterform[#] ist, kann der Charakter kein Mana erhalten und nicht durch Spezialfähigkeiten geheilt werden, ist aber immun gegen normale Angriffe, Spezialfähigkeiten-Angriffe, Schaden verursachende passive Effekte, Statuseffekte und Stapel.\n[*] Immun gegen neue [#!]Wachstums-[#], [#!]Verwelken[#] und [#!]Wahnsinn[#]-Effekte.\n[*]Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Mana-Reduktion widerstehen",
+     "text": "Der Charakter ist immun gegen [#!]Manareduktionen[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Diese Spezialfähigkeit hat eine Chance, [#!]kritische[#] Treffer zu verursachen. (Die Chance, einen kritischen Treffer zu landen, richtet sich nach der allgemeinen kritischen Trefferchance des Helden zum Zeitpunkt, an dem der Schaden verursacht wird. Die Chance beträgt immer mindestens [#!] 1%[#].\n[*]Kritische Treffer, die durch diese Spezialfähigkeit verursacht werden:\n[*]Fügt [#!] 50%[#] mehr Schaden zu.Kritische Treffer verringern das maximale Leben der Gegner. Dieser Effekt ist bei erhöhtem Leben stärker.)",
       "Verursacht 500% Schaden bei allen Gegnern.",
-      "Alle Feinde sind für 5 Züge immun gegen neue Status-Effekt-Buffs und erhalten für jeden versuchten Buff 500 Schaden. Dieser Effekt ist [#!]Stur[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
+      "Alle Feinde sind für 5 Züge immun gegen neue Status-Effekt-Buffs und erhalten für jeden versuchten Buff 600 Schaden. Dieser Effekt ist [#!]Stur[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
       "Wirkt [#!]Vollständige Entfernung[#] auf den Wirker. ([#!]Vollständige Entfernung[#] entfernt alle Statuseffekte, Stapel und [#!]Wachstum-[#] und [#!]Verfall-[#]Effekte. Entfernt auch Statuseffekte und Stapel, die hartnäckig sind oder sonst nicht entfernt oder gereinigt werden können.)",
-      "Der Wirker wechselt für [#!] 2 [#] Runden in die [#!]Rachsüchtiger-Geist[#]-Form.\n[*] Am Ende jedes Zugs fügt der Rachsüchtige Geist einem zufälligen Gegner [#!] 350%[#] Schaden zu und entfernt dessen Stärkungseffekte. Dieser Effekt ist [#!]Hartnäckig[#]. (Solange er in einer [#!]Geisterform[#] ist, kann der Charakter kein Mana erhalten und nicht durch Spezialfähigkeiten geheilt werden, ist aber immun gegen normale Angriffe, Spezialfähigkeiten-Angriffe, Schaden verursachende passive Effekte, Statuseffekte und Stapel.\n[*] Immun gegen neue [#!]Wachstums-[#], [#!]Verwelken[#] und [#!]Wahnsinn[#]-Effekte.\n[*]Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)"
+      "Der Wirker wechselt für [#!] 2 [#] Runden in die [#!]Rachsüchtiger-Geist[#]-Form.\n[*] Am Ende jedes Zugs fügt der Rachsüchtige Geist einem zufälligen Gegner [#!] 375%[#] Schaden zu und entfernt dessen Stärkungseffekte. Dieser Effekt ist [#!]Hartnäckig[#]. (Solange er in einer [#!]Geisterform[#] ist, kann der Charakter kein Mana erhalten und nicht durch Spezialfähigkeiten geheilt werden, ist aber immun gegen normale Angriffe, Spezialfähigkeiten-Angriffe, Schaden verursachende passive Effekte, Statuseffekte und Stapel.\n[*] Immun gegen neue [#!]Wachstums-[#], [#!]Verwelken[#] und [#!]Wahnsinn[#]-Effekte.\n[*]Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 20%[#] Angriff, [#!] 5%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 30%[#] Angriff, [#!] 10%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 90%[#] Angriff, [#!] 30%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 20%[#] Angriff, [#!] 5%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 30%[#] Angriff, [#!] 10%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 90%[#] Angriff, [#!] 30%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Verstärkter Widerstand gegen Spezialfähigkeits-Blockierung",
      "text": "Dieser Charakter ist immun gegen negative Statusänderungen, die die Verwendung von Spezialfähigkeiten verhindern. Außerdem erhält er bei jeder Resistenz [#!] 5%[#] Mana."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Wachstumsreduzierung",
+     "text": "Jedes Mal, wenn dieser Held seine [#!]Spezialfähigkeit[#] wirkt, werden die [#!]Wachstums-[#]Effekte aller Gegner um [#!] -75 [#]% verringert."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Erntet[#] Boni vom Ziel.\n[*][#!]Ernte[#] entfernt 2 Boni, positive Stapel oder Wachstumseffekte sicher von jedem Ziel. Dazu zählen auch hartnäckige Effekte, nicht entfernbare Boni und Tanzeffekte.\n[*]Der Wirker erhält 7% verstärktes Leben für jeden entfernten Effekt. Das verstärkte Leben kann die max. LP übersteigen.\n[*]Durch sicheres Entfernen werden sekundäre Effekte wie Schaden bei Entfernung umgangen. Externe Effekte wie passive Fähigkeiten und Familieneffekte können trotzdem aktiviert werden.\n[*]Wachstumseffekte werden zuerst entfernt. Für alle anderen Effekte gilt: Der letzte wird zuerst entfernt.",
-      "Das Ziel erhält eine [#!]Stinkbombe[#]. Die [#!]Stinkbombe[#] explodiert nach [#!] 3 [#] Zügen und fügt dem Ziel und Verbündeten in der Nähe [#!] 1600 [#] Schaden zu. (Die Stinkbombe explodiert auch dann, wenn sie ersetzt oder das Ziel besiegt wird.)",
+      "Das Ziel erhält eine [#!]Stinkbombe[#]. Die [#!]Stinkbombe[#] explodiert nach [#!] 3 [#] Zügen und fügt dem Ziel und Verbündeten in der Nähe [#!] 1700 [#] Schaden zu. (Die Stinkbombe explodiert auch dann, wenn sie ersetzt oder das Ziel besiegt wird.)",
       "Das Ziel erhält -45% Verteidigung für 3 Züge.",
-      "Verursacht 420% Schaden am Ziel."
+      "Verursacht 440% Schaden am Ziel."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Verursacht 395% Schaden am Ziel und an 5 zufälligen Gegnern.\n[*]Beschwört einen [#!]Setzling-Feind[#] für jeden getroffenen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*] [#!]Setzling-Feind[#]: [#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*] [#!]Spross-Feind[#]: [#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*] [#!]Blüten-Megafeind[#]: [#!] 150%[#] Angriff, [#!] 70%[#] Leben.\n[*]Ein Feind fügt seinem Ziel in jedem Zug Schaden zu. Ein Feind verschwindet, nachdem er Heilung absorbiert hat. Die benötigte Menge an Heilung hängt vom maximalen Leben des Ziels ab.\n[*]Feinde können sich nicht zu Megafeinden entwickeln, wenn es Lakaien desselben Helden gibt.",
+      "Verursacht 395% Schaden am Ziel und an 5 zufälligen Gegnern.\n[*]Beschwört einen [#!]Setzling-Feind[#] für jeden getroffenen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*] [#!]Setzling-Feind[#]: [#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*] [#!]Spross-Feind[#]: [#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*] [#!]Blüten-Megafeind[#]: [#!] 150%[#] Angriff, [#!] 70%[#] Leben.\n[*]Ein Feind fügt seinem Ziel in jedem Zug Schaden zu. Ein Feind verschwindet, nachdem er Heilung absorbiert hat. Die benötigte Menge an Heilung hängt vom maximalen Leben des Ziels ab.\n[*]Feinde können sich nicht zu Megafeinden entwickeln, wenn es Lakaien desselben Helden gibt.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.",
       "Alle getroffenen Ziele erhalten -55% Genauigkeit für 5 Züge. (Die Chance zu verfehlen gilt auch für offensive Spezialfähigkeiten.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 35%[#] Angriff, [#!] 10%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 60%[#] Angriff, [#!] 15%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 120%[#] Angriff, [#!] 50%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 35%[#] Angriff, [#!] 10%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 60%[#] Angriff, [#!] 15%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 120%[#] Angriff, [#!] 50%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Fügt allen Gegnern 330% Schaden zu.\n[*] Fügt zusätzlich 10% Schaden pro negativem Statuseffekt auf Gegnern zu – bis zu 400% Schaden insgesamt.",
-      "Alle Gegner erhalten -30% Verteidigung für 4 Züge.",
-      "Alle Gegner erhalten -30% Angriff für 4 Züge.",
+      "Alle Gegner erhalten -40% Angriff für 4 Züge.",
+      "Alle Gegner erhalten -35% Verteidigung für 4 Züge.",
       "Alle Gegner erhalten -30% Manaregeneration für 4 Züge. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana auf erhaltenen Schaden",
      "text": "[*]Wenn dieser Charakter direkten Schaden durch [#!]Spezialfähigkeiten[#] oder [#!]normale Angriffe[#] erhält, erhält er eine kleine Menge Mana.\n[*]Maximal [#!] 10%[#] Mana pro Zug erhalten."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Stoppt Angriffsketten",
+     "text": "Spezialfähigkeiten mit Ketteneffekten oder mehrfachen Angriffen werden bei diesem Charakter unterbrochen. Freundliche Effekte sind davon nicht betroffen."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Verursacht 310% Schaden bei allen Gegnern.",
       "[#!]Wachstumssegen:[#] Verursacht [#!]2x [#] zusätzlichen Schaden für jeden Punkt des modifizierten Angriffs. (Der zusätzliche Schaden richtet sich nach dem veränderten Angriff des Wirkers zum Zeitpunkt, wenn der Schaden verursacht wird.\n[*]Bis zu maximal [#!] 600 [#] zusätzlicher Schaden.\n[*]Statuseffekte, die den verursachten Schaden beeinflussen, wirken sich auf den zusätzlichen Schaden aus.\n[*]Der Verteidigungsstatus wirkt sich nicht auf den zusätzlichen Schaden aus.\n[*]Statuseffekte, die den Angriffsstatus beeinflussen, wirken sich nicht auf den zusätzlichen Schaden aus.)",
-      "Alle Gegner widerstehen für 4 Züge neuen Lakaien.",
+      "Alle Gegner können mit einer Spezialfähigkeit keine neuen Lakaien beschwören und erleiden 4 Züge lang für jeden Lakaien, den sie zu beschwören versuchen, 400 Schaden.",
       "Alle Verbündeten können ihre Verbündeten oder sich selbst 4 Züge lang nicht wiederbeleben."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Setzling-Beschwörer",
-     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
+     "text": "Beschwört in jedem Zug einen [#!]Setzling-Feind[#] zu einem zufälligen Gegner.\n[*]Der [#!]Setzling-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Spross-Feind[#].\n[*]Der [#!]Spross-Feind[#] entwickelt sich nach 3 Runden zu einem [#!]Blüten-Megafeind[#].\n[*]Feinde können sich nicht zu Mega-Feinden entwickeln, wenn sich Lakaien auf demselben Helden befinden.\n[*]Ein [#!]sich entwickelnder Feind[#] kann einen anderen sich entwickelnden Feind nicht überschreiben.\n[*][#!]Setzling-Feind[#]:\n[*][#!] 50%[#] Angriff, [#!] 20%[#] Leben.\n[*][#!]Spross-Feind[#]:\n[*][#!] 75%[#] Angriff, [#!] 25%[#] Leben.\n[*][#!]Blüten-Megafeind[#]:\n[*][#!] 150%[#] Angriff, [#!] 70%[#] Leben."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

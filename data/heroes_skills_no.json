@@ -280,7 +280,8 @@
      "lines": [
       "Påfører 400% skade på alle fiender.",
       "Skaden øker med 75% for hver beseirede fiende.",
-      "Hver beseirede allierte har en 50% sjanse til å gjenopplives med 30% HP. (Etter at en figur er gjenopplivet av en spesialferdighet, er HP-en til figuren -50% mindre for hver etterfølgende spesialferdighet-gjenoppliving.\n[*]Etter at en figur er gjenopplivet av en spesialferdighet, er sjansen for at figuren gjenopplives -50% for hver etterfølgende spesialferdighet-gjenoppliving.)",
+      "Hver beseirede allierte har en 50% sjanse til å gjenopplives med 35% HP. (Etter at en figur er gjenopplivet av en spesialferdighet, er HP-en til figuren -50% mindre for hver etterfølgende spesialferdighet-gjenoppliving.\n[*]Etter at en figur er gjenopplivet av en spesialferdighet, er sjansen for at figuren gjenopplives -50% for hver etterfølgende spesialferdighet-gjenoppliving.)",
+      "Brukeren regenererer 1750 HP over 5 runder.",
       "Påfører ekstra skade mot [##elementpurple]mørke[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Mindre enn 40 ydmykhet:[#]",
+      "[#!]Mindre enn 35 ydmykhet:[#]",
       "[*]Påfører 280% skade på alle fiender.",
       "[*]Alle fiender reflekterer statustilstand-økninger til en tilfeldig figur på det andre laget i 3 runder. (Kun økninger som kan fjernes, reflekteres.)",
-      "[*]Allierte motangrep med 80% av skaden mottatt i 3 runder.",
-      "[#!] 40 eller mer ydmykhet:[#]",
+      "[*]Allierte motangrep med 90% av skaden mottatt i 3 runder.",
+      "[#!] 35 eller mer ydmykhet:[#]",
       "[*]Påfører 320% skade på alle fiender.",
       "[*]Alle fiender reflekterer statustilstand-økninger til en tilfeldig figur på det andre laget i 3 runder. (Kun økninger som kan fjernes, reflekteres.)",
-      "[*]Allierte motangrep med 110% av skaden mottatt i 3 runder."
+      "[*]Allierte motangrep med 120% av skaden mottatt i 3 runder."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Mindre enn 40 ydmykhet:[#]",
+      "[#!]Mindre enn 35 ydmykhet:[#]",
       "[*]Påfør 440% skade på målet.",
       "[*]Angrepet videreføres gjennom alle fiendene ved siden av en fiende som ble truffet.",
       "[*]Alle allierte får 30% mana-generering i 4 runder. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)",
-      "[*]Alle allierte aktiverer steinhud, noe som reduserer all skade påført den allierte til 1 , men fjernes etter 2 treff. Denne effekten kan ikke fjernes.",
-      "[#!] 40 eller mer ydmykhet:[#]",
+      "[*]Alle allierte aktiverer steinhud, noe som reduserer all skade påført den allierte til 1 , men fjernes etter 3 treff. Denne effekten kan ikke fjernes.",
+      "[#!] 35 eller mer ydmykhet:[#]",
       "[*]Denne spesialferdigheten bommer aldri på målet sitt.",
       "[*]Påfør 500% skade på målet.",
       "[*]Angrepet videreføres gjennom alle fiendene ved siden av en fiende som ble truffet.",
       "[*]Alle allierte får 40% mana-generering i 4 runder. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)",
-      "[*]Alle allierte aktiverer steinhud, noe som reduserer all skade påført den allierte til 1 , men fjernes etter 3 treff. Denne effekten kan ikke fjernes."
+      "[*]Alle allierte aktiverer steinhud, noe som reduserer all skade påført den allierte til 1 , men fjernes etter 4 treff. Denne effekten kan ikke fjernes."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Grasiøs danser",
-     "text": "Hvis noen allierte [#!]danser[#] når denne figuren bruker spesialferdigheten sin, øker helsen til alle allierte med [#!] 400 [#]. Økt helse kan overskride maksimal HP."
+     "text": "Hvis noen allierte [#!]danser[#], øker helsen til alle allierte med [#!] 50 [#] ved slutten av hver runde. Økt helse kan overskride maksimal HP."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Øker helsen til brukeren og allierte i nærheten med 1300 med [#!]åndeaura[#].\n[*] Helseøkningen reduseres med [#!] -100 [#] for hver fjernet lidelse.\n[*] Lidelser som er sta og ikke kan renses bort, fjernes også.",
-      "Allierte i nærheten danser [#!]vill lykkedans[#] i 4 runder.\n[*][#!]Vill lykkedans[#]\n[**] 50% angrep.\n[**] Påført skde økes med 20%. Effekten er 30% mot [##elementgreen]natur[#]-mål.\n[**] Tatt skade reduseres med -20%. Effekten er -30% mot [##elementblue]is[#]-spesialferdigheter.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
+      "Øker helsen til brukeren og allierte i nærheten med 1000 med [#!]åndeaura[#].\n[*] [#!]Åndeaura[#] fjerner statuslidelser på en trygg måte før helsen økes, inkludert sta statuslidelser og statuslidelser som ikke kan renses bort.\n[*] Helseøkningen øker med [#!] +100 [#] for hver lidelse som fjernes fra den allierte, opptil [#!] +300 [#] helse.",
+      "Allierte i nærheten danser [#!]lykkedans[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 60% angrep.\n[**] 50% forsvar.\n[**] 20% mana-generering.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Grasiøs danser",
-     "text": "Hvis noen allierte [#!]danser[#] når denne figuren bruker spesialferdigheten sin, øker helsen til alle allierte med [#!] 400 [#]. Økt helse kan overskride maksimal HP."
+     "text": "Hvis noen allierte [#!]danser[#], øker helsen til alle allierte med [#!] 25 [#] ved slutten av hver runde. Økt helse kan overskride maksimal HP."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Øker helsen til brukeren og allierte i nærheten med 400 med [#!]åndeaura[#].\n[*] Helseøkningen reduseres med [#!] -40 [#] for hver fjernet lidelse.\n[*] Lidelser som er sta og ikke kan renses bort, fjernes også.",
-      "Allierte i nærheten danser [#!]vill lykkedans[#] i 4 runder.\n[*][#!]Vill lykkedans[#]\n[**] 30% angrep.\n[**] Påført skde økes med 10%. Effekten er 15% mot [##elementgreen]natur[#]-mål.\n[**] Tatt skade reduseres med -10%. Effekten er -15% mot [##elementblue]is[#]-spesialferdigheter.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
+      "Øker helsen til brukeren og allierte i nærheten med 280 med [#!]åndeaura[#].\n[*] [#!]Åndeaura[#] fjerner statuslidelser på en trygg måte før helsen økes, inkludert sta statuslidelser og statuslidelser som ikke kan renses bort.\n[*] Helseøkningen øker med [#!] +40 [#] for hver lidelse som fjernes fra den allierte, opptil [#!] +120 [#] helse.",
+      "Allierte i nærheten danser [#!]lykkedans[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 45% angrep.\n[**] 40% forsvar.\n[**] 15% mana-generering.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Vill danser",
-     "text": "Hvis noen allierte [#!]danser[#], gjør denne figurens spesialferdighet [#!] 30%[#] mer skade."
+     "text": "Hvis noen allierte [#!]danser[#], påføres alle fiender [#!] 25 [#] skade ved slutten av hver runde."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Påfører 400% [#!]åndehugg[#]-skade på målet.\n[*] [#!]Åndehugg[#] fjerner økninger på en sikker måte før skaden påføres, inkludert sta økninger og økninger som ikke kan fjernes.\n[*] Skaden reduseres med [#!] -40%[#] for hver fjernet økning.",
-      "Allierte i nærheten danser [#!]vibrerende lykkedans[#] i 4 runder.\n[*][#!]Vibrerende lykkedans[#]\n[**] 40% forsvar.\n[**] Påført skde økes med 15%. Effekten er 20% mot [##elementblue]is[#]-mål.\n[**] Tatt skade reduseres med -15%. Effekten er -20% mot [##elementred]ild[#]-spesialferdigheter.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
+      "Påfører 280% [#!]åndehugg[#]-skade på målet.\n[*] [#!]Åndehugg[#] fjerner økninger på en trygg måte før skaden påføres, inkludert sta økninger, økninger som ikke kan fjernes, og danseeffekter.\n[*] Skaden øker med [#!] +200 [#] for hver økning som fjernes fra fienden, opptil [#!] +600 [#] skade.",
+      "Allierte i nærheten danser [#!]lykkedans[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 45% angrep.\n[**] 40% forsvar.\n[**] 15% mana-generering.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Vill danser",
-     "text": "Hvis noen allierte [#!]danser[#], gjør denne figurens spesialferdighet [#!] 30%[#] mer skade."
+     "text": "Hvis noen allierte [#!]danser[#], påføres alle fiender [#!] 50 [#] skade ved slutten av hver runde."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Påfører 700% [#!]åndehugg[#]-skade på målet.\n[*] [#!]Åndehugg[#] fjerner økninger på en sikker måte før skaden påføres, inkludert sta økninger og økninger som ikke kan fjernes.\n[*] Skaden reduseres med [#!] -50%[#] for hver fjernet økning.",
-      "Allierte i nærheten danser [#!]vibrerende lykkedans[#] i 4 runder.\n[*][#!]Vibrerende lykkedans[#]\n[**] 50% forsvar.\n[**] Påført skde økes med 20%. Effekten er 30% mot [##elementblue]is[#]-mål.\n[**] Tatt skade reduseres med -20%. Effekten er -30% mot [##elementred]ild[#]-spesialferdigheter.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
+      "Påfører 550% [#!]åndehugg[#]-skade på målet.\n[*] [#!]Åndehugg[#] fjerner økninger på en trygg måte før skaden påføres, inkludert sta økninger, økninger som ikke kan fjernes, og danseeffekter.\n[*] Skaden øker med [#!] +500 [#] for hver økning som fjernes fra fienden, opptil [#!] +1500 [#] skade.",
+      "Allierte i nærheten danser [#!]lykkedans[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 60% angrep.\n[**] 50% forsvar.\n[**] 20% mana-generering.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Vill danser",
-     "text": "Hvis noen allierte [#!]danser[#], gjør denne figurens spesialferdighet [#!] 30%[#] mer skade."
+     "text": "Hvis noen allierte [#!]danser[#], påføres alle fiender [#!] 50 [#] skade ved slutten av hver runde."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Gjør 500% [#!]åndehugg[#]-skade på fiendene på kantene av fiendens formasjon. Hvis det bare er én fiende, dobles skaden.\n[*] [#!]Åndehugg[#] fjerner økninger på en sikker måte før skaden påføres, inkludert sta økninger og økninger som ikke kan fjernes.\n[*] Skaden reduseres med [#!] -60%[#] for hver fjernet økning.",
-      "Allierte i nærheten danser [#!]strømmende lykkedans[#] i 4 runder.\n[*][#!]Strømmende lykkedans[#]\n[**] 44% mana-generering.\n[**] Påført skde økes med 20%. Effekten er 30% mot [##elementred]ild[#]-mål.\n[**] Tatt skade reduseres med -20%. Effekten er -30% mot [##elementgreen]natur[#]-spesialferdigheter.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
+      "Gjør 320% [#!]åndehugg[#]-skade på fiendene på kantene av fiendens formasjon. Hvis det bare er én fiende, dobles skaden.\n[*] [#!]Åndehugg[#] fjerner økninger på en trygg måte før skaden påføres, inkludert sta økninger, økninger som ikke kan fjernes, og danseeffekter.\n[*] Skaden øker med [#!] +350 [#] for hver økning som fjernes fra fienden, opptil [#!] +1050 [#] skade.",
+      "Allierte i nærheten danser [#!]lykkedans[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 60% angrep.\n[**] 50% forsvar.\n[**] 20% mana-generering.\n[*][#!]Lykkedanser[#] stables med andre danseeffekter. (Alle eksisterende statuseffekter vil fjernes når en lykkedans-statuseffekt legges til, med unnak av andre dansestatuseffekter.\n[*]Lykkedans gir immunitet mot nye statuseffekter, med unntak av andre dansestatuseffekter.\n[*]Lykkedans kan ikke fjernes. Effekten fjernes når brukeren beseires.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Hevngjerrig hån",
-     "text": "Når denne figuren mister mer enn [#!] 30%[#] av maksimal helse på en gang, aktiveres følgende effekter.\n[*]Denne figuren bruker [#!]full fjerning[#] på seg selv. ([#!]Full fjerning[#] fjerner alle statuseffekter, stabler og [#!]vekst[#]- og [#!]visne[#]-effekter. Fjerner til og med statuseffekter og stabler som ellers er sta, ikke kan fjernes eller ikke kan renses bort.)\n[*]Denne figuren skifter til [#!]hevngjerrig spøkelse[#]-form i [#!] 2 [#] runder. Ved slutten av hver tur vil hevngjerrig spøkelse påføre en tilfeldig fiende [#!] 350%[#] skade og fjerne [#!] 1 [#] økning fra dem. Denne effekten er [#!]sta[#]. (Mens den er i [#!]spøkelseform[#], kan ikke figuren få mana eller helbredes med spesialferdigheter, men er immun mot normale angrep, angrep fra spesialferdigheter, passive som gjør skade, statuseffekter og stabler.\n[*] Immun mot nye [#!]vekst[#]-, [#!]visne[#]- og [#!]galskap[#]-effekter.\n[*]Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)"
+     "text": "Når denne figuren mister mer enn [#!] 30%[#] av maksimal helse på en gang, aktiveres følgende effekter.\n[*]Denne figuren bruker [#!]full fjerning[#] på seg selv. ([#!]Full fjerning[#] fjerner alle statuseffekter, stabler og [#!]vekst[#]- og [#!]visne[#]-effekter. Fjerner til og med statuseffekter og stabler som ellers er sta, ikke kan fjernes eller ikke kan renses bort.)\n[*]Denne figuren skifter til [#!]hevngjerrig spøkelse[#]-form i [#!] 2 [#] runder. Ved slutten av hver tur vil hevngjerrig spøkelse påføre en tilfeldig fiende [#!] 375%[#] skade og fjerne [#!] 1 [#] økning fra dem. Denne effekten er [#!]sta[#]. (Mens den er i [#!]spøkelseform[#], kan ikke figuren få mana eller helbredes med spesialferdigheter, men er immun mot normale angrep, angrep fra spesialferdigheter, passive som gjør skade, statuseffekter og stabler.\n[*] Immun mot nye [#!]vekst[#]-, [#!]visne[#]- og [#!]galskap[#]-effekter.\n[*]Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Motstå direkte manareduksjon",
+     "text": "Denne figuren er immun mot [#!]manareduksjoner[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Denne spesialferdigheten har en sjanse til å påføre [#!]kritiske[#] treff. (Sjansen for å påføre et kritisk treff er basert på heltens generelle fulltreffersjanse når skaden blir gjort. Sjansen er alltid minst [#!] 1%[#].\n[*]Kritiske treff forårsaket av denne spesialferdligheten:\n[*]Påfør [#!] 50%[#] mer skade.Kritiske treff reduserer fiendens maksimale helse. Denne effekten er sterkere mot økt helse.)",
       "Påfører 500% skade på alle fiender.",
-      "Alle fiender er immune mot nye statuseffektøkninger i 5 runder og tar 500 skade for hver forsøkte økning. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
+      "Alle fiender er immune mot nye statuseffektøkninger i 5 runder og tar 600 skade for hver forsøkte økning. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
       "Bruker [#!]full fjerning[#] på brukeren. ([#!]Full fjerning[#] fjerner alle statuseffekter, stabler og [#!]vekst[#]- og [#!]visne[#]-effekter. Fjerner til og med statuseffekter og stabler som ellers er sta, ikke kan fjernes eller ikke kan renses bort.)",
-      "Brukeren skifter til [#!]hevngjerrig spøkelse[#]-form i [#!] 2 [#] runder. Ved slutten av hver tur påfører hevngjerrig spøkelse en tilfeldig fiende [#!] 350%[#] skade og fjerner økninger fra dem. Denne effekten er [#!]sta[#]. (Mens den er i [#!]spøkelseform[#], kan ikke figuren få mana eller helbredes med spesialferdigheter, men er immun mot normale angrep, angrep fra spesialferdigheter, passive som gjør skade, statuseffekter og stabler.\n[*] Immun mot nye [#!]vekst[#]-, [#!]visne[#]- og [#!]galskap[#]-effekter.\n[*]Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)"
+      "Brukeren skifter til [#!]hevngjerrig spøkelse[#]-form i [#!] 2 [#] runder. Ved slutten av hver tur påfører hevngjerrig spøkelse en tilfeldig fiende [#!] 375%[#] skade og fjerner økninger fra dem. Denne effekten er [#!]sta[#]. (Mens den er i [#!]spøkelseform[#], kan ikke figuren få mana eller helbredes med spesialferdigheter, men er immun mot normale angrep, angrep fra spesialferdigheter, passive som gjør skade, statuseffekter og stabler.\n[*] Immun mot nye [#!]vekst[#]-, [#!]visne[#]- og [#!]galskap[#]-effekter.\n[*]Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 20%[#] angrep, [#!] 5%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 30%[#] angrep, [#!] 10%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 90%[#] angrep, [#!] 30%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 20%[#] angrep, [#!] 5%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 30%[#] angrep, [#!] 10%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 90%[#] angrep, [#!] 30%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Styrket motstår blokkering av spesialferdighet",
      "text": "Denne figuren er immun mot statuslidelser som forhindrer bruken av spesialferdigheter. Den får også [#!] 5%[#] mana hver gang den motstår."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Reduser vekst",
+     "text": "Hver gang denne helten bruker en [#!]spesialferdighet[#], reduseres alle fienders [#!]vekst[#]-effekter med [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Innhøster[#] økninger fra målet.\n[*][#!]Innhøsting[#] fjerner trygt 2 økninger, positive stabler eller veksteffekter fra hvert mål. Dette inkluderer sta effekter, økninger som ikke kan fjernes og danseeffekter.\n[*]Brukeren mottar 7% økt helse for hver effekt fjernet. Økt helse kan overskride maksimal HP.\n[*]Trygg fjerning forbigår sekundære effekter, som skade ved fjerning, fra de fjernede statuseffektøkningene. Eksterne effekter, som passive ferdigheter og familieeffekter, kan fortsatt aktiveres.\n[*]Veksteffekter fjernes først. For andre effekter fjernes den siste først.",
-      "Målet får en [#!]skarp bombe[#]. [#!]Skarp bombe[#] eksploderer etter [#!] 3 [#] runder og påfører [#!] 1600 [#] skade på målet og allierte i nærheten. (Den skarpe bomben eksploderer også hvis den erstattes, eller dersom målet beseires.)",
+      "Målet får en [#!]skarp bombe[#]. [#!]Skarp bombe[#] eksploderer etter [#!] 3 [#] runder og påfører [#!] 1700 [#] skade på målet og allierte i nærheten. (Den skarpe bomben eksploderer også hvis den erstattes, eller dersom målet beseires.)",
       "Målet får -45% forsvar i 3 runder.",
-      "Påfører 420% skade på fienden."
+      "Påfører 440% skade på fienden."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Påfører 395% skade på målet og 5 tilfeldige fiender.\n[*]Fremkaller en [#!]frøplante-djevel[#] for hver fiende som blir truffet.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*] [#!]Frøplante-djevel[#]: [#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*] [#!]Knopp-djevel[#]: [#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*] [#!]Blomst-megadjevel[#]: [#!] 150%[#] angrep, [#!] 70%[#] helse.\n[*]En djevel skader målet sitt hver runde. En djevel forsvinner etter å ha absorbert helbredelse. Mengde helbredelse som kreves, avhenger av målets maksimale helse.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.",
+      "Påfører 395% skade på målet og 5 tilfeldige fiender.\n[*]Fremkaller en [#!]frøplante-djevel[#] for hver fiende som blir truffet.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*] [#!]Frøplante-djevel[#]: [#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*] [#!]Knopp-djevel[#]: [#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*] [#!]Blomst-megadjevel[#]: [#!] 150%[#] angrep, [#!] 70%[#] helse.\n[*]En djevel skader målet sitt hver runde. En djevel forsvinner etter å ha absorbert helbredelse. Mengde helbredelse som kreves, avhenger av målets maksimale helse.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.",
       "Alle trufne mål får -55% treffsikkerhet i 5 runder. (Sjansen for å bomme gjelder også offensive spesialferdigheter.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 35%[#] angrep, [#!] 10%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 60%[#] angrep, [#!] 15%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 120%[#] angrep, [#!] 50%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 35%[#] angrep, [#!] 10%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 60%[#] angrep, [#!] 15%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 120%[#] angrep, [#!] 50%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Gjør 330% skade på alle fiender.\n[*]Gjør ytterligere 10% skade for hver statustilstand på fiender, opptil 400% skade totalt.",
-      "Alle fiender får -30% forsvar i 4 runder.",
-      "Alle fiender får -30% angrep i 4 runder.",
+      "Alle fiender får -40% angrep i 4 runder.",
+      "Alle fiender får -35% forsvar i 4 runder.",
       "Alle fiender får -30% mana-generering i 4 runder. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana ved skade tatt",
      "text": "[*]Når denne figuren tar direkte skade fra [#!]spesialferdigheter[#] eller [#!]vanlige angrep[#], får den en liten mengde mana.\n[*] Maksimalt [#!] 10%[#] mana per tur."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Stopp kjedeangrep",
+     "text": "Spesialferdigheter som kjeder eller angriper flere ganger stopper ved denne figuren. Stopper ikke vennskapelige effekter."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Påfører 310% skade på alle fiender.",
       "[#!]Vekstvelsignelse:[#] Påfører [#!]2x [#] ekstra skade for hvert punkt med modifisert angrep. (Ekstra skade er basert på det modifiserte angrepet på bruker når skade påføres.\n[*]Opptil maksimalt [#!] 600 [#] ytterligere ekstra skade.\n[*]Statuseffekter som påvirker skade påført, påvirker ekstra skade.\n[*]Forsvarstall påvirker ikke ekstra skade.\n[*]Statuseffekter som påvirker angrepstall, påvirker ikke ekstra skade.)",
-      "Alle fiender motstår nye undersåtter i 4 runder.",
+      "Alle fiender kan ikke fremkalle nye undersåtter med spesialferdighet og tar 400 skade for hver undersått de prøver å fremkalle i 4 runder.",
       "Alle fiender kan ikke gjenopplive sine allierte eller seg selv i 4 runder."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Fremkalling av frøplante",
-     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
+     "text": "Fremkaller en [#!]frøplante-djevel[#] hver runde til en tilfeldig fiende.\n[*][#!]Frøplante-djevelen[#] utvikler seg til en [#!]knopp-djevel[#] etter 3 runder.\n[*][#!]Knopp-djevelen[#] utvikler seg til en [#!]blomst-megadjevel[#] etter 3 runder.\n[*]Djevler kan ikke utvikle seg til megadjevler hvis det er undersåtter på samme helt.\n[*]En [#!]djevel som utvikler seg[#] kan ikke erstatte en annen djevel som utvikler seg.\n[*][#!]Frøplante-djevel[#]:\n[*][#!] 50%[#] angrep, [#!] 20%[#] helse.\n[*][#!]Knopp-djevel[#]:\n[*][#!] 75%[#] angrep, [#!] 25%[#] helse.\n[*][#!]Blomst-megadjevel[#]:\n[*][#!] 150%[#] angrep, [#!] 70%[#] helse."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

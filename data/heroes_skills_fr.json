@@ -280,7 +280,8 @@
      "lines": [
       "Inflige 400% de dégâts à tous les ennemis.",
       "Les dégâts sont augmentés de 75% pour chaque ennemi vaincu.",
-      "Chaque allié vaincu a 50% de chances de revenir à la vie avec 30% de PV. (Après qu'un personnage est ranimé par une compétence spéciale, les points de vie rendus par toutes les résurrections de compétence spéciale suivantes sont réduits de -50% pour ce personnage.\n[*]Après qu'un personnage est ranimé par une compétence spéciale, les chances de succès de toutes les résurrections de compétence spéciale suivantes sont de -50% pour ce personnage.)",
+      "Chaque allié vaincu a 50% de chances de revenir à la vie avec 35% de PV. (Après qu'un personnage est ranimé par une compétence spéciale, les points de vie rendus par toutes les résurrections de compétence spéciale suivantes sont réduits de -50% pour ce personnage.\n[*]Après qu'un personnage est ranimé par une compétence spéciale, les chances de succès de toutes les résurrections de compétence spéciale suivantes sont de -50% pour ce personnage.)",
+      "Le lanceur récupère 1750 PV sur 5 tours.",
       "Inflige des dégâts supplémentaires contre l'élément [##elementpurple]sombre[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Moins de 40 point(s) d'humilité:[#]",
+      "[#!]Moins de 35 point(s) d'humilité:[#]",
       "[*]Inflige 280% de dégâts à tous les ennemis.",
       "[*]Tous les ennemis renvoient leurs bonus à un personnage aléatoire de l'équipe adverse pendant 3 tours. (Seuls les bonus dissipables sont renvoyés.)",
-      "[*]Tous les alliés ripostent avec 80% des dégâts qu'ils reçoivent pendant 3 tours.",
-      "[#!] 40 point(s) d'humilité ou plus:[#]",
+      "[*]Tous les alliés ripostent avec 90% des dégâts qu'ils reçoivent pendant 3 tours.",
+      "[#!] 35 point(s) d'humilité ou plus:[#]",
       "[*]Inflige 320% de dégâts à tous les ennemis.",
       "[*]Tous les ennemis renvoient leurs bonus à un personnage aléatoire de l'équipe adverse pendant 3 tours. (Seuls les bonus dissipables sont renvoyés.)",
-      "[*]Tous les alliés ripostent avec 110% des dégâts qu'ils reçoivent pendant 3 tours."
+      "[*]Tous les alliés ripostent avec 120% des dégâts qu'ils reçoivent pendant 3 tours."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Moins de 40 point(s) d'humilité:[#]",
+      "[#!]Moins de 35 point(s) d'humilité:[#]",
       "[*]Inflige 440% de dégâts à la cible.",
       "[*]L'attaque s'enchaîne sur tous les ennemis qui sont adjacents à tout ennemi touché.",
       "[*]Tous les alliés reçoivent 30% de génération de mana pour 4 tours. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)",
-      "[*]Tous les alliés activent Peau de pierre, qui réduit à 1 tous les dégâts qui leur sont infligés. L'effet est supprimé après 2 coups. Cet effet ne peut pas être dissipé.",
-      "[#!] 40 point(s) d'humilité ou plus:[#]",
+      "[*]Tous les alliés activent Peau de pierre, qui réduit à 1 tous les dégâts qui leur sont infligés. L'effet est supprimé après 3 coups. Cet effet ne peut pas être dissipé.",
+      "[#!] 35 point(s) d'humilité ou plus:[#]",
       "[*]Cette compétence spéciale ne rate jamais sa cible.",
       "[*]Inflige 500% de dégâts à la cible.",
       "[*]L'attaque s'enchaîne sur tous les ennemis qui sont adjacents à tout ennemi touché.",
       "[*]Tous les alliés reçoivent 40% de génération de mana pour 4 tours. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)",
-      "[*]Tous les alliés activent Peau de pierre, qui réduit à 1 tous les dégâts qui leur sont infligés. L'effet est supprimé après 3 coups. Cet effet ne peut pas être dissipé."
+      "[*]Tous les alliés activent Peau de pierre, qui réduit à 1 tous les dégâts qui leur sont infligés. L'effet est supprimé après 4 coups. Cet effet ne peut pas être dissipé."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Danse gracieuse",
-     "text": "Si des alliés sont en train de [#!]danser[#] lorsque ce personnage utilise sa compétence spéciale, la santé de tous les alliés est boostée de [#!] 400 [#]. Le maximum de PV peut être dépassé."
+     "text": "Si des alliés sont en train de [#!]danser[#], la santé de tous les alliés est boostée de [#!] 50 [#] à la fin de chaque tour. Le maximum de PV peut être dépassé."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Augmente la santé du lanceur et des alliés proches de 1300 avec [#!]Aura spirituelle[#].\n[*] Le bonus de santé est réduit de [#!] -100 [#] pour chaque effet supprimé.\n[*] Les effets négatifs obstinés et non purifiables sont également supprimés.",
-      "Les alliés à proximité dansent la [#!]danse de la fortune ardente[#] pendant 4 tours.\n[*][#!]Danse de fortune ardente[#]\n[**] 50% d'attaque.\n[**] Les dégâts infligés sont augmentés de 20%. L'effet passe à 30% contre les cibles de [##elementgreen]nature[#].\n[**] Les dégâts subis sont réduits de -20%. L'effet passe à -30% contre les compétences spéciales de [##elementblue]glace[#].\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
+      "Augmente la santé du lanceur et des alliés proches de 1000 avec [#!]Aura spirituelle[#].\n[*] [#!]Aura spirituelle[#] retire les effets négatifs de façon sûre avant de booster la santé, y compris les effets obstinés ceux ne pouvant pas être purifiés.\n[*] La santé boostée augmente de [#!] 100 [#] pour chaque effet négatif retiré à l'allié, jusqu'à un maximum de [#!] 300 [#].",
+      "Les alliés à proximité dansent la [#!]danse de la fortune[#] pendant 4 tours.\n[*][#!]Danse de la fortune[#]\n[**] 60% d'attaque.\n[**] 50% de défense.\n[**] 20% de génération de mana.\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Danse gracieuse",
-     "text": "Si des alliés sont en train de [#!]danser[#] lorsque ce personnage utilise sa compétence spéciale, la santé de tous les alliés est boostée de [#!] 400 [#]. Le maximum de PV peut être dépassé."
+     "text": "Si des alliés sont en train de [#!]danser[#], la santé de tous les alliés est boostée de [#!] 25 [#] à la fin de chaque tour. Le maximum de PV peut être dépassé."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Augmente la santé du lanceur et des alliés proches de 400 avec [#!]Aura spirituelle[#].\n[*] Le bonus de santé est réduit de [#!] -40 [#] pour chaque effet supprimé.\n[*] Les effets négatifs obstinés et non purifiables sont également supprimés.",
-      "Les alliés à proximité dansent la [#!]danse de la fortune ardente[#] pendant 4 tours.\n[*][#!]Danse de fortune ardente[#]\n[**] 30% d'attaque.\n[**] Les dégâts infligés sont augmentés de 10%. L'effet passe à 15% contre les cibles de [##elementgreen]nature[#].\n[**] Les dégâts subis sont réduits de -10%. L'effet passe à -15% contre les compétences spéciales de [##elementblue]glace[#].\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
+      "Augmente la santé du lanceur et des alliés proches de 280 avec [#!]Aura spirituelle[#].\n[*] [#!]Aura spirituelle[#] retire les effets négatifs de façon sûre avant de booster la santé, y compris les effets obstinés ceux ne pouvant pas être purifiés.\n[*] La santé boostée augmente de [#!] 40 [#] pour chaque effet négatif retiré à l'allié, jusqu'à un maximum de [#!] 120 [#].",
+      "Les alliés à proximité dansent la [#!]danse de la fortune[#] pendant 4 tours.\n[*][#!]Danse de la fortune[#]\n[**] 45% d'attaque.\n[**] 40% de défense.\n[**] 15% de génération de mana.\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Danse féroce",
-     "text": "Si des alliés sont en train de [#!]danser[#], la compétence spéciale de ce personnage inflige [#!] 30%[#] de dégâts supplémentaires."
+     "text": "Si des alliés sont en train de [#!]danser[#], inflige [#!] 25 [#] points de dégâts à tous les ennemis à la fin de chaque tour."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Inflige 400% de dégâts de [#!]Taillade spirituelle[#] à la cible.\n[*] [#!]Taillade spirituelle[#] retire de façon sûre les bonus avant d'infliger des dégâts, y compris les bonus obstinés et non dissipables.\n[*] Les dégâts sont réduits de [#!] -40%[#] pour chaque bonus supprimé.",
-      "Les alliés à proximité dansent la [#!]danse de la fortune éclatante[#] pendant 4 tours.\n[*][#!]Danse de fortune éclatante[#]\n[**] 40% de défense.\n[**] Les dégâts infligés sont augmentés de 15%. L'effet passe à 20% contre les cibles de [##elementblue]glace[#].\n[**] Les dégâts subis sont réduits de -15%. L'effet passe à -20% contre les compétences spéciales de [##elementred]feu[#].\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
+      "Inflige 280% de dégâts de [#!]Taillade spirituelle[#] à la cible.\n[*] [#!]Taillade spirituelle[#] retire les effets bénéfiques de façon sûre avant d'infliger des dégâts, y compris les effets obstinés et non dissipables, ainsi que les effets de danse.\n[*] Les dégâts augmentent de [#!] 200 [#] points pour chaque effet bénéfique retiré à l'ennemi, jusqu'à un maximum de [#!] 600 [#].",
+      "Les alliés à proximité dansent la [#!]danse de la fortune[#] pendant 4 tours.\n[*][#!]Danse de la fortune[#]\n[**] 45% d'attaque.\n[**] 40% de défense.\n[**] 15% de génération de mana.\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Danse féroce",
-     "text": "Si des alliés sont en train de [#!]danser[#], la compétence spéciale de ce personnage inflige [#!] 30%[#] de dégâts supplémentaires."
+     "text": "Si des alliés sont en train de [#!]danser[#], inflige [#!] 50 [#] points de dégâts à tous les ennemis à la fin de chaque tour."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Inflige 700% de dégâts de [#!]Taillade spirituelle[#] à la cible.\n[*] [#!]Taillade spirituelle[#] retire de façon sûre les bonus avant d'infliger des dégâts, y compris les bonus obstinés et non dissipables.\n[*] Les dégâts sont réduits de [#!] -50%[#] pour chaque bonus supprimé.",
-      "Les alliés à proximité dansent la [#!]danse de la fortune éclatante[#] pendant 4 tours.\n[*][#!]Danse de fortune éclatante[#]\n[**] 50% de défense.\n[**] Les dégâts infligés sont augmentés de 20%. L'effet passe à 30% contre les cibles de [##elementblue]glace[#].\n[**] Les dégâts subis sont réduits de -20%. L'effet passe à -30% contre les compétences spéciales de [##elementred]feu[#].\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
+      "Inflige 550% de dégâts de [#!]Taillade spirituelle[#] à la cible.\n[*] [#!]Taillade spirituelle[#] retire les effets bénéfiques de façon sûre avant d'infliger des dégâts, y compris les effets obstinés et non dissipables, ainsi que les effets de danse.\n[*] Les dégâts augmentent de [#!] 500 [#] points pour chaque effet bénéfique retiré à l'ennemi, jusqu'à un maximum de [#!] 1500 [#].",
+      "Les alliés à proximité dansent la [#!]danse de la fortune[#] pendant 4 tours.\n[*][#!]Danse de la fortune[#]\n[**] 60% d'attaque.\n[**] 50% de défense.\n[**] 20% de génération de mana.\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Danse féroce",
-     "text": "Si des alliés sont en train de [#!]danser[#], la compétence spéciale de ce personnage inflige [#!] 30%[#] de dégâts supplémentaires."
+     "text": "Si des alliés sont en train de [#!]danser[#], inflige [#!] 50 [#] points de dégâts à tous les ennemis à la fin de chaque tour."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Inflige 500% de dégâts de [#!]Taillade spirituelle[#] aux ennemis sur les bords de la formation ennemie. S'il n'y a qu'un seul ennemi, les dégâts sont doublés.\n[*] [#!]Taillade spirituelle[#] retire de façon sûre les bonus avant d'infliger des dégâts, y compris les bonus obstinés et non dissipables.\n[*] Les dégâts sont réduits de [#!] -60%[#] pour chaque bonus supprimé.",
-      "Les alliés à proximité dansent la [#!]danse de la fortune déferlante[#] pendant 4 tours.\n[*][#!]Danse de fortune déferlante[#]\n[**] 44% de génération de mana.\n[**] Les dégâts infligés sont augmentés de 20%. L'effet passe à 30% contre les cibles de [##elementred]feu[#].\n[**] Les dégâts subis sont réduits de -20%. L'effet passe à -30% contre les compétences spéciales de [##elementgreen]nature[#].\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
+      "Inflige 320% de dégâts de [#!]Taillade spirituelle[#] aux ennemis sur les bords de la formation ennemie. S'il n'y a qu'un seul ennemi, les dégâts sont doublés.\n[*] [#!]Taillade spirituelle[#] retire les effets bénéfiques de façon sûre avant d'infliger des dégâts, y compris les effets obstinés et non dissipables, ainsi que les effets de danse.\n[*] Les dégâts augmentent de [#!] 350 [#] points pour chaque effet bénéfique retiré à l'ennemi, jusqu'à un maximum de [#!] 1050 [#].",
+      "Les alliés à proximité dansent la [#!]danse de la fortune[#] pendant 4 tours.\n[*][#!]Danse de la fortune[#]\n[**] 60% d'attaque.\n[**] 50% de défense.\n[**] 20% de génération de mana.\n[*]Les [#!]danses de la fortune[#] se cumulent avec les autres effets de danse. (Les effets appliqués existants sont supprimés lorsqu'un effet de danse de la fortune est ajouté, à l'exception d'autres effets de danse.\n[*]La danse de la fortune confère une immunité aux nouveaux effets appliqués, sauf contre ceux des autres danses.\n[*]L'effet de danse de la fortune ne peut pas être dissipé. L'effet est supprimé lorsque le lanceur est vaincu.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Hantise vengeresse",
-     "text": "Quand ce personnage perd plus de [#!] 30%[#] de ses PV max d'un coup, les effets suivants s'activent.\n[*]Ce personnage lance [#!]Suppression totale[#] sur lui-même. ([#!]Suppression totale[#] supprime tous les effets, les cumuls, la [#!]croissance[#] et le [#!]flétrissement[#]. Supprime même les effets et cumuls qui sont normalement obstinés, non dissipables ou non purifiables.)\n[*]Ce personnage passe en forme de [#!]fantôme vengeur[#] pendant [#!] 2 [#] tours. À la fin de chaque tour, le fantôme vengeur inflige [#!] 350%[#] de dégâts à un ennemi aléatoire et lui dissipe [#!] 1 [#] bonus. Cet effet est [#!]obstiné[#]. (En forme de [#!]fantôme[#], le personnage ne peut ni gagner du mana ni être soigné par les compétences spéciales, mais il est immunisé contre les attaques normales, les attaques de compétence spéciale et les compétences passives, effets et charges infligeant des dégâts.\n[*] Immunité aux nouveaux effets de [#!]croissance[#], de [#!]flétrissement[#] et de [#!]folie[#].\n[*]Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)"
+     "text": "Quand ce personnage perd plus de [#!] 30%[#] de ses PV max d'un coup, les effets suivants s'activent.\n[*]Ce personnage lance [#!]Suppression totale[#] sur lui-même. ([#!]Suppression totale[#] supprime tous les effets, les cumuls, la [#!]croissance[#] et le [#!]flétrissement[#]. Supprime même les effets et cumuls qui sont normalement obstinés, non dissipables ou non purifiables.)\n[*]Ce personnage passe en forme de [#!]fantôme vengeur[#] pendant [#!] 2 [#] tours. À la fin de chaque tour, le fantôme vengeur inflige [#!] 375%[#] de dégâts à un ennemi aléatoire et lui dissipe [#!] 1 [#] bonus. Cet effet est [#!]obstiné[#]. (En forme de [#!]fantôme[#], le personnage ne peut ni gagner du mana ni être soigné par les compétences spéciales, mais il est immunisé contre les attaques normales, les attaques de compétence spéciale et les compétences passives, effets et charges infligeant des dégâts.\n[*] Immunité aux nouveaux effets de [#!]croissance[#], de [#!]flétrissement[#] et de [#!]folie[#].\n[*]Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Résistance à la réduction de mana directe",
+     "text": "Ce personnage est immunisé contre les [#!]réductions de mana[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Cette compétence spéciale a une chance d'infliger des [#!]coups critiques[#]. (Les chances d'infliger un coup critique dépendent des chances de coup critique globales du héros au moment où les dégâts sont infligés. Les chances sont toujours au moins égales à [#!] 1%[#].\n[*]Coups critiques causés par cette compétence spéciale:\n[*]Inflige [#!] 50%[#] de dégâts supplémentaires.Les coups critiques réduisent la santé maximum des ennemis. Cet effet est plus puissant contre la santé boostée.)",
       "Inflige 500% de dégâts à tous les ennemis.",
-      "Tous les ennemis ne peuvent pas recevoir de nouveaux bonus d'effets appliqués pendant 5 tours, et ils subissent 500 points de dégâts à la place de chaque bonus qui leur est conféré. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
+      "Tous les ennemis ne peuvent pas recevoir de nouveaux bonus d'effets appliqués pendant 5 tours, et ils subissent 600 points de dégâts à la place de chaque bonus qui leur est conféré. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
       "Applique [#!]Suppression totale[#] au lanceur. ([#!]Suppression totale[#] supprime tous les effets, les cumuls, la [#!]croissance[#] et le [#!]flétrissement[#]. Supprime même les effets et cumuls qui sont normalement obstinés, non dissipables ou non purifiables.)",
-      "Le lanceur passe en forme de [#!]fantôme vengeur[#] pendant [#!] 2 [#] tours. À la fin de chaque tour, le fantôme vengeur inflige [#!] 350%[#] de dégâts à un ennemi aléatoire et lui dissipe des bonus. Cet effet est [#!]obstiné[#]. (En forme de [#!]fantôme[#], le personnage ne peut ni gagner du mana ni être soigné par les compétences spéciales, mais il est immunisé contre les attaques normales, les attaques de compétence spéciale et les compétences passives, effets et charges infligeant des dégâts.\n[*] Immunité aux nouveaux effets de [#!]croissance[#], de [#!]flétrissement[#] et de [#!]folie[#].\n[*]Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)"
+      "Le lanceur passe en forme de [#!]fantôme vengeur[#] pendant [#!] 2 [#] tours. À la fin de chaque tour, le fantôme vengeur inflige [#!] 375%[#] de dégâts à un ennemi aléatoire et lui dissipe des bonus. Cet effet est [#!]obstiné[#]. (En forme de [#!]fantôme[#], le personnage ne peut ni gagner du mana ni être soigné par les compétences spéciales, mais il est immunisé contre les attaques normales, les attaques de compétence spéciale et les compétences passives, effets et charges infligeant des dégâts.\n[*] Immunité aux nouveaux effets de [#!]croissance[#], de [#!]flétrissement[#] et de [#!]folie[#].\n[*]Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 20%[#] d'attaque, [#!] 5%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 30%[#] d'attaque, [#!] 10%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 90%[#] d'attaque, [#!] 30%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 20%[#] d'attaque, [#!] 5%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 30%[#] d'attaque, [#!] 10%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 90%[#] d'attaque, [#!] 30%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Résistance renforcée au blocage des compétences spéciales",
      "text": "Ce personnage est immunisé contre les effets négatifs qui empêchent d'utiliser les compétences spéciales et reçoit [#!] 5%[#] de mana à chaque fois qu'il résiste."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Croissance réduite",
+     "text": "À chaque fois que ce héros lance sa [#!]compétence spéciale[#], les effets de [#!]croissance[#] de tous les ennemis sont réduits de [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Récolte[#] les bonus de la cible.\n[*]La [#!]récolte[#] supprime de façon sûre 2 bonus, cumuls positifs ou effets de croissance pour chaque cible. Les effets obstinés, les bonus non dissipables et les effets de danse sont également concernés.\n[*]La santé du lanceur est boostée de 7% pour chaque effet supprimé. Le maximum de PV peut être dépassé.\n[*]La suppression sûre contourne les effets secondaires comme les dégâts lors de la suppression. Les effets externes comme les compétences passives et les effets de famille peuvent toujours s'activer.\n[*]Les effets de croissance sont supprimés en premier. Les autres effets sont ensuite supprimés en commençant par le plus récent.",
-      "La cible obtient une [#!]bombe caustique[#]. La [#!]bombe caustique[#] explose au bout de [#!] 3 [#] tours et inflige [#!] 1600 [#] points de dégâts à la cible et aux alliés proches. (La bombe caustique explose également si elle est remplacée ou si la cible est vaincue.)",
+      "La cible obtient une [#!]bombe caustique[#]. La [#!]bombe caustique[#] explose au bout de [#!] 3 [#] tours et inflige [#!] 1700 [#] points de dégâts à la cible et aux alliés proches. (La bombe caustique explose également si elle est remplacée ou si la cible est vaincue.)",
       "La cible reçoit -45% de défense pour 3 tours.",
-      "Inflige 420% de dégâts à la cible."
+      "Inflige 440% de dégâts à la cible."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Inflige 395% de dégâts à la cible et 5 ennemis aléatoires.\n[*]Invoque un [#!]démon plantule[#] pour chaque ennemi touché.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] après 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] après 3 tours.\n[*] [#!]Démon plantule[#]: [#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*] [#!]Démon jeune pousse[#]: [#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*] [#!]Méga démon florissant[#]: [#!] 150%[#] d'attaque, [#!] 70%[#] de santé.\n[*]Les démons infligent des dégâts à leur cible à chaque tour et disparaissent après avoir absorbé une quantité de soins proportionnelle à la santé maximale de la cible.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.",
+      "Inflige 395% de dégâts à la cible et 5 ennemis aléatoires.\n[*]Invoque un [#!]démon plantule[#] pour chaque ennemi touché.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] après 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] après 3 tours.\n[*] [#!]Démon plantule[#]: [#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*] [#!]Démon jeune pousse[#]: [#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*] [#!]Méga démon florissant[#]: [#!] 150%[#] d'attaque, [#!] 70%[#] de santé.\n[*]Les démons infligent des dégâts à leur cible à chaque tour et disparaissent après avoir absorbé une quantité de soins proportionnelle à la santé maximale de la cible.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.",
       "Toutes les cibles touchées reçoivent -55% de précision pendant 5 tours. (Les chances d'échec s'appliquent également aux compétence spéciales offensives.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 35%[#] d'attaque, [#!] 10%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 60%[#] d'attaque, [#!] 15%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 120%[#] d'attaque, [#!] 50%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 35%[#] d'attaque, [#!] 10%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 60%[#] d'attaque, [#!] 15%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 120%[#] d'attaque, [#!] 50%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Inflige 330% de dégâts à tous les ennemis.\n[*]Inflige 10% de dégâts supplémentaires pour chaque effet négatif sur les ennemis, jusqu'à un maximum de 400%.",
-      "Tous les ennemis reçoivent -30% de défense pour 4 tours.",
-      "Tous les ennemis reçoivent -30% d'attaque pendant 4 tours.",
+      "Tous les ennemis reçoivent -40% d'attaque pendant 4 tours.",
+      "Tous les ennemis reçoivent -35% de défense pour 4 tours.",
       "Tous les ennemis reçoivent -30% de génération de mana pour 4 tours. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana sur dégâts reçus",
      "text": "[*]Quand ce personnage subit des dégâts directs de [#!]compétence spéciale[#] ou d'[#!]attaque normale[#], il reçoit une petite quantité de mana.\n[*] Maximum: [#!] 10%[#] par tour."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Fin des attaques enchaînées",
+     "text": "Les compétences spéciales qui s'enchaînent ou attaquent plusieurs fois s'arrêtent sur ce personnage. Cela ne s'applique pas aux effets amicaux."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Inflige 310% de dégâts à tous les ennemis.",
       "[#!]Bienfait de croissance:[#] inflige [#!] 2 fois[#] plus de dégâts supplémentaires pour chaque point d'attaque modifiée. (Les dégâts supplémentaires dépendent de l'attaque modifiée du lanceur au moment où les dégâts sont infligés.\n[*]Jusqu'à [#!] 600 [#] points de dégâts supplémentaires.\n[*]Les effets affectant les dégâts infligés affectent les dégâts supplémentaires.\n[*]La défense n'affecte pas les dégâts supplémentaires.\n[*]Les effets affectant l'attaque n'affectent pas les dégâts supplémentaires.)",
-      "Tous les ennemis résistent aux nouveaux sbires pendant 4 tours.",
+      "Tous les ennemis ne peuvent pas invoquer de nouveaux sbires avec leurs compétences spéciales, et ils subissent 400 dégâts pour chaque sbire qu'ils tentent d'invoquer pendant 4 tours.",
       "Tous les ennemis ne peuvent ressusciter leurs alliés ou eux-mêmes pendant 4 tours."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Invocation de plantule",
-     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
+     "text": "À chaque tour, invoque un [#!]démon plantule[#] pour un ennemi aléatoire.\n[*]Le [#!]démon plantule[#] devient un [#!]démon jeune pousse[#] au bout de 3 tours.\n[*]Le [#!]démon jeune pousse[#] devient un [#!]méga démon florissant[#] au bout de 3 tours.\n[*]Les démons ne peuvent pas évoluer en méga démons si le même héros possède des sbires.\n[*]Un [#!]démon évolutif[#] ne peut pas en remplacer un autre.\n[*][#!]Démon plantule[#]:\n[*][#!] 50%[#] d'attaque, [#!] 20%[#] de santé.\n[*][#!]Démon jeune pousse[#]:\n[*][#!] 75%[#] d'attaque, [#!] 25%[#] de santé.\n[*][#!]Méga démon florissant[#]:\n[*][#!] 150%[#] d'attaque, [#!] 70%[#] de santé."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

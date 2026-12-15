@@ -36865,7 +36865,7 @@
         "baseDefense": 646,
         "manaSpeedId": "dancer",
         "passiveSkills": [
-          "boosted_health_on_any_dancing_ally"
+          "boosted_health_over_time_on_any_dancing_ally"
         ],
         "classType": "Druid",
         "aetherGift": "aether_defense"
@@ -36883,7 +36883,7 @@
         "baseDefense": 633,
         "manaSpeedId": "dancer",
         "passiveSkills": [
-          "dealt_damage_modifier_on_any_dancing_ally"
+          "damage_over_time_on_any_dancing_ally"
         ],
         "classType": "Wizard",
         "aetherGift": "aether_attack"
@@ -36901,7 +36901,7 @@
         "baseDefense": 644,
         "manaSpeedId": "dancer",
         "passiveSkills": [
-          "dealt_damage_modifier_on_any_dancing_ally"
+          "damage_over_time_on_any_dancing_ally"
         ],
         "classType": "Ranger",
         "aetherGift": "aether_dodge"
@@ -36919,7 +36919,7 @@
         "baseDefense": 376,
         "manaSpeedId": "dancer",
         "passiveSkills": [
-          "dealt_damage_modifier_on_any_dancing_ally"
+          "damage_over_time_on_any_dancing_ally_ling_long"
         ],
         "classType": "Fighter",
         "aetherGift": "aether_special_boost"
@@ -36937,7 +36937,7 @@
         "baseDefense": 313,
         "manaSpeedId": "dancer",
         "passiveSkills": [
-          "boosted_health_on_any_dancing_ally"
+          "boosted_health_over_time_on_any_dancing_ally_dragon_kids"
         ],
         "classType": "Cleric",
         "aetherGift": "aether_special_armor"
@@ -39063,7 +39063,8 @@
         "manaSpeedId": "fast",
         "passiveSkills": [
           "summon_seedling_parasite_per_turn_veggie",
-          "resist_special_blocking_with_mana_mayhem"
+          "resist_special_blocking_with_mana_mayhem",
+          "reduce_growth_on_special"
         ],
         "classType": "Monk",
         "aetherGift": "aether_fiend_resist"
@@ -39555,7 +39556,8 @@
         "baseDefense": 712,
         "manaSpeedId": "slow",
         "passiveSkills": [
-          "vengeful_ghost_on_damage_received_weaker"
+          "vengeful_ghost_on_damage_received_weaker_mu_gui",
+          "resist_direct_mana_reductions"
         ],
         "classType": "Paladin",
         "aetherGift": "aether_special_armor"
@@ -40842,7 +40844,8 @@
         "manaSpeedId": "average",
         "passiveSkills": [
           "increased_damage_against_minions_and_mega_minions",
-          "mana_on_damage_received"
+          "mana_on_damage_received",
+          "stop_chain_strikes"
         ],
         "classType": "Cleric",
         "aetherGift": "aether_attack"
@@ -41317,7 +41320,7 @@
       {
         "rarity": 5,
         "specialId": "drink_of_the_divine_dragon",
-        "canBeReceivedDate": "2027-01-11 07:00:00",
+        "canBeReceivedDate": "2200-01-01 07:00:00",
         "origin": "LunarNewYear2026",
         "id": "fortune_bo_qin",
         "element": "Purple",
@@ -51077,5 +51080,5 @@
       }
     ]
   },
-  "charactersConfigId": -1574695933
+  "charactersConfigId": -1636666709
 }

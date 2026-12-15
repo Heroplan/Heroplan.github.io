@@ -280,7 +280,8 @@
      "lines": [
       "Tuottaa 400% vauriota kaikille vihollisille.",
       "Vaurio kasvaa 75% jokaisesta kukistuneesta vihollisesta.",
-      "Jokaisella kukistuneella liittolaisella on 50%:n mahdollisuus saada 30% terveyttä tullessaan elvytetyksi. (Kun hahmo on elvytetty erikoistaidolla, hahmon terveys on -50% pienempi kaikilla myöhemmillä erikoistaitoelvytyksillä.\n[*]Kun hahmo on elvytetty erikoistaidolla, hahmon elvytysmahdollisuus on -50% kaikilla myöhemmillä erikoistaitoelvytyksillä.)",
+      "Jokaisella kukistuneella liittolaisella on 50%:n mahdollisuus saada 35% terveyttä tullessaan elvytetyksi. (Kun hahmo on elvytetty erikoistaidolla, hahmon terveys on -50% pienempi kaikilla myöhemmillä erikoistaitoelvytyksillä.\n[*]Kun hahmo on elvytetty erikoistaidolla, hahmon elvytysmahdollisuus on -50% kaikilla myöhemmillä erikoistaitoelvytyksillä.)",
+      "Loitsija saa 1750 terveyspistettä 5 vuoron aikana.",
       "Tuottaa lisävauriota [##elementpurple]pimeyttä[#] vastaan."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Alle 40 nöyryyttä:[#]",
+      "[#!]Alle 35 nöyryyttä:[#]",
       "[*]Tuottaa 280% vauriota kaikille vihollisille.",
       "[*]Kaikki viholliset heijastavat tehosteet satunnaiselle vastustajaryhmän hahmolle 3 vuoron ajan. (Vain häivytettävät tehosteet heijastetaan.)",
-      "[*]Kaikki liittolaiset tekevät 3 vuoron ajan vastahyökkäyksen, jonka suuruus on 80% heidän kärsimistään vaurioista.",
-      "[#!]Vähintään 40 nöyryyttä:[#]",
+      "[*]Kaikki liittolaiset tekevät 3 vuoron ajan vastahyökkäyksen, jonka suuruus on 90% heidän kärsimistään vaurioista.",
+      "[#!]Vähintään 35 nöyryyttä:[#]",
       "[*]Tuottaa 320% vauriota kaikille vihollisille.",
       "[*]Kaikki viholliset heijastavat tehosteet satunnaiselle vastustajaryhmän hahmolle 3 vuoron ajan. (Vain häivytettävät tehosteet heijastetaan.)",
-      "[*]Kaikki liittolaiset tekevät 3 vuoron ajan vastahyökkäyksen, jonka suuruus on 110% heidän kärsimistään vaurioista."
+      "[*]Kaikki liittolaiset tekevät 3 vuoron ajan vastahyökkäyksen, jonka suuruus on 120% heidän kärsimistään vaurioista."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Alle 40 nöyryyttä:[#]",
+      "[#!]Alle 35 nöyryyttä:[#]",
       "[*]Tuottaa 440% vauriota kohteelle.",
       "[*]Hyökkäys läpäisee ketjussa kaikki osutun vihollisen vieressä olleet viholliset.",
       "[*]Kaikki liittolaiset saavat 30% manatuotantoa 4 vuoron ajaksi. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)",
-      "[*]Kaikki liittolaiset aktivoivat kivinahan, joka laskee kaiken liittolaiselle tuotetun vaurion 1:een, mutta poistuu 2 osuman jälkeen. Vaikutusta ei voi häivyttää.",
-      "[#!]Vähintään 40 nöyryyttä:[#]",
+      "[*]Kaikki liittolaiset aktivoivat kivinahan, joka laskee kaiken liittolaiselle tuotetun vaurion 1:een, mutta poistuu 3 osuman jälkeen. Vaikutusta ei voi häivyttää.",
+      "[#!]Vähintään 35 nöyryyttä:[#]",
       "[*]Tämä erikoistaito osuu aina kohteisiinsa.",
       "[*]Tuottaa 500% vauriota kohteelle.",
       "[*]Hyökkäys läpäisee ketjussa kaikki osutun vihollisen vieressä olleet viholliset.",
       "[*]Kaikki liittolaiset saavat 40% manatuotantoa 4 vuoron ajaksi. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)",
-      "[*]Kaikki liittolaiset aktivoivat kivinahan, joka laskee kaiken liittolaiselle tuotetun vaurion 1:een, mutta poistuu 3 osuman jälkeen. Vaikutusta ei voi häivyttää."
+      "[*]Kaikki liittolaiset aktivoivat kivinahan, joka laskee kaiken liittolaiselle tuotetun vaurion 1:een, mutta poistuu 4 osuman jälkeen. Vaikutusta ei voi häivyttää."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Sulava tanssija",
-     "text": "Jos yksikään liittolainen [#!]tanssii[#], kun tämä hahmo käyttää erikoistaitoaan, se tehostaa kaikkien liittolaisten terveyttä [#!] 400 [#] terveyspisteellä. Tehostettu terveys voi ylittää maksimiterveyden."
+     "text": "Jos yksikään liittolainen [#!]tanssii[#], tehostaa kaikkien liittolaisten terveyttä [#!] 50 [#] terveyspisteellä jokaisen vuoron lopussa. Tehostettu terveys voi ylittää maksimiterveyden."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Tehostaa loitsijan ja lähellä olevien liittolaisten terveyttä 1300 pistettä [#!]henkiauralla[#].\n[*] Terveystehostusta vähennetään [#!] -100 [#] jokaista poistettua vaivaa kohti.\n[*] Myös sitkeät ja ei puhdistettavissa olevat vaivat poistetaan.",
-      "Lähellä olevat liittolaiset tanssivat [#!]tulista onnentanssia[#] 4 vuoron ajan.\n[*][#!]Tulinen onnentanssi[#]\n[**] 50% hyökkäystä.\n[**] Tuotettu vaurio kasvaa 20%. Vaikutus on 30% [##elementgreen]luonto[#]kohteita vastaan.\n[**] Kärsitty vahinko vähenee -20%. Vaikutus on -30% [##elementblue]jään[#] erikoistaitoja vastaan.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
+      "Tehostaa loitsijan ja lähellä olevien liittolaisten terveyttä 1000 pistettä [#!]henkiauralla[#].\n[*] [#!]Henkiaura[#] poistaa turvallisesti vaivat ennen terveyden tehostamista, mukaan lukien sitkeät vaivat ja vaivat, joita ei voi puhdistaa.\n[*] Terveys tehostuu [#!] +100 [#] pisteellä jokaista liittolaiselta poistettua vaivaa kohti, yhteensä enintään [#!] +300 [#] terveyspisteellä.",
+      "Lähellä olevat liittolaiset tanssivat [#!]onnentanssia[#] 4 vuoron ajan.\n[*][#!]Onnentanssi[#]\n[**] 60% hyökkäystä.\n[**] 50% puolustusta.\n[**] 20% manatuotantoa.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Sulava tanssija",
-     "text": "Jos yksikään liittolainen [#!]tanssii[#], kun tämä hahmo käyttää erikoistaitoaan, se tehostaa kaikkien liittolaisten terveyttä [#!] 400 [#] terveyspisteellä. Tehostettu terveys voi ylittää maksimiterveyden."
+     "text": "Jos yksikään liittolainen [#!]tanssii[#], tehostaa kaikkien liittolaisten terveyttä [#!] 25 [#] terveyspisteellä jokaisen vuoron lopussa. Tehostettu terveys voi ylittää maksimiterveyden."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Tehostaa loitsijan ja lähellä olevien liittolaisten terveyttä 400 pistettä [#!]henkiauralla[#].\n[*] Terveystehostusta vähennetään [#!] -40 [#] jokaista poistettua vaivaa kohti.\n[*] Myös sitkeät ja ei puhdistettavissa olevat vaivat poistetaan.",
-      "Lähellä olevat liittolaiset tanssivat [#!]tulista onnentanssia[#] 4 vuoron ajan.\n[*][#!]Tulinen onnentanssi[#]\n[**] 30% hyökkäystä.\n[**] Tuotettu vaurio kasvaa 10%. Vaikutus on 15% [##elementgreen]luonto[#]kohteita vastaan.\n[**] Kärsitty vahinko vähenee -10%. Vaikutus on -15% [##elementblue]jään[#] erikoistaitoja vastaan.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
+      "Tehostaa loitsijan ja lähellä olevien liittolaisten terveyttä 280 pistettä [#!]henkiauralla[#].\n[*] [#!]Henkiaura[#] poistaa turvallisesti vaivat ennen terveyden tehostamista, mukaan lukien sitkeät vaivat ja vaivat, joita ei voi puhdistaa.\n[*] Terveys tehostuu [#!] +40 [#] pisteellä jokaista liittolaiselta poistettua vaivaa kohti, yhteensä enintään [#!] +120 [#] terveyspisteellä.",
+      "Lähellä olevat liittolaiset tanssivat [#!]onnentanssia[#] 4 vuoron ajan.\n[*][#!]Onnentanssi[#]\n[**] 45% hyökkäystä.\n[**] 40% puolustusta.\n[**] 15% manatuotantoa.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Hurja tanssija",
-     "text": "Jos yksikään liittolainen [#!]tanssii[#], tämän hahmon erikoistaito tuottaa [#!] 30%[#] enemmän vauriota."
+     "text": "Jos yksikään liittolainen [#!]tanssii[#], tuottaa [#!] 25 [#] vauriota kaikille vihollisille jokaisen vuoron lopussa."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Tuottaa 400% [#!]henkisivallus[#]vauriota kohteelle.\n[*] [#!]Henkisivallus[#] poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää.\n[*] Vauriosta vähennetään [#!] -40%[#] jokaista poistettua tehostetta kohti.",
-      "Lähellä olevat liittolaiset tanssivat [#!]eloisaa onnentanssia[#] 4 vuoron ajan.\n[*][#!]Eloisa onnentanssi[#]\n[**] 40% puolustusta.\n[**] Tuotettu vaurio kasvaa 15%. Vaikutus on 20% [##elementblue]jää[#]kohteita vastaan.\n[**] Kärsitty vahinko vähenee -15%. Vaikutus on -20% [##elementred]tulen[#] erikoistaitoja vastaan.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
+      "Tuottaa 280% [#!]henkisivallus[#]vauriota kohteelle.\n[*] [#!]Henkisivallus[#] poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää, ja tanssiefektit.\n[*] Vaurio kasvaa [#!] +200 [#] pisteellä jokaista viholliselta poistettua tehostetta kohti, tuottaen yhteensä enintään [#!] +600 [#] vauriota.",
+      "Lähellä olevat liittolaiset tanssivat [#!]onnentanssia[#] 4 vuoron ajan.\n[*][#!]Onnentanssi[#]\n[**] 45% hyökkäystä.\n[**] 40% puolustusta.\n[**] 15% manatuotantoa.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Hurja tanssija",
-     "text": "Jos yksikään liittolainen [#!]tanssii[#], tämän hahmon erikoistaito tuottaa [#!] 30%[#] enemmän vauriota."
+     "text": "Jos yksikään liittolainen [#!]tanssii[#], tuottaa [#!] 50 [#] vauriota kaikille vihollisille jokaisen vuoron lopussa."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Tuottaa 700% [#!]henkisivallus[#]vauriota kohteelle.\n[*] [#!]Henkisivallus[#] poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää.\n[*] Vauriosta vähennetään [#!] -50%[#] jokaista poistettua tehostetta kohti.",
-      "Lähellä olevat liittolaiset tanssivat [#!]eloisaa onnentanssia[#] 4 vuoron ajan.\n[*][#!]Eloisa onnentanssi[#]\n[**] 50% puolustusta.\n[**] Tuotettu vaurio kasvaa 20%. Vaikutus on 30% [##elementblue]jää[#]kohteita vastaan.\n[**] Kärsitty vahinko vähenee -20%. Vaikutus on -30% [##elementred]tulen[#] erikoistaitoja vastaan.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
+      "Tuottaa 550% [#!]henkisivallus[#]vauriota kohteelle.\n[*] [#!]Henkisivallus[#] poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää, ja tanssiefektit.\n[*] Vaurio kasvaa [#!] +500 [#] pisteellä jokaista viholliselta poistettua tehostetta kohti, tuottaen yhteensä enintään [#!] +1500 [#] vauriota.",
+      "Lähellä olevat liittolaiset tanssivat [#!]onnentanssia[#] 4 vuoron ajan.\n[*][#!]Onnentanssi[#]\n[**] 60% hyökkäystä.\n[**] 50% puolustusta.\n[**] 20% manatuotantoa.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Hurja tanssija",
-     "text": "Jos yksikään liittolainen [#!]tanssii[#], tämän hahmon erikoistaito tuottaa [#!] 30%[#] enemmän vauriota."
+     "text": "Jos yksikään liittolainen [#!]tanssii[#], tuottaa [#!] 50 [#] vauriota kaikille vihollisille jokaisen vuoron lopussa."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Tuottaa 500% [#!]henkisivallus[#]vauriota vihollismuodostelman ulkoreunoilla oleville vihollisille. Jos vihollisia on vain yksi, vaurio tuplaantuu.\n[*] [#!]Henkisivallus[#] poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää.\n[*] Vauriosta vähennetään [#!] -60%[#] jokaista poistettua tehostetta kohti.",
-      "Lähellä olevat liittolaiset tanssivat [#!]soljuvaa onnentanssia[#] 4 vuoron ajan.\n[*][#!]Soljuva onnentanssi[#]\n[**] 44% manatuotantoa.\n[**] Tuotettu vaurio kasvaa 20%. Vaikutus on 30% [##elementred]tuli[#]kohteita vastaan.\n[**] Kärsitty vahinko vähenee -20%. Vaikutus on -30% [##elementgreen]luonnon[#] erikoistaitoja vastaan.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
+      "Tuottaa 320% [#!]henkisivallus[#]vauriota vihollismuodostelman ulkoreunoilla oleville vihollisille. Jos vihollisia on vain yksi, vaurio tuplaantuu.\n[*] [#!]Henkisivallus[#] poistaa tehosteet turvallisesti ennen vaurion tuottamista, mukaan lukien sitkeät tehosteet ja tehosteet, joita ei voi häivyttää, ja tanssiefektit.\n[*] Vaurio kasvaa [#!] +350 [#] pisteellä jokaista viholliselta poistettua tehostetta kohti, tuottaen yhteensä enintään [#!] +1050 [#] vauriota.",
+      "Lähellä olevat liittolaiset tanssivat [#!]onnentanssia[#] 4 vuoron ajan.\n[*][#!]Onnentanssi[#]\n[**] 60% hyökkäystä.\n[**] 50% puolustusta.\n[**] 20% manatuotantoa.\n[*][#!]Onnentanssit[#] kasautuvat muiden tanssitilaefektien kanssa. (Kaikki olemassa olevat tilaefektit poistetaan, kun onnentanssi-tilaefekti lisätään, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssi tekee immuuniksi uusille tilaefekteille, muita tanssitilaefektejä lukuun ottamatta.\n[*]Onnentanssin vaikutusta ei voi häivyttää. Vaikutus poistuu, kun loitsija kukistuu.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Kostonhimoista kummittelua",
-     "text": "Kun tämä hahmo menettää kerralla yli [#!] 30%[#] maksimiterveydestään, seuraavat vaikutukset aktivoituvat.\n[*]Tämä hahmo loitsii itseensä [#!]täyden poiston[#]. ([#!]Täysi poisto[#] poistaa kaikki tilaefektit, kasaumat ja [#!]kasvu-[#] ja [#!]näivetys[#]efektit. Poistaa myös tilaefektit ja kasaumat, jotka ovat sitkeitä, tai joita ei voi normaalisti häivyttää tai puhdistaa.)\n[*]Hahmo muuttuu [#!]kostonhimoiseksi haamuksi[#] [#!] 2 [#] vuoron ajaksi. Kostonhimoinen haamu tuottaa jokaisen vuoron lopussa [#!] 350%[#] vauriota satunnaiselle viholliselle ja häivyttää siltä [#!] 1 [#] tehosteen. Tämä vaikutus on [#!]sitkeä[#]. ([#!]Haamuna[#] ollessaan hahmo ei voi saada manaa, eikä häntä voi parantaa erikoistaidoilla, mutta hän on immuuni normaalihyökkäyksille, erikoistaitohyökkäyksille, vauriota tuottaville passiivisille taidoille, tilaefekteille ja kasaumille.\n[*] Immuuni uusille [#!]kasvu-[#] ja [#!]näivetys-[#] ja [#!]hulluus[#]efekteille.\n[*]Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)"
+     "text": "Kun tämä hahmo menettää kerralla yli [#!] 30%[#] maksimiterveydestään, seuraavat vaikutukset aktivoituvat.\n[*]Tämä hahmo loitsii itseensä [#!]täyden poiston[#]. ([#!]Täysi poisto[#] poistaa kaikki tilaefektit, kasaumat ja [#!]kasvu-[#] ja [#!]näivetys[#]efektit. Poistaa myös tilaefektit ja kasaumat, jotka ovat sitkeitä, tai joita ei voi normaalisti häivyttää tai puhdistaa.)\n[*]Hahmo muuttuu [#!]kostonhimoiseksi haamuksi[#] [#!] 2 [#] vuoron ajaksi. Kostonhimoinen haamu tuottaa jokaisen vuoron lopussa [#!] 375%[#] vauriota satunnaiselle viholliselle ja häivyttää siltä [#!] 1 [#] tehosteen. Tämä vaikutus on [#!]sitkeä[#]. ([#!]Haamuna[#] ollessaan hahmo ei voi saada manaa, eikä häntä voi parantaa erikoistaidoilla, mutta hän on immuuni normaalihyökkäyksille, erikoistaitohyökkäyksille, vauriota tuottaville passiivisille taidoille, tilaefekteille ja kasaumille.\n[*] Immuuni uusille [#!]kasvu-[#] ja [#!]näivetys-[#] ja [#!]hulluus[#]efekteille.\n[*]Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Suoran manavähennyksen vastustus",
+     "text": "Hahmo on immuuni [#!]manan vähennyksille[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Tällä erikoistaidolla on mahdollisuus [#!]kriittisiin[#] osumiin. (Mahdollisuus kriittiseen osumaan perustuu sankarin yleiseen kriittisen osuman mahdollisuuteen vauriota tuottaessa. Mahdollisuus on aina vähintään [#!] 1%[#].\n[*]Tämän erikoistaidon kriittiset osumat:\n[*]Tuottaa [#!] 50%[#] enemmän vauriota.Kriittiset osumat vähentävät vihollisten maksimiterveyttä. Vaikutus on suurempi tehostettua terveyttä vastaan.)",
       "Tuottaa 500% vauriota kaikille vihollisille.",
-      "Kaikki viholliset ovat immuuneja uusille tilaefektien tehosteille 5 vuoron ajan ja saavat 500 vauriota jokaisesta yritetystä tehosteesta. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
+      "Kaikki viholliset ovat immuuneja uusille tilaefektien tehosteille 5 vuoron ajan ja saavat 600 vauriota jokaisesta yritetystä tehosteesta. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
       "Loitsii [#!]täyden poiston[#] loitsijaan. ([#!]Täysi poisto[#] poistaa kaikki tilaefektit, kasaumat ja [#!]kasvu-[#] ja [#!]näivetys[#]efektit. Poistaa myös tilaefektit ja kasaumat, jotka ovat sitkeitä, tai joita ei voi normaalisti häivyttää tai puhdistaa.)",
-      "Loitsija muuttuu [#!]kostonhimoiseksi haamuksi[#] [#!] 2 [#] vuoron ajaksi. Kostonhimoinen haamu tuottaa jokaisen vuoron lopussa [#!] 350%[#] vauriota satunnaiselle viholliselle ja häivyttää siltä tehosteita. Tämä vaikutus on [#!]sitkeä[#]. ([#!]Haamuna[#] ollessaan hahmo ei voi saada manaa, eikä häntä voi parantaa erikoistaidoilla, mutta hän on immuuni normaalihyökkäyksille, erikoistaitohyökkäyksille, vauriota tuottaville passiivisille taidoille, tilaefekteille ja kasaumille.\n[*] Immuuni uusille [#!]kasvu-[#] ja [#!]näivetys-[#] ja [#!]hulluus[#]efekteille.\n[*]Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)"
+      "Loitsija muuttuu [#!]kostonhimoiseksi haamuksi[#] [#!] 2 [#] vuoron ajaksi. Kostonhimoinen haamu tuottaa jokaisen vuoron lopussa [#!] 375%[#] vauriota satunnaiselle viholliselle ja häivyttää siltä tehosteita. Tämä vaikutus on [#!]sitkeä[#]. ([#!]Haamuna[#] ollessaan hahmo ei voi saada manaa, eikä häntä voi parantaa erikoistaidoilla, mutta hän on immuuni normaalihyökkäyksille, erikoistaitohyökkäyksille, vauriota tuottaville passiivisille taidoille, tilaefekteille ja kasaumille.\n[*] Immuuni uusille [#!]kasvu-[#] ja [#!]näivetys-[#] ja [#!]hulluus[#]efekteille.\n[*]Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 20%[#] hyökkäystä, [#!] 5%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 30%[#] hyökkäystä, [#!] 10%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 90%[#] hyökkäystä, [#!] 30%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 20%[#] hyökkäystä, [#!] 5%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 30%[#] hyökkäystä, [#!] 10%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 90%[#] hyökkäystä, [#!] 30%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Erikoistaitojen eston voimakas vastustus",
      "text": "Hahmo on immuuni erikoistaitojen käytön estäville vaivoille. Lisäksi hän saa [#!] 5%[#] manaa jokaisesta vastustuskerrasta."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Kasvun vähennys",
+     "text": "Aina kun tämä sankari käyttää [#!]erikoistaitoaan[#], kaikkien vihollisten [#!]kasvu[#]efektit laskevat [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Kerää[#] tehosteita kohteelta.\n[*][#!]Sadonkorjuu[#] poistaa kultakin kohteelta turvallisesti 2 tehostetta, positiivista kasaumaa tai kasvuefektiä. Tämä koskee myös sitkeitä efektejä, tehosteita, joita ei voi häivyttää, sekä tanssitilaefektejä.\n[*]Loitsija saa 7% tehostettua terveyttä jokaisesta poistetusta efektistä. Tehostettu terveys voi ylittää maksimiterveyden.\n[*]Turvallinen poisto ohittaa poistettujen tilaefektitehosteiden toissijaiset efektit, kuten poistosta johtuvan vaurion. Ulkoiset efektit, kuten passiiviset taidot ja perhevaikutukset, voivat silti aktivoitua.\n[*]Kasvuefektit poistetaan ensin. Muista efekteistä uusin poistetaan ensin.",
-      "Kohde saa [#!]hajupommin[#]. [#!]Hajupommi[#] räjähtää [#!] 3 [#] vuoron jälkeen ja tuottaa [#!] 1600 [#] vauriota kohteelle ja lähellä oleville liittolaisille. (Hajupommi räjähtää myös silloin, jos se korvataan tai jos kohde kukistuu.)",
+      "Kohde saa [#!]hajupommin[#]. [#!]Hajupommi[#] räjähtää [#!] 3 [#] vuoron jälkeen ja tuottaa [#!] 1700 [#] vauriota kohteelle ja lähellä oleville liittolaisille. (Hajupommi räjähtää myös silloin, jos se korvataan tai jos kohde kukistuu.)",
       "Kohde saa -45% puolustusta 3 vuoron ajaksi.",
-      "Tuottaa 420% vauriota kohteelle."
+      "Tuottaa 440% vauriota kohteelle."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Tuottaa 395% vauriota kohteelle ja 5 satunnaisille vihollisille.\n[*]Kutsuu [#!]siementaimiriiviön[#] jokaiselle osutulle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*] [#!]Siementaimiriiviö[#]: [#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*] [#!]Taimiriiviö[#]: [#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*] [#!]Kukkiva megariiviö[#]: [#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä.\n[*]Riiviö vaurioittaa kohdettaan joka vuorolla. Riiviö katoaa imettyään parannusta. Tarvittavan parannuksen määrä riippuu kohteen maksimiterveydestä.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.",
+      "Tuottaa 395% vauriota kohteelle ja 5 satunnaisille vihollisille.\n[*]Kutsuu [#!]siementaimiriiviön[#] jokaiselle osutulle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*] [#!]Siementaimiriiviö[#]: [#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*] [#!]Taimiriiviö[#]: [#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*] [#!]Kukkiva megariiviö[#]: [#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä.\n[*]Riiviö vaurioittaa kohdettaan joka vuorolla. Riiviö katoaa imettyään parannusta. Tarvittavan parannuksen määrä riippuu kohteen maksimiterveydestä.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.",
       "Kaikki osutut kohteet saavat -55% tarkkuutta 5 vuoron ajaksi. (Myös hyökkäävät erikoistaidot voivat mennä ohi.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 35%[#] hyökkäystä, [#!] 10%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 60%[#] hyökkäystä, [#!] 15%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 120%[#] hyökkäystä, [#!] 50%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 35%[#] hyökkäystä, [#!] 10%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 60%[#] hyökkäystä, [#!] 15%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 120%[#] hyökkäystä, [#!] 50%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Tuottaa 330% vauriota kaikille vihollisille.\n[*]Tuottaa 10% lisävauriota vihollisten jokaista vaivaa kohti. Yhteisvaurio on enintään 400%.",
-      "Kaikki viholliset saavat -30% puolustusta 4 vuoron ajaksi.",
-      "Kaikki viholliset saavat -30% hyökkäystä 4 vuoron ajaksi.",
+      "Kaikki viholliset saavat -40% hyökkäystä 4 vuoron ajaksi.",
+      "Kaikki viholliset saavat -35% puolustusta 4 vuoron ajaksi.",
       "Kaikki viholliset saavat -30% manatuotantoa 4 vuoron ajaksi. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Manaa kärsitystä vauriosta",
      "text": "[*]Kun tämä hahmo kärsii suoraa vauriota [#!]erikoistaidoista[#] tai [#!]normaaleista hyökkäyksistä[#], hän saa pienen määrän manaa.\n[*] Enintään [#!] 10%[#] manaa vuorossa."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Hyökkäysketjujen pysäytys",
+     "text": "Erikoistaidot, jotka ketjuttuvat tai iskevät useita kertoja, pysähtyvät tähän hahmoon. Ei vaikuta hyödyllisiin efekteihin."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Tuottaa 310% vauriota kaikille vihollisille.",
       "[#!]Kasvusiunaus:[#] Tuottaa [#!]2x [#] lisävauriota jokaista muokattua hyökkäyspistettä kohti. (Lisävaurio perustuu loitsijan mukautettuun hyökkäykseen vaurion tekohetkellä.\n[*]Yhteensä enintään [#!] 600 [#] lisävauriota.\n[*]Tuotettuun vaurioon vaikuttavat tilaefektit vaikuttavat myös lisävaurioon.\n[*]Puolustusominaisuus ei vaikuta lisävaurioon.\n[*]Hyökkäysominaisuuteen vaikuttavat tilaefektit eivät vaikuta lisävaurioon.)",
-      "Kaikki viholliset vastustavat uusia käskyläisiä 4 vuoron ajan.",
+      "Viholliset eivät voi kutsua uusia käskyläisiä erikoistaidolla ja kärsivät 400 vauriota jokaisesta käskyläisestä, jonka ne yrittävät kutsua. Vaikutukset kestävät 4 vuoron ajan.",
       "Viholliset eivät voi elvyttää liittolaisiaan tai itseään 4 vuoron aikana."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Siementaimien kutsuja",
-     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
+     "text": "Kutsuu joka vuorolla [#!]siementaimiriiviön[#] satunnaiselle viholliselle.\n[*][#!]Siementaimiriiviö[#] kehittyy [#!]taimiriiviöksi[#] 3 vuoron jälkeen.\n[*][#!]Taimiriiviö[#] kehittyy [#!]kukkivaksi megariiviöksi[#] 3 vuoron jälkeen.\n[*]Riiviöt eivät voi kehittyä megariiviöiksi, jos samalla sankarilla on käskyläisiä.\n[*][#!]Kehittyvä riiviö[#] ei voi korvata toista kehittyvää riiviötä.\n[*][#!]Siementaimiriiviö[#]:\n[*][#!] 50%[#] hyökkäystä, [#!] 20%[#] terveyttä.\n[*][#!]Taimiriiviö[#]:\n[*][#!] 75%[#] hyökkäystä, [#!] 25%[#] terveyttä.\n[*][#!]Kukkiva megariiviö[#]:\n[*][#!] 150%[#] hyökkäystä, [#!] 70%[#] terveyttä."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

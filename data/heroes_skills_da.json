@@ -280,7 +280,8 @@
      "lines": [
       "Giver 400% i skade til alle fjender.",
       "Skaden øges med 75% pr. besejret fjende.",
-      "Hver besejret allieret har en 50% chance for at blive genoplivet med 30% HP. (Når en figur er blevet genoplivet med en særlig evne, er vedkommendes HP -50% mindre for hver efterfølgende genoplivelse med en særlig evne.\n[*]Når en figur er blevet genoplivet med en særlig evne, er chancen for at de bliver genoplivet -50% for hver efterfølgende genoplivelse med en særlig evne.)",
+      "Hver besejret allieret har en 50% chance for at blive genoplivet med 35% HP. (Når en figur er blevet genoplivet med en særlig evne, er vedkommendes HP -50% mindre for hver efterfølgende genoplivelse med en særlig evne.\n[*]Når en figur er blevet genoplivet med en særlig evne, er chancen for at de bliver genoplivet -50% for hver efterfølgende genoplivelse med en særlig evne.)",
+      "Kasteren regenererer 1750 HP i 5 runder.",
       "Giver ekstra skade mod [##elementpurple]mørk[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Mindre end 40 ydmyghed:[#]",
+      "[#!]Mindre end 35 ydmyghed:[#]",
       "[*]Giver 280% i skade til alle fjender.",
       "[*]Alle fjender sender statuseffektbuffere tilbage mod en tilfældig figur på modstanderholdet i 3 runder. (Kun buffere, som kan fjernes, tilbagekastes.)",
-      "[*]Alle allierede udfører modangreb med 80% af den modtagne skade i 3 runder.",
-      "[#!] 40 eller mere ydmyghed:[#]",
+      "[*]Alle allierede udfører modangreb med 90% af den modtagne skade i 3 runder.",
+      "[#!] 35 eller mere ydmyghed:[#]",
       "[*]Giver 320% i skade til alle fjender.",
       "[*]Alle fjender sender statuseffektbuffere tilbage mod en tilfældig figur på modstanderholdet i 3 runder. (Kun buffere, som kan fjernes, tilbagekastes.)",
-      "[*]Alle allierede udfører modangreb med 110% af den modtagne skade i 3 runder."
+      "[*]Alle allierede udfører modangreb med 120% af den modtagne skade i 3 runder."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Mindre end 40 ydmyghed:[#]",
+      "[#!]Mindre end 35 ydmyghed:[#]",
       "[*]Giver 440% skade til målet.",
       "[*]Angrebet går gennem alle de fjender, der står ved siden af en ramt fjende.",
       "[*]Alle allierede gendanner 30% mana i 4 runder. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)",
-      "[*]Alle allierede aktiverer Stenhud, som sænker al skade forvoldt på den allierede til 1 , men fjernes efter 2 slag. Denne effekt kan ikke ophæves.",
-      "[#!] 40 eller mere ydmyghed:[#]",
+      "[*]Alle allierede aktiverer Stenhud, som sænker al skade forvoldt på den allierede til 1 , men fjernes efter 3 slag. Denne effekt kan ikke ophæves.",
+      "[#!] 35 eller mere ydmyghed:[#]",
       "[*]Denne særlige egenskab rammer aldrig ved siden af.",
       "[*]Giver 500% skade til målet.",
       "[*]Angrebet går gennem alle de fjender, der står ved siden af en ramt fjende.",
       "[*]Alle allierede gendanner 40% mana i 4 runder. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)",
-      "[*]Alle allierede aktiverer Stenhud, som sænker al skade forvoldt på den allierede til 1 , men fjernes efter 3 slag. Denne effekt kan ikke ophæves."
+      "[*]Alle allierede aktiverer Stenhud, som sænker al skade forvoldt på den allierede til 1 , men fjernes efter 4 slag. Denne effekt kan ikke ophæves."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Yndefuld danser",
-     "text": "Hvis allierede [#!]danser[#], når denne figur kaster sin særlige egenskab, forøger det alle allieredes helbred med [#!] 400 [#]. Boostet helbred kan overstige maks. HP."
+     "text": "Hvis allierede [#!]danser[#], forøger det alle allieredes helbred med [#!] 50 [#] i slutningen af hver runde. Boostet helbred kan overstige maks. HP."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Øger helbredet for kasteren og allierede i nærheden med 1300 med [#!]Åndsaura[#].\n[*] Helbredsbonussen reduceres med [#!] -100 [#] for hver fjernet lidelse.\n[*] Stædige og uophævelige lidelser fjernes også.",
-      "Allierede i nærheden danser [#!]Fiery Fortune-dansen[#] i 4 runder.\n[*][#!]Fiery Fortune-dansen[#]\n[**] 50% angreb.\n[**] Forvoldt skade øges med 20%. Effekten er 30% mod [##elementgreen]natur[#]-mål.\n[**] Modtaget skade reduceres med -20%. Effekten er -30% mod særlige [##elementblue]is[#]-egenskaber.\n[*][#!]Lykkedanse[#] lægges sammen med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
+      "Øger helbredet for kasteren og allierede i nærheden med 1000 med [#!]Åndsaura[#].\n[*] [#!]Åndsaura[#] fjerner på sikker vis statuslidelser, før den øger helbredet, inklusive stædige og uophævelige statuslidelser.\n[*] Helbredsboostet øges med [#!] +100 [#] for hver lidelse, der fjernes fra den allierede; op til [#!] +300 [#] helbred.",
+      "Allierede i nærheden danser [#!]Lykkedansen[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 60% angreb.\n[**] 50% forsvar.\n[**] 20% managendannelse.\n[*][#!]Lykkedanse[#] er kumulative med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Yndefuld danser",
-     "text": "Hvis allierede [#!]danser[#], når denne figur kaster sin særlige egenskab, forøger det alle allieredes helbred med [#!] 400 [#]. Boostet helbred kan overstige maks. HP."
+     "text": "Hvis allierede [#!]danser[#], forøger det alle allieredes helbred med [#!] 25 [#] i slutningen af hver runde. Boostet helbred kan overstige maks. HP."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Øger helbredet for kasteren og allierede i nærheden med 400 med [#!]Åndsaura[#].\n[*] Helbredsbonussen reduceres med [#!] -40 [#] for hver fjernet lidelse.\n[*] Stædige og uophævelige lidelser fjernes også.",
-      "Allierede i nærheden danser [#!]Fiery Fortune-dansen[#] i 4 runder.\n[*][#!]Fiery Fortune-dansen[#]\n[**] 30% angreb.\n[**] Forvoldt skade øges med 10%. Effekten er 15% mod [##elementgreen]natur[#]-mål.\n[**] Modtaget skade reduceres med -10%. Effekten er -15% mod særlige [##elementblue]is[#]-egenskaber.\n[*][#!]Lykkedanse[#] lægges sammen med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
+      "Øger helbredet for kasteren og allierede i nærheden med 280 med [#!]Åndsaura[#].\n[*] [#!]Åndsaura[#] fjerner på sikker vis statuslidelser, før den øger helbredet, inklusive stædige og uophævelige statuslidelser.\n[*] Helbredsboostet øges med [#!] +40 [#] for hver lidelse, der fjernes fra den allierede; op til [#!] +120 [#] helbred.",
+      "Allierede i nærheden danser [#!]Lykkedansen[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 45% angreb.\n[**] 40% forsvar.\n[**] 15% managendannelse.\n[*][#!]Lykkedanse[#] er kumulative med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Vild danser",
-     "text": "Hvis en allieret [#!]danser[#], forvolder denne figurs særlige egenskab [#!] 30%[#] mere skade."
+     "text": "Hvis allierede [#!]danser[#], påfører det [#!] 25 [#] skade til alle fjender ved slutningen af hver runde."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Gør 400% [#!]åndehug[#]-skade på målet.\n[*] [#!]Åndehug[#] fjerner sikkert buffere, før de gør skade, inklusive stædige og uophævelige buffere.\n[*] Skade reduceres med [#!] -40%[#] for hver fjernet buffer.",
-      "Allierede i nærheden danser [#!]Vibrant Fortune-dansen[#] i 4 runder.\n[*][#!]Vibrant Fortune-dansen[#]\n[**] 40% forsvar.\n[**] Forvoldt skade øges med 15%. Effekten er 20% mod [##elementblue]is[#]-mål.\n[**] Modtaget skade reduceres med -15%. Effekten er -20% mod særlige [##elementred]ild[#]-egenskaber.\n[*][#!]Lykkedanse[#] lægges sammen med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
+      "Gør 280% [#!]åndehug[#]-skade på målet.\n[*] [#!]Åndehug[#] fjerner på sikker vis buffere, før det gør skade, inklusive stædige og uophævelige buffere samt danseeffekter.\n[*] Skaden øges med [#!] +200 [#] for hver buffer, der fjernes fra fjenden; op til [#!] +600 [#] skade.",
+      "Allierede i nærheden danser [#!]Lykkedansen[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 45% angreb.\n[**] 40% forsvar.\n[**] 15% managendannelse.\n[*][#!]Lykkedanse[#] er kumulative med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Vild danser",
-     "text": "Hvis en allieret [#!]danser[#], forvolder denne figurs særlige egenskab [#!] 30%[#] mere skade."
+     "text": "Hvis allierede [#!]danser[#], påfører det [#!] 50 [#] skade til alle fjender ved slutningen af hver runde."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Gør 700% [#!]åndehug[#]-skade på målet.\n[*] [#!]Åndehug[#] fjerner sikkert buffere, før de gør skade, inklusive stædige og uophævelige buffere.\n[*] Skade reduceres med [#!] -50%[#] for hver fjernet buffer.",
-      "Allierede i nærheden danser [#!]Vibrant Fortune-dansen[#] i 4 runder.\n[*][#!]Vibrant Fortune-dansen[#]\n[**] 50% forsvar.\n[**] Forvoldt skade øges med 20%. Effekten er 30% mod [##elementblue]is[#]-mål.\n[**] Modtaget skade reduceres med -20%. Effekten er -30% mod særlige [##elementred]ild[#]-egenskaber.\n[*][#!]Lykkedanse[#] lægges sammen med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
+      "Gør 550% [#!]åndehug[#]-skade på målet.\n[*] [#!]Åndehug[#] fjerner på sikker vis buffere, før det gør skade, inklusive stædige og uophævelige buffere samt danseeffekter.\n[*] Skaden øges med [#!] +500 [#] for hver buffer, der fjernes fra fjenden; op til [#!] +1500 [#] skade.",
+      "Allierede i nærheden danser [#!]Lykkedansen[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 60% angreb.\n[**] 50% forsvar.\n[**] 20% managendannelse.\n[*][#!]Lykkedanse[#] er kumulative med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Vild danser",
-     "text": "Hvis en allieret [#!]danser[#], forvolder denne figurs særlige egenskab [#!] 30%[#] mere skade."
+     "text": "Hvis allierede [#!]danser[#], påfører det [#!] 50 [#] skade til alle fjender ved slutningen af hver runde."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Gør 500% [#!]Åndehug[#]-skade på fjenderne i udkanten af fjendeformationen. Hvis der kun er en enkelt fjende, fordobles skaden.\n[*] [#!]Åndehug[#] fjerner sikkert buffere, før de gør skade, inklusive stædige og uophævelige buffere.\n[*] Skade reduceres med [#!] -60%[#] for hver fjernet buffer.",
-      "Allierede i nærheden danser [#!]Flowing Fortune-dansen[#] i 4 runder.\n[*][#!]Flowing Fortune-dansen[#]\n[**] 44% managendannelse.\n[**] Forvoldt skade øges med 20%. Effekten er 30% mod [##elementred]ild[#]-mål.\n[**] Modtaget skade reduceres med -20%. Effekten er -30% mod særlige [##elementgreen]natur[#]-egenskaber.\n[*][#!]Lykkedanse[#] lægges sammen med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
+      "Gør 320% [#!]Åndehug[#]-skade på fjenderne i udkanten af fjendeformationen. Hvis der kun er en enkelt fjende, fordobles skaden.\n[*] [#!]Åndehug[#] fjerner på sikker vis buffere, før det gør skade, inklusive stædige og uophævelige buffere samt danseeffekter.\n[*] Skaden øges med [#!] +350 [#] for hver buffer, der fjernes fra fjenden; op til [#!] +1050 [#] skade.",
+      "Allierede i nærheden danser [#!]Lykkedansen[#] i 4 runder.\n[*][#!]Lykkedans[#]\n[**] 60% angreb.\n[**] 50% forsvar.\n[**] 20% managendannelse.\n[*][#!]Lykkedanse[#] er kumulative med andre danseeffekter. (Alle eksisterende statuseffekter fjernes, når Fortune Dance-statuseffekten tilføjes, undtagen andre dansestatuseffekter.\n[*]Lykkedans giver immunitet over for nye statuseffekter, undtagen andre dansestatuseffekter.\n[*]Lykkedans-effekten kan ikke fjernes. Effekten fjernes, når kasteren besejres.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Hævngerrig forfølgelse",
-     "text": "Når denne figur mister mere end [#!] 30%[#] af dens maks. helbred på én gang, aktiveres følgende effekter.\n[*]Denne figur kaster [#!]fuld fjernelse[#] på sig selv. ([#!]Fuld fjernelse[#] fjerner alle status-, kumulative, [#!]vækst-[#] og [#!]visne-[#]effekter. Det fjerner endda status- og kumulative effekter, der normalt er stædige, uophævelige eller ikke kan ryddes.)\n[*]Denne figur tager form som det [#!]hævngerrige spøgelse[#] i [#!] 2 [#] runder. I slutningen af hver runde gør det hævngerrige spøgelse [#!] 350%[#] skade på en tilfældig fjende, og det ophæver [#!] 1 [#] af vedkommendes buffere. Denne effekt er [#!]stædig[#]. (Når figuren er i en [#!]spøgelsesform[#], kan den ikke få mana, og den kan heller ikke helbredes af særlige evner, men den er immun over for normale angreb, angreb med særlige evner, skadeforårsagende passive effekter, statuseffekter og kumulative effekter.\n[*] Immun over for nye [#!]vækst-[#], [#!]vanvids-[#] og [#!]skrumpeeffekter[#].\n[*]Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)"
+     "text": "Når denne figur mister mere end [#!] 30%[#] af dens maks. helbred på én gang, aktiveres følgende effekter.\n[*]Denne figur kaster [#!]fuld fjernelse[#] på sig selv. ([#!]Fuld fjernelse[#] fjerner alle status-, kumulative, [#!]vækst-[#] og [#!]visne-[#]effekter. Det fjerner endda status- og kumulative effekter, der normalt er stædige, uophævelige eller ikke kan ryddes.)\n[*]Denne figur tager form som det [#!]hævngerrige spøgelse[#] i [#!] 2 [#] runder. I slutningen af hver runde gør det hævngerrige spøgelse [#!] 375%[#] skade på en tilfældig fjende, og det ophæver [#!] 1 [#] af vedkommendes buffere. Denne effekt er [#!]stædig[#]. (Når figuren er i en [#!]spøgelsesform[#], kan den ikke få mana, og den kan heller ikke helbredes af særlige evner, men den er immun over for normale angreb, angreb med særlige evner, skadeforårsagende passive effekter, statuseffekter og kumulative effekter.\n[*] Immun over for nye [#!]vækst-[#], [#!]vanvids-[#] og [#!]skrumpeeffekter[#].\n[*]Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Modstå direkte manareduktion",
+     "text": "Denne figur er immun over for [#!]manareduktioner[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Denne særlige egenskab har en chance for at give [#!]kritiske[#] træffere. (Sandsynligheden for at uddele en kritisk træffer er baseret på heltens samlede kritiske sandsynlighed, når skaden uddeles. Sandsynligheden er altid på mindst [#!] 1%[#].\n[*]Kritiske træffere forårsaget af denne særlige evne:\n[*]Gør [#!] 50%[#] mere skade.Kritiske træffere reducerer fjenders maksimale helbred. Denne effekt er stærkere mod boostet helbred.)",
       "Giver 500% i skade til alle fjender.",
-      "Alle fjender er immune over for nye statuseffektbuffere i 5 runder og tager 500 skade for hvert bufferforsøg. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
+      "Alle fjender er immune over for nye statuseffektbuffere i 5 runder og tager 600 skade for hvert bufferforsøg. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
       "Kaster [#!]fuld fjernelse[#] på kasteren. ([#!]Fuld fjernelse[#] fjerner alle status-, kumulative, [#!]vækst-[#] og [#!]visne-[#]effekter. Det fjerner endda status- og kumulative effekter, der normalt er stædige, uophævelige eller ikke kan ryddes.)",
-      "Kasteren tager form som det [#!]hævngerrige spøgelse[#] i [#!] 2 [#] runder. I slutningen af hver runde gør det hævngerrige spøgelse [#!] 350%[#] skade på en tilfældig fjende, og det ophæver buffere fra vedkommende. Denne effekt er [#!]stædig[#]. (Når figuren er i en [#!]spøgelsesform[#], kan den ikke få mana, og den kan heller ikke helbredes af særlige evner, men den er immun over for normale angreb, angreb med særlige evner, skadeforårsagende passive effekter, statuseffekter og kumulative effekter.\n[*] Immun over for nye [#!]vækst-[#], [#!]vanvids-[#] og [#!]skrumpeeffekter[#].\n[*]Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)"
+      "Kasteren tager form som det [#!]hævngerrige spøgelse[#] i [#!] 2 [#] runder. I slutningen af hver runde gør det hævngerrige spøgelse [#!] 375%[#] skade på en tilfældig fjende, og det ophæver buffere fra vedkommende. Denne effekt er [#!]stædig[#]. (Når figuren er i en [#!]spøgelsesform[#], kan den ikke få mana, og den kan heller ikke helbredes af særlige evner, men den er immun over for normale angreb, angreb med særlige evner, skadeforårsagende passive effekter, statuseffekter og kumulative effekter.\n[*] Immun over for nye [#!]vækst-[#], [#!]vanvids-[#] og [#!]skrumpeeffekter[#].\n[*]Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 20%[#] angreb, [#!] 5%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 30%[#] angreb, [#!] 10%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 90%[#] angreb, [#!] 30%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 20%[#] angreb, [#!] 5%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 30%[#] angreb, [#!] 10%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 90%[#] angreb, [#!] 30%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Styrket modstand mod blokering af særlig evne",
      "text": "Denne figur er immun over for statuslidelser, der forhindrer brug af særlige evner. Den får også [#!] 5%[#] mana, hver gang den står imod."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Reducer vækst",
+     "text": "Hver gang denne helt kaster sin [#!]særlige egenskab[#], reduceres alle fjenders [#!]vækst[#]-effekter med [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Høster[#] forstærkere fra målet.\n[*][#!]Høst[#] fjerner sikkert 2 buffere, positive kumulative effekter eller væksteffekter fra hvert mål. Dette omfatter stædige effekter, uophævelige buffere og danseeffekter.\n[*]Kasteren får 7% boostet helbred for hver effekt, der fjernes. Boostet helbred kan overstige maks. helbred.\n[*]Sikker fjernelse omgår sekundære effekter, såsom skade ved fjernelse, fra de fjernede statuseffektbuffere. Eksterne effekter som passive evner og familieeffekter kan stadig aktiveres.\n[*]Væksteffekter fjernes først. Ved andre effekter fjernes den seneste først.",
-      "Målet får en [#!]ubehagelig bombe[#]. [#!]Den ubehagelige bombe[#] eksploderer efter [#!] 3 [#] runder og gør [#!] 1600 [#] skade på målet og allierede i nærheden. (Den ubehagelige bombe eksploderer også, hvis den erstattes, eller hvis målet besejres.)",
+      "Målet får en [#!]ubehagelig bombe[#]. [#!]Den ubehagelige bombe[#] eksploderer efter [#!] 3 [#] runder og gør [#!] 1700 [#] skade på målet og allierede i nærheden. (Den ubehagelige bombe eksploderer også, hvis den erstattes, eller hvis målet besejres.)",
       "Målet får -45% forsvar i 3 runder.",
-      "Giver 420% skade til målet."
+      "Giver 440% skade til målet."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Forvolder 395% skade på et mål og 5 tilfældige fjender.\n[*]Hidkalder en [#!]frøplantedjævel[#] til hver ramt fjende.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*] [#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*] [#!]Frøplantedjævel[#]: [#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*] [#!]Spiredjævel[#]: [#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*] [#!]Blomstrende megadjævel[#]: [#!] 150%[#] angreb, [#!] 70%[#] helbred.\n[*]En djævel skader sit mål i hver runde. En djævel forsvinder, når den absorberer helbredelse. Den mængde helbredelse, som er påkrævet, afhænger af målets maksimale helbred.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.",
+      "Forvolder 395% skade på et mål og 5 tilfældige fjender.\n[*]Hidkalder en [#!]frøplantedjævel[#] til hver ramt fjende.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*] [#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*] [#!]Frøplantedjævel[#]: [#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*] [#!]Spiredjævel[#]: [#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*] [#!]Blomstrende megadjævel[#]: [#!] 150%[#] angreb, [#!] 70%[#] helbred.\n[*]En djævel skader sit mål i hver runde. En djævel forsvinder, når den absorberer helbredelse. Den mængde helbredelse, som er påkrævet, afhænger af målets maksimale helbred.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.",
       "Alle ramte mål får -55% præcision i 5 ture. (Chancen for at ramme ved siden af gælder for offensive særlige evner.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 35%[#] angreb, [#!] 10%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 60%[#] angreb, [#!] 15%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 120%[#] angreb, [#!] 50%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 35%[#] angreb, [#!] 10%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 60%[#] angreb, [#!] 15%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 120%[#] angreb, [#!] 50%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Gør 330% skade på alle fjender.\n[*]Gør yderligere 10% skade for hver statuslidelse på fjender, op til 400% skade i alt.",
-      "Alle allierede får -30% forsvar i 4 runder.",
-      "Alle fjender får -30% angreb i 4 runder.",
+      "Alle fjender får -40% angreb i 4 runder.",
+      "Alle allierede får -35% forsvar i 4 runder.",
       "Alle fjender gendanner -30% mana i 4 runder. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana ved modtaget skade",
      "text": "[*]Når denne figur modtager direkte skade fra [#!]særlige evner[#] eller [#!]almindelige angreb[#], får de en lille mængde mana.\n[*] Der kan maksimalt modtages [#!] 10%[#] mana per runde."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Stop kædeangreb",
+     "text": "Særlige evner, der forårsager kædeangreb eller angriber flere gange, stopper ved denne figur. Stopper ikke venlige effekter."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Giver 310% i skade til alle fjender.",
       "[#!]Vækstvelsignelse:[#] Forvolder [#!]2x [#] ekstra skade for hvert point i det modificerede angreb. (Ekstra skade er baseret på det modificerede angreb på kasteren, når skaden er uddelt.\n[*]Op til [#!] 600 [#] ekstra skade.\n[*]Statuseffekter, der påvirker den forvoldte skade, påvirker også den ekstra skade.\n[*]Forsvarsstatistikker påvirker ikke ekstra skade.\n[*]Statuseffekter, der påvirker angrebsstatistikken, påvirker ikke den ekstra skade.)",
-      "Alle fjender modstår nye undersåtter i 4 ture.",
+      "Alle fjender kan ikke hidkalde nye håndlangere med særlige evner og tager 400 skade for hver håndlanger, de forsøger at hidkalde i 4 runder.",
       "Ingen fjender kan genoplive deres allierede eller sig selv i 4 runder."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Frøplantefremkalder",
-     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
+     "text": "Hidkalder en [#!]frøplantedjævel[#] til en tilfældig fjende i hver runde.\n[*][#!]Frøplantedjævlen[#] udvikler sig til en [#!]spiredjævel[#] efter 3 runder.\n[*][#!]Spiredjævlen[#] udvikler sig til en [#!]blomstrende megadjævel[#] efter 3 runder.\n[*]Djævle kan ikke udvikle sig til megadjævle, hvis der er håndlangere på den samme helt.\n[*]En [#!]udviklingsdjævel[#] kan ikke erstatte en anden udviklingsdjævel.\n[*][#!]Frøplantedjævel[#]:\n[*][#!] 50%[#] angreb, [#!] 20%[#] helbred.\n[*][#!]Spiredjævel[#]:\n[*][#!] 75%[#] angreb, [#!] 25%[#] helbred.\n[*][#!]Blomstrende megadjævel[#]:\n[*][#!] 150%[#] angreb, [#!] 70%[#] helbred."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

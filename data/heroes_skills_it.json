@@ -280,7 +280,8 @@
      "lines": [
       "Infligge 400% di danni a tutti i nemici.",
       "I danni aumentano del 75% per ogni nemico sconfitto.",
-      "Ogni alleato sconfitto ha il 50% di probabilità di rinascere col 30% di HP. (Dopo che un personaggio è stato rianimato da un'Abilità speciale, i suoi HP diminuiscono del -50% a ogni successiva rianimazione tramite Abilità speciale.\n[*]Dopo che un personaggio è stato rianimato da un'Abilità speciale, le probabilità che venga rianimato da ogni successiva Abilità speciale sono pari al -50%.)",
+      "Ogni alleato sconfitto ha il 50% di probabilità di rinascere col 35% di HP. (Dopo che un personaggio è stato rianimato da un'Abilità speciale, i suoi HP diminuiscono del -50% a ogni successiva rianimazione tramite Abilità speciale.\n[*]Dopo che un personaggio è stato rianimato da un'Abilità speciale, le probabilità che venga rianimato da ogni successiva Abilità speciale sono pari al -50%.)",
+      "L'evocatore recupera 1750 HP nel corso di 5 turni.",
       "Infligge danni extra contro [##elementpurple]Oscurità[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Meno di 40 di Umiltà:[#]",
+      "[#!]Meno di 35 di Umiltà:[#]",
       "[*]Infligge 280% di danni a tutti i nemici.",
       "[*]Tutti i nemici riflettono su un personaggio a caso della squadra avversaria le magie benefiche degli effetti di stato per 3 turni. (Solo le magie benefiche annullabili vengono riflesse.)",
-      "[*]Tutti gli alleati contrattaccano col 80% dei danni subiti per 3 turni.",
-      "[#!] 40 o più di Umiltà:[#]",
+      "[*]Tutti gli alleati contrattaccano col 90% dei danni subiti per 3 turni.",
+      "[#!] 35 o più di Umiltà:[#]",
       "[*]Infligge 320% di danni a tutti i nemici.",
       "[*]Tutti i nemici riflettono su un personaggio a caso della squadra avversaria le magie benefiche degli effetti di stato per 3 turni. (Solo le magie benefiche annullabili vengono riflesse.)",
-      "[*]Tutti gli alleati contrattaccano col 110% dei danni subiti per 3 turni."
+      "[*]Tutti gli alleati contrattaccano col 120% dei danni subiti per 3 turni."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Meno di 40 di Umiltà:[#]",
+      "[#!]Meno di 35 di Umiltà:[#]",
       "[*]Infligge 440% di danni al bersaglio.",
       "[*]L'attacco si propaga a tutti i nemici vicini a quello colpito.",
       "[*]Tutti gli alleati ricevono 30% di rigenerazione mana per 4 turni. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)",
-      "[*]Tutti gli alleati attivano Pelle di pietra, che riduce tutti i danni inflitti agli alleati a 1 , ma viene rimossa dopo 2 colpi. Questo effetto non può essere annullato.",
-      "[#!] 40 o più di Umiltà:[#]",
+      "[*]Tutti gli alleati attivano Pelle di pietra, che riduce tutti i danni inflitti agli alleati a 1 , ma viene rimossa dopo 3 colpi. Questo effetto non può essere annullato.",
+      "[#!] 35 o più di Umiltà:[#]",
       "[*]Questa Abilità speciale non manca mai il bersaglio.",
       "[*]Infligge 500% di danni al bersaglio.",
       "[*]L'attacco si propaga a tutti i nemici vicini a quello colpito.",
       "[*]Tutti gli alleati ricevono 40% di rigenerazione mana per 4 turni. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)",
-      "[*]Tutti gli alleati attivano Pelle di pietra, che riduce tutti i danni inflitti agli alleati a 1 , ma viene rimossa dopo 3 colpi. Questo effetto non può essere annullato."
+      "[*]Tutti gli alleati attivano Pelle di pietra, che riduce tutti i danni inflitti agli alleati a 1 , ma viene rimossa dopo 4 colpi. Questo effetto non può essere annullato."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Danza aggraziata",
-     "text": "Se qualche alleato sta [#!]danzando[#] quando questo personaggio lancia la sua Abilità speciale, aumenta di [#!] 400 [#] la Salute di tutti gli alleati. La Salute potenziata può superare gli HP max."
+     "text": "Se uno o più alleati stanno [#!]danzando[#], potenzia di [#!] 50 [#] la Salute di tutti gli alleati alla fine di ogni turno. La Salute potenziata può superare gli HP massimi."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Aumenta di 1300 la Salute degli alleati vicini con [#!]Aura spirituale[#].\n[*] L'aumento della Salute viene ridotto di [#!] -100 [#] per ogni disturbo rimosso.\n[*] Anche i disturbi persistenti e non annullabili vengono rimossi.",
-      "Gli alleati vicini ballano la [#!]Danza della fortuna ardente[#] per 4 turni.\n[*][#!]Danza della fortuna ardente[#]\n[**] 50% di Attacco.\n[**] I danni inflitti vengono aumentati del 20%. L'effetto è 30% contro bersagli di tipo [##elementgreen]Natura[#].\n[**] I danni subiti vengono ridotti del -20%. L'effetto è -30% contro le Abilità speciali di tipo [##elementblue]Ghiaccio[#].\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
+      "Aumenta di 1000 la Salute dell'evocatore e degli alleati vicini con [#!]Aura spirituale[#].\n[*] L'[#!]Aura spirituale[#] rimuove in modo sicuro i disturbi prima di potenziare la Salute, compresi i disturbi persistenti e quelli che non possono essere rimossi.\n[*] Il potenziamento della Salute aumenta di [#!] +100 [#] per ogni disturbo rimosso dall'alleato, fino a un massimo di [#!] +300 [#] Salute.",
+      "Gli alleati vicini eseguono la [#!]Danza della fortuna[#] per 4 turni.\n[*][#!]Danza della fortuna[#]\n[**] 60% di Attacco.\n[**] 50% difesa.\n[**] 20% di rigenerazione mana.\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Danza aggraziata",
-     "text": "Se qualche alleato sta [#!]danzando[#] quando questo personaggio lancia la sua Abilità speciale, aumenta di [#!] 400 [#] la Salute di tutti gli alleati. La Salute potenziata può superare gli HP max."
+     "text": "Se uno o più alleati stanno [#!]danzando[#], potenzia di [#!] 25 [#] la Salute di tutti gli alleati alla fine di ogni turno. La Salute potenziata può superare gli HP massimi."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Aumenta di 400 la Salute degli alleati vicini con [#!]Aura spirituale[#].\n[*] L'aumento della Salute viene ridotto di [#!] -40 [#] per ogni disturbo rimosso.\n[*] Anche i disturbi persistenti e non annullabili vengono rimossi.",
-      "Gli alleati vicini ballano la [#!]Danza della fortuna ardente[#] per 4 turni.\n[*][#!]Danza della fortuna ardente[#]\n[**] 30% di Attacco.\n[**] I danni inflitti vengono aumentati del 10%. L'effetto è 15% contro bersagli di tipo [##elementgreen]Natura[#].\n[**] I danni subiti vengono ridotti del -10%. L'effetto è -15% contro le Abilità speciali di tipo [##elementblue]Ghiaccio[#].\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
+      "Aumenta di 280 la Salute dell'evocatore e degli alleati vicini con [#!]Aura spirituale[#].\n[*] L'[#!]Aura spirituale[#] rimuove in modo sicuro i disturbi prima di potenziare la Salute, compresi i disturbi persistenti e quelli che non possono essere rimossi.\n[*] Il potenziamento della Salute aumenta di [#!] +40 [#] per ogni disturbo rimosso dall'alleato, fino a un massimo di [#!] +120 [#] Salute.",
+      "Gli alleati vicini eseguono la [#!]Danza della fortuna[#] per 4 turni.\n[*][#!]Danza della fortuna[#]\n[**] 45% di Attacco.\n[**] 40% difesa.\n[**] 15% di rigenerazione mana.\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Danza feroce",
-     "text": "Se qualche alleato sta [#!]danzando[#], l'Abilità speciale di questo personaggio infligge il [#!] 30% [#] di danni in più."
+     "text": "Se uno o più alleati stanno [#!]danzando[#], infligge [#!] 25 [#] danni a tutti i nemici alla fine di ogni turno."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Infligge il 400% di danni da [#!]Fendente spirituale[#] al bersaglio.\n[*] [#!]Fendente spirituale[#] rimuove in sicurezza le magie benefiche prima di infliggere danni, comprese quelle persistenti e non annullabili.\n[*] I danni vengono ridotti del [#!] -40% [#] per ogni magia benefica rimossa.",
-      "Gli alleati vicini ballano la [#!]Danza della fortuna vibrante[#] per 4 turni.\n[*][#!]Danza della fortuna vibrante[#]\n[**] 40% difesa.\n[**] I danni inflitti vengono aumentati del 15%. L'effetto è 20% contro bersagli di tipo [##elementblue]Ghiaccio[#].\n[**] I danni subiti vengono ridotti del -15%. L'effetto è -20% contro le Abilità speciali di tipo [##elementred]Fuoco[#].\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
+      "Infligge il 280% di danni da [#!]Fendente spirituale[#] al bersaglio.\n[*] Il [#!]Fendente spirituale[#] rimuove in modo sicuro le magie benefiche prima di infliggere danni, comprese le magie benefiche persistenti e quelle che non possono essere annullate, nonché gli effetti di Danza.\n[*] I danni aumentano di [#!] +200 [#] per ogni magia benefica rimossa dal nemico, fino a un massimo di [#!] +600 [#] danni.",
+      "Gli alleati vicini eseguono la [#!]Danza della fortuna[#] per 4 turni.\n[*][#!]Danza della fortuna[#]\n[**] 45% di Attacco.\n[**] 40% difesa.\n[**] 15% di rigenerazione mana.\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Danza feroce",
-     "text": "Se qualche alleato sta [#!]danzando[#], l'Abilità speciale di questo personaggio infligge il [#!] 30% [#] di danni in più."
+     "text": "Se uno o più alleati stanno [#!]danzando[#], infligge [#!] 50 [#] danni a tutti i nemici alla fine di ogni turno."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Infligge il 700% di danni da [#!]Fendente spirituale[#] al bersaglio.\n[*] [#!]Fendente spirituale[#] rimuove in sicurezza le magie benefiche prima di infliggere danni, comprese quelle persistenti e non annullabili.\n[*] I danni vengono ridotti del [#!] -50% [#] per ogni magia benefica rimossa.",
-      "Gli alleati vicini ballano la [#!]Danza della fortuna vibrante[#] per 4 turni.\n[*][#!]Danza della fortuna vibrante[#]\n[**] 50% difesa.\n[**] I danni inflitti vengono aumentati del 20%. L'effetto è 30% contro bersagli di tipo [##elementblue]Ghiaccio[#].\n[**] I danni subiti vengono ridotti del -20%. L'effetto è -30% contro le Abilità speciali di tipo [##elementred]Fuoco[#].\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
+      "Infligge il 550% di danni da [#!]Fendente spirituale[#] al bersaglio.\n[*] Il [#!]Fendente spirituale[#] rimuove in modo sicuro le magie benefiche prima di infliggere danni, comprese le magie benefiche persistenti e quelle che non possono essere annullate, nonché gli effetti di Danza.\n[*] I danni aumentano di [#!] +500 [#] per ogni magia benefica rimossa dal nemico, fino a un massimo di [#!] +1500 [#] danni.",
+      "Gli alleati vicini eseguono la [#!]Danza della fortuna[#] per 4 turni.\n[*][#!]Danza della fortuna[#]\n[**] 60% di Attacco.\n[**] 50% difesa.\n[**] 20% di rigenerazione mana.\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Danza feroce",
-     "text": "Se qualche alleato sta [#!]danzando[#], l'Abilità speciale di questo personaggio infligge il [#!] 30% [#] di danni in più."
+     "text": "Se uno o più alleati stanno [#!]danzando[#], infligge [#!] 50 [#] danni a tutti i nemici alla fine di ogni turno."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Infligge il 500% di danni da [#!]Fendente spirituale[#] ai nemici ai confini della formazione nemica. Se è presente un solo nemico, i danni raddoppiano.\n[*] [#!]Fendente spirituale[#] rimuove in sicurezza le magie benefiche prima di infliggere danni, comprese quelle persistenti e non annullabili.\n[*] I danni vengono ridotti del [#!] -60% [#] per ogni magia benefica rimossa.",
-      "Gli alleati vicini ballano la [#!]Danza della fortuna fluente[#] per 4 turni.\n[*][#!]Danza della fortuna fluente[#]\n[**] 44% di rigenerazione mana.\n[**] I danni inflitti vengono aumentati del 20%. L'effetto è 30% contro bersagli di tipo [##elementred]Fuoco[#].\n[**] I danni subiti vengono ridotti del -20%. L'effetto è -30% contro le Abilità speciali di tipo [##elementgreen]Natura[#].\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
+      "Infligge il 320% di danni da [#!]Fendente spirituale[#] ai nemici ai confini della formazione nemica. Se è presente un solo nemico, i danni raddoppiano.\n[*] Il [#!]Fendente spirituale[#] rimuove in modo sicuro le magie benefiche prima di infliggere danni, comprese le magie benefiche persistenti e quelle che non possono essere annullate, nonché gli effetti di Danza.\n[*] I danni aumentano di [#!] +350 [#] per ogni magia benefica rimossa dal nemico, fino a un massimo di [#!] +1050 [#] danni.",
+      "Gli alleati vicini eseguono la [#!]Danza della fortuna[#] per 4 turni.\n[*][#!]Danza della fortuna[#]\n[**] 60% di Attacco.\n[**] 50% difesa.\n[**] 20% di rigenerazione mana.\n[*] Le [#!]Danze della fortuna[#] si accumulano con altri effetti di Danza. (Tutti gli effetti di stato esistenti saranno rimossi quando verrà aggiunto l'effetto di stato Danza della fortuna, tranne altri effetti di stato di Danza.\n[*] La Danza della fortuna conferisce immunità dai nuovi effetti di stato, tranne altri effetti di stato di Danza.\n[*] L'effetto Danza della fortuna non può essere annullato. L'effetto viene rimosso quando l'evocatore viene sconfitto.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Infestazione vendicativa",
-     "text": "Quando questo personaggio perde più del [#!] 30% [#] della Salute massima in un colpo solo, si attivano i seguenti effetti.\n[*] Questo personaggio lancia [#!]Rimozione totale[#] su di sé. ([#!]Rimozione totale[#] rimuove tutti gli effetti di stato, le iterazioni, e gli effetti di [#!]Crescita[#] e [#!]Avvizzimento[#]. Rimuove anche gli effetti di stato e le iterazioni che altrimenti sono persistenti, non annullabili o non rimovibili.)\n[*]Questo personaggio assume la forma di [#!]Fantasma vendicativo[#] per [#!] 2 [#] turni. Alla fine di ogni turno, il Fantasma vendicativo infligge il [#!] 350% [#] di danni a un nemico casuale e annulla [#!] 1 [#] magia benefica da quel bersaglio. Questo effetto è [#!]persistente[#]. (Mentre è in forma [#!]Fantasma[#], il personaggio non può ottenere mana e non può essere curato dalle Abilità speciali, ma è immune da attacchi normali, attacchi con Abilità speciali, abilità passive che infliggono danni, effetti di stato e iterazioni.\n[*] Immune dai nuovi effetti [#!]Crescita[#], [#!]Avvizzimento[#] e [#!]Follia[#].\n[*]Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)"
+     "text": "Quando questo personaggio perde più del [#!] 30% [#] della Salute massima in un colpo solo, si attivano i seguenti effetti.\n[*] Questo personaggio lancia [#!]Rimozione totale[#] su di sé. ([#!]Rimozione totale[#] rimuove tutti gli effetti di stato, le iterazioni, e gli effetti di [#!]Crescita[#] e [#!]Avvizzimento[#]. Rimuove anche gli effetti di stato e le iterazioni che altrimenti sono persistenti, non annullabili o non rimovibili.)\n[*]Questo personaggio assume la forma di [#!]Fantasma vendicativo[#] per [#!] 2 [#] turni. Alla fine di ogni turno, il Fantasma vendicativo infligge il [#!] 375% [#] di danni a un nemico casuale e annulla [#!] 1 [#] magia benefica da quel bersaglio. Questo effetto è [#!]persistente[#]. (Mentre è in forma [#!]Fantasma[#], il personaggio non può ottenere mana e non può essere curato dalle Abilità speciali, ma è immune da attacchi normali, attacchi con Abilità speciali, abilità passive che infliggono danni, effetti di stato e iterazioni.\n[*] Immune dai nuovi effetti [#!]Crescita[#], [#!]Avvizzimento[#] e [#!]Follia[#].\n[*]Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Resisti alla riduzione diretta del mana",
+     "text": "Questo personaggio è immune alle [#!]riduzioni di mana[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "Questa Abilità speciale ha una probabilità di infliggere colpi [#!]critici[#]. (Le probabilità di infliggere un colpo critico dipendono dalle probabilità complessive di colpi critici dell'Eroe al momento in cui vengono inflitti i danni. Le probabilità sono sempre almeno del [#!] 1% [#].\n[*]Colpi critici causati da questa Abilità speciale:\n[*] Infligge il [#!] 50% [#] di danni in più.I colpi critici riducono la Salute massima dei nemici. Questo effetto è più potente contro la Salute potenziata.)",
       "Infligge 500% di danni a tutti i nemici.",
-      "Tutti i nemici sono immuni dalle nuove magie benefiche degli effetti di stato per 5 turni, e subiscono 500 danni per ogni tentativo di applicare una magia benefica. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
+      "Tutti i nemici sono immuni dalle nuove magie benefiche degli effetti di stato per 5 turni, e subiscono 600 danni per ogni tentativo di applicare una magia benefica. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
       "Lancia [#!]Rimozione totale[#] sull'evocatore. ([#!]Rimozione totale[#] rimuove tutti gli effetti di stato, le iterazioni, e gli effetti di [#!]Crescita[#] e [#!]Avvizzimento[#]. Rimuove anche gli effetti di stato e le iterazioni che altrimenti sono persistenti, non annullabili o non rimovibili.)",
-      "L'evocatore assume la forma di [#!]Fantasma vendicativo[#] per [#!] 2 [#] turni. Alla fine di ogni turno, il Fantasma vendicativo infligge il [#!] 350% [#] di danni a un nemico casuale e annulla le sue magie benefiche. Questo effetto è [#!]persistente[#]. (Mentre è in forma [#!]Fantasma[#], il personaggio non può ottenere mana e non può essere curato dalle Abilità speciali, ma è immune da attacchi normali, attacchi con Abilità speciali, abilità passive che infliggono danni, effetti di stato e iterazioni.\n[*] Immune dai nuovi effetti [#!]Crescita[#], [#!]Avvizzimento[#] e [#!]Follia[#].\n[*]Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)"
+      "L'evocatore assume la forma di [#!]Fantasma vendicativo[#] per [#!] 2 [#] turni. Alla fine di ogni turno, il Fantasma vendicativo infligge il [#!] 375% [#] di danni a un nemico casuale e annulla le sue magie benefiche. Questo effetto è [#!]persistente[#]. (Mentre è in forma [#!]Fantasma[#], il personaggio non può ottenere mana e non può essere curato dalle Abilità speciali, ma è immune da attacchi normali, attacchi con Abilità speciali, abilità passive che infliggono danni, effetti di stato e iterazioni.\n[*] Immune dai nuovi effetti [#!]Crescita[#], [#!]Avvizzimento[#] e [#!]Follia[#].\n[*]Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 20% [#] di Attacco, [#!] 5% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 30% [#] di Attacco, [#!] 10% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 90% [#] di Attacco, [#!] 30% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 20% [#] di Attacco, [#!] 5% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 30% [#] di Attacco, [#!] 10% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 90% [#] di Attacco, [#!] 30% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Aumento resistenza al blocco delle Abilità speciali",
      "text": "Questo personaggio è immune dai disturbi che impediscono l'uso delle Abilità speciali. Inoltre, ottiene il [#!] 5% [#] di mana ogni volta che resiste."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Riduzione della Crescita",
+     "text": "Ogni volta che questo Eroe lancia la propria [#!]Abilità speciale[#], tutti gli effetti [#!]Crescita[#] dei nemici vengono ridotti del [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Raccoglie[#] magie benefiche dal bersaglio.\n[*][#!]Raccolto[#] rimuove in modo sicuro 2 magie benefiche, iterazioni positive o effetti di Crescita da ogni bersaglio. Questo include effetti persistenti, magie benefiche non annullabili ed effetti di Danza.\n[*] L'evocatore riceve il 7% di Salute potenziata per ogni effetto rimosso. La Salute potenziata può superare gli HP massimi.\n[*] La rimozione sicura ignora gli effetti secondari, come i danni alla rimozione, delle magie benefiche degli effetti di stato rimosse. Gli effetti esterni, come le abilità passive e gli effetti delle famiglie, possono comunque attivarsi.\n[*] Gli effetti di Crescita vengono rimossi per primi. Tra gli altri effetti, viene rimosso prima il più recente.",
-      "Il bersaglio riceve una [#!]Bomba pestilenziale[#]. La [#!]Bomba pestilenziale[#] esplode dopo [#!] 3 [#] turni e infligge [#!] 1600 [#] danni al bersaglio e agli alleati vicini. (La Bomba pestilenziale esplode anche se viene sostituita o se il bersaglio viene sconfitto.)",
+      "Il bersaglio riceve una [#!]Bomba pestilenziale[#]. La [#!]Bomba pestilenziale[#] esplode dopo [#!] 3 [#] turni e infligge [#!] 1700 [#] danni al bersaglio e agli alleati vicini. (La Bomba pestilenziale esplode anche se viene sostituita o se il bersaglio viene sconfitto.)",
       "Il bersaglio riceve il -45% di Difesa per 3 turni.",
-      "Infligge il 420% di danni al bersaglio."
+      "Infligge il 440% di danni al bersaglio."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Infligge il 395% di danni al bersaglio e a 5 nemici casuali.\n[*] Evoca un [#!]demone Piantina[#] per ogni nemico colpito.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] [#!]Demone Piantina[#]: [#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*] [#!]Demone Alberello[#]: [#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*] [#!]Demone Mega Fiore[#]: [#!] 150% [#] di Attacco, [#!] 70% [#] di Salute.\n[*] Un demone danneggia il suo bersaglio a ogni turno. Un demone scompare dopo aver assorbito la guarigione. La quantità di guarigione richiesta varia in base alla Salute massima del bersaglio.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.",
+      "Infligge il 395% di danni al bersaglio e a 5 nemici casuali.\n[*] Evoca un [#!]demone Piantina[#] per ogni nemico colpito.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] [#!]Demone Piantina[#]: [#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*] [#!]Demone Alberello[#]: [#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*] [#!]Demone Mega Fiore[#]: [#!] 150% [#] di Attacco, [#!] 70% [#] di Salute.\n[*] Un demone danneggia il suo bersaglio a ogni turno. Un demone scompare dopo aver assorbito la guarigione. La quantità di guarigione richiesta varia in base alla Salute massima del bersaglio.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.",
       "Tutti i bersagli colpiti ottengono il -55% di precisione per 5 turni. (La probabilità di mancare il colpo si applica anche alle Abilità speciali offensive)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 35% [#] di Attacco, [#!] 10% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 60% [#] di Attacco, [#!] 15% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 120% [#] di Attacco, [#!] 50% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 35% [#] di Attacco, [#!] 10% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 60% [#] di Attacco, [#!] 15% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 120% [#] di Attacco, [#!] 50% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Infligge il 330% di danni a tutti i nemici.\n[*] Infligge il 10% di danni aggiuntivi per ogni disturbo presente sui nemici, fino a un massimo del 400% di danni totali.",
-      "Tutti i nemici ricevono -30% Difesa per 4 turni.",
-      "Tutti i nemici ricevono -30% Attacco per 4 turni.",
+      "Tutti i nemici ricevono -40% Attacco per 4 turni.",
+      "Tutti i nemici ricevono -35% Difesa per 4 turni.",
       "Tutti i nemici ricevono -30% di rigenerazione mana per 4 turni. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana per danni subiti",
      "text": "[*] Quando questo personaggio subisce danni diretti da [#!]Abilità speciali[#] o [#!]attacchi normali[#], riceve una piccola quantità di mana.\n[*] Massimo [#!] 10% [#] di mana ottenuto a ogni turno."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Blocca attacchi concatenati",
+     "text": "Le Abilità speciali concatenate o che colpiscono più volte si fermano su questo personaggio. Non blocca gli effetti alleati."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Infligge 310% di danni a tutti i nemici.",
       "[#!]Beneficio della Crescita:[#] infligge danni extra [#!]x 2 [#] per ogni punto di Attacco modificato. (I danni extra si basano sull'attacco modificato dell'evocatore quando viene inflitto il danno.\n[*] Fino a un massimo di [#!] 600 [#] danni extra.\n[*] Gli effetti di stato che influenzano i danni inflitti si applicano anche ai danni extra.\n[*] La statistica Difesa non influisce sui danni extra.\n[*] Gli effetti di stato che influenzano la statistica Attacco non si applicano ai danni extra.)",
-      "Tutti i nemici resistono ai nuovi servitori per 4 turni.",
+      "I nemici non possono chiamare nuovi servitori con l'Abilità speciale e subiscono 400 danni per ogni servitore che tentano di chiamare per 4 turni.",
       "Tutti i nemici non possono rianimare i loro alleati o se stessi per 4 turni."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Evocatore della Piantina",
-     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
+     "text": "Chiama un [#!]demone Piantina[#] a ogni turno contro un nemico casuale.\n[*] Il [#!]demone Piantina[#] si evolve in un [#!]demone Alberello[#] dopo 3 turni.\n[*] Il [#!]demone Alberello[#] si evolve in un [#!]demone Mega Fiore[#] dopo 3 turni.\n[*] I demoni non possono evolversi in demoni Mega se sullo stesso Eroe sono presenti dei servitori.\n[*] Un [#!]demone evolutivo[#] non può sostituire un altro demone evolutivo.\n[*][#!]Demone Piantina[#]:\n[*][#!] 50% [#] di Attacco, [#!] 20% [#] di Salute.\n[*][#!]Demone Alberello[#]:\n[*][#!] 75% [#] di Attacco, [#!] 25% [#] di Salute.\n[*][#!]Demone Mega Fiore[#]:\n[*][#!] 150% [#] di Attacco, [#!] 70% [#] di Salute."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

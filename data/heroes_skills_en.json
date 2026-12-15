@@ -280,7 +280,8 @@
      "lines": [
       "Deals 400% damage to all enemies.",
       "The damage is increased by 75% per each defeated enemy.",
-      "Each defeated ally has a 50% chance to get revived with 30% HP. (After a character has been revived by a Special Skill, their HP is -50% less on each subsequent Special Skill revive.\n[*]After a character has been revived by a Special Skill, the chance for them to be revived is -50% on each subsequent Special Skill revive.)",
+      "Each defeated ally has a 50% chance to get revived with 35% HP. (After a character has been revived by a Special Skill, their HP is -50% less on each subsequent Special Skill revive.\n[*]After a character has been revived by a Special Skill, the chance for them to be revived is -50% on each subsequent Special Skill revive.)",
+      "The caster regenerates 1750 HP over 5 turns.",
       "Deals extra damage against [##elementpurple]Dark[#]."
      ]
     }
@@ -3765,14 +3766,14 @@
     {
      "id": "you_look_wonderful_tonight",
      "lines": [
-      "[#!]Less than 40 Humility:[#]",
+      "[#!]Less than 35 Humility:[#]",
       "[*]Deals 280% damage to all enemies.",
       "[*]All enemies reflect status effect buffs to a random character on the opposing team for 3 turns. (Only dispellable buffs are reflected.)",
-      "[*]All allies counterattack with 80% of the damage received for 3 turns.",
-      "[#!] 40 or more Humility:[#]",
+      "[*]All allies counterattack with 90% of the damage received for 3 turns.",
+      "[#!] 35 or more Humility:[#]",
       "[*]Deals 320% damage to all enemies.",
       "[*]All enemies reflect status effect buffs to a random character on the opposing team for 3 turns. (Only dispellable buffs are reflected.)",
-      "[*]All allies counterattack with 110% of the damage received for 3 turns."
+      "[*]All allies counterattack with 120% of the damage received for 3 turns."
      ]
     }
    ]
@@ -4016,17 +4017,17 @@
     {
      "id": "unyielding_duty",
      "lines": [
-      "[#!]Less than 40 Humility:[#]",
+      "[#!]Less than 35 Humility:[#]",
       "[*]Deals 440% damage to the target.",
       "[*]The attack chains through all the enemies who are adjacent to any hit enemy.",
       "[*]All allies get 30% mana generation for 4 turns. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)",
-      "[*]All allies activate Stoneskin that drops all damage dealt to the ally to 1 but is removed after 2 hits. This effect can't be dispelled.",
-      "[#!] 40 or more Humility:[#]",
+      "[*]All allies activate Stoneskin that drops all damage dealt to the ally to 1 but is removed after 3 hits. This effect can't be dispelled.",
+      "[#!] 35 or more Humility:[#]",
       "[*]This Special Skill never misses its targets.",
       "[*]Deals 500% damage to the target.",
       "[*]The attack chains through all the enemies who are adjacent to any hit enemy.",
       "[*]All allies get 40% mana generation for 4 turns. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)",
-      "[*]All allies activate Stoneskin that drops all damage dealt to the ally to 1 but is removed after 3 hits. This effect can't be dispelled."
+      "[*]All allies activate Stoneskin that drops all damage dealt to the ally to 1 but is removed after 4 hits. This effect can't be dispelled."
      ]
     }
    ]
@@ -17189,17 +17190,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally",
      "title": "Graceful Dancer",
-     "text": "If any allies are [#!]Dancing[#] when this character casts their Special Skill, boosts health of all allies by [#!] 400 [#]. Boosted health can exceed max HP."
+     "text": "If any allies are [#!]Dancing[#], boosts health of all allies by [#!] 50 [#] at the end of each turn. Boosted health can exceed max HP."
     }
    ],
    "skills": [
     {
      "id": "aura_of_the_fiery_lion",
      "lines": [
-      "Boosts the caster and nearby allies' health by 1300 with [#!]Spirit Aura[#].\n[*] The health boost is reduced by [#!] -100 [#] for each removed ailment.\n[*] Stubborn and Uncleansable ailments are also removed.",
-      "Nearby allies dance the [#!]Fiery Fortune Dance[#] for 4 turns.\n[*][#!]Fiery Fortune Dance[#]\n[**] 50% attack.\n[**] Dealt damage is increased by 20%. The effect is 30% against [##elementgreen]Nature[#] targets.\n[**] Received damage is reduced by -20%. The effect is -30% against [##elementblue]Ice[#] Special Skills.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
+      "Boosts the caster and nearby allies' health by 1000 with [#!]Spirit Aura[#].\n[*] [#!]Spirit Aura[#] safely removes status ailments before boosting health, including Stubborn and uncleansable status ailments.\n[*] Health boost increases by [#!] +100 [#] for each ailment removed from the ally, up to [#!] +300 [#] health.",
+      "Nearby allies dance the [#!]Fortune Dance[#] for 4 turns.\n[*][#!]Fortune Dance[#]\n[**] 60% attack.\n[**] 50% defense.\n[**] 20% mana generation.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
      ]
     }
    ]
@@ -17216,17 +17217,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "boosted_health_on_any_dancing_ally",
+     "id": "boosted_health_over_time_on_any_dancing_ally_dragon_kids",
      "title": "Graceful Dancer",
-     "text": "If any allies are [#!]Dancing[#] when this character casts their Special Skill, boosts health of all allies by [#!] 400 [#]. Boosted health can exceed max HP."
+     "text": "If any allies are [#!]Dancing[#], boosts health of all allies by [#!] 25 [#] at the end of each turn. Boosted health can exceed max HP."
     }
    ],
    "skills": [
     {
      "id": "protective_aura",
      "lines": [
-      "Boosts the caster and nearby allies' health by 400 with [#!]Spirit Aura[#].\n[*] The health boost is reduced by [#!] -40 [#] for each removed ailment.\n[*] Stubborn and Uncleansable ailments are also removed.",
-      "Nearby allies dance the [#!]Fiery Fortune Dance[#] for 4 turns.\n[*][#!]Fiery Fortune Dance[#]\n[**] 30% attack.\n[**] Dealt damage is increased by 10%. The effect is 15% against [##elementgreen]Nature[#] targets.\n[**] Received damage is reduced by -10%. The effect is -15% against [##elementblue]Ice[#] Special Skills.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
+      "Boosts the caster and nearby allies' health by 280 with [#!]Spirit Aura[#].\n[*] [#!]Spirit Aura[#] safely removes status ailments before boosting health, including Stubborn and uncleansable status ailments.\n[*] Health boost increases by [#!] +40 [#] for each ailment removed from the ally, up to [#!] +120 [#] health.",
+      "Nearby allies dance the [#!]Fortune Dance[#] for 4 turns.\n[*][#!]Fortune Dance[#]\n[**] 45% attack.\n[**] 40% defense.\n[**] 15% mana generation.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
      ]
     }
    ]
@@ -17243,17 +17244,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally_ling_long",
      "title": "Fierce Dancer",
-     "text": "If any allies are [#!]Dancing[#], this character's Special Skill deals [#!] 30% [#] more damage."
+     "text": "If any allies are [#!]Dancing[#], deals [#!] 25 [#] damage to all enemies at the end of each turn."
     }
    ],
    "skills": [
     {
      "id": "spirited_slash",
      "lines": [
-      "Deals 400% [#!]Spirit Slash[#] damage to the target.\n[*] [#!]Spirit Slash[#] safely removes buffs before dealing damage, including Stubborn and undispellable buffs.\n[*] Damage is reduced by [#!] -40% [#] for each removed buff.",
-      "Nearby allies dance the [#!]Vibrant Fortune Dance[#] for 4 turns.\n[*][#!]Vibrant Fortune Dance[#]\n[**] 40% defense.\n[**] Dealt damage is increased by 15%. The effect is 20% against [##elementblue]Ice[#] targets.\n[**] Received damage is reduced by -15%. The effect is -20% against [##elementred]Fire[#] Special Skills.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
+      "Deals 280% [#!]Spirit Slash[#] damage to the target.\n[*] [#!]Spirit Slash[#] safely removes buffs before dealing damage, including Stubborn and undispellable buffs, and Dance effects.\n[*] Damage increases by [#!] +200 [#] for each buff removed from the enemy, up to [#!] +600 [#] damage.",
+      "Nearby allies dance the [#!]Fortune Dance[#] for 4 turns.\n[*][#!]Fortune Dance[#]\n[**] 45% attack.\n[**] 40% defense.\n[**] 15% mana generation.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
      ]
     }
    ]
@@ -17270,17 +17271,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Fierce Dancer",
-     "text": "If any allies are [#!]Dancing[#], this character's Special Skill deals [#!] 30% [#] more damage."
+     "text": "If any allies are [#!]Dancing[#], deals [#!] 50 [#] damage to all enemies at the end of each turn."
     }
    ],
    "skills": [
     {
      "id": "slash_of_the_vibrant_lion",
      "lines": [
-      "Deals 700% [#!]Spirit Slash[#] damage to the target.\n[*] [#!]Spirit Slash[#] safely removes buffs before dealing damage, including Stubborn and undispellable buffs.\n[*] Damage is reduced by [#!] -50% [#] for each removed buff.",
-      "Nearby allies dance the [#!]Vibrant Fortune Dance[#] for 4 turns.\n[*][#!]Vibrant Fortune Dance[#]\n[**] 50% defense.\n[**] Dealt damage is increased by 20%. The effect is 30% against [##elementblue]Ice[#] targets.\n[**] Received damage is reduced by -20%. The effect is -30% against [##elementred]Fire[#] Special Skills.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
+      "Deals 550% [#!]Spirit Slash[#] damage to the target.\n[*] [#!]Spirit Slash[#] safely removes buffs before dealing damage, including Stubborn and undispellable buffs, and Dance effects.\n[*] Damage increases by [#!] +500 [#] for each buff removed from the enemy, up to [#!] +1500 [#] damage.",
+      "Nearby allies dance the [#!]Fortune Dance[#] for 4 turns.\n[*][#!]Fortune Dance[#]\n[**] 60% attack.\n[**] 50% defense.\n[**] 20% mana generation.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
      ]
     }
    ]
@@ -17297,17 +17298,17 @@
    ],
    "passiveSkills": [
     {
-     "id": "dealt_damage_modifier_on_any_dancing_ally",
+     "id": "damage_over_time_on_any_dancing_ally",
      "title": "Fierce Dancer",
-     "text": "If any allies are [#!]Dancing[#], this character's Special Skill deals [#!] 30% [#] more damage."
+     "text": "If any allies are [#!]Dancing[#], deals [#!] 50 [#] damage to all enemies at the end of each turn."
     }
    ],
    "skills": [
     {
      "id": "flowing_dragon_dual_slash",
      "lines": [
-      "Deals 500% [#!]Spirit Slash[#] damage to the enemies on the edges of the enemy formation. If there is only one enemy, the damage is doubled.\n[*] [#!]Spirit Slash[#] safely removes buffs before dealing damage, including Stubborn and undispellable buffs.\n[*] Damage is reduced by [#!] -60% [#] for each removed buff.",
-      "Nearby allies dance the [#!]Flowing Fortune Dance[#] for 4 turns.\n[*][#!]Flowing Fortune Dance[#]\n[**] 44% mana generation.\n[**] Dealt damage is increased by 20%. The effect is 30% against [##elementred]Fire[#] targets.\n[**] Received damage is reduced by -20%. The effect is -30% against [##elementgreen]Nature[#] Special Skills.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
+      "Deals 320% [#!]Spirit Slash[#] damage to the enemies on the edges of the enemy formation. If there is only one enemy, the damage is doubled.\n[*] [#!]Spirit Slash[#] safely removes buffs before dealing damage, including Stubborn and undispellable buffs, and Dance effects.\n[*] Damage increases by [#!] +350 [#] for each buff removed from the enemy, up to [#!] +1050 [#] damage.",
+      "Nearby allies dance the [#!]Fortune Dance[#] for 4 turns.\n[*][#!]Fortune Dance[#]\n[**] 60% attack.\n[**] 50% defense.\n[**] 20% mana generation.\n[*][#!]Fortune Dances[#] stack with other Dance effects. (All existing status effects will be removed when Fortune Dance status effect is added, except other Dance status effects.\n[*]Fortune Dance gives immunity to new status effects, except other Dance status effects.\n[*]Fortune Dance effect cannot be dispelled. The effect is removed when the caster is defeated.)"
      ]
     }
    ]
@@ -19300,9 +19301,14 @@
    ],
    "passiveSkills": [
     {
-     "id": "vengeful_ghost_on_damage_received_weaker",
+     "id": "vengeful_ghost_on_damage_received_weaker_mu_gui",
      "title": "Vengeful Haunting",
-     "text": "When this character loses more than [#!] 30% [#] of max health at once, the following effects activate.\n[*]This character casts [#!]Full Removal[#] on themselves. ([#!]Full Removal[#] removes all status effects, stacks and [#!]Growth[#] and [#!]Wither[#] effects. Removes even status effects and stacks that are otherwise Stubborn, undispellable or uncleansable.)\n[*]This character shifts into [#!]Vengeful Ghost[#] form for [#!] 2 [#] turns. At the end of each turn, Vengeful Ghost deals [#!] 350% [#] damage to a random enemy and dispels [#!] 1 [#] buff from them. This effect is [#!]Stubborn[#]. (While in a [#!]Ghost[#] form, character can't gain mana and can't be healed by Special Skills, but is immune to normal attacks, Special Skill attacks, damage dealing passives, status effects and stacks.\n[*] Immune to new [#!]Growth[#], [#!]Wither[#] and [#!]Insanity[#] effects.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)"
+     "text": "When this character loses more than [#!] 30% [#] of max health at once, the following effects activate.\n[*]This character casts [#!]Full Removal[#] on themselves. ([#!]Full Removal[#] removes all status effects, stacks and [#!]Growth[#] and [#!]Wither[#] effects. Removes even status effects and stacks that are otherwise Stubborn, undispellable or uncleansable.)\n[*]This character shifts into [#!]Vengeful Ghost[#] form for [#!] 2 [#] turns. At the end of each turn, Vengeful Ghost deals [#!] 375% [#] damage to a random enemy and dispels [#!] 1 [#] buff from them. This effect is [#!]Stubborn[#]. (While in a [#!]Ghost[#] form, character can't gain mana and can't be healed by Special Skills, but is immune to normal attacks, Special Skill attacks, damage dealing passives, status effects and stacks.\n[*] Immune to new [#!]Growth[#], [#!]Wither[#] and [#!]Insanity[#] effects.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)"
+    },
+    {
+     "id": "resist_direct_mana_reductions",
+     "title": "Resist Mana Reduction",
+     "text": "This character is immune to [#!]mana reductions[#]."
     }
    ],
    "skills": [
@@ -19311,9 +19317,9 @@
      "lines": [
       "This Special Skill has a chance to deal [#!]critical[#] hits. (The chance of dealing a critical hit is based on the Hero's overall critical chance when the damage is dealt. The chance is always at least [#!] 1% [#].\n[*]Critical hits caused by this Special Skill:\n[*]Deal [#!] 50% [#] more damage.Critical hits reduce enemies' max health. This effect is stronger against boosted health.)",
       "Deals 500% damage to all enemies.",
-      "All enemies are immune to new status effect buffs for 5 turns, and receive 500 damage for each attempted buff. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
+      "All enemies are immune to new status effect buffs for 5 turns, and receive 600 damage for each attempted buff. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
       "Casts [#!]Full Removal[#] on the caster. ([#!]Full Removal[#] removes all status effects, stacks and [#!]Growth[#] and [#!]Wither[#] effects. Removes even status effects and stacks that are otherwise Stubborn, undispellable or uncleansable.)",
-      "The caster shifts into [#!]Vengeful Ghost[#] form for [#!] 2 [#] turns. At the end of each turn, Vengeful Ghost deals [#!] 350% [#] damage to a random enemy and dispels buffs from them. This effect is [#!]Stubborn[#]. (While in a [#!]Ghost[#] form, character can't gain mana and can't be healed by Special Skills, but is immune to normal attacks, Special Skill attacks, damage dealing passives, status effects and stacks.\n[*] Immune to new [#!]Growth[#], [#!]Wither[#] and [#!]Insanity[#] effects.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)"
+      "The caster shifts into [#!]Vengeful Ghost[#] form for [#!] 2 [#] turns. At the end of each turn, Vengeful Ghost deals [#!] 375% [#] damage to a random enemy and dispels buffs from them. This effect is [#!]Stubborn[#]. (While in a [#!]Ghost[#] form, character can't gain mana and can't be healed by Special Skills, but is immune to normal attacks, Special Skill attacks, damage dealing passives, status effects and stacks.\n[*] Immune to new [#!]Growth[#], [#!]Wither[#] and [#!]Insanity[#] effects.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)"
      ]
     }
    ]
@@ -57794,7 +57800,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57829,7 +57835,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57863,7 +57869,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57897,7 +57903,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57931,7 +57937,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_rare",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 20% [#] attack, [#!] 5% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 30% [#] attack, [#!] 10% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 90% [#] attack, [#!] 30% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 20% [#] attack, [#!] 5% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 30% [#] attack, [#!] 10% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 90% [#] attack, [#!] 30% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57964,7 +57970,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -57998,7 +58004,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58033,7 +58039,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58067,12 +58073,17 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
      "title": "Empowered Resist Special Skill Blocking",
      "text": "This character is immune to status ailments that prevent the use of Special Skills. They also gain [#!] 5% [#] mana each time they resist."
+    },
+    {
+     "id": "reduce_growth_on_special",
+     "title": "Reduce Growth",
+     "text": "Each time this Hero casts their [#!]Special Skill[#], all enemies' [#!]Growth[#] effects are reduced by [#!] -75 [#]%."
     }
    ],
    "skills": [
@@ -58080,9 +58091,9 @@
      "id": "pungent_punishment_mayhem",
      "lines": [
       "[#!]Harvests[#] buffs from the target.\n[*][#!]Harvest[#] safely removes 2 buffs, positive Stacks or Growth effects from each target. This includes Stubborn effects, undispellable buffs and Dance effects.\n[*]The caster receives 7% boosted health for each effect removed. Boosted health can exceed max HP.\n[*]Safe removal bypasses secondary effects, such as damage on removal, from the removed status effect buffs. External effects such as passive skills and family effects can still activate.\n[*]Growth effects are removed first. Other effects, the latest is removed first.",
-      "The target receives a [#!]Pungent Bomb[#]. [#!]Pungent Bomb[#] explodes after [#!] 3 [#] turns and deals [#!] 1600 [#] damage to the target and nearby allies. (The Pungent Bomb also explodes if it is replaced or if the target is defeated.)",
+      "The target receives a [#!]Pungent Bomb[#]. [#!]Pungent Bomb[#] explodes after [#!] 3 [#] turns and deals [#!] 1700 [#] damage to the target and nearby allies. (The Pungent Bomb also explodes if it is replaced or if the target is defeated.)",
       "The target gets -45% defense for 3 turns.",
-      "Deals 420% damage to the target."
+      "Deals 440% damage to the target."
      ]
     }
    ]
@@ -58102,7 +58113,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58136,7 +58147,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58170,7 +58181,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58182,7 +58193,7 @@
     {
      "id": "teargas_roulette_mayhem",
      "lines": [
-      "Deals 395% damage to the target and 5 random enemies.\n[*]Summons a [#!]Seedling Fiend[#] to each hit enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*] [#!]Seedling Fiend[#]: [#!] 50% [#] attack, [#!] 20% [#] health.\n[*] [#!]Sprout Fiend[#]: [#!] 75% [#] attack, [#!] 25% [#] health.\n[*] [#!]Blossom Mega Fiend[#]: [#!] 150% [#] attack, [#!] 70% [#] health.\n[*]A Fiend damages their target every turn. A Fiend disappears after absorbing healing. Amount of healing required depends on the target's max health.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.",
+      "Deals 395% damage to the target and 5 random enemies.\n[*]Summons a [#!]Seedling Fiend[#] to each hit enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*] [#!]Seedling Fiend[#]: [#!] 50% [#] attack, [#!] 20% [#] health.\n[*] [#!]Sprout Fiend[#]: [#!] 75% [#] attack, [#!] 25% [#] health.\n[*] [#!]Blossom Mega Fiend[#]: [#!] 150% [#] attack, [#!] 70% [#] health.\n[*]A Fiend damages their target every turn. A Fiend disappears after absorbing healing. Amount of healing required depends on the target's max health.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.",
       "All hit targets get -55% accuracy for 5 turns. (Chance to miss also applies to offensive Special Skills.)"
      ]
     }
@@ -58203,7 +58214,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58237,7 +58248,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_epic",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 35% [#] attack, [#!] 10% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 60% [#] attack, [#!] 15% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 120% [#] attack, [#!] 50% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 35% [#] attack, [#!] 10% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 60% [#] attack, [#!] 15% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 120% [#] attack, [#!] 50% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58271,7 +58282,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58305,7 +58316,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -58339,7 +58350,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -60013,8 +60024,8 @@
      "id": "mighty_blow",
      "lines": [
       "Deals 330% damage to all enemies.\n[*]Deals additional 10% damage for each status ailment on enemies, up to 400% damage in total.",
-      "All enemies get -30% defense for 4 turns.",
-      "All enemies get -30% attack for 4 turns.",
+      "All enemies get -40% attack for 4 turns.",
+      "All enemies get -35% defense for 4 turns.",
       "All enemies get -30% mana generation for 4 turns. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)"
      ]
     }
@@ -60521,6 +60532,11 @@
      "id": "mana_on_damage_received",
      "title": "Mana On Damage Received",
      "text": "[*]When this character receives direct damage from [#!]Special Skills[#] or [#!]Normal Attacks[#] they receive a small amount of mana.\n[*] Maximum of [#!] 10% [#] mana gained per turn."
+    },
+    {
+     "id": "stop_chain_strikes",
+     "title": "Stop Chain Attacks",
+     "text": "Special Skills that chain or attack multiple times stop at this character. Does not stop friendly effects."
     }
    ],
    "skills": [
@@ -60529,7 +60545,7 @@
      "lines": [
       "Deals 310% damage to all enemies.",
       "[#!]Growth Boon:[#] Deals [#!]2x [#] extra damage for each point of modified attack. (Extra damage is based on the modified attack on caster when damage is dealt.\n[*]Up to maximum [#!] 600 [#] additional extra damage.\n[*]Status effects affecting damage dealt do affect the extra damage.\n[*]Defense stat does not affect the extra damage.\n[*]Status effects affecting attack stat do not affect the extra damage.)",
-      "All enemies resist new Minions for 4 turns.",
+      "All enemies can't summon new Minions with Special Skill and receives 400 damage for each Minion they attempt to summon for 4 turns.",
       "All enemies can't revive their allies or themselves for 4 turns."
      ]
     }
@@ -62825,7 +62841,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",
@@ -62859,7 +62875,7 @@
     {
      "id": "summon_seedling_parasite_per_turn_veggie",
      "title": "Seedling Summoner",
-     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
+     "text": "Summons a [#!]Seedling Fiend[#] every turn to a random enemy.\n[*]The [#!]Seedling Fiend[#] evolves into a [#!]Sprout Fiend[#] after 3 turns.\n[*]The [#!]Sprout Fiend[#] evolves into a [#!]Blossom Mega Fiend[#] after 3 turns.\n[*]Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.\n[*]An [#!]Evolving Fiend[#] can't replace another Evolving Fiend.\n[*][#!]Seedling Fiend[#]:\n[*][#!] 50% [#] attack, [#!] 20% [#] health.\n[*][#!]Sprout Fiend[#]:\n[*][#!] 75% [#] attack, [#!] 25% [#] health.\n[*][#!]Blossom Mega Fiend[#]:\n[*][#!] 150% [#] attack, [#!] 70% [#] health."
     },
     {
      "id": "resist_special_blocking_with_mana_mayhem",

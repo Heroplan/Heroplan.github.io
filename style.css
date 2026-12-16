@@ -2177,7 +2177,9 @@ html[dir="rtl"] #modal .modal-talent-settings-grid .details-toggle-item input[ty
   width:min(320px,calc(100vw - 24px));
   max-height:75vh;
   max-height:75dvh;
+  /* 弹层本身禁止滚动：hidden 仍可被焦点或 scrollIntoView 滚动，会把标题和合页滚出弹层；clip 彻底禁止滚动，旧浏览器退化到上一行 hidden。 */
   overflow:hidden;
+  overflow:clip;
   overscroll-behavior:contain;
   padding:10px;
   box-sizing:border-box;
@@ -4043,6 +4045,8 @@ html{
   border-top:1px solid var(--md-sys-color-outline-variant);
 }
 .theme-fx-bg-toggle{
+  /* 隐藏勾选框的包含块收敛到开关自身，聚焦时只滚动内容面板，不会把外层弹层滚偏。 */
+  position:relative;
   display:flex;
   align-items:center;
   gap:8px;

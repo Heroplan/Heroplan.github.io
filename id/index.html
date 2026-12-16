@@ -415,7 +415,7 @@
     </script>
     <!-- 一律使用系统字体（见 style.css 的 font-family 栈）；跨源 Web 字体渲染阻塞且 font swap 造成 CLS，勿引入。 -->
     <link rel="stylesheet" href="theme.css?v=20261214f">
-    <link rel="stylesheet" href="style.css?v=20261213b">
+    <link rel="stylesheet" href="style.css?v=20261216b">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
     <!-- 统计脚本延迟加载：首次交互或 load 后 10s 才注入 gtag.js / hm.js -->
     <script>
@@ -1469,7 +1469,7 @@
     <script src="./theme-config.js?v=20261214f" defer></script>
     <!-- 特效脚本按需加载：没选过特效（site_fx 空或 none）就不下载。
          type 非 JS MIME ⇒ 浏览器只当数据块存着；真要用了再由下面的 loader 按同一 src（含 ?v= 戳）注入。 -->
-    <script type="application/x-lazy-fx" src="./site-effects.js?v=20261211c"></script>
+    <script type="application/x-lazy-fx" src="./site-effects.js?v=20261216b"></script>
     <script>
         (function () {
             var lazy = document.querySelector('script[type="application/x-lazy-fx"]');
@@ -1512,7 +1512,7 @@
             if (fx && fx !== 'none') load();
         })();
     </script>
-    <script src="./ui.js?v=20261213b" defer></script>
+    <script src="./ui.js?v=20261216b" defer></script>
     <script src="./filters.js?v=20261214c" defer></script>
     <script src="./render.js?v=20261214k" defer></script>
     <script src="./special-views.js?v=20261211a" defer></script>

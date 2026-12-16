@@ -4690,21 +4690,19 @@
         canvas.style.visibility = '';
     }
 
+    /** 打开自定义主特效后，把该区域滚进特效面板可视范围。
+        只改内容面板的 scrollTop；scrollIntoView 会连带滚动外层弹层，把标题和合页滚出窗口。 */
     function revealCustomFx() {
         if (!customFxPanel) return;
         window.requestAnimationFrame(function () {
             if (customFxPanel.hidden) return;
-            try {
-                customFxPanel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-            } catch (e) {
-                // 老浏览器不支持 scrollIntoView 参数时退回手动滚动。
-                var panel = document.getElementById('theme-panel-effects');
-                if (!panel) return;
-                var panelRect = panel.getBoundingClientRect();
-                var bodyRect = customFxPanel.getBoundingClientRect();
-                var overflow = bodyRect.bottom - (panelRect.bottom - 6);
-                if (overflow > 0) panel.scrollTop += overflow;
-            }
+            var panel = document.getElementById('theme-panel-effects');
+            if (!panel) return;
+            var panelRect = panel.getBoundingClientRect();
+            if (panelRect.height <= 0) return;
+            var bodyRect = customFxPanel.getBoundingClientRect();
+            var overflow = bodyRect.bottom - (panelRect.bottom - 6);
+            if (overflow > 0) panel.scrollTop += overflow;
         });
     }
 

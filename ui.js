@@ -546,6 +546,13 @@ function setupThemePicker() {
     // 把弹层挂到 body，保证所有浏览器都按视口定位。
     if (menu.parentElement !== document.body) document.body.appendChild(menu);
 
+    // 弹层自身不滚动，内容面板才是唯一滚动容器；不支持 overflow:clip 的浏览器
+    // 仍可能被焦点滚动带偏，这里把弹层自身的滚动量复位。
+    menu.addEventListener('scroll', () => {
+        if (menu.scrollTop !== 0) menu.scrollTop = 0;
+        if (menu.scrollLeft !== 0) menu.scrollLeft = 0;
+    });
+
     button.addEventListener('click', event => {
         event.stopPropagation();
         // 打开配色弹层前先收起语言下拉，避免两个弹层叠在一起

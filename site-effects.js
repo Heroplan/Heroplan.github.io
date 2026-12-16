@@ -1996,7 +1996,6 @@
             }
         } else if (current === 'ghost') {
             var ghn = Math.round(8 * Math.max(0.7, d));
-            var ghostEyeDeck = [];
             // 水平方向也预先平衡：一半向左、一半向右，再随机打乱；
             // 避免 8 只幽灵独立 50/50 时偶尔出现几乎全向右的情况。
             var ghostDirs = [];
@@ -2007,16 +2006,21 @@
                 ghostDirs[gds] = ghostDirs[gdr];
                 ghostDirs[gdr] = gdt;
             }
+            // 全部眼型组合等概率随机分配，不设每批必出的固定眼型：
+            // 圆眼(0)、箭头(1)、单横(2) 两两按左右眼任意搭配（左横右圆 / 左圆右横等都会随机到）；
+            // 双横(3) / 交叉(4) / 心形(5) / 向上箭头(6) / 圆点横线(7 = 线在左点在右，8 = 点在左线在右)
+            // 只以左右同款成对出现。
+            var ghostEyeCombos = [
+                [0, 0], [0, 1], [0, 2],
+                [1, 0], [1, 1], [1, 2],
+                [2, 0], [2, 1], [2, 2],
+                [3, 3], [4, 4], [5, 5], [6, 6],
+                [7, 7], [8, 8]
+            ];
+            var ghostEyeDeck = [];
             for (i = 0; i < ghn; i++) {
-                // 每 10 只幽灵一轮固定组合：双横 / 交叉 / 心形 / 向上箭头 / 圆点横线都是左右同款成对，
-                // 圆眼、箭头、单横保留混搭。每轮洗牌，保证每种眼型都能轮到。
                 if (ghostEyeDeck.length < 1) {
-                    ghostEyeDeck = [
-                        [0, 0], [0, 1], [1, 1],
-                        [2, 0],
-                        [3, 3], [4, 4], [5, 5], [6, 6],
-                        [7, 7], [8, 8]
-                    ];
+                    ghostEyeDeck = ghostEyeCombos.slice();
                     for (var ge = ghostEyeDeck.length - 1; ge > 0; ge--) {
                         var gr = (Math.random() * (ge + 1)) | 0;
                         var gt = ghostEyeDeck[ge];

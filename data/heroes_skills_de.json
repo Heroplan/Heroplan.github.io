@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Verursacht 430% Schaden am Ziel und an 2 zufälligen Gegnern.",
-      "Alle Ziele erleiden für 4 Züge[#Dynamic] 126 [#]-[#Dynamic] 365 [#]erhöhten, steigenden Fluchschaden. Dieser Effekt ist [#!]hartnäckig[#]. (Im ersten Zug wird[#Dynamic] 126 [#]Schaden verursacht. Der Schaden steigt in jedem Zug um 42% bis zu einem Maximum von[#Dynamic] 365 [#]Schaden pro Zug.\n[*]Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
+      "Verursacht 520% Schaden an 2 zufälligen Gegnern.",
+      "Alle Ziele erleiden für 4 Züge[#Dynamic] 119 [#]-[#Dynamic] 345 [#]erhöhten, steigenden Fluchschaden. Dieser Effekt ist [#!]hartnäckig[#]. (Im ersten Zug wird[#Dynamic] 119 [#]Schaden verursacht. Der Schaden steigt in jedem Zug um 42% bis zu einem Maximum von[#Dynamic] 345 [#]Schaden pro Zug.\n[*]Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
       "[#!]Stapel (Max.: 10):[#] Jeder Treffer gibt seinem Ziel -5% Verteidigung. (Reinigen verringert negative Stapel um [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Entfernt Boni von allen Gegnern.",
-      "Verursacht 495% Schaden bei allen Gegnern.",
-      "[#!]Wild[#]: Für 5 Runden erhalten alle Gegner[#Dynamic] 214 [#]oder[#Dynamic] 642 [#]Giftschaden pro Runde.",
+      "Verursacht 415% Schaden bei allen Gegnern.",
+      "[#!]Wild[#]: Für 5 Runden erhalten alle Gegner[#Dynamic] 143 [#]oder[#Dynamic] 429 [#]Giftschaden pro Runde.",
       "Alle Gegner erhalten -80% Verringerung für jede erhaltene Heilung für 5 Züge."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Alle Verbündeten gehen in den [#!]Hinterhalt[#]. Der von allen Verbündeten verursachte Schaden wird um +50% erhöht, und der von ihnen erlittene Schaden wird um -40% verringert. (Wenn der Charakter in den [#!]Hinterhalt[#] wechselt, werden alle bestehenden negativen Statusänderungen und Verwelkeffekte entfernt.\n[*] Der Charakter kann im [#!]Hinterhalt[#] keine neuen negativen Statusänderungen oder Verwelkeffekte erhalten.\n[*] Dieser Effekt ist nicht säuberbar.\n[*] Der [#!]Hinterhalt[#] endet, sobald der Charakter [#!] 1000 [#] Schaden erlitten hat.)",
-      "Verstärkt das Leben aller Verbündeten um 1000. Verstärktes Leben kann die max. LP übersteigen.",
-      "Der Wirker erhält Verspotten, was 6 Züge lang verhindert, dass die Gegner Spezialfähigkeiten bei den Verbündeten des Wirkers einsetzen können. (Verspotten hindert alle Gegner daran, Spezialfähigkeiten auf ihre Verbündeten anzuwenden, die nicht Verspotten haben.)"
+      "Alle Verbündeten gehen in den [#!]Hinterhalt[#]. Der von allen Verbündeten verursachte Schaden wird um +50% erhöht, und der von ihnen erlittene Schaden wird um -40% verringert. (Wenn der Charakter in den [#!]Hinterhalt[#] wechselt, werden alle bestehenden negativen Statusänderungen entfernt.\n[*] Der Charakter kann im [#!]Hinterhalt[#] keine neuen negativen Statusänderungen oder Verwelkeffekte erhalten.\n[*] Dieser Effekt ist nicht säuberbar.\n[*] Der [#!]Hinterhalt[#] endet, sobald der Charakter [#!] 1000 [#] Schaden erlitten hat.)",
+      "Verstärkt das Leben des Wirkers um 1500. Verstärktes Leben kann die max. LP übersteigen.",
+      "Der Wirker erhält Verspotten, was 4 Züge lang verhindert, dass die Gegner Spezialfähigkeiten bei den Verbündeten des Wirkers einsetzen können. Dieser Effekt kann nicht gebannt werden. (Verspotten hindert alle Gegner daran, Spezialfähigkeiten auf ihre Verbündeten anzuwenden, die nicht Verspotten haben.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Verursacht 480% Schaden bei allen Gegnern.",
       "Verkürzt die Dauer der aktiven Boni aller Feinde um 2 Zug.",
-      "Verkürzt die Dauer der aktiven negativen Statusänderungen aller Verbündeten um 2 Züge.",
-      "Heilt alle Verbündeten für 15% des zugefügten Schadens."
+      "Verursacht 500% Schaden bei allen Gegnern.",
+      "Heilt den Wirker für 25% des zugefügten Schadens.",
+      "Am Ende jeder Runde feuern alle Verbündeten 5 Züge lang einen [#!]Astralstrahl[#] auf einen zufälligen Gegner ab.\n[*]Jeder Astralstrahl verursacht 150% Schaden.\n[*]Jeder Astralstrahl verringert die maximale Gesundheit des getroffenen Gegners um 150. Der Effekt ist bei Zielen mit erhöhter Gesundheit stärker. (Das max. Leben kann nicht unter 30% des ursprünglichen max. Lebens fallen.\n[*] Verstärktes Leben wird zusätzlich um 150 verringert.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Fügt dem Ziel und nahen Gegnern 420% Schaden zu.",
-      "Das Ziel und nahe Gegner werden für 4 Züge [#!]betört[#]. Der Effekt kann nicht gereinigt werden. (Der betörte Gegner hat [#!] -40%[#] Verteidigung gegen Spezialfähigkeiten und erleidet um [#!] 40%[#] erhöhten Schaden durch Statusänderungen. Gegen [#!]Dryaden[#] hat der Gegner [#!] -60%[#] Verteidigung gegen Spezialfähigkeiten und erleidet um [#!] 60%[#] erhöhten Schaden durch Statusänderungen.)",
-      "Das Ziel und nahe Gegner erleiden 4 Züge lang[#Dynamic] 628 [#]Blutungsschaden. Der Wirker und seine nahen Verbündeten absorbieren 30% des verursachten Blutungsschadens als Gesundheit."
+      "Heilt den Wirker für 20% des zugefügten Schadens.",
+      "Das Ziel und nahe Gegner erleiden 4 Züge lang[#Dynamic] 864 [#]Blutungsschaden. Der Wirker und seine nahen Verbündeten absorbieren 50% des verursachten Blutungsschadens als Gesundheit."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Angriffsteam:[#]",
-      "[*]Jeder besiegte Verbündete hat eine Chance von 35%, mit 35% LP wiederbelebt zu werden. (Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, werden ihre LP bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit um -50% reduziert.\n[**]Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, liegt die Chance bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit bei -50%.)",
+      "[*]Jeder besiegte Verbündete hat eine Chance von 30%, mit 30% LP wiederbelebt zu werden. (Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, werden ihre LP bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit um -50% reduziert.\n[**]Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, liegt die Chance bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit bei -50%.)",
       "[*]Alle Verbündeten stellen 705 LP für 3 Züge wieder her. Dieser Effekt ist [#!]hartnäckig[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
-      "[*]Alle Verbündeten erhalten 60% Verteidigung für 3 Züge. Dieser Effekt ist [#!]hartnäckig[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
+      "[*]Alle Verbündeten erhalten 40% Verteidigung für 3 Züge. Dieser Effekt ist [#!]hartnäckig[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
       "[#!]Verteidigendes Team:[#]",
       "[*]Jeder besiegte Verbündete hat eine Chance von 45%, mit 35% LP wiederbelebt zu werden. (Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, werden ihre LP bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit um -50% reduziert.\n[**]Nachdem ein Charakter mit einer Spezialfähigkeit wiederbelebt wurde, liegt die Chance bei jedem nachfolgenden Wiederbelebungsversuch mit der Spezialfähigkeit bei -50%.)",
       "[*]Alle Verbündeten stellen 1075 LP für 5 Züge wieder her. Dieser Effekt ist [#!]hartnäckig[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
-      "[*]Alle Verbündeten erhalten 65% Verteidigung für 5 Züge. Dieser Effekt ist [#!]hartnäckig[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
+      "[*]Alle Verbündeten erhalten 60% Verteidigung für 5 Züge. Dieser Effekt ist [#!]hartnäckig[#]. (Jeder Versuch, einen [#!]hartnäckigen[#] Effekt zu entfernen, zu reinigen oder zu verschieben, verringert die Dauer um 1 Runde oder reduziert die verbleibenden Aktivierungen um 1.)",
       "[*]Alle Verbündeten sind immun gegen neue Statusveränderungen. Dieser Effekt hält so lange an, bis 1 Statusveränderung abgewehrt wurde."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Fügt dem Ziel 520% Schaden zu.",
-      "Das Ziel und nahe Gegner erhalten -30% Manaregeneration für 3 Züge. Der Effekt kann nicht gereinigt werden. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)",
+      "Fügt dem Ziel 600% Schaden zu.",
+      "Das Ziel und nahe Gegner erhalten -25% Manaregeneration für 3 Züge. Der Effekt kann nicht gereinigt werden. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)",
       "Fügt [##elementred]Feuer[#] zusätzlichen Schaden zu.",
       "[##elementblue]Elementare Verbindung[#] verleiht allen [##elementblue]Eis[#]-Verbündeten 15% Angriff und 15% Verteidigung für 6 Züge. Der Effekt kann nicht gebannt werden."
      ]

@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Causa 430% de dano ao alvo e 2 inimigos aleatórios.",
-      "Todos os alvos atingidos recebem[#Dynamic] 126 [#]a[#Dynamic] 365 [#]de dano de maldição por 4 turnos, aumentando a cada turno. Este efeito é [#!]persistente[#]. (No primeiro turno, causa[#Dynamic] 126 [#]de dano. O dano aumenta em 42% a cada turno, até o limite de[#Dynamic] 365 [#]de dano por turno.\n[*]Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
+      "Causa 520% de dano a 2 inimigos aleatórios.",
+      "Todos os alvos atingidos recebem[#Dynamic] 119 [#]a[#Dynamic] 345 [#]de dano de maldição por 4 turnos, aumentando a cada turno. Este efeito é [#!]persistente[#]. (No primeiro turno, causa[#Dynamic] 119 [#]de dano. O dano aumenta em 42% a cada turno, até o limite de[#Dynamic] 345 [#]de dano por turno.\n[*]Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
       "[#!]Acumulação (máx.: 10):[#] cada acerto dá -5% de defesa ao alvo. (O expurgo reduz [#!] 1 [#] acumulação negativa.)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Dissipa os reforços de todos os inimigos.",
-      "Causa 495% de dano a todos os inimigos.",
-      "[#!]Selvagem[#]: por 5 turnos, todos os inimigos recebem[#Dynamic] 214 [#]ou[#Dynamic] 642 [#]de dano de veneno a cada turno.",
+      "Causa 415% de dano a todos os inimigos.",
+      "[#!]Selvagem[#]: por 5 turnos, todos os inimigos recebem[#Dynamic] 143 [#]ou[#Dynamic] 429 [#]de dano de veneno a cada turno.",
       "Todos os inimigos recebem -80% menos cura por 5 turnos."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Todos os aliados entram em [#!]Emboscada[#]. O dano causado por todos os aliados aumenta em +50% , e o dano recebido por eles diminui em -40%. (Quando o personagem entra em [#!]Emboscada[#], todos os males de status e efeitos Atrofia são removidos.\n[*] O personagem não pode ganhar novos males ou efeitos Atrofia enquanto está em [#!]Emboscada[#].\n[*] Este efeito é indissipável.\n[*] O personagem sai de [#!]Emboscada[#] depois de receber [#!] 1000 [#] de dano.)",
-      "Aumenta a vida de todos os aliados em 1000. A vida reforçada pode exceder o limite de PV.",
-      "O invocador recebe Provocar que impede os inimigos de usar habilidades especiais nos aliados do invocador por 6 turnos. (Provocar impede que todos os inimigos usem habilidades especiais nos aliados que não têm Provocar.)"
+      "Todos os aliados entram em [#!]Emboscada[#]. O dano causado por todos os aliados aumenta em +50% , e o dano recebido por eles diminui em -40%. (Quando o personagem entra em [#!]Emboscada[#], todos os males de status são removidos.\n[*] O personagem não pode ganhar novos males ou efeitos Atrofia enquanto está em [#!]Emboscada[#].\n[*] Este efeito é indissipável.\n[*] O personagem sai de [#!]Emboscada[#] depois de receber [#!] 1000 [#] de dano.)",
+      "Aumenta a vida do invocador em 1500. A vida reforçada pode exceder o limite de PV.",
+      "O invocador recebe Provocar, que impede os inimigos de usar habilidades especiais nos aliados do invocador por 4 turnos. Este efeito não pode ser dissipado. (Provocar impede que todos os inimigos usem habilidades especiais nos aliados que não têm Provocar.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Causa 480% de dano a todos os inimigos.",
       "Reduz a duração dos reforços ativos de todos os inimigos em 2 turno.",
-      "Reduz a duração dos males de status ativos de todos os aliados em 2 turnos.",
-      "Cura todos os aliados em 15% do dano causado."
+      "Causa 500% de dano a todos os inimigos.",
+      "Cura o invocador em 25% do dano causado.",
+      "Ao fim de cada turno, todos os aliados disparam um [#!]Feixe Astral[#] contra um inimigo aleatório por 5 turnos.\n[*] Cada Feixe Astral causa 150% de dano.\n[*] Cada Feixe Astral reduz o limite de vida do inimigo atingido em 150. O efeito é mais forte contra alvos com vida reforçada. (O limite de vida não pode ser inferior a 30% do limite de vida original.\n[*] A vida reforçada recebe uma redução adicional de 150.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Causa 420% de dano ao alvo e inimigos próximos.",
-      "O alvo e os inimigos próximos ficam [#!]Hipnotizados[#] por 4 turnos. Este efeito não pode ser expurgado. (O inimigo hipnotizado tem [#!] -40% [#] de defesa contra habilidades especiais e recebe [#!] 40% [#] mais dano de males de status. Contra [#!]Dríades[#], o inimigo tem [#!] -60% [#] de defesa contra habilidades especiais e recebe [#!] 60% [#] mais dano de males de status.)",
-      "O alvo e os inimigos próximos recebem[#Dynamic] 628 [#]de dano de sangramento por 4 turnos. O invocador e os aliados próximos absorvem 30% do dano de sangramento como vida."
+      "Cura o invocador em 20% do dano causado.",
+      "O alvo e os inimigos próximos recebem[#Dynamic] 864 [#]de dano de sangramento por 4 turnos. O invocador e os aliados próximos absorvem 50% do dano de sangramento como vida."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Equipe de Ataque:[#]",
-      "[*]Cada aliado derrotado tem 35% de chance de ser revivido com 35% de PV. (Depois que um personagem é revivido por uma habilidade especial, o total de PV é -50% menor ao reviver com habilidades especiais subsequentes.\n[**]Depois que um personagem é revivido por uma habilidade especial, a chance de que ele reviva com habilidades especiais subsequentes é de -50%.)",
+      "[*]Cada aliado derrotado tem 30% de chance de ser revivido com 30% de PV. (Depois que um personagem é revivido por uma habilidade especial, o total de PV é -50% menor ao reviver com habilidades especiais subsequentes.\n[**]Depois que um personagem é revivido por uma habilidade especial, a chance de que ele reviva com habilidades especiais subsequentes é de -50%.)",
       "[*]Todos os aliados recuperam 705 PV ao longo de 3 turnos. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
-      "[*]Todos os aliados recebem 60% de defesa por 3 turnos. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
+      "[*]Todos os aliados recebem 40% de defesa por 3 turnos. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
       "[#!]Equipe de Defesa:[#]",
       "[*]Cada aliado derrotado tem 45% de chance de ser revivido com 35% de PV. (Depois que um personagem é revivido por uma habilidade especial, o total de PV é -50% menor ao reviver com habilidades especiais subsequentes.\n[**]Depois que um personagem é revivido por uma habilidade especial, a chance de que ele reviva com habilidades especiais subsequentes é de -50%.)",
       "[*]Todos os aliados recuperam 1075 PV ao longo de 5 turnos. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
-      "[*]Todos os aliados recebem 65% de defesa por 5 turnos. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
+      "[*]Todos os aliados recebem 60% de defesa por 5 turnos. Este efeito é [#!]persistente[#]. (Cada tentativa de dissipar, expurgar ou transferir um efeito [#!]persistente[#] reduz a duração em 1 turno ou as ativações restantes em 1 ativação.)",
       "[*]Todos os aliados ficam imunes a novos males de status. Este efeito dura até que 1 mal seja resistido."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Causa 520% de dano ao alvo.",
-      "O alvo e os inimigos próximos recebem -30% de geração de mana por 3 turnos. Este efeito não pode ser expurgado. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)",
+      "Causa 600% de dano ao alvo.",
+      "O alvo e os inimigos próximos recebem -25% de geração de mana por 3 turnos. Este efeito não pode ser expurgado. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)",
       "Causa dano extra contra [##elementred]Fogo[#].",
       "[##elementblue]Vinculo elemental[#] dá a todos os aliados de [##elementblue]gelo[#] 15% de ataque e 15% de defesa por 6 turnos. Este efeito não pode ser dissipado."
      ]

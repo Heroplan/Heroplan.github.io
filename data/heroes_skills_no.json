@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Påfører 430% skade på målet 2 tilfeldige fiender.",
-      "Alle fiender som treffes, tar[#Dynamic] 126 [#]–[#Dynamic] 365 [#]økt forbannelsesskade hver runde i 4 runder. Denne effekten er [#!]sta[#]. (Den første gangen påføres[#Dynamic] 126 [#]skade. Skaden øker med 42% hver runde, opptil[#Dynamic] 365 [#]skade per runde.\n[*]Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
+      "Påfører 520% skade på 2 tilfeldige fiender.",
+      "Alle fiender som treffes, tar[#Dynamic] 119 [#]–[#Dynamic] 345 [#]økt forbannelsesskade hver runde i 4 runder. Denne effekten er [#!]sta[#]. (Den første gangen påføres[#Dynamic] 119 [#]skade. Skaden øker med 42% hver runde, opptil[#Dynamic] 345 [#]skade per runde.\n[*]Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
       "[#!]Stabel (Maks: 10):[#] Hvert treff gir målet -5% forsvar. (Rensing reduserer negative stabler med [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Fjerner økninger fra alle fiender.",
-      "Påfører 495% skade på alle fiender.",
-      "[#!]Vill[#]: I 5 runder tar alle fiender[#Dynamic] 214 [#]eller[#Dynamic] 642 [#]giftskade per runde.",
+      "Påfører 415% skade på alle fiender.",
+      "[#!]Vill[#]: I 5 runder tar alle fiender[#Dynamic] 143 [#]eller[#Dynamic] 429 [#]giftskade per runde.",
       "Alle fiender får -80% reduksjon på all helbredelse de mottar i 5 runder."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Alle allierte går i et [#!]bakhold[#]. Skade påført av alle allierte økes med +50%, og skade mottatt av dem reduseres med -40%. (Når figuren går i et [#!]bakhold[#], fjernes alle eksisterende statuslidelser og visneeffekter.\n[*] Figuren kan ikke få nye lidelser eller visneeffekter mens i [#!]bakhold[#].\n[*] Denne effekten kan ikke fjernes.\n[*] [#!]Bakhold[#] avsluttes når figuren har tatt [#!] 1000 [#] skade.)",
-      "Øker helsen til alle allierte med 1000. Økt helse kan overskride maks HP.",
-      "Brukeren mottar Provoser, som forhindrer fiender fra å bruke spesialferdigheter på brukerens allierte i 6 runder. (Provoser hindrer alle fiender fra å bruke spesialferdigheter på allierte som ikke har Provoser.)"
+      "Alle allierte går i et [#!]bakhold[#]. Skade påført av alle allierte økes med +50%, og skade mottatt av dem reduseres med -40%. (Når figuren går i et [#!]bakhold[#], fjernes alle eksisterende statuslidelser.\n[*] Figuren kan ikke få nye lidelser eller visneeffekter mens i [#!]bakhold[#].\n[*] Denne effekten kan ikke fjernes.\n[*] [#!]Bakhold[#] avsluttes når figuren har tatt [#!] 1000 [#] skade.)",
+      "Øker helsen til brukeren med 1500. Økt helse kan overskrider maks HP.",
+      "Brukeren mottar Provoser, som forhindrer fiender fra å bruke spesialferdigheter på brukerens allierte i 4 runder. Denne effekten kan ikke fjernes. (Provoser hindrer alle fiender fra å bruke spesialferdigheter på allierte som ikke har Provoser.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Påfører 480% skade på alle fiender.",
       "Reduserer varigheten til de aktive økningene til alle fiendene med 2 runder.",
-      "Reduserer varigheten til de aktive statuslidelsene til alle allierte med 2 runder.",
-      "Helbreder alle allierte for 15% av tildelt skade."
+      "Påfører 500% skade på alle fiender.",
+      "Helbreder brukeren for 25% av tildelt skade.",
+      "Ved slutten av hver tur vil alle allierte skyte en [#!]astralstråle[#] på en tilfeldig fiende i 5 turer.\n[*]Hver astralstråle påfører 150% skade.\n[*]Hver astralstråle reduserer maksimal helse på fienden truffet med 150. Effekten er sterkere overfor mål med økt helse. (Maksimal helse kan ikke være mindre enn 30% av opprinnelig maksimal helse.\n[*] Økt helse reduseres med ytterligere 150.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Påfører 420% skade på målet og fiender i nærheten.",
-      "Målet og fiender i nærheten blir [#!]trollbundet[#] i 4 runder. Denne effekten kan ikke renses bort. (Den trollbundne fienden har [#!] -40%[#] forsvar mot spesialferdigheter og tar [#!] 40%[#] økt skade fra statuslidelser. Mot [#!]dryader[#] har fienden [#!] -60%[#] forsvar mot spesialferdigheter og tar [#!] 60%[#] økt skade fra statuslidelser.)",
-      "Målet og fiender i nærheten tar[#Dynamic] 628 [#]blødeskade over 4 runder. Brukeren og allierte i nærheten absorberer 30% av påført blødeskade som helse."
+      "Helbreder brukeren for 20% av tildelt skade.",
+      "Målet og fiender i nærheten tar[#Dynamic] 864 [#]blødeskade over 4 runder. Brukeren og allierte i nærheten absorberer 50% av påført blødeskade som helse."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Angrepslag:[#]",
-      "[*]Hver beseirede allierte har en 35% sjanse til å gjenopplives med 35% HP. (Etter at en figur er gjenopplivet av en spesialferdighet, er HP-en til figuren -50% mindre for hver etterfølgende spesialferdighet-gjenoppliving.\n[**]Etter at en figur er gjenopplivet av en spesialferdighet, er sjansen for at figuren gjenopplives -50% for hver etterfølgende spesialferdighet-gjenoppliving.)",
+      "[*]Hver beseirede allierte har en 30% sjanse til å gjenopplives med 30% HP. (Etter at en figur er gjenopplivet av en spesialferdighet, er HP-en til figuren -50% mindre for hver etterfølgende spesialferdighet-gjenoppliving.\n[**]Etter at en figur er gjenopplivet av en spesialferdighet, er sjansen for at figuren gjenopplives -50% for hver etterfølgende spesialferdighet-gjenoppliving.)",
       "[*]Alle allierte får tilbake 705 HP over 3 runder. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
-      "[*]Alle allierte får 60% forsvar i 3 runder. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
+      "[*]Alle allierte får 40% forsvar i 3 runder. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
       "[#!]Forsvarslag:[#]",
       "[*]Hver beseirede allierte har en 45% sjanse til å gjenopplives med 35% HP. (Etter at en figur er gjenopplivet av en spesialferdighet, er HP-en til figuren -50% mindre for hver etterfølgende spesialferdighet-gjenoppliving.\n[**]Etter at en figur er gjenopplivet av en spesialferdighet, er sjansen for at figuren gjenopplives -50% for hver etterfølgende spesialferdighet-gjenoppliving.)",
       "[*]Alle allierte får tilbake 1075 HP over 5 runder. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
-      "[*]Alle allierte får 65% forsvar i 5 runder. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
+      "[*]Alle allierte får 60% forsvar i 5 runder. Denne effekten er [#!]sta[#]. (Hvert forsøk på å fjerne, rense eller flytte en [#!]sta[#]-effekt reduserer varigheten med 1 runde eller reduserer aktiveringene igjen med 1.)",
       "[*]Alle allierte er immune mot nye statuslidelser. Denne effekten varer frem til 1 lidelse har blitt motstått."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Påfør 520% skade på målet.",
-      "Målet og fiender i nærheten får -30% mana-generering i 3 runder. Denne effekten kan ikke renses bort. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)",
+      "Påfør 600% skade på målet.",
+      "Målet og fiender i nærheten får -25% mana-generering i 3 runder. Denne effekten kan ikke renses bort. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)",
       "Påfører ekstra skade mot [##elementred]ild[#].",
       "[##elementblue]Elementlink[#] gir alle [##elementblue]is[#]-allierte 15% angrep og 15% forsvar i 6 runder. Denne effekten kan ikke fjernes."
      ]

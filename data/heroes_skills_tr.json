@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Hedefe ve rastgele 2 düşmana% 430 hasar verir.",
-      "Vurulan tüm düşmanlar 4 tur boyunca her tur[#Dynamic] 126 [#]-[#Dynamic] 365 [#]artan Lanet hasarı alır. Bu efekt [#!]İnatçıdır[#]. (İlk turda[#Dynamic] 126 [#]hasar verilir. Hasar, tur başına en fazla[#Dynamic] 365 [#]olmak üzere her turda% 42 artar.\n[*]Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
+      "Rastgele 2 düşmana% 520 hasar verir.",
+      "Vurulan tüm düşmanlar 4 tur boyunca her tur[#Dynamic] 119 [#]-[#Dynamic] 345 [#]artan Lanet hasarı alır. Bu efekt [#!]İnatçıdır[#]. (İlk turda[#Dynamic] 119 [#]hasar verilir. Hasar, tur başına en fazla[#Dynamic] 345 [#]olmak üzere her turda% 42 artar.\n[*]Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
       "[#!]İstif (Maks.: 10):[#] Her darbe, hedefine% -5 savunma verir. (Arındırma, olumsuz istifleri [#!] 1 [#] azaltır.)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Tüm düşmanların Bufflarını bozar.",
-      "Tüm düşmanlara% 495 hasar verir.",
-      "[#!]Joker[#]: 5 tur boyunca tüm düşmanlar her tur[#Dynamic] 214 [#]veya[#Dynamic] 642 [#]Zehir hasarı alır.",
+      "Tüm düşmanlara% 415 hasar verir.",
+      "[#!]Joker[#]: 5 tur boyunca tüm düşmanlar her tur[#Dynamic] 143 [#]veya[#Dynamic] 429 [#]Zehir hasarı alır.",
       "Tüm düşmanlar 5 tur boyunca alınan her şifa için% -80 düşüş alır."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Tüm müttefikler [#!]Pusu[#] moduna girer. Eylemcinin ve tüm müttefiklerin verdiği hasar% +50 artar ve onlardan aldığı hasar% -40 azalır. (Karakter [#!]Pusu[#] moduna girdiğinde mevcut tüm durum engelleri ve Soldurma efektleri kaldırılır.\n[*] Karakter [#!]Pusudayken[#] yeni engeller veya Soldurma efektleri alamaz.\n[*] Bu efekt bozulamaz.\n[*] Karakter [#!] 1000 [#] hasar aldığında [#!]Pusu[#] durumu sona erer.)",
-      "Tüm müttefiklerin sağlığını 1000 artırır. Güçlendirilen sağlık, maks. SP'yi geçebilir.",
-      "Eylemci 6 tur boyunca, düşmanların eylemci tarafındaki müttefiklerin Özel Yetenekler kullanmasını engelleyen Alay Etme özelliğini alır. (Alay, tüm düşmanların Alayı olmayan müttefiklerine Özel Yetenek uygulamasını önler.)"
+      "Tüm müttefikler [#!]Pusu[#] moduna girer. Eylemcinin ve tüm müttefiklerin verdiği hasar% +50 artar ve onlardan aldığı hasar% -40 azalır. (Karakter [#!]Pusu[#] moduna girdiğinde mevcut tüm durum engelleri kaldırılır.\n[*] Karakter [#!]Pusudayken[#] yeni engeller veya Soldurma efektleri alamaz.\n[*] Bu efekt bozulamaz.\n[*] Karakter [#!] 1000 [#] hasar aldığında [#!]Pusu[#] durumu sona erer.)",
+      "Eylemcinin sağlığını 1500 artırır. Güçlendirilmiş sağlık, maks. SP'yi geçebilir.",
+      "Eylemci 4 tur boyunca, düşmanların eylemci tarafındaki müttefiklerin Özel Yetenekler kullanmasını engelleyen Alay Etme özelliğini alır. Bu efekt bozulamaz. (Alay, tüm düşmanların Alayı olmayan müttefiklerine Özel Yetenek uygulamasını önler.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Tüm düşmanlara% 480 hasar verir.",
       "Tüm düşmanların aktif buff'larının süresini 2 tur azaltır.",
-      "Tüm müttefiklerin aktif durum engellerinin süresini 2 tur azaltır.",
-      "Tüm müttefikler, verilen hasarın% 15 oranında iyileşir."
+      "Tüm düşmanlara% 500 hasar verir.",
+      "Eylemciyi verilen hasardan% 25 ile iyileştirir.",
+      "5 tur boyunca tüm müttefikler her turun sonunda rastgele bir düşmana [#!]Astral Işın[#] atar.\n[*]Her Astral Işın% 150 hasar verir.\n[*]Her Astral Işın, vurulan düşmanın Maks. Sağlığını 150 azaltır. Efekt, güçlendirilmiş sağlığa sahip hedeflere karşı daha güçlüdür. (Maks. sağlık, asıl maks. sağlığın% 30 oranından daha fazla düşemez.\n[*] Güçlendirilmiş sağlık ek 150 daha düşürülür.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Hedefe ve civardaki düşmanlara% 420 hasar verir.",
-      "Hedef ve yakındaki düşmanlar 4 tur boyunca [#!]Büyülenir[#]. Bu efekt arındırılamaz. (Büyülenmiş düşman, Özel Yeteneklere karşı [#!]% -40 [#] savunmaya sahiptir ve durum engellerinden [#!]% 40 [#] daha fazla hasar alır. Düşmanın, [#!]Orman Perilerine[#] karşı Özel Yetenekler için [#!]% -60 [#] savunması olur ve durum engellerinden [#!]% 60 [#] daha fazla hasar alır.)",
-      "Hedef ve yakındaki düşmanlar 4 tur boyunca[#Dynamic] 628 [#]Kanama hasarı alır. Eylemci ve yakınındaki müttefikler, verilen Kanama hasarının% 30 kadarını sağlık olarak emer."
+      "Eylemciyi verilen hasardan% 20 ile iyileştirir.",
+      "Hedef ve yakındaki düşmanlar 4 tur boyunca[#Dynamic] 864 [#]Kanama hasarı alır. Eylemci ve yakınındaki müttefikler, verilen Kanama hasarının% 50 kadarını sağlık olarak emer."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Saldırı Takımı:[#]",
-      "[*]Her yenilen müttefik% 35 şansla% 35 SP ile dirilir. (Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde SP'si% -50 daha az olur.\n[**]Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde diriltilme şansı% -50 olur.)",
+      "[*]Her yenilen müttefik% 30 şansla% 30 SP ile dirilir. (Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde SP'si% -50 daha az olur.\n[**]Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde diriltilme şansı% -50 olur.)",
       "[*]Tüm müttefikler 3 tur boyunca 705 SP yeniler. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
-      "[*]Tüm müttefikler 3 tur boyunca% 60 savunma alır. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
+      "[*]Tüm müttefikler 3 tur boyunca% 40 savunma alır. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
       "[#!]Savunma Takımı:[#]",
       "[*]Her yenilen müttefik% 45 şansla% 35 SP ile dirilir. (Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde SP'si% -50 daha az olur.\n[**]Bir karakter, bir Özel Yetenekle diriltildikten sonra o karakterin sonraki her bir Özel Yetenek diriltmesinde diriltilme şansı% -50 olur.)",
       "[*]Tüm müttefikler 5 tur boyunca 1075 SP yeniler. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
-      "[*]Tüm müttefikler 5 tur boyunca% 65 savunma alır. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
+      "[*]Tüm müttefikler 5 tur boyunca% 60 savunma alır. Bu efekt [#!]İnatçıdır[#]. (Her bir [#!]İnatçı[#] efekti bozma, arındırma veya yeniden dağıtma denemesi süresini 1 tur azaltır veya kalan etkinleştirmeleri 1 azaltır.)",
       "[*]Tüm müttefikler yeni durum engellerine bağışıklık kazanır. Bu efekt, 1 engele direnilene kadar sürer."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Hedefe% 520 hasar verir.",
-      "Hedef ve yakındaki düşmanlar 3 tur boyunca% -30 oranında mana üretimi alır. Bu efekt arındırılamaz. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)",
+      "Hedefe% 600 hasar verir.",
+      "Hedef ve yakındaki düşmanlar 3 tur boyunca% -25 oranında mana üretimi alır. Bu efekt arındırılamaz. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)",
       "[##elementred]Ateşe[#] ekstra hasar verir.",
       "[##elementblue]Element Bağlantısı[#] tüm [##elementblue]Buz[#] müttefiklerine 6 tur boyunca% 15 atak ve% 15 defans sağlar. Bu efekt bozulamaz."
      ]

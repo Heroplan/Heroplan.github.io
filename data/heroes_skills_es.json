@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Inflige 430% de daño al objetivo y a 2 enemigos aleatorios.",
-      "Todos los objetivos golpeados reciben[#Dynamic] 126 [#]-[#Dynamic] 365 [#]de daño de maldición creciente cada turno durante 4 turnos. Este efecto es [#!]obstinado[#]. (En el primer turno, se inflige[#Dynamic] 126 [#]de daño. El daño aumenta un 42% cada turno hasta un máximo de[#Dynamic] 365 [#]de daño por turno.\n[*]Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
+      "Inflige 520% de daño a 2 enemigos aleatorios.",
+      "Todos los objetivos golpeados reciben[#Dynamic] 119 [#]-[#Dynamic] 345 [#]de daño de maldición creciente cada turno durante 4 turnos. Este efecto es [#!]obstinado[#]. (En el primer turno, se inflige[#Dynamic] 119 [#]de daño. El daño aumenta un 42% cada turno hasta un máximo de[#Dynamic] 345 [#]de daño por turno.\n[*]Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
       "[#!]Acumulación (máx.: 10):[#] Cada golpe otorga a su objetivo un -5% de defensa. (La purificación reduce las acumulaciones negativas en [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Descarta las bendiciones de todos los enemigos.",
-      "Causa un 495% de daño a todos los enemigos.",
-      "[#!]Salvaje[#]: Durante 5 turnos, todos los enemigos reciben[#Dynamic] 214 [#]o[#Dynamic] 642 [#]de daño de veneno cada turno.",
+      "Causa un 415% de daño a todos los enemigos.",
+      "[#!]Salvaje[#]: Durante 5 turnos, todos los enemigos reciben[#Dynamic] 143 [#]o[#Dynamic] 429 [#]de daño de veneno cada turno.",
       "Todos los enemigos obtienen una reducción de un -80% en cualquier curación recibida durante 5 turnos."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Todos los aliados hacen una [#!]emboscada[#]. El daño que infligen aumenta al +50% y el que reciben se reduce un -40%. (Cuando el personaje hace una [#!]emboscada[#], se eliminan todos los estados alterados y efectos de merma.\n[*] El personaje no puede obtener nuevas alteraciones ni efectos de merma mientras esté tendiendo una [#!]emboscada[#].\n[*] Este efecto no se puede descartar.\n[*] La [#!]emboscada[#] termina cuando el personaje recibe [#!] 1000 [#] de daño.)",
-      "Potencia la vitalidad de todos los aliados en 1000. La vitalidad potenciada puede exceder la VIT máxima.",
-      "El héroe obtiene Burla, que evita que los enemigos utilicen habilidades especiales en los aliados del héroe durante 6 turnos. (La burla impide a todos los enemigos usar habilidades especiales en los aliados que no la tengan.)"
+      "Todos los aliados hacen una [#!]emboscada[#]. El daño que infligen aumenta al +50% y el que reciben se reduce un -40%. (Cuando el personaje hace una [#!]emboscada[#], se eliminan todos los estados alterados.\n[*] El personaje no puede obtener nuevas alteraciones ni efectos de merma mientras esté tendiendo una [#!]emboscada[#].\n[*] Este efecto no se puede descartar.\n[*] La [#!]emboscada[#] termina cuando el personaje recibe [#!] 1000 [#] de daño.)",
+      "Potencia la vitalidad del héroe en 1500. La vitalidad potenciada puede exceder la VIT máxima.",
+      "El héroe obtiene Burla, que evita que los enemigos utilicen habilidades especiales en los aliados del héroe durante 4 turnos. Este efecto no se puede descartar. (La burla impide a todos los enemigos usar habilidades especiales en los aliados que no la tengan.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Causa un 480% de daño a todos los enemigos.",
       "Reduce la duración de las bendiciones activas de todos los enemigos 2 turno.",
-      "Reduce la duración de los estados alterados activos de todos los aliados 2 turnos.",
-      "Cura a todos los aliados un 15% del daño causado."
+      "Inflige un 500% de daño a todos los enemigos.",
+      "Cura al héroe un 25% del daño causado.",
+      "Al final de cada turno, todos los aliados disparan un [#!]rayo astral[#] contra un objetivo aleatorio durante 5 turnos.\n[*] Cada rayo astral causa un 150% de daño.\n[*] Cada rayo astral reduce en 150 la vitalidad máxima del enemigo golpeado. El efecto es más fuerte contra objetivos con vitalidad potenciada. (La vitalidad máxima no puede ser inferior al 30% de la vitalidad máxima original.\n[*] Reduce toda la vitalidad potenciada en 150 adicional.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Causa un 420% de daño al objetivo y a los enemigos cercanos.",
-      "El objetivo y los enemigos cercanos quedan [#!]hipnotizados[#] durante 4 turnos. Este efecto no se puede purificar. (El enemigo hipnotizado tiene un [#!] -40%[#] de defensa contra habilidades especiales y un [#!] 40%[#] de daño aumentado de estados alterados. Contra [#!]dríades[#], el enemigo tiene un [#!] -60%[#] de defensa contra habilidades especiales y un [#!] 60%[#] de daño aumentado de estados alterados.)",
-      "El objetivo y los enemigos cercanos reciben[#Dynamic] 628 [#]de daño de sangrado durante 4 turnos. El héroe y sus aliados cercanos absorben un 30% del daño de sangrado infligido como vitalidad."
+      "Cura al héroe un 20% del daño causado.",
+      "El objetivo y los enemigos cercanos reciben[#Dynamic] 864 [#]de daño de sangrado durante 4 turnos. El héroe y sus aliados cercanos absorben un 50% del daño de sangrado infligido como vitalidad."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Equipo de ataque:[#]",
-      "[*]Cada aliado derrotado tiene una probabilidad del 35% de revivir con un 35% de VIT. (Después de que un personaje reviva con una habilidad especial, su VIT se reduce un -50% por cada revivificación con habilidades especiales posterior.\n[**]Después de que un personaje reviva con una habilidad especial, su probabilidad de revivir es del -50% por cada revivificación posterior con habilidades especiales.)",
+      "[*]Cada aliado derrotado tiene una probabilidad del 30% de revivir con un 30% de VIT. (Después de que un personaje reviva con una habilidad especial, su VIT se reduce un -50% por cada revivificación con habilidades especiales posterior.\n[**]Después de que un personaje reviva con una habilidad especial, su probabilidad de revivir es del -50% por cada revivificación posterior con habilidades especiales.)",
       "[*]Todos los aliados regeneran 705 de VIT durante 3 turnos. Este efecto es [#!]obstinado[#]. (Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
-      "[*]Todos los aliados obtienen un 60% de defensa durante 3 turnos. Este efecto es [#!]obstinado[#]. (Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
+      "[*]Todos los aliados obtienen un 40% de defensa durante 3 turnos. Este efecto es [#!]obstinado[#]. (Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
       "[#!]Equipo de defensa:[#]",
       "[*]Cada aliado derrotado tiene una probabilidad del 45% de revivir con un 35% de VIT. (Después de que un personaje reviva con una habilidad especial, su VIT se reduce un -50% por cada revivificación con habilidades especiales posterior.\n[**]Después de que un personaje reviva con una habilidad especial, su probabilidad de revivir es del -50% por cada revivificación posterior con habilidades especiales.)",
       "[*]Todos los aliados regeneran 1075 de VIT durante 5 turnos. Este efecto es [#!]obstinado[#]. (Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
-      "[*]Todos los aliados obtienen un 65% de defensa durante 5 turnos. Este efecto es [#!]obstinado[#]. (Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
+      "[*]Todos los aliados obtienen un 60% de defensa durante 5 turnos. Este efecto es [#!]obstinado[#]. (Cada intento de descartar, purificar o reasignar un efecto [#!]obstinado[#] reduce su duración en 1 turno o sus activaciones restantes en 1.)",
       "[*]Todos los aliados son inmunes a los nuevos estados alterados. Este efecto dura hasta que hayan resistido 1 estado alterado."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Causa un 520% de daño al objetivo.",
-      "El objetivo y los enemigos cercanos obtienen un -30% de regeneración de maná durante 3 turnos. Este efecto no se puede purificar. (Afecta solo al maná generado al combinar escudos u obtenido por el equipo de defensa al final de su turno.)",
+      "Causa un 600% de daño al objetivo.",
+      "El objetivo y los enemigos cercanos obtienen un -25% de regeneración de maná durante 3 turnos. Este efecto no se puede purificar. (Afecta solo al maná generado al combinar escudos u obtenido por el equipo de defensa al final de su turno.)",
       "Causa daño adicional contra [##elementred]fuego[#].",
       "El [##elementblue]enlace de elemento[#] proporciona a todos los aliados de [##elementblue]hielo[#] un 15% de ataque y 15% de defensa durante 6 turnos. Este efecto no se puede descartar."
      ]

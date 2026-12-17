@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Deals 430% damage to the target and 2 random enemies.",
-      "All hit targets receive[#Dynamic] 126 [#]-[#Dynamic] 365 [#]increasing Curse damage each turn for 4 turns. This effect is [#!]Stubborn[#]. (On the first turn,[#Dynamic] 126 [#]damage is dealt. The damage increases by 42% each turn, up to[#Dynamic] 365 [#]damage per turn.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
+      "Deals 520% damage to 2 random enemies.",
+      "All hit targets receive[#Dynamic] 119 [#]-[#Dynamic] 345 [#]increasing Curse damage each turn for 4 turns. This effect is [#!]Stubborn[#]. (On the first turn,[#Dynamic] 119 [#]damage is dealt. The damage increases by 42% each turn, up to[#Dynamic] 345 [#]damage per turn.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
       "[#!]Stack (Max: 10):[#] Each hit gives its target -5% defense. (Cleansing reduces negative stacks by [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Dispels buffs from all enemies.",
-      "Deals 495% damage to all enemies.",
-      "[#!]Wild[#]: For 5 turns, all enemies receive[#Dynamic] 214 [#]or[#Dynamic] 642 [#]Poison damage each turn.",
+      "Deals 415% damage to all enemies.",
+      "[#!]Wild[#]: For 5 turns, all enemies receive[#Dynamic] 143 [#]or[#Dynamic] 429 [#]Poison damage each turn.",
       "All enemies get -80% decrease for any healing received for 5 turns."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "All allies go into [#!]Ambush[#]. Damage dealt by all allies is increased by +50% , and damage received by them is decreased by -40%. (When the character goes into [#!]Ambush[#], all existing status ailments and Wither effects are removed.\n[*] The character can't gain new ailments or Wither effects while in [#!]Ambush[#].\n[*] This effect is undispellable.\n[*] [#!]Ambush[#] ends once the character has received [#!] 1000 [#] damage.)",
-      "Boosts health of all allies by 1000. Boosted health can exceed max HP.",
-      "The caster gets Taunt that prevents enemies from using Special Skills on the caster's allies for 6 turns. (Taunt prevents all enemies from using Special Skills on allies who don't have Taunt.)"
+      "All allies go into [#!]Ambush[#]. Damage dealt by all allies is increased by +50% , and damage received by them is decreased by -40%. (When the character goes into [#!]Ambush[#], all existing status ailments are removed.\n[*] The character can't gain new ailments or Wither effects while in [#!]Ambush[#].\n[*] This effect is undispellable.\n[*] [#!]Ambush[#] ends once the character has received [#!] 1000 [#] damage.)",
+      "Boosts health of the caster by 1500. Boosted health can exceed max HP.",
+      "The caster gets Taunt that prevents enemies from using Special Skills on the caster's allies for 4 turns. This effect can't be dispelled. (Taunt prevents all enemies from using Special Skills on allies who don't have Taunt.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Deals 480% damage to all enemies.",
       "Reduces the duration of all enemies' active buffs by 2 turn.",
-      "Reduces the duration of all allies' active status ailments by 2 turns.",
-      "Heals all allies for 15% of damage dealt."
+      "Deals 500% damage to all enemies.",
+      "Heals the caster for 25% of damage dealt.",
+      "At the end of each turn, all allies shoot an [#!]Astral Beam[#] at a random enemy for 5 turns.\n[*]Each Astral Beam deals 150% damage.\n[*]Each Astral Beam reduces the Max Health of the hit enemy by 150. The effect is stronger against targets with boosted health. (Max health can't get lower than 30% of the original max health.\n[*] Any boosted health is reduced by an additional 150.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Deals 420% damage to the target and nearby enemies.",
-      "The target and nearby enemies are [#!]Mesmerized[#] for 4 turns. This effect can't be cleansed. (The Mesmerized enemy has [#!] -40% [#] defense against Special Skills and takes [#!] 40% [#] increased damage from status ailments. Against [#!]Dryads[#] the enemy has [#!] -60% [#] defense against Special Skills and takes [#!] 60% [#] increased damage from status ailments.)",
-      "The target and nearby enemies receive[#Dynamic] 628 [#]Bleed damage over 4 turns. The caster and their nearby allies absorb 30% of dealt Bleed damage as health."
+      "Heals the caster for 20% of damage dealt.",
+      "The target and nearby enemies receive[#Dynamic] 864 [#]Bleed damage over 4 turns. The caster and their nearby allies absorb 50% of dealt Bleed damage as health."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Attack Team:[#]",
-      "[*]Each defeated ally has a 35% chance to get revived with 35% HP. (After a character has been revived by a Special Skill, their HP is -50% less on each subsequent Special Skill revive.\n[**]After a character has been revived by a Special Skill, the chance for them to be revived is -50% on each subsequent Special Skill revive.)",
+      "[*]Each defeated ally has a 30% chance to get revived with 30% HP. (After a character has been revived by a Special Skill, their HP is -50% less on each subsequent Special Skill revive.\n[**]After a character has been revived by a Special Skill, the chance for them to be revived is -50% on each subsequent Special Skill revive.)",
       "[*]All allies regenerate 705 HP over 3 turns. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
-      "[*]All allies get 60% defense for 3 turns. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
+      "[*]All allies get 40% defense for 3 turns. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
       "[#!]Defense Team:[#]",
       "[*]Each defeated ally has a 45% chance to get revived with 35% HP. (After a character has been revived by a Special Skill, their HP is -50% less on each subsequent Special Skill revive.\n[**]After a character has been revived by a Special Skill, the chance for them to be revived is -50% on each subsequent Special Skill revive.)",
       "[*]All allies regenerate 1075 HP over 5 turns. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
-      "[*]All allies get 65% defense for 5 turns. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
+      "[*]All allies get 60% defense for 5 turns. This effect is [#!]Stubborn[#]. (Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
       "[*]All allies are immune to new status ailments. This effect lasts until 1 ailment has been resisted."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Deals 520% damage to the target.",
-      "The target and nearby enemies get -30% mana generation for 3 turns. This effect can't be cleansed. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)",
+      "Deals 600% damage to the target.",
+      "The target and nearby enemies get -25% mana generation for 3 turns. This effect can't be cleansed. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)",
       "Deals extra damage against [##elementred]Fire[#].",
       "[##elementblue]Element Link[#] gives all [##elementblue]Ice[#] allies 15% attack and 15% defense for 6 turns. This effect can't be dispelled."
      ]

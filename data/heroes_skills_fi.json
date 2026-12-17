@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Tuottaa 430% vauriota kohteelle ja 2 satunnaiselle viholliselle.",
-      "Kaikki osutut kohteet kärsivät[#Dynamic] 126 [#]–[#Dynamic] 365 [#]kasvavaa kirousvauriota joka vuorolla 4 vuoron ajan. Tämä vaikutus on [#!]sitkeä[#]. (Ensimmäisellä vuorolla vauriota tulee[#Dynamic] 126 [#]. Vaurio kasvaa 42% joka vuorolla, yhteensä enintään[#Dynamic] 365 [#]vauriota vuoroa kohden.\n[*]Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
+      "Tuottaa 520% vauriota 2 satunnaiselle viholliselle.",
+      "Kaikki osutut kohteet kärsivät[#Dynamic] 119 [#]–[#Dynamic] 345 [#]kasvavaa kirousvauriota joka vuorolla 4 vuoron ajan. Tämä vaikutus on [#!]sitkeä[#]. (Ensimmäisellä vuorolla vauriota tulee[#Dynamic] 119 [#]. Vaurio kasvaa 42% joka vuorolla, yhteensä enintään[#Dynamic] 345 [#]vauriota vuoroa kohden.\n[*]Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
       "[#!]Kasauma (maksimi: 10):[#] Kohde saa jokaisesta iskusta -5% puolustusta. (Puhdistus poistaa [#!] 1 [#] negatiivista kasaumaa.)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Häivyttää tehosteet kaikilta vihollisilta.",
-      "Tuottaa 495% vauriota kaikille vihollisille.",
-      "[#!]Jokeri[#]: Kaikki viholliset kärsivät[#Dynamic] 214 [#]tai[#Dynamic] 642 [#]myrkkyvauriota joka vuorolla 5 vuoron ajan.",
+      "Tuottaa 415% vauriota kaikille vihollisille.",
+      "[#!]Jokeri[#]: Kaikki viholliset kärsivät[#Dynamic] 143 [#]tai[#Dynamic] 429 [#]myrkkyvauriota joka vuorolla 5 vuoron ajan.",
       "Kaikki viholliset saavat -80% tehottomampaa parannusta 5 vuoron ajan."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Kaikki liittolaiset ovat [#!]väijytyksessä[#]. Kaikki liittolaiset tuottavat +50% enemmän vauriota ja kärsivät -40% vähemmän vauriota. (Kun hahmo aloittaa [#!]väijyttämisen[#], häneltä poistetaan kaikki olemassa olevat vaivat ja näivetysefektit.\n[*] Hän ei voi saada uusia vaivoja tai näivetysefektejä [#!]väijytyksen[#] aikana.\n[*] Tätä vaikutusta ei voi häivyttää.\n[*] [#!]Väijytys[#] päättyy, kun hahmo on kärsinyt [#!] 1000 [#] vauriota.)",
-      "Lisää 1000 kaikkien liittolaisten terveyteen. Tehostettu terveys voi ylittää maksimiterveyden.",
-      "Loitsija saa piikittelyn, joka estää vihollisia käyttämästä erikoistaitoa loitsijan liittolaisiin 6 vuoron ajan. (Piikittely estää kaikkia vihollisia käyttämästä erikoistaitojaan liittolaisiin, joilla ei ole piikittelyä.)"
+      "Kaikki liittolaiset ovat [#!]väijytyksessä[#]. Kaikki liittolaiset tuottavat +50% enemmän vauriota ja kärsivät -40% vähemmän vauriota. (Kun hahmo aloittaa [#!]väijyttämisen[#], häneltä poistetaan kaikki olemassa olevat vaivat.\n[*] Hän ei voi saada uusia vaivoja tai näivetysefektejä [#!]väijytyksen[#] aikana.\n[*] Tätä vaikutusta ei voi häivyttää.\n[*] [#!]Väijytys[#] päättyy, kun hahmo on kärsinyt [#!] 1000 [#] vauriota.)",
+      "Lisää 1500 loitsijan terveyteen. Tehostettu terveys voi ylittää maksimiterveyden.",
+      "Loitsija saa piikittelyn, joka estää vihollisia käyttämästä erikoistaitoa loitsijan liittolaisiin 4 vuoron ajan. Vaikutusta ei voi häivyttää. (Piikittely estää kaikkia vihollisia käyttämästä erikoistaitojaan liittolaisiin, joilla ei ole piikittelyä.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Tuottaa 480% vauriota kaikille vihollisille.",
       "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 2 vuorolla.",
-      "Lyhentää kaikkien liittolaisten aktiivisten vaivojen kestoa 2 vuorolla.",
-      "Parantaa kaikkia liittolaisia 15% tehdystä vauriosta."
+      "Tuottaa 500% vauriota kaikille vihollisille.",
+      "Parantaa loitsijaa 25% tehdystä vauriosta.",
+      "Kaikki liittolaiset ampuvat [#!]astraalisäteen[#] satunnaiseen viholliseen jokaisen vuoron lopussa 5 vuoron ajan.\n[*]Jokainen astraalisäde tekee 150% vauriota.\n[*]Jokainen astraalisäde vähentää osutun vihollisen maksimiterveyttä 150 pisteellä. Vaikutus on suurempi kohteissa, joiden terveyttä on tehostettu. (Maksimiterveys ei voi olla matalampi kuin 30% alkuperäisestä maksimiterveydestä.\n[*] Tehostetusta terveydestä vähennetään vielä 150 lisää.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Tuottaa 420% vauriota kohteelle ja lähellä oleville vihollisille.",
-      "Kohde ja lähellä olevat viholliset ovat [#!]hypnotisoituja[#] 4 vuoron ajan. Vaikutusta ei voi puhdistaa. (Hypnotisoidulla vihollisella on [#!] -40%[#] puolustusta erikoistaitoja vastaan ja se kärsii [#!] 40%[#] enemmän vauriota vaivoista. Kun vastassa on [#!]dryadeja[#], vihollisella on [#!] -60%[#] puolustusta erikoistaitoja vastaan ja se kärsii [#!] 60%[#] enemmän vauriota vaivoista.)",
-      "Kohde ja lähellä olevat viholliset kärsivät[#Dynamic] 628 [#]verenvuotovauriota 4 vuoron aikana. Loitsija ja lähellä olevat liittolaiset imevät 30% tuotetusta verenvuotovauriosta terveytenä."
+      "Parantaa loitsijaa 20% tehdystä vauriosta.",
+      "Kohde ja lähellä olevat viholliset kärsivät[#Dynamic] 864 [#]verenvuotovauriota 4 vuoron aikana. Loitsija ja lähellä olevat liittolaiset imevät 50% tuotetusta verenvuotovauriosta terveytenä."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Hyökkäysryhmä:[#]",
-      "[*]Jokaisella kukistuneella liittolaisella on 35%:n mahdollisuus saada 35% terveyttä tullessaan elvytetyksi. (Kun hahmo on elvytetty erikoistaidolla, hahmon terveys on -50% pienempi kaikilla myöhemmillä erikoistaitoelvytyksillä.\n[**]Kun hahmo on elvytetty erikoistaidolla, hahmon elvytysmahdollisuus on -50% kaikilla myöhemmillä erikoistaitoelvytyksillä.)",
+      "[*]Jokaisella kukistuneella liittolaisella on 30%:n mahdollisuus saada 30% terveyttä tullessaan elvytetyksi. (Kun hahmo on elvytetty erikoistaidolla, hahmon terveys on -50% pienempi kaikilla myöhemmillä erikoistaitoelvytyksillä.\n[**]Kun hahmo on elvytetty erikoistaidolla, hahmon elvytysmahdollisuus on -50% kaikilla myöhemmillä erikoistaitoelvytyksillä.)",
       "[*]Kaikki liittolaiset saavat 705 terveyspistettä 3 vuoron aikana. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
-      "[*]Kaikki liittolaiset saavat 60% puolustusta 3 vuoron ajaksi. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
+      "[*]Kaikki liittolaiset saavat 40% puolustusta 3 vuoron ajaksi. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
       "[#!]Puolustusryhmä:[#]",
       "[*]Jokaisella kukistuneella liittolaisella on 45%:n mahdollisuus saada 35% terveyttä tullessaan elvytetyksi. (Kun hahmo on elvytetty erikoistaidolla, hahmon terveys on -50% pienempi kaikilla myöhemmillä erikoistaitoelvytyksillä.\n[**]Kun hahmo on elvytetty erikoistaidolla, hahmon elvytysmahdollisuus on -50% kaikilla myöhemmillä erikoistaitoelvytyksillä.)",
       "[*]Kaikki liittolaiset saavat 1075 terveyspistettä 5 vuoron aikana. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
-      "[*]Kaikki liittolaiset saavat 65% puolustusta 5 vuoron ajaksi. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
+      "[*]Kaikki liittolaiset saavat 60% puolustusta 5 vuoron ajaksi. Tämä vaikutus on [#!]sitkeä[#]. (Jokainen yritys häivyttää, puhdistaa tai siirtää [#!]sitkeä[#] efekti lyhentää sen kestoa yhdellä vuorolla tai vähentää jäljellä olevia aktivointeja yhdellä.)",
       "[*]Kaikki liittolaiset ovat immuuneja uusille vaivoille. Vaikutus kestää, kunnes 1 vaiva on vastustettu."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Tuottaa 520% vauriota kohteelle.",
-      "Kohde ja lähellä olevat viholliset saavat -30% manatuotantoa 3 vuoron ajaksi. Vaikutusta ei voi puhdistaa. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)",
+      "Tuottaa 600% vauriota kohteelle.",
+      "Kohde ja lähellä olevat viholliset saavat -25% manatuotantoa 3 vuoron ajaksi. Vaikutusta ei voi puhdistaa. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)",
       "Tuottaa lisävauriota [##elementred]tulta[#] vastaan.",
       "[##elementblue]Elementtiyhteys[#] antaa kaikille [##elementblue]jään[#] liittolaisille 15% hyökkäystä ja 15% puolustusta 6 vuoron ajaksi. Vaikutusta ei voi häivyttää."
      ]

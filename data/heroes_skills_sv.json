@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Gör 430% skada mot målet och 2 slumpmässiga fiender.",
-      "Alla träffade mål tar[#Dynamic] 126 [#]–[#Dynamic] 365 [#]stigande förbannelseskada varje runda i 4 rundor. Den här effekten är [#!]envis[#]. (Den första rundan gör effekten[#Dynamic] 126 [#]skada. Skadan stiger med 42% varje runda, upp till[#Dynamic] 365 [#]skada per runda.\n[*]Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
+      "Åsamkar 520% skada till 2 slumpmässiga fiender.",
+      "Alla träffade mål tar[#Dynamic] 119 [#]–[#Dynamic] 345 [#]stigande förbannelseskada varje runda i 4 rundor. Den här effekten är [#!]envis[#]. (Den första rundan gör effekten[#Dynamic] 119 [#]skada. Skadan stiger med 42% varje runda, upp till[#Dynamic] 345 [#]skada per runda.\n[*]Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
       "[#!]Stapel (max: 10):[#] Varje träff ger målet -5% försvar. (Rening minskar negativa staplar med [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Tar bort bonusar från alla fiender.",
-      "Alla fiender tar 495% skada.",
-      "[#!]Vild[#]: Alla fiender tar[#Dynamic] 214 [#]eller[#Dynamic] 642 [#]giftskada i 5 rundor.",
+      "Alla fiender tar 415% skada.",
+      "[#!]Vild[#]: Alla fiender tar[#Dynamic] 143 [#]eller[#Dynamic] 429 [#]giftskada i 5 rundor.",
       "Alla fiender får -80% minskat helande i 5 rundor."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Alla allierade lägger sig i [#!]bakhåll[#]. Alla allierade gör +50% mer skada och tar -40% mindre skada. (När karaktären lägger sig i [#!]bakhåll[#] tas alla negativa statuseffekter och vittringseffekter bort.\n[*] Karaktären kan inte få nya negativa statuseffekter eller vittringseffekter i [#!]bakhåll[#].\n[*] Den här effekten kan inte avbrytas.\n[*] [#!]Bakhåll[#] slutar när karaktären har tagit [#!] 1000 [#] skada.)",
-      "Ökar alla allierades hälsa med 1000. Hälsan kan komma att överstiga maxhälsan.",
-      "Användaren får hån som hindrar fiender från att använda specialförmågor på användarens allierade under 6 rundor. (Hån hindrar alla fiender från att använda specialförmågor på allierade som inte har hån.)"
+      "Alla allierade lägger sig i [#!]bakhåll[#]. Alla allierade gör +50% mer skada och tar -40% mindre skada. (När karaktären lägger sig i [#!]bakhåll[#] tas alla negativa statuseffekter bort.\n[*] Karaktären kan inte få nya negativa statuseffekter eller vittringseffekter i [#!]bakhåll[#].\n[*] Den här effekten kan inte avbrytas.\n[*] [#!]Bakhåll[#] slutar när karaktären har tagit [#!] 1000 [#] skada.)",
+      "Ökar hälsan för kastaren med 1500. Hälsan kan komma att överstiga maxhälsan.",
+      "Användaren får hån som hindrar fiender från att använda specialförmågor på användarens allierade under 4 rundor. Den här effekten kan ej avbrytas. (Hån hindrar alla fiender från att använda specialförmågor på allierade som inte har hån.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Alla fiender tar 480% skada.",
       "Förkortar tiden för bonusarna hos alla fiender i närheten med 2 runda.",
-      "Minskar tiden för bonusarna hos alla allierade i närheten med 2 rundor.",
-      "Helar alla allierade från 15% av gjord skada."
+      "Gör 500% skada mot alla fiender.",
+      "Helar anfallaren från 25% av gjord skada.",
+      "I slutet av varje runda avfyrar alla allierade en [#!]stjärnstråle[#] mot en slumpvald fiende i 5 rundor.\n[*]Varje stjärnstråle gör 150% skada.\n[*]Varje stjärnstråle minskar den träffade fiendens maxhälsa med 150. Den här effekten är starkare mot mål med ökad hälsa. (Maxhälsan kan inte understiga 30% av den ursprungliga maxhälsan.\n[*] Eventuell ökad hälsa minskas med ytterligare 150.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Skadar målet och fiender i närheten med 420%.",
-      "Målet och fiender i närheten [#!]hypnotiseras[#] under 4 rundor. Effekten kan inte rensas. (Den hypnotiserade fienden har [#!] -40%[#] försvar mot specialförmågor och tar [#!] 40%[#] extra skada från negativa statuseffekter. Mot [#!]dryader[#] har fienden [#!] -60%[#] försvar mot specialförmågor och tar [#!] 60%[#] extra skada från negativa statuseffekter.)",
-      "Målet och fiender i närheten tar[#Dynamic] 628 [#]blödningsskada över 4 rundor. Användaren och dess allierade i närheten absorberar 30% av den gjorda blödningsskadan som hälsa."
+      "Helar anfallaren från 20% av gjord skada.",
+      "Målet och fiender i närheten tar[#Dynamic] 864 [#]blödningsskada över 4 rundor. Användaren och dess allierade i närheten absorberar 50% av den gjorda blödningsskadan som hälsa."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Attacklag:[#]",
-      "[*]Varje besegrad allierad har 35% chans återupplivas med 35% hälsa. (När en karaktär återupplivas av en specialförmåga är karaktärens HP -50% lägre efter varje följande återupplivning med specialförmåga.\n[**]När en karaktär återupplivas av en specialförmåga är chansen att den återupplivas -50% under varje följande återupplivning med specialförmåga.)",
+      "[*]Varje besegrad allierad har 30% chans återupplivas med 30% hälsa. (När en karaktär återupplivas av en specialförmåga är karaktärens HP -50% lägre efter varje följande återupplivning med specialförmåga.\n[**]När en karaktär återupplivas av en specialförmåga är chansen att den återupplivas -50% under varje följande återupplivning med specialförmåga.)",
       "[*]Alla allierade regenererar 705 hälsa över 3 rundor. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
-      "[*]Alla allierade får 60% försvar i 3 rundor. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
+      "[*]Alla allierade får 40% försvar i 3 rundor. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
       "[#!]Försvarslag:[#]",
       "[*]Varje besegrad allierad har 45% chans återupplivas med 35% hälsa. (När en karaktär återupplivas av en specialförmåga är karaktärens HP -50% lägre efter varje följande återupplivning med specialförmåga.\n[**]När en karaktär återupplivas av en specialförmåga är chansen att den återupplivas -50% under varje följande återupplivning med specialförmåga.)",
       "[*]Alla allierade regenererar 1075 hälsa över 5 rundor. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
-      "[*]Alla allierade får 65% försvar i 5 rundor. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
+      "[*]Alla allierade får 60% försvar i 5 rundor. Den här effekten är [#!]envis[#]. (Varje försök att avbryta, rensa eller omfördela en [#!]envis[#] effekt minskar varaktigheten med 1 runda eller minskar antalet återstående aktiveringar med 1.)",
       "[*]Alla allierade är immuna mot nya negativa statuseffekter. Den här effekten varar till dess att 1 negativ statuseffekt har motståtts."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Skadar målet med 520%.",
-      "Målet och fiender i närheten genererar -30% mana under 3 rundor. Denna effekt kan ej renas. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)",
+      "Skadar målet med 600%.",
+      "Målet och fiender i närheten genererar -25% mana under 3 rundor. Denna effekt kan ej renas. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)",
       "Gör extra skada mot [##elementred]eld[#].",
       "[##elementblue]Elementlänk[#] ger alla [##elementblue]is[#]allierade 15% attack och 15% försvar under 6 rundor. Denna effekt kan ej avbrytas."
      ]

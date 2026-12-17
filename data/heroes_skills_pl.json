@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Zadaje 430% obrażeń celowi i 2 losowym wrogom.",
-      "Wszystkie trafione cele odnoszą[#Dynamic] 126 [#]-[#Dynamic] 365 [#]pkt. narastających obrażeń od klątwy przez okres 4 tur. Ten efekt jest [#!]nieustępliwy[#]. (W pierwszej turze zadanych zostaje[#Dynamic] 126 [#]pkt. obrażeń. Obrażenia rosną co turę o 42% , do maksymalnie[#Dynamic] 365 [#]pkt. obrażeń na turę.\n[*]Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
+      "Zadaje 520% obrażeń 2 losowym wrogom.",
+      "Wszystkie trafione cele odnoszą[#Dynamic] 119 [#]-[#Dynamic] 345 [#]pkt. narastających obrażeń od klątwy przez okres 4 tur. Ten efekt jest [#!]nieustępliwy[#]. (W pierwszej turze zadanych zostaje[#Dynamic] 119 [#]pkt. obrażeń. Obrażenia rosną co turę o 42% , do maksymalnie[#Dynamic] 345 [#]pkt. obrażeń na turę.\n[*]Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
       "[#!]Kumulacja (maks.: 10):[#] Każde trafienie daje celowi -5% obrony. (Oczyszczenie zmniejsza liczbę negatywnych kumulacji o [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Odwołuje wszystkie wzmocnienia wrogów.",
-      "Zadaje 495% obrażeń wszystkim przeciwnikom.",
-      "[#!]Dzicz[#]: Na okres 5 tur wszyscy wrogowie otrzymują[#Dynamic] 214 [#]obrażeń lub[#Dynamic] 642 [#]obrażeń od trucizny co turę.",
+      "Zadaje 415% obrażeń wszystkim przeciwnikom.",
+      "[#!]Dzicz[#]: Na okres 5 tur wszyscy wrogowie otrzymują[#Dynamic] 143 [#]obrażeń lub[#Dynamic] 429 [#]obrażeń od trucizny co turę.",
       "Regeneracja wszystkich wrogów spada o -80% przez 5 tur(y)."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Wszyscy sojusznicy zastawiają [#!]zasadzkę[#]. Obrażenia zadawane przez wszystkich sojuszników zostają zwiększone o +50% , a obrażenia, jakie otrzymują, zostają zmniejszone o -40%. (Gdy ta postać przygotowuje [#!]zasadzkę[#], wszystkie istniejące dolegliwości ze statusu i efekty suszy zostają usunięte.\n[*] Postać nie może otrzymać nowych dolegliwości lub efektów suszy, gdy [#!]zasadzka[#] jest aktywna.\n[*] Tego efektu nie można odwołać.\n[*] [#!]Zasadzka[#] dobiega końca, gdy postać otrzyma [#!] 1000 [#] pkt. obrażeń.)",
-      "Wzmacnia zdrowie wszystkich sojuszników o 1000. Wzmocnione zdrowie może przekroczyć maks. liczbę PŻ.",
-      "Bohater zyskuje efekt Prowokacji, który uniemożliwia wrogom używanie umiejętności specjalnych na sojusznikach bohatera przez 6 tur(y). (Prowokacja sprawia, że żaden z wrogów nie może użyć umiejętności specjalnej na sojusznikach, którzy nie są pod wpływem Prowokacji.)"
+      "Wszyscy sojusznicy zastawiają [#!]zasadzkę[#]. Obrażenia zadawane przez wszystkich sojuszników zostają zwiększone o +50% , a obrażenia, jakie otrzymują, zostają zmniejszone o -40%. (Gdy ta postać przygotowuje [#!]zasadzkę[#], wszystkie istniejące dolegliwości ze statusu zostają usunięte.\n[*] Postać nie może otrzymać nowych dolegliwości lub efektów suszy, gdy [#!]zasadzka[#] jest aktywna.\n[*] Tego efektu nie można odwołać.\n[*] [#!]Zasadzka[#] dobiega końca, gdy postać otrzyma [#!] 1000 [#] pkt. obrażeń.)",
+      "Wzmacnia zdrowie bohatera o 1500. Wzmocnione zdrowie może przekroczyć maks. liczbę PŻ.",
+      "Bohater zyskuje efekt Prowokacji, który uniemożliwia wrogom używanie umiejętności specjalnych na sojusznikach bohatera przez 4 tur(y). Efekt nie może być odwołany czarami. (Prowokacja sprawia, że żaden z wrogów nie może użyć umiejętności specjalnej na sojusznikach, którzy nie są pod wpływem Prowokacji.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Zadaje 480% obrażeń wszystkim przeciwnikom.",
       "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 2 turę.",
-      "Skraca czas działania aktywnych dolegliwości ze statusu wszystkich sojuszników o 2 tur(y).",
-      "Przywraca wszystkim sojusznikom 15% zadanych obrażeń w postaci zdrowia."
+      "Zadaje 500% obrażeń wszystkim przeciwnikom.",
+      "Przywraca bohaterowi 25% z zadanych obrażeń.",
+      "Na końcu każdej tury wszyscy sojusznicy strzelają [#!]astralnym promieniem[#] w losowego wroga przez okres 5 tur.\n[*]Każdy astralny promień zadaje 150% obrażeń.\n[*]Każdy astralny promień zmniejsza maksymalne zdrowie trafionego wroga o 150. Efekt jest silniejszy przeciwko celom ze wzmocnionym zdrowiem. (Maksymalne zdrowie nie może być niższe niż 30% pierwotnego maksymalnego zdrowia.\n[*] Wzmocnione zdrowie zostaje zmniejszone o dodatkowe 150 pkt.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Zadaje 420% obrażeń celowi i pobliskim wrogom.",
-      "Cel i pobliscy wrogowie są [#!]zahipnotyzowani[#] na czas 4 tur. Oczyszczenie statusu z tego efektu nie jest możliwe. (Zahipnotyzowany wróg ma [#!] -40% [#] obrony przeciwko umiejętnościom specjalnym i otrzymuje o [#!] 40% [#] więcej obrażeń od dolegliwości ze statusu. Przeciwko [#!]driadom[#] wróg ma [#!] -60% [#] obrony przeciwko umiejętnościom specjalnym i otrzymuje o [#!] 60% [#] więcej obrażeń od dolegliwości ze statusu.)",
-      "Cel oraz pobliscy wrogowie odnoszą[#Dynamic] 628 [#]pkt. obrażeń od krwawienia przez okres 4 tur. Rzucający i jego pobliscy sojusznicy pochłaniają 30% zadanych obrażeń od krwawienia w postaci zdrowia."
+      "Przywraca bohaterowi 20% z zadanych obrażeń.",
+      "Cel oraz pobliscy wrogowie odnoszą[#Dynamic] 864 [#]pkt. obrażeń od krwawienia przez okres 4 tur. Rzucający i jego pobliscy sojusznicy pochłaniają 50% zadanych obrażeń od krwawienia w postaci zdrowia."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Drużyna atakująca:[#]",
-      "[*]Każdy pokonany sojusznik ma 35% szans na wskrzeszenie z 35% PŻ. (Po wskrzeszeniu postaci dzięki umiejętności specjalnej jej PŻ wynoszą o -50% mniej podczas kolejnych wskrzeszeń za pomocą umiejętności specjalnej.\n[**]Po wskrzeszeniu postaci dzięki umiejętności specjalnej szansa na jej wskrzeszenie wynosi -50% podczas kolejnych wskrzeszeń za pomocą umiejętności specjalnej.)",
+      "[*]Każdy pokonany sojusznik ma 30% szans na wskrzeszenie z 30% PŻ. (Po wskrzeszeniu postaci dzięki umiejętności specjalnej jej PŻ wynoszą o -50% mniej podczas kolejnych wskrzeszeń za pomocą umiejętności specjalnej.\n[**]Po wskrzeszeniu postaci dzięki umiejętności specjalnej szansa na jej wskrzeszenie wynosi -50% podczas kolejnych wskrzeszeń za pomocą umiejętności specjalnej.)",
       "[*]Wszyscy sojusznicy odzyskują 705 PŻ przez okres 3 tur. Ten efekt jest [#!]nieustępliwy[#]. (Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
-      "[*]Obrona wszystkich sojuszników wzrasta o 60% na okres 3 tur. Ten efekt jest [#!]nieustępliwy[#]. (Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
+      "[*]Obrona wszystkich sojuszników wzrasta o 40% na okres 3 tur. Ten efekt jest [#!]nieustępliwy[#]. (Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
       "[#!]Drużyna broniąca:[#]",
       "[*]Każdy pokonany sojusznik ma 45% szans na wskrzeszenie z 35% PŻ. (Po wskrzeszeniu postaci dzięki umiejętności specjalnej jej PŻ wynoszą o -50% mniej podczas kolejnych wskrzeszeń za pomocą umiejętności specjalnej.\n[**]Po wskrzeszeniu postaci dzięki umiejętności specjalnej szansa na jej wskrzeszenie wynosi -50% podczas kolejnych wskrzeszeń za pomocą umiejętności specjalnej.)",
       "[*]Wszyscy sojusznicy odzyskują 1075 PŻ przez okres 5 tur. Ten efekt jest [#!]nieustępliwy[#]. (Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
-      "[*]Obrona wszystkich sojuszników wzrasta o 65% na okres 5 tur. Ten efekt jest [#!]nieustępliwy[#]. (Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
+      "[*]Obrona wszystkich sojuszników wzrasta o 60% na okres 5 tur. Ten efekt jest [#!]nieustępliwy[#]. (Każda próba rozproszenia, oczyszczenia lub przeniesienia efektu [#!]nieustępliwego[#] skraca czas trwania o 1 turę lub zmniejsza liczbę pozostałych aktywacji o 1.)",
       "[*]Wszyscy sojusznicy są odporni na nowe dolegliwości ze statusu. Efekt trwa aż do odparcia 1 dolegliwości."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Zadaje 520% obrażeń celowi.",
-      "Cel i pobliscy wrogowie otrzymują -30% regeneracji many przez 3 tur(y). Oczyszczenie statusu z tego efektu nie jest możliwe. (Wpływa tylko na manę generowaną przez pasujące tarcze lub manę, którą broniąca się drużyna otrzymuje pod koniec swojej tury.)",
+      "Zadaje 600% obrażeń celowi.",
+      "Cel i pobliscy wrogowie otrzymują -25% regeneracji many przez 3 tur(y). Oczyszczenie statusu z tego efektu nie jest możliwe. (Wpływa tylko na manę generowaną przez pasujące tarcze lub manę, którą broniąca się drużyna otrzymuje pod koniec swojej tury.)",
       "Zadaje dodatkowe obrażenia przeciwko [##elementred]ogniowi[#].",
       "[##elementblue]Spoiwo żywiołów[#] daje wszystkim sojusznikom [##elementblue]lodu[#] 15% do ataku i 15% do obrony przez 6 tur(y). Efekt nie może być odwołany czarami."
      ]

@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Brengt 430% schade toe aan het doelwit en 2 willekeurige vijanden.",
-      "Alle getroffen doelwitten lopen 4 beurten lang iedere beurt[#Dynamic] 126 [#]-[#Dynamic] 365 [#]vloekschade op. Dit effect is [#!]hardnekkig[#]. (De eerste beurt wordt[#Dynamic] 126 [#]schade aangebracht. De schade neemt iedere beurt met 42% toe, tot maximaal[#Dynamic] 365 [#]schade per beurt.\n[*]Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
+      "Brengt 520% schade toe aan 2 willekeurige vijanden.",
+      "Alle getroffen doelwitten lopen 4 beurten lang iedere beurt[#Dynamic] 119 [#]-[#Dynamic] 345 [#]vloekschade op. Dit effect is [#!]hardnekkig[#]. (De eerste beurt wordt[#Dynamic] 119 [#]schade aangebracht. De schade neemt iedere beurt met 42% toe, tot maximaal[#Dynamic] 345 [#]schade per beurt.\n[*]Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
       "[#!]Cumulatief (max. 10):[#] elke treffer geeft het doelwit -5% verdediging. (Zuivering vermindert negatieve stapels met [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Verwijdert de oppeppers van alle vijanden.",
-      "Alle vijanden lijden 495% schade.",
-      "[#!]Wild[#]: 5 beurten lang krijgen alle vijanden[#Dynamic] 214 [#]of[#Dynamic] 642 [#]gifschade per beurt.",
+      "Alle vijanden lijden 415% schade.",
+      "[#!]Wild[#]: 5 beurten lang krijgen alle vijanden[#Dynamic] 143 [#]of[#Dynamic] 429 [#]gifschade per beurt.",
       "Alle vijanden genezen 5 beurten lang -80% extra wanneer ze worden genezen."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Alle bondgenoten leggen een [#!]hinderlaag[#]. De aangerichte schade wordt vergroot met +50% en de opgelopen schade neemt af met -40%. (Wanneer het personage in een [#!]hinderlaag[#] gaat, worden alle statusaandoeningen en verwelkeffecten verwijderd.\n[*] Het personage kan geen nieuwe aandoeningen of verwelkeffecten krijgen wanneer het in de [#!]hinderlaag[#] zit.\n[*] Dit effect is niet-verwijderbaar.\n[*] De [#!]hinderlaag[#] eindigt zodra het personage [#!] 1000 [#] schade heeft geleden.)",
-      "Verhoogt de gezondheid van alle bondgenoten met 1000. De verhoogde gezondheid kan niet hoger zijn dan de maximale gezondheid.",
-      "De spreukspreker krijgt het effect Uitlokken wat 6 beurten lang voorkomt dat vijanden hun Speciale vaardigheden op de bondgenoten van de spreukspreker kunnen richten. (Uitlokking voorkomt dat alle vijanden speciale vaardigheden gebruiken op bondgenoten die geen uitlokking hebben.)"
+      "Alle bondgenoten leggen een [#!]hinderlaag[#]. De aangerichte schade wordt vergroot met +50% en de opgelopen schade neemt af met -40%. (Wanneer het personage in een [#!]hinderlaag[#] gaat, worden alle statusaandoeningen verwijderd.\n[*] Het personage kan geen nieuwe aandoeningen of verwelkeffecten krijgen wanneer het in de [#!]hinderlaag[#] zit.\n[*] Dit effect is niet-verwijderbaar.\n[*] De [#!]hinderlaag[#] eindigt zodra het personage [#!] 1000 [#] schade heeft geleden.)",
+      "Verhoogt de gezondheid van de spreukspreker met 1500. De verhoogde gezondheid kan niet hoger zijn dan de maximale gezondheid.",
+      "De spreukspreker krijgt het effect Uitlokken wat 4 beurten lang voorkomt dat vijanden hun speciale vaardigheden op de bondgenoten van de spreukspreker kunnen richten. Dit effect kan niet ongedaan worden gemaakt. (Uitlokking voorkomt dat alle vijanden speciale vaardigheden gebruiken op bondgenoten die geen uitlokking hebben.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Alle vijanden lijden 480% schade.",
       "Verkort de duur van actieve oppeppers van alle vijanden met 2 beurt.",
-      "Verkort de duur van actieve statuseffecten van alle bondgenoten met 2 beurten.",
-      "Geneest alle bondgenoten voor 15% van de toegebrachte schade."
+      "Alle vijanden lijden 500% schade.",
+      "Geneest de held voor 25% van de toegebrachte schade.",
+      "Alle bondgenoten schieten 5 beurten lang een [#!]astrale straal[#] naar een willekeurige vijand na afloop van de beurt.\n[*]Elke astrale straal brengt 150% schade toe.\n[*]Elke astrale straal vermindert de maximale gezondheid van de geraakte vijand met 150. Het effect is sterker tegen doelwitten met gebooste gezondheid. (Max. gezondheid kan niet lager zijn dan 30% van de oorspronkelijke max. gezondheid.\n[*] Gebooste gezondheid wordt verminderd met nog eens 150.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Het doelwit en vijanden in de buurt lijden 420% schade.",
-      "Het doelwit en vijanden in de buurt zijn 4 beurten lang [#!]betoverd[#]. Dit effect kan niet worden gezuiverd. (De betoverde vijand heeft [#!] -40% [#] verdediging tegen speciale vaardigheden en lijdt [#!] 40% [#] meer schade door statusaandoeningen. Tegen [#!]dryaden[#] heeft de vijand [#!] -60% [#] verdediging tegen speciale vaardigheden en lijdt hij [#!] 60% [#] meer schade door statusaandoeningen.)",
-      "Het doelwit en vijanden in de buurt worden gedurende 4 beurten[#Dynamic] 628 [#]bloedschade toegebracht. De spreukspreker en de bondgenoten in de buurt absorberen 30% van de toegebrachte bloedschade als gezondheid."
+      "Geneest de held voor 20% van de toegebrachte schade.",
+      "Het doelwit en vijanden in de buurt worden gedurende 4 beurten[#Dynamic] 864 [#]bloedschade toegebracht. De spreukspreker en de bondgenoten in de buurt absorberen 50% van de toegebrachte bloedschade als gezondheid."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Aanvalsteam:[#]",
-      "[*]Elke verslagen bondgenoot maakt 35% kans om terug te keren met 35% gezondheid. (Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de gezondheid -50% lager bij elke volgende speciale vaardigheden.\n[**]Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de kans om terug te keren voor dat personage -50% bij elke volgende terugkeer dankzij een speciale vaardigheid.)",
+      "[*]Elke verslagen bondgenoot maakt 30% kans om terug te keren met 30% gezondheid. (Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de gezondheid -50% lager bij elke volgende speciale vaardigheden.\n[**]Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de kans om terug te keren voor dat personage -50% bij elke volgende terugkeer dankzij een speciale vaardigheid.)",
       "[*]Alle bondgenoten regenereren 705 gezondheid gedurende 3 beurten. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
-      "[*]Alle bondgenoten krijgen 60% extra verdediging gedurende 3 beurten. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
+      "[*]Alle bondgenoten krijgen 40% extra verdediging gedurende 3 beurten. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
       "[#!]Verdedigingsteam:[#]",
       "[*]Elke verslagen bondgenoot maakt 45% kans om terug te keren met 35% gezondheid. (Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de gezondheid -50% lager bij elke volgende speciale vaardigheden.\n[**]Wanneer een personage terugkeert dankzij een speciale vaardigheid, is de kans om terug te keren voor dat personage -50% bij elke volgende terugkeer dankzij een speciale vaardigheid.)",
       "[*]Alle bondgenoten regenereren 1075 gezondheid gedurende 5 beurten. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
-      "[*]Alle bondgenoten krijgen 65% extra verdediging gedurende 5 beurten. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
+      "[*]Alle bondgenoten krijgen 60% extra verdediging gedurende 5 beurten. Dit effect is [#!]hardnekkig[#]. (Elke poging om een [#!]hardnekkig[#] effect te verwijderen, te zuiveren of te verplaatsen, vermindert de duur met 1 beurt of verlaagt de overgebleven activeringen met 1.)",
       "[*]Alle bondgenoten zijn immuun voor nieuwe statusaandoeningen. Dit effect blijft van kracht totdat er 1 aandoening weerstaan is."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Het doelwit lijdt 520% schade.",
-      "Het doelwit en vijanden in de buurt recupereren 3 beurten lang -30% mana. Dit effect kan niet worden gezuiverd. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)",
+      "Het doelwit lijdt 600% schade.",
+      "Het doelwit en vijanden in de buurt recupereren 3 beurten lang -25% mana. Dit effect kan niet worden gezuiverd. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)",
       "Extra schadelijk tegen [##elementred]Vuur[#].",
       "[##elementblue]Elementenlink[#] geeft alle [##elementblue]IJs[#]-bondgenoten 6 beurten lang 15% aanval en 15% verdediging. Dit effect kan niet ongedaan worden gemaakt."
      ]

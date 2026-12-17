@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Inflige 430% de dégâts à la cible et à 2 ennemis aléatoires.",
-      "Toutes les cibles touchées subissent[#Dynamic] 126 [#]-[#Dynamic] 365 [#]points de dégâts de malédiction sur 4 tours, qui augmentent à chaque tour. Cet effet est [#!]obstiné[#]. (Pendant le premier tour,[#Dynamic] 126 [#]points de dégâts sont infligés. Les dégâts augmentent de 42% à chaque tour, jusqu'à[#Dynamic] 365 [#]points de dégâts par tour.\n[*]Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
+      "Inflige 520% de dégâts à 2 ennemis aléatoires.",
+      "Toutes les cibles touchées subissent[#Dynamic] 119 [#]-[#Dynamic] 345 [#]points de dégâts de malédiction sur 4 tours, qui augmentent à chaque tour. Cet effet est [#!]obstiné[#]. (Pendant le premier tour,[#Dynamic] 119 [#]points de dégâts sont infligés. Les dégâts augmentent de 42% à chaque tour, jusqu'à[#Dynamic] 345 [#]points de dégâts par tour.\n[*]Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
       "[#!]Cumul (max: 10):[#] chaque coup confère -5% de défense à sa cible. (La purification réduit les cumuls négatifs de [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Retire les bonus de tous les ennemis.",
-      "Inflige 495% de dégâts à tous les ennemis.",
-      "[#!]Sauvage[#]: pendant 5 tours, tous les ennemis subissent[#Dynamic] 214 [#]ou[#Dynamic] 642 [#]points de dégâts de poison à chaque tour.",
+      "Inflige 415% de dégâts à tous les ennemis.",
+      "[#!]Sauvage[#]: pendant 5 tours, tous les ennemis subissent[#Dynamic] 143 [#]ou[#Dynamic] 429 [#]points de dégâts de poison à chaque tour.",
       "Les soins reçus par tous les ennemis diminuent de -80% pendant 5 tours."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Tous les alliés se mettent en [#!]embuscade[#]. Les dégâts qu'ils infligent augmentent de +50%, et les dégâts qu'ils subissent sont réduits de -40%. (Lorsque le personnage se met en [#!]embuscade[#], tous les effets négatifs et effets de flétrissement sont supprimés.\n[*] Le personnage ne peut pas recevoir de nouveaux malus ou effets de flétrissement tant qu'il est en [#!]embuscade[#].\n[*] Cet effet ne peut pas être dissipé.\n[*] Le personnage arrête d'être en [#!]embuscade[#] une fois qu'il a subi [#!] 1000 [#] points de dégâts.)",
-      "Booste la santé de tous les alliés de 1000. Le maximum de PV peut être dépassé.",
-      "Le lanceur reçoit Provoquer qui empêche les ennemis d'utiliser les compétences spéciales sur les alliés du lanceur pendant 6 tours. (La provocation empêche tous les ennemis d'utiliser leurs compétences spéciales sur les alliés ne subissant pas cet effet.)"
+      "Tous les alliés se mettent en [#!]embuscade[#]. Les dégâts qu'ils infligent augmentent de +50%, et les dégâts qu'ils subissent sont réduits de -40%. (Lorsque le personnage se met en [#!]embuscade[#], tous les effets négatifs sont supprimés.\n[*] Le personnage ne peut pas recevoir de nouveaux malus ou effets de flétrissement tant qu'il est en [#!]embuscade[#].\n[*] Cet effet ne peut pas être dissipé.\n[*] Le personnage arrête d'être en [#!]embuscade[#] une fois qu'il a subi [#!] 1000 [#] points de dégâts.)",
+      "Booste la santé du lanceur de 1500. Le maximum de PV peut être dépassé.",
+      "Le lanceur reçoit Provoquer qui empêche les ennemis d'utiliser les compétences spéciales sur les alliés du lanceur pendant 4 tours. Cet effet ne peut pas être dissipé. (La provocation empêche tous les ennemis d'utiliser leurs compétences spéciales sur les alliés ne subissant pas cet effet.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Inflige 480% de dégâts à tous les ennemis.",
       "Réduit la durée des bonus actifs de tous les ennemis de 2 tour.",
-      "Réduit la durée des effets négatifs actifs de tous les alliés de 2 tours.",
-      "Soigne tous les alliés à hauteur de 15% des dégâts infligés."
+      "Inflige 500% de dégâts à tous les ennemis.",
+      "Soigne le lanceur à hauteur de 25% des dégâts infligés.",
+      "Pendant 5 tours, à la fin de chaque tour, tous les alliés lancent un [#!]rayon astral[#] sur un ennemi aléatoire.\n[*]Chaque rayon astral inflige 150% de dégâts.\n[*]Chaque rayon astral réduit la santé maximale de la cible de 150. L'effet est plus puissant sur les cibles dont la santé est boostée. (La santé maximum ne peut pas descendre sous 30% de la santé maximum d'origine.\n[*]La santé boostée subit une réduction supplémentaire de 150.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Inflige 420% de dégâts à la cible et aux ennemis proches.",
-      "La cible et les ennemis proches sont [#!]envoûtés[#] pour 4 tours. Cet effet ne peut pas être purifié. (L'ennemi envoûté a [#!] -40%[#] de défense contre les compétences spéciales et subit [#!] 40%[#] de dégâts supplémentaires des altérations d'état. Contre les [#!]dryades[#], l'ennemi a [#!] -60%[#] de défense contre les compétences spéciales et subit [#!] 60%[#] de dégâts supplémentaires des altérations d'état.)",
-      "La cible et les ennemis proches reçoivent[#Dynamic] 628 [#]points de dégâts de saignement en 4 tours. Le lanceur et ses alliés proches se soignent à hauteur de 30% des dégâts de saignement."
+      "Soigne le lanceur à hauteur de 20% des dégâts infligés.",
+      "La cible et les ennemis proches reçoivent[#Dynamic] 864 [#]points de dégâts de saignement en 4 tours. Le lanceur et ses alliés proches se soignent à hauteur de 50% des dégâts de saignement."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Équipe en attaque:[#]",
-      "[*]Chaque allié vaincu a 35% de chances de revenir à la vie avec 35% de PV. (Après qu'un personnage est ranimé par une compétence spéciale, les points de vie rendus par toutes les résurrections de compétence spéciale suivantes sont réduits de -50% pour ce personnage.\n[**]Après qu'un personnage est ranimé par une compétence spéciale, les chances de succès de toutes les résurrections de compétence spéciale suivantes sont de -50% pour ce personnage.)",
+      "[*]Chaque allié vaincu a 30% de chances de revenir à la vie avec 30% de PV. (Après qu'un personnage est ranimé par une compétence spéciale, les points de vie rendus par toutes les résurrections de compétence spéciale suivantes sont réduits de -50% pour ce personnage.\n[**]Après qu'un personnage est ranimé par une compétence spéciale, les chances de succès de toutes les résurrections de compétence spéciale suivantes sont de -50% pour ce personnage.)",
       "[*]Tous les alliés récupèrent 705 PV sur 3 tours. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
-      "[*]Tous les alliés reçoivent 60% de défense pour 3 tours. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
+      "[*]Tous les alliés reçoivent 40% de défense pour 3 tours. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
       "[#!]Équipe en défense:[#]",
       "[*]Chaque allié vaincu a 45% de chances de revenir à la vie avec 35% de PV. (Après qu'un personnage est ranimé par une compétence spéciale, les points de vie rendus par toutes les résurrections de compétence spéciale suivantes sont réduits de -50% pour ce personnage.\n[**]Après qu'un personnage est ranimé par une compétence spéciale, les chances de succès de toutes les résurrections de compétence spéciale suivantes sont de -50% pour ce personnage.)",
       "[*]Tous les alliés récupèrent 1075 PV sur 5 tours. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
-      "[*]Tous les alliés reçoivent 65% de défense pour 5 tours. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
+      "[*]Tous les alliés reçoivent 60% de défense pour 5 tours. Cet effet est [#!]obstiné[#]. (Chaque tentative de dissipation, de purification ou de transfert d'un effet [#!]obstiné[#] réduit sa durée d' 1 tour ou diminue ses activations restantes de 1.)",
       "[*]Tous les alliés sont immunisés contre les nouveaux effets négatifs. L'effet dure jusqu'à ce que 1 effet ait été annulé."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Inflige 520% de dégâts à la cible.",
-      "La cible et les ennemis à proximité reçoivent -30% de génération de mana pour 3 tours. Cet effet ne peut pas être purifié. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)",
+      "Inflige 600% de dégâts à la cible.",
+      "La cible et les ennemis à proximité reçoivent -25% de génération de mana pour 3 tours. Cet effet ne peut pas être purifié. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)",
       "Inflige des dégâts supplémentaires contre le [##elementred]feu[#].",
       "[##elementblue]Lien élémentaire[#] donne à tous les alliés [##elementblue]Glace[#] 15% d'attaque et 15% de défense pour 6 tours. Cet effet ne peut pas être dissipé."
      ]

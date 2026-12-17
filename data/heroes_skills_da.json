@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Forvolder 430% skade mod målet og 2 tilfældige fjender.",
-      "Alle træffermål modtager[#Dynamic] 126 [#]-[#Dynamic] 365 [#]intensiverende forbandet skade i 4 runder. Denne effekt er [#!]stædig[#]. (I den første runde bliver[#Dynamic] 126 [#]skade forvoldt. Skaden øges med 42% i hver runde, op til[#Dynamic] 365 [#]skade pr. runde.\n[*]Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
+      "Forvolder 520% skade mod 2 tilfældige fjender.",
+      "Alle træffermål modtager[#Dynamic] 119 [#]-[#Dynamic] 345 [#]intensiverende forbandet skade i 4 runder. Denne effekt er [#!]stædig[#]. (I den første runde bliver[#Dynamic] 119 [#]skade forvoldt. Skaden øges med 42% i hver runde, op til[#Dynamic] 345 [#]skade pr. runde.\n[*]Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
       "[#!]Kumulativ (Maks.: 10):[#] Hver træffer giver målet -5% defense. (Fjernelse reducerer negative kumulative effekter med [#!] 1 [#].)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Ophæver buffere fra alle fjender.",
-      "Giver 495% i skade til alle fjender.",
-      "[#!]Vild[#]: I 5 runder tager alle fjender[#Dynamic] 214 [#]eller[#Dynamic] 642 [#]giftskade per runde.",
+      "Giver 415% i skade til alle fjender.",
+      "[#!]Vild[#]: I 5 runder tager alle fjender[#Dynamic] 143 [#]eller[#Dynamic] 429 [#]giftskade per runde.",
       "Alle fjender får -80% forringelse af enhver helbredelse modtaget i 5 runder."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Alle allierede går i [#!]baghold[#]. Skade forvoldt af alle allierede forøges med +50%, og modtaget skade reduceres med -40%. (Når figuren går i [#!]baghold[#], fjernes alle eksisterende statuslidelser og visneeffekter.\n[*] Figuren kan ikke få nye lidelser eller visneeffekter, så længe den er i [#!]baghold[#].\n[*] Denne effekt er uophævelig.\n[*] Figuren kommer ud af et [#!]baghold[#], når den har modtaget [#!] 1000 [#] skade.)",
-      "Forstærker alle allieredes helbred med 1000. Forstærket helbred kan overstige maks. HP.",
-      "Kasteren får hån, der forhindrer fjender fra at bruge særlig evneer på kasterens allierede i 6 runder. (Hån forhindrer alle fjender i at bruge særlige evner på allierede, der ikke har hån.)"
+      "Alle allierede går i [#!]baghold[#]. Skade forvoldt af alle allierede forøges med +50%, og modtaget skade reduceres med -40%. (Når figuren går i [#!]baghold[#], fjernes alle eksisterende statuslidelser.\n[*] Figuren kan ikke få nye lidelser eller visneeffekter, så længe den er i [#!]baghold[#].\n[*] Denne effekt er uophævelig.\n[*] Figuren kommer ud af et [#!]baghold[#], når den har taget [#!] 1000 [#] skade.)",
+      "Forstærker helbredet hos kasteren med 1500. Forstærket helbred kan overstige maks. HP.",
+      "Kasteren får hån, der forhindrer fjender i at bruge særlige evner på kasterens allierede i 4 runder. Effekten kan ikke ophæves. (Hån forhindrer alle fjender i at bruge særlige evner på allierede, der ikke har hån.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Giver 480% i skade til alle fjender.",
       "Reducerer varigheden på aktive buffere for alle fjender med 2 runde.",
-      "Reducerer varigheden af alle allieredes aktive statuslidelser med 2 runder.",
-      "Helbreder alle allierede med 15% af tildelt skade."
+      "Giver 500% skade på alle fjender.",
+      "Heler kasteren for 25% af tildelt skade.",
+      "I slutningen af hver runde affyrer alle allierede en [#!]astralstråle[#] mod en tilfældig fjende i 5 runder.\n[*]Hver astralstråle forvolder 150% skade.\n[*]Hver astralstråle reducerer maks. helbred for den ramte fjende med 150. Effekten er større mod mål med forstærket helbred. (Maks. helbred kan ikke blive lavere end 30% af det oprindelige maks. helbred.\n[*] Forstærket helbred reduceres med yderligere 150.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Giver 420% skade til målet og fjender i nærheden.",
-      "Målet og fjender i nærheden [#!]fortrylles[#] i 4 runder. Denne effekt kan ikke ryddes. (Den fortryllede fjende har [#!] -40%[#] forsvar mod særlige evner og tager [#!] 40%[#] mere skade fra statuslidelser. Mod [#!]dryader[#] har fjenden [#!] -60%[#] forsvar mod særlige evner og tager [#!] 60%[#] forøget skade fra statuslidelser.)",
-      "Målet og fjender i nærheden får[#Dynamic] 628 [#]bløderskade over 4 runder. Kasteren og allierede i nærheden absorberer 30% af den påførte bløderskade som helbred."
+      "Heler kasteren for 20% af tildelt skade.",
+      "Målet og fjender i nærheden får[#Dynamic] 864 [#]bløderskade over 4 runder. Kasteren og allierede i nærheden absorberer 50% af den påførte bløderskade som helbred."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Angrebshold:[#]",
-      "[*]Hver besejret allieret har en 35% chance for at blive genoplivet med 35% HP. (Når en figur er blevet genoplivet med en særlig evne, er vedkommendes HP -50% mindre for hver efterfølgende genoplivelse med en særlig evne.\n[**]Når en figur er blevet genoplivet med en særlig evne, er chancen for at de bliver genoplivet -50% for hver efterfølgende genoplivelse med en særlig evne.)",
+      "[*]Hver besejret allieret har en 30% chance for at blive genoplivet med 30% HP. (Når en figur er blevet genoplivet med en særlig evne, er vedkommendes HP -50% mindre for hver efterfølgende genoplivelse med en særlig evne.\n[**]Når en figur er blevet genoplivet med en særlig evne, er chancen for at de bliver genoplivet -50% for hver efterfølgende genoplivelse med en særlig evne.)",
       "[*]Alle allierede gendanner 705 HP over 3 runder. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
-      "[*]Alle allierede får 60% forsvar i 3 runder. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
+      "[*]Alle allierede får 40% forsvar i 3 runder. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
       "[#!]Forsvarshold:[#]",
       "[*]Hver besejret allieret har en 45% chance for at blive genoplivet med 35% HP. (Når en figur er blevet genoplivet med en særlig evne, er vedkommendes HP -50% mindre for hver efterfølgende genoplivelse med en særlig evne.\n[**]Når en figur er blevet genoplivet med en særlig evne, er chancen for at de bliver genoplivet -50% for hver efterfølgende genoplivelse med en særlig evne.)",
       "[*]Alle allierede gendanner 1075 HP over 5 runder. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
-      "[*]Alle allierede får 65% forsvar i 5 runder. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
+      "[*]Alle allierede får 60% forsvar i 5 runder. Denne effekt er [#!]stædig[#]. (Hvert forsøg på at ophæve, rydde eller omfordele en [#!]stædig[#] effekt reducerer varigheden med 1 runde eller reducerer aktiveringer med 1.)",
       "[*]Alle allierede er immune over for nye statuslidelser. Denne effekt varer indtil 1 lidelse er blevet modstået."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Giver 520% skade til målet.",
-      "Målet og fjender i nærheden får -30% managendannelse i 3 runder. Denne effekt kan ikke ryddes. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)",
+      "Giver 600% skade til målet.",
+      "Målet og fjender i nærheden får -25% managendannelse i 3 runder. Denne effekt kan ikke ryddes. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)",
       "Giver ekstra skade mod [##elementred]ild[#].",
       "[##elementblue]Elementlink[#] giver alle [##elementblue]is[#] allierede 15% angreb og 15% forsvar i 6 runder. Denne effekt kan ikke ophæves."
      ]

@@ -60378,8 +60378,8 @@
     {
      "id": "envious_curse",
      "lines": [
-      "Infligge il 430% di danni al bersaglio e a 2 nemici casuali.",
-      "Tutti i bersagli colpiti subiscono da[#Dynamic] 126 [#]a[#Dynamic] 365 [#]danni da Maledizione crescenti a ogni turno per 4 turni. Questo effetto è [#!]persistente[#]. (Nel primo turno vengono inflitti[#Dynamic] 126 [#]danni. I danni aumentano del 42% a ogni turno, fino a un massimo di[#Dynamic] 365 [#]danni per turno.\n[*]Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
+      "Infligge il 520% dei danni a 2 nemici casuali.",
+      "Tutti i bersagli colpiti subiscono da[#Dynamic] 119 [#]a[#Dynamic] 345 [#]danni da Maledizione crescenti a ogni turno per 4 turni. Questo effetto è [#!]persistente[#]. (Nel primo turno vengono inflitti[#Dynamic] 119 [#]danni. I danni aumentano del 42% a ogni turno, fino a un massimo di[#Dynamic] 345 [#]danni per turno.\n[*]Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
       "[#!]Iterazione (max: 10):[#] ogni colpo conferisce il -5% di Difesa al suo bersaglio. (La rimozione riduce di [#!] 1 [#] le iterazioni negative.)"
      ]
     }
@@ -60791,8 +60791,8 @@
      "id": "noxious_drum",
      "lines": [
       "Rimuove le magie benefiche da tutti i nemici.",
-      "Infligge 495% di danni a tutti i nemici.",
-      "[#!]Selvaggio[#]: per 5 turni, tutti i nemici subiscono[#Dynamic] 214 [#]o[#Dynamic] 642 [#]danni da veleno a ogni turno.",
+      "Infligge 415% di danni a tutti i nemici.",
+      "[#!]Selvaggio[#]: per 5 turni, tutti i nemici subiscono[#Dynamic] 143 [#]o[#Dynamic] 429 [#]danni da veleno a ogni turno.",
       "Tutti i nemici subiscono - -80% alle cure ricevute per 5 turni."
      ]
     }
@@ -61312,9 +61312,9 @@
     {
      "id": "eternal_mist",
      "lines": [
-      "Tutti gli alleati entrano in [#!]Agguato[#]. I danni inflitti da tutti gli alleati aumentano del +50% , mentre i danni che subiscono vengono ridotti del -40%. (Quando il personaggio entra in [#!]Agguato[#], tutti i disturbi e gli effetti di Avvizzimento esistenti vengono rimossi.\n[*] Il personaggio non può ottenere nuovi disturbi o effetti di Avvizzimento mentre è in [#!]Agguato[#].\n[*] Questo effetto non può essere annullato.\n[*] [#!]Agguato[#] termina dopo che il personaggio ha subito [#!] 1000 [#] danni.)",
-      "Aumenta di 1000 la Salute di tutti gli alleati. La Salute potenziata può superare gli HP massimi.",
-      "L'evocatore ottiene Deridi, che impedisce ai nemici di usare le Abilità speciali sui suoi alleati per 6 turni. (Deridi impedisce a tutti i nemici di usare le Abilità speciali sugli alleati che non hanno Deridi.)"
+      "Tutti gli alleati entrano in [#!]Agguato[#]. I danni inflitti da tutti gli alleati aumentano del +50% , mentre i danni che subiscono vengono ridotti del -40%. (Quando il personaggio entra in [#!]Agguato[#], tutti i disturbi esistenti vengono rimossi.\n[*] Il personaggio non può ottenere nuovi disturbi o effetti di Avvizzimento mentre è in [#!]Agguato[#].\n[*] Questo effetto non può essere annullato.\n[*] [#!]Agguato[#] termina dopo che il personaggio ha subito [#!] 1000 [#] danni.)",
+      "Aumenta di 1500 la Salute dell'evocatore. La Salute potenziata può superare gli HP massimi.",
+      "L'evocatore ottiene Deridi, che impedisce ai nemici di usare le Abilità speciali sui suoi alleati per 4 turni. Questo effetto non può essere annullato. (Deridi impedisce a tutti i nemici di usare le Abilità speciali sugli alleati che non hanno Deridi.)"
      ]
     }
    ]
@@ -61500,10 +61500,10 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Infligge 480% di danni a tutti i nemici.",
       "Riduce di 2 turno la durata delle magie benefiche attive di tutti i nemici.",
-      "Riduce di 2 turni la durata dei disturbi attivi di tutti gli alleati.",
-      "Cura tutti gli alleati per il 15% dei danni inflitti."
+      "Infligge il 500% di danni a tutti i nemici.",
+      "Cura l'evocatore per il 25% dei danni inflitti.",
+      "Alla fine di ogni turno, tutti gli alleati sparano un [#!]Raggio astrale[#] contro un nemico a caso per 5 turni.\n[*]Ogni Raggio astrale infligge il 150% di danni.\n[*]Ogni Raggio astrale riduce la Salute massima del nemico colpito di 150. L'effetto è più forte contro bersagli con Salute potenziata. (La Salute massima non può essere inferiore al 30% di quella originaria.\n[*] La Salute potenziata viene ridotta di 150 extra.)"
      ]
     }
    ]
@@ -61948,8 +61948,8 @@
      "id": "enticing_thorns",
      "lines": [
       "Infligge 420% di danni al bersaglio e ai nemici vicini.",
-      "Il bersaglio e i nemici vicini vengono [#!]ammaliati[#] per 4 turni. Questo effetto non può essere rimosso. (Il nemico ammaliato ha il [#!] -40% [#] di Difesa contro le Abilità speciali e subisce il [#!] 40% [#] di danni in più dai disturbi. Contro le [#!]Driadi[#], il nemico ha il [#!] -60% [#] di Difesa contro le Abilità speciali e subisce il [#!] 60% [#] di danni in più dai disturbi.)",
-      "Il bersaglio e i nemici vicini subiscono[#Dynamic] 628 [#]danni da sanguinamento nel corso di 4 turni. L'evocatore e gli alleati vicini assorbono il 30% di danni da sanguinamento inflitti come Salute."
+      "Cura l'evocatore per il 20% dei danni inflitti.",
+      "Il bersaglio e i nemici vicini subiscono[#Dynamic] 864 [#]danni da sanguinamento nel corso di 4 turni. L'evocatore e gli alleati vicini assorbono il 50% di danni da sanguinamento inflitti come Salute."
      ]
     }
    ]
@@ -62232,13 +62232,13 @@
      "id": "mirage_sweep_main",
      "lines": [
       "[#!]Squadra di attacco:[#]",
-      "[*]Ogni alleato sconfitto ha il 35% di probabilità di rinascere col 35% di HP. (Dopo che un personaggio è stato rianimato da un'Abilità speciale, i suoi HP diminuiscono del -50% a ogni successiva rianimazione tramite Abilità speciale.\n[**]Dopo che un personaggio è stato rianimato da un'Abilità speciale, le probabilità che venga rianimato da ogni successiva Abilità speciale sono pari al -50%.)",
+      "[*]Ogni alleato sconfitto ha il 30% di probabilità di rinascere col 30% di HP. (Dopo che un personaggio è stato rianimato da un'Abilità speciale, i suoi HP diminuiscono del -50% a ogni successiva rianimazione tramite Abilità speciale.\n[**]Dopo che un personaggio è stato rianimato da un'Abilità speciale, le probabilità che venga rianimato da ogni successiva Abilità speciale sono pari al -50%.)",
       "[*]Tutti gli alleati rigenerano 705 HP nell'arco di 3 turni. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
-      "[*]Tutti gli alleati ottengono il 60% di Difesa per 3 turni. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
+      "[*]Tutti gli alleati ottengono il 40% di Difesa per 3 turni. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
       "[#!]Squadra di difesa:[#]",
       "[*]Ogni alleato sconfitto ha il 45% di probabilità di rinascere col 35% di HP. (Dopo che un personaggio è stato rianimato da un'Abilità speciale, i suoi HP diminuiscono del -50% a ogni successiva rianimazione tramite Abilità speciale.\n[**]Dopo che un personaggio è stato rianimato da un'Abilità speciale, le probabilità che venga rianimato da ogni successiva Abilità speciale sono pari al -50%.)",
       "[*]Tutti gli alleati rigenerano 1075 HP nell'arco di 5 turni. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
-      "[*]Tutti gli alleati ottengono il 65% di Difesa per 5 turni. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
+      "[*]Tutti gli alleati ottengono il 60% di Difesa per 5 turni. Questo effetto è [#!]persistente[#]. (Ogni tentativo di annullare, rimuovere o riallocare un effetto [#!]persistente[#] riduce la durata di 1 turno o diminuisce di 1 le attivazioni rimaste.)",
       "[*]Tutti gli alleati sono immuni dai nuovi disturbi. Questo effetto dura finché non hanno resistito a 1 disturbo."
      ]
     }
@@ -62375,8 +62375,8 @@
     {
      "id": "toon_arrow",
      "lines": [
-      "Infligge 520% di danni al bersaglio.",
-      "Il bersaglio e i nemici vicini ricevono un -30% di rigenerazione mana per 3 turni. Questo effetto non può essere annullato. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)",
+      "Infligge 600% di danni al bersaglio.",
+      "Il bersaglio e i nemici vicini ricevono un -25% di rigenerazione mana per 3 turni. Questo effetto non può essere annullato. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)",
       "Infligge danni extra contro [##elementred]Fuoco[#].",
       "[##elementblue]Collegamento elementale[#] fornisce a tutti gli alleati [##elementblue]Ghiaccio[#] 15% Attacco e 15% Difesa per 6 turni. Questo effetto non può essere annullato."
      ]

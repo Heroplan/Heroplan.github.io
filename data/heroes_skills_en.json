@@ -393,8 +393,8 @@
      "id": "march_of_constellations",
      "lines": [
       "Recovers 30% health for all allies.",
-      "At the end of each turn, all allies shoot an [#!]Astral Beam[#] at a random enemy for 3 turns.\n[*]Each Astral Beam deals 75% damage.\n[*]Each Astral Beam reduces the Max Health of the hit enemy by 75. The effect is stronger against targets with boosted health. (Max health can't get lower than 30% of the original max health.\n[*] Any boosted health is reduced by an additional 75.)",
-      "All allies get 40% attack for 3 turns. The attack increases by 10% each turn, up to 60%."
+      "All allies get 40% attack for 3 turns. The attack increases by 10% each turn, up to 60%.",
+      "At the end of each turn, all allies shoot an [#!]Astral Beam[#] at a random enemy for 3 turns.\n[*]Each Astral Beam deals 75% damage.\n[*]Each Astral Beam reduces the Max Health of the hit enemy by 75. The effect is stronger against targets with boosted health. (Max health can't get lower than 30% of the original max health.\n[*] Any boosted health is reduced by an additional 75.)"
      ]
     }
    ]
@@ -60379,7 +60379,7 @@
      "id": "envious_curse",
      "lines": [
       "Deals 520% damage to 2 random enemies.",
-      "All hit targets receive[#Dynamic] 119 [#]-[#Dynamic] 345 [#]increasing Curse damage each turn for 4 turns. This effect is [#!]Stubborn[#]. (On the first turn,[#Dynamic] 119 [#]damage is dealt. The damage increases by 42% each turn, up to[#Dynamic] 345 [#]damage per turn.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
+      "All hit targets receive[#Dynamic] 123 [#]-[#Dynamic] 356 [#]increasing Curse damage each turn for 4 turns. This effect is [#!]Stubborn[#]. (On the first turn,[#Dynamic] 123 [#]damage is dealt. The damage increases by 42% each turn, up to[#Dynamic] 356 [#]damage per turn.\n[*]Each attempt to dispel, cleanse or reallocate a [#!]Stubborn[#] effect reduces the duration by 1 turn or decreases activations left by 1.)",
       "[#!]Stack (Max: 10):[#] Each hit gives its target -5% defense. (Cleansing reduces negative stacks by [#!] 1 [#].)"
      ]
     }
@@ -60792,7 +60792,7 @@
      "lines": [
       "Dispels buffs from all enemies.",
       "Deals 415% damage to all enemies.",
-      "[#!]Wild[#]: For 5 turns, all enemies receive[#Dynamic] 143 [#]or[#Dynamic] 429 [#]Poison damage each turn.",
+      "[#!]Wild[#]: For 5 turns, all enemies receive[#Dynamic] 147 [#]or[#Dynamic] 441 [#]Poison damage each turn. ([#!]Wild[#] adds a chance each turn for this effect to be more powerful.\n[*]This [#!]Wild[#] effect has a [#!] 50% [#] chance to deal [#!] 200% [#] extra damage that turn. When extra damage is dealt, the effect also reduces enemies' max health and is stronger against boosted health.)",
       "All enemies get -80% decrease for any healing received for 5 turns."
      ]
     }

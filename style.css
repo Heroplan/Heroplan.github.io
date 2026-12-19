@@ -5169,3 +5169,66 @@ html[dir="rtl"] #modal .hero-variant-arrow.next img{transform:scaleX(-1)}
     opacity:0 !important;
   }
 }
+
+/* —— 灵魂交换 / 自定义列表弹窗：右上角复制链接按钮（与英雄详情的分享按钮同款） —— */
+#summon-summary-modal #soul-exchange-share-btn{
+  display:none;
+  position:absolute;
+  top:1rem;
+  right:1rem;
+  width:40px;
+  min-width:40px;
+  height:40px;
+  padding:0;
+  align-items:center;
+  justify-content:center;
+  background-color:var(--md-sys-color-surface-variant);
+  border:1px solid var(--md-sys-color-outline-variant);
+  border-radius:50%;
+  color:var(--md-sys-color-on-surface-variant);
+  cursor:pointer;
+  box-shadow:0 1px 1px rgba(16,24,40,.03);
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+  z-index:2;
+}
+html[dir="rtl"] #summon-summary-modal #soul-exchange-share-btn{right:auto;left:1rem;}
+#summon-summary-modal.soul-exchange-view #soul-exchange-share-btn{display:flex;}
+#summon-summary-modal #soul-exchange-share-btn svg{
+  display:block;
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+#summon-summary-modal #soul-exchange-share-btn .icon-check{display:none;}
+#summon-summary-modal #soul-exchange-share-btn.is-copied .icon-link{display:none;}
+#summon-summary-modal #soul-exchange-share-btn.is-copied .icon-check{display:block;}
+@media (hover:hover){
+  #summon-summary-modal #soul-exchange-share-btn:hover{
+    background-color:var(--md-sys-color-primary-container);
+    border-color:var(--md-sys-color-primary);
+    color:var(--md-sys-color-on-primary-container);
+    box-shadow:var(--v2-shadow-1);
+  }
+}
+#summon-summary-modal #soul-exchange-share-btn:disabled,
+#summon-summary-modal #soul-exchange-share-btn:disabled:hover{
+  background-color:var(--md-sys-color-surface-variant);
+  border-color:var(--md-sys-color-outline-variant);
+  color:var(--md-sys-color-outline);
+  cursor:default;
+}
+#summon-summary-modal #soul-exchange-share-btn:focus-visible{
+  outline:2px solid var(--md-sys-color-primary);
+  outline-offset:2px;
+}
+#summon-summary-modal.soul-exchange-view #summon-summary-title{padding-inline:48px;}
+@media (max-width:768px){
+  #summon-summary-modal #soul-exchange-share-btn{top:.75rem;right:.75rem;width:36px;min-width:36px;height:36px;}
+  html[dir="rtl"] #summon-summary-modal #soul-exchange-share-btn{right:auto;left:.75rem;}
+  #summon-summary-modal.soul-exchange-view #summon-summary-title{padding-inline:42px;}
+}

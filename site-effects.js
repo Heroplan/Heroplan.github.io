@@ -1723,8 +1723,49 @@
         return c;
     }
 
+    /** 视口尺寸变化时只等比换算坐标，不重新随机整批粒子：
+        幽灵的眼型/方向、各特效的形态都保持连续，不会“完全重绘”。 */
+    function scaleParticleCoords(list, sx, sy) {
+        if (!list || !list.length) return;
+        for (var i = 0; i < list.length; i++) {
+            var p = list[i];
+            if (!p) continue;
+            if (typeof p.x === 'number') p.x *= sx;
+            if (typeof p.y === 'number') p.y *= sy;
+            if (typeof p.px === 'number') p.px *= sx;
+            if (typeof p.py === 'number') p.py *= sy;
+            if (typeof p.baseY === 'number') p.baseY *= sy;
+            if (typeof p.targetY === 'number') p.targetY *= sy;
+            if (typeof p.groundY === 'number') p.groundY *= sy;
+            if (typeof p.sx === 'number') p.sx *= sx;
+            if (typeof p.sy === 'number') p.sy *= sy;
+            if (typeof p.ex === 'number') p.ex *= sx;
+            if (typeof p.ey === 'number') p.ey *= sy;
+        }
+    }
+
+    function adaptParticlesToResize(oldW, oldH) {
+        if (!oldW || !oldH) return;
+        var sx = W / oldW;
+        var sy = H / oldH;
+        if (Math.abs(sx - 1) < 1e-4 && Math.abs(sy - 1) < 1e-4) return;
+        scaleParticleCoords(items, sx, sy);
+        scaleParticleCoords(meteors, sx, sy);
+        scaleParticleCoords(sparks, sx, sy);
+        scaleParticleCoords(flashes, sx, sy);
+        scaleParticleCoords(fireworkRockets, sx, sy);
+        scaleParticleCoords(spiderBabies, sx, sy);
+        scaleParticleCoords(bubblePops, sx, sy);
+        // 闪电是一次性瞬时折线，换尺寸后直接让它按新画布重新落一道即可。
+        lightningBolts = [];
+        lightningFlash = null;
+        if (GROUND_STYLES[current]) resetGround(current);
+    }
+
     function resizeCanvas(reseed) {
         if (!canvas) return;
+        var oldW = W;
+        var oldH = H;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = Math.max(1, window.innerWidth);
         H = Math.max(1, window.innerHeight);
@@ -1734,6 +1775,7 @@
         canvas.style.height = H + 'px';
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (reseed) seed();
+        else adaptParticlesToResize(oldW, oldH);
     }
 
     function density() {
@@ -3915,15 +3957,9 @@
         ctx.globalAlpha = 1;
     }
 
-    function frame(ts) {
-        if (!running) return;
-        var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
-        lastTs = ts;
-        // 先限制掉切回标签页/卡顿造成的超大帧，再乘速度倍率；
-        // 上限略放宽，2× 速度时仍不会一帧跨越整屏。
-        if (dt > 0.05) dt = 0.05;
-        dt = Math.min(0.08, dt * speedFactor);
-
+    /** 把当前这一帧画到画布上；dt=0 表示只重绘、不推进粒子运动。 */
+    function drawCurrentFrame(dt) {
+        if (!ctx || !W || !H) return;
         ctx.clearRect(0, 0, W, H);
         ctx.globalAlpha = 1;
         var menuClip = currentFxMenuClip();
@@ -3962,6 +3998,25 @@
         if (GROUND_STYLES[current]) drawGround(dt, dark);
 
         ctx.restore();
+    }
+
+    /** 画布尺寸变化 / popover 重新入 top layer 后立即补画一帧，
+        避免浏览器在下一帧 rAF 到来前把空画布合成上屏而闪一下。 */
+    function repaintNow() {
+        if (!running || !ctx) return;
+        drawCurrentFrame(0);
+    }
+
+    function frame(ts) {
+        if (!running) return;
+        var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+        lastTs = ts;
+        // 先限制掉切回标签页/卡顿造成的超大帧，再乘速度倍率；
+        // 上限略放宽，2× 速度时仍不会一帧跨越整屏。
+        if (dt > 0.05) dt = 0.05;
+        dt = Math.min(0.08, dt * speedFactor);
+
+        drawCurrentFrame(dt);
         rafId = window.requestAnimationFrame(frame);
     }
 
@@ -4025,11 +4080,34 @@
     function onDialogToggle(event) {
         var target = event.target;
         if (target && target.tagName === 'DIALOG' && target.open) {
-            window.requestAnimationFrame(raiseOverlay);
+            window.requestAnimationFrame(function () {
+                raiseOverlay();
+                repaintNow();
+            });
         }
     }
 
+    /* dialog 的 toggle 事件是异步任务；等它再等一帧才 raiseOverlay，期间浏览器
+       可能已经先画出“弹窗盖住幽灵”的一帧，看起来就是特效闪了一下。
+       这里直接在 showModal() 返回后同步把画布重新放进 top layer 并立即补画，
+       所有步骤都在同一个任务里完成，浏览器只会合成一次最终画面。 */
     function watchDialogs() {
+        var proto = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
+        if (proto && typeof proto.showModal === 'function' && !proto.__siteFxShowModalPatched) {
+            try {
+                var nativeShowModal = proto.showModal;
+                proto.showModal = function () {
+                    var result = nativeShowModal.apply(this, arguments);
+                    if (running) {
+                        raiseOverlay();
+                        repaintNow();
+                    }
+                    return result;
+                };
+                proto.__siteFxShowModalPatched = true;
+                return;
+            } catch (e) { }
+        }
         document.addEventListener('toggle', onDialogToggle, true);
     }
 
@@ -5194,7 +5272,10 @@
             var nextH = Math.max(1, window.innerHeight);
             var nextDpr = Math.min(window.devicePixelRatio || 1, 2);
             if (nextH === H && nextDpr === dpr && Math.abs(nextW - W) <= 32) return;
-            resizeCanvas(true);
+            // 只重建画布并按比例换算现有粒子，绝不 reseed：
+            // 浏览器菜单栏/地址栏伸缩、窗口缩放时特效保持连续，不会整批重绘。
+            resizeCanvas(false);
+            repaintNow();
         }, 160);
     });
 

@@ -415,7 +415,7 @@
     </script>
     <!-- 一律使用系统字体（见 style.css 的 font-family 栈）；跨源 Web 字体渲染阻塞且 font swap 造成 CLS，勿引入。 -->
     <link rel="stylesheet" href="theme.css?v=20261214f">
-    <link rel="stylesheet" href="style.css?v=20261216b">
+    <link rel="stylesheet" href="style.css?v=20261219d">
     <link rel="stylesheet" href="talent-tree.css?v=20261028b">
     <!-- 统计脚本延迟加载：首次交互或 load 后 10s 才注入 gtag.js / hm.js -->
     <script>
@@ -841,6 +841,7 @@
 
 
         <dialog id="summon-summary-modal" class="modal-dialog hidden" closedby="any" aria-labelledby="summon-summary-title">
+            <button id="soul-exchange-share-btn" class="share-btn soul-exchange-share-btn" type="button" title="分享" aria-label="分享"><svg class="icon-link" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.2 13.8a4.3 4.3 0 0 0 6.1 0l2.3-2.3a4.3 4.3 0 0 0-6.1-6.1l-1.2 1.2"/><path d="M13.8 10.2a4.3 4.3 0 0 0-6.1 0l-2.3 2.3a4.3 4.3 0 0 0 6.1 6.1l1.2-1.2"/></svg><svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.4 4.4L19 6.9"/></svg></button>
             <h3 id="summon-summary-title" data-lang-key="summonResultsTitle">Résultats de l'invocation</h3>
             <div id="summon-summary-scroll-container">
             </div>
@@ -1469,7 +1470,7 @@
     <script src="./theme-config.js?v=20261214f" defer></script>
     <!-- 特效脚本按需加载：没选过特效（site_fx 空或 none）就不下载。
          type 非 JS MIME ⇒ 浏览器只当数据块存着；真要用了再由下面的 loader 按同一 src（含 ?v= 戳）注入。 -->
-    <script type="application/x-lazy-fx" src="./site-effects.js?v=20261216e"></script>
+    <script type="application/x-lazy-fx" src="./site-effects.js?v=20261219d"></script>
     <script>
         (function () {
             var lazy = document.querySelector('script[type="application/x-lazy-fx"]');
@@ -1515,7 +1516,7 @@
     <script src="./ui.js?v=20261216b" defer></script>
     <script src="./filters.js?v=20261214c" defer></script>
     <script src="./render.js?v=20261214k" defer></script>
-    <script src="./special-views.js?v=20261211a" defer></script>
+    <script src="./special-views.js?v=20261219d" defer></script>
     <!-- 视图脚本懒加载（抽奖/队伍/聊天）：type 为非 JS MIME ⇒ 浏览器只当数据块存着，
          不下载也不执行；首次打开对应视图时 special-views.js::ensureViewScripts 按这里的
          先后顺序注入真 <script>（src 原样照抄）。?v= 戳留在原地，pre-commit 钩子照常逐引用换戳。
@@ -1526,7 +1527,7 @@
     <script type="application/x-lazy-view" data-view="team" src="./team-simulator.js?v=20261211a"></script>
     <script type="application/x-lazy-view" data-view="chat" src="./chat-simulator.js?v=20261201a"></script>
     <script src="./import-export.js?v=20261211a" defer></script>
-    <script src="./main.js?v=20261211a" defer></script>
+    <script src="./main.js?v=20261219d" defer></script>
     <!-- 游戏存档（.eva1）导入：由「打开游戏英雄列表」按钮触发 -->
     <input type="file" id="eva1-importer-input" accept=".eva1" hidden>
     <!-- 友情链接分组框区域 -->

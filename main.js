@@ -216,6 +216,7 @@ async function initializeApp() {
     const zfavsFromUrl = urlParams.get('zfavs');
     const favsFromUrl = urlParams.get('favs');
     const sharedTeamsFromUrl = urlParams.get('sharedTeams');
+    const bclistFromUrl = urlParams.get('bclist');
 
     // 强制使用一次自动获取显示语言
     const languageUpdated = getCookie('languageUpdated');
@@ -678,6 +679,18 @@ async function initializeApp() {
         }
     })();
     await window.__lotteryConfigReady;
+
+    // `?bclist=<二进制自定义列表>`（自定义英雄列表分享链接）：解码后直接打开列表弹窗。
+    if (bclistFromUrl) {
+        try {
+            const groups = decodeCustomListFromBinary(bclistFromUrl);
+            if (Array.isArray(groups) && groups.some(g => Array.isArray(g) && g.length > 0)) {
+                showSoulExchangeModal(groups);
+            }
+        } catch (e) {
+            console.error('从URL处理自定义英雄列表失败', e);
+        }
+    }
 
     if (heroFromUrl && !zfavsFromUrl && !favsFromUrl) {
         // `?hero=<身份>`（或旧写法 `?view=<身份>`，英雄详情分享链接）：**等技能正文补齐再开弹窗**，
@@ -1357,6 +1370,33 @@ function addEventListeners() {
         });
     }
 
+    // 灵魂交换/自定义列表弹窗右上角「复制链接」：与分享收藏同一套二进制算法，链接直达弹窗
+    const soulExchangeShareBtn = document.getElementById('soul-exchange-share-btn');
+    if (soulExchangeShareBtn) {
+        soulExchangeShareBtn.addEventListener('click', () => {
+            const langDict = i18n[state.currentLang] || {};
+            const groups = state.soulExchangeSharedGroups || [];
+            const binaryStr = encodeCustomListToBinary(groups);
+            if (!binaryStr) {
+                alert(langDict.copyLinkFailed || '复制链接失败，请尝试手动复制。');
+                return;
+            }
+            // 分享链接语言中立：固定根路径 + 只带业务参数，不带 `lang`/语言路径。
+            const url = `${window.location.origin}/?bclist=${binaryStr}`;
+            copyTextToClipboard(url).then(() => {
+                soulExchangeShareBtn.classList.add('is-copied');
+                soulExchangeShareBtn.disabled = true;
+                setTimeout(() => {
+                    soulExchangeShareBtn.classList.remove('is-copied');
+                    soulExchangeShareBtn.disabled = false;
+                }, 2000);
+            }).catch(err => {
+                console.error('复制链接失败:', err);
+                alert(langDict.copyLinkFailed || '复制链接失败，请尝试手动复制。');
+            });
+        });
+    }
+
     // --- 灵魂交换图标长按：输入自定义英雄ID列表并展示列表 ---
     const soulExchangeIcon = document.querySelector('img.event-icon[alt="Soul Exchange"]');
     if (soulExchangeIcon) {
@@ -1377,62 +1417,30 @@ function addEventListeners() {
                     '输入自定义英雄列表（JSON）：\n' +
                     '结构对应灵魂交换的三个分组：\n' +
                     '{ "five": [英雄ID...], "fifteen": [...], "thirty": [...] }\n' +
-                    '也可直接输入一个数组 [...]，将全部归入第一组。',
+                    '也可直接输入一个数组 [...]，将全部归入第一组。\n' +
+                    '也支持含英雄ID的任意配置 JSON（如 rewards[].id），会自动提取识别英雄ID；\n' +
+                    '如果没有 five / fifteen / thirty 三个分组关键字，只显示单分组（无分隔线）。',
                     defaultJSON
                 );
                 if (input === null) return; // 用户取消
 
-                // 解析输入，兼容两种格式：数组 或 带 five/fifteen/thirty 的对象
-                let customData;
+                // 解析输入：三分组对象 / 数组 / 任意含英雄ID的 JSON（自动提取）
+                let parsedResult;
                 try {
-                    const parsed = JSON.parse(input);
-                    if (Array.isArray(parsed)) {
-                        customData = {
-                            five: parsed.filter(v => typeof v === 'string' && v),
-                            fifteen: [],
-                            thirty: []
-                        };
-                    } else if (parsed && typeof parsed === 'object') {
-                        const pick = (v) => Array.isArray(v) ? v.filter(x => typeof x === 'string' && x) : [];
-                        customData = {
-                            five: pick(parsed.five),
-                            fifteen: pick(parsed.fifteen),
-                            thirty: pick(parsed.thirty)
-                        };
-                    } else {
-                        alert('格式错误：请提供 JSON 数组，或包含 five/fifteen/thirty 的对象。');
-                        return;
-                    }
+                    parsedResult = parseCustomHeroListInput(input);
                 } catch (err) {
-                    alert('JSON 解析失败：' + err.message);
+                    alert(err && err.message ? err.message : 'JSON 解析失败');
                     return;
                 }
-
-                const total = customData.five.length + customData.fifteen.length + customData.thirty.length;
+                const customGroups = parsedResult.groups;
+                const total = customGroups.reduce((n, g) => n + (Array.isArray(g) ? g.length : 0), 0);
                 if (total === 0) {
                     alert('列表为空或没有有效的英雄ID。');
                     return;
                 }
 
-                // 备份原 soulExchange 的三个分组
-                const backup = {
-                    five: soulExchange.five,
-                    fifteen: soulExchange.fifteen,
-                    thirty: soulExchange.thirty
-                };
-
-                // 临时替换为用户输入的数据
-                soulExchange.five = customData.five;
-                soulExchange.fifteen = customData.fifteen;
-                soulExchange.thirty = customData.thirty;
-
-                // 直接调用模态框函数（与“展示列表”按钮等效）
-                showSoulExchangeModal();
-
-                // showSoulExchangeModal 在构造 DOM 时是同步读取的，渲染完毕后即可恢复原数据
-                soulExchange.five = backup.five;
-                soulExchange.fifteen = backup.fifteen;
-                soulExchange.thirty = backup.thirty;
+                // 直接调用模态框函数（传分组数据，不改动全局 soulExchange）
+                showSoulExchangeModal(customGroups);
 
             }, SOUL_EXCHANGE_LONG_PRESS);
         };
@@ -2301,6 +2309,180 @@ function decodeFavoritesFromBinary(binaryStr) {
         return [];
     }
 }
+/* ============================================================
+ * 自定义英雄列表（灵魂交换/自定义显示列表）
+ *   · 输入解析：支持数组、三分组对象 { five, fifteen, thirty }，
+ *     以及任意含英雄ID的配置 JSON（如 rewards[].id）自动提取已知英雄ID
+ *   · 分享链接：沿用「分享收藏」的二进制位图 + CRC32 + Base64URL 算法，
+ *     参数 `?bclist=`，按分组存 groupCount 张位图；打开网址即自动弹窗
+ * ============================================================ */
+function _customListKnownHeroIds() {
+    const known = new Set();
+    (state.allHeroes || []).forEach(h => { if (h && h.heroId) known.add(h.heroId); });
+    return known;
+}
+
+/** 从任意 JSON 值里递归提取已知英雄ID（保持出现顺序、去重）。 */
+function extractCustomListHeroIds(value, knownIds) {
+    const out = [];
+    const seen = new Set();
+    const add = v => {
+        if (typeof v === 'string' && knownIds.has(v) && !seen.has(v)) {
+            seen.add(v);
+            out.push(v);
+        }
+    };
+    const walk = node => {
+        if (typeof node === 'string') { add(node); return; }
+        if (Array.isArray(node)) { node.forEach(walk); return; }
+        if (node && typeof node === 'object') {
+            const idKeys = ['id', 'heroId', 'hero_id', 'heroID'];
+            idKeys.forEach(k => { if (typeof node[k] === 'string') add(node[k]); });
+            Object.keys(node).forEach(k => {
+                if (idKeys.indexOf(k) >= 0) return;
+                const v = node[k];
+                if (v && typeof v === 'object') walk(v);
+                else if (typeof v === 'string') add(v);
+            });
+        }
+    };
+    walk(value);
+    return out;
+}
+
+/**
+ * 解析自定义列表输入。
+ * 返回 { groups: [ids, ...], grouped: boolean }：
+ *   · 含 five / fifteen / thirty 任一关键字 ⇒ 按三分组（缺失/为空的组为空数组）
+ *   · 否则（数组 / 任意配置 JSON）⇒ 自动提取英雄ID，归入单分组
+ */
+function parseCustomHeroListInput(raw) {
+    const text = String(raw == null ? '' : raw).trim();
+    let parsed;
+    try {
+        parsed = JSON.parse(text);
+    } catch (err) {
+        throw new Error('JSON 解析失败：' + err.message);
+    }
+    const known = _customListKnownHeroIds();
+    if (Array.isArray(parsed)) {
+        return { groups: [extractCustomListHeroIds(parsed, known)], grouped: false };
+    }
+    if (parsed && typeof parsed === 'object') {
+        const groupKeys = ['five', 'fifteen', 'thirty'];
+        const found = {};
+        Object.keys(parsed).forEach(k => {
+            const lk = String(k).toLowerCase();
+            if (groupKeys.indexOf(lk) >= 0) found[lk] = parsed[k];
+        });
+        if (Object.keys(found).length > 0) {
+            return {
+                groups: groupKeys.map(k => {
+                    const v = found[k];
+                    if (v === undefined) return [];
+                    return extractCustomListHeroIds(Array.isArray(v) ? v : [v], known);
+                }),
+                grouped: true
+            };
+        }
+        // 没有三分组关键字：任意配置 JSON（如 rewards: [{type:'Hero', id:'...'}]）自动提取
+        return { groups: [extractCustomListHeroIds(parsed, known)], grouped: false };
+    }
+    if (typeof parsed === 'string') {
+        return { groups: [extractCustomListHeroIds([parsed], known)], grouped: false };
+    }
+    throw new Error('格式错误：请提供 JSON 数组，或包含 five/fifteen/thirty 的对象。');
+}
+
+/**
+ * 将自定义列表（分组数组）编码为二进制 Base64 URL 字符串。
+ * 格式：version(1B)=1 | groupCount(1B) | bitLen(4B BE) | groupCount × 位图 | crc32(4B BE)
+ */
+function encodeCustomListToBinary(groups) {
+    const srcGroups = Array.isArray(groups) ? groups.slice(0, 3) : [];
+    if (srcGroups.length === 0) return '';
+    const indexGroups = srcGroups.map(g => {
+        const arr = [];
+        (Array.isArray(g) ? g : []).forEach(id => {
+            const hero = resolveHeroByIdentity(id);
+            if (hero && typeof hero.originalIndex === 'number') arr.push(hero.originalIndex);
+        });
+        return Array.from(new Set(arr));
+    });
+    const all = indexGroups.reduce((a, b) => a.concat(b), []);
+    if (all.length === 0) return '';
+
+    const maxIndex = Math.max(...all);
+    const bitLen = maxIndex + 1;
+    const byteLen = Math.ceil(bitLen / 8);
+    const groupCount = indexGroups.length;
+
+    const header = new Uint8Array(6);
+    header[0] = 1; // 版本
+    header[1] = groupCount;
+    new DataView(header.buffer).setUint32(2, bitLen, false); // 大端
+
+    const payload = new Uint8Array(header.length + groupCount * byteLen);
+    payload.set(header);
+    indexGroups.forEach((indices, gi) => {
+        const off = header.length + gi * byteLen;
+        indices.forEach(i => {
+            payload[off + Math.floor(i / 8)] |= (1 << (7 - (i % 8)));
+        });
+    });
+
+    const crc = crc32(payload);
+    const finalBuffer = new Uint8Array(payload.length + 4);
+    finalBuffer.set(payload);
+    new DataView(finalBuffer.buffer).setUint32(payload.length, crc, false);
+    return base64UrlEncode(finalBuffer);
+}
+
+/** 将 `?bclist=` 的二进制 Base64 URL 字符串解码为分组数组（每项为英雄身份键/heroId）。 */
+function decodeCustomListFromBinary(binaryStr) {
+    if (!binaryStr) return [];
+    try {
+        const buffer = base64UrlDecode(binaryStr);
+        if (buffer.length < 10) return [];
+        const view = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+        const version = view.getUint8(0);
+        if (version !== 1) return [];
+        const groupCount = view.getUint8(1);
+        if (groupCount < 1 || groupCount > 3) return [];
+        const bitLen = view.getUint32(2, false);
+        if (!bitLen || bitLen > 100000) return [];
+        const byteLen = Math.ceil(bitLen / 8);
+        const expectedLength = 6 + groupCount * byteLen + 4;
+        if (buffer.length !== expectedLength) {
+            console.warn('二进制自定义列表数据长度不匹配');
+            return [];
+        }
+        const payloadLength = 6 + groupCount * byteLen;
+        const payload = new Uint8Array(buffer.buffer, buffer.byteOffset, payloadLength);
+        const storedCrc = view.getUint32(payloadLength, false);
+        if (storedCrc !== crc32(payload)) {
+            console.warn('二进制自定义列表数据 CRC 校验失败');
+            return [];
+        }
+        const groups = [];
+        for (let gi = 0; gi < groupCount; gi++) {
+            const off = 6 + gi * byteLen;
+            const ids = [];
+            for (let i = 0; i < bitLen; i++) {
+                if (buffer[off + Math.floor(i / 8)] & (1 << (7 - (i % 8)))) {
+                    const hero = state.allHeroes.find(h => h.originalIndex === i);
+                    if (hero) ids.push(heroIdentity(hero));
+                }
+            }
+            groups.push(ids);
+        }
+        return groups;
+    } catch (e) {
+        console.error('解码自定义英雄列表失败', e);
+        return [];
+    }
+}
+
 /* ==== 突破 / 天赋 / 天赋优先级：站内居中下拉菜单 ==== */
 /* 原生 <select> 的展开列表由系统绘制，CSS 无法把 option 调居中；这里保留原生 select 的
    值、disabled 与 change 事件，只额外生成一层居中的 MD3 触发器和选项菜单。 */

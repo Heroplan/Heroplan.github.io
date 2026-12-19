@@ -888,7 +888,7 @@ function initAndShowChatSimulatorView() {
  * 显示灵魂兑换英雄列表的模态框
  */
 
-function showSoulExchangeModal() {
+function showSoulExchangeModal(groupsOverride) {
 
     const summaryModal = uiElements.summonSummaryModal;
     // 直接通过ID获取，确保稳健性
@@ -901,9 +901,22 @@ function showSoulExchangeModal() {
 
 
     const langDict = i18n[state.currentLang];
+    const isCustomList = Array.isArray(groupsOverride);
     const modalTitle = summaryModal.querySelector('h3');
     if (modalTitle) {
-        modalTitle.textContent = langDict.soulExchangeModalTitle;
+        // 自定义列表（长按输入 / 分享链接）标题统一为「英雄列表」；默认灵魂交换列表保留原事件标题
+        modalTitle.textContent = isCustomList
+            ? (langDict.customHeroListTitle || '英雄列表')
+            : langDict.soulExchangeModalTitle;
+    }
+    // 右上角复制链接按钮：重置「已复制」状态并同步当前语言标题
+    const shareBtn = document.getElementById('soul-exchange-share-btn');
+    if (shareBtn) {
+        const shareTitle = langDict.shareButtonTitle || '分享';
+        shareBtn.title = shareTitle;
+        shareBtn.setAttribute('aria-label', shareTitle);
+        shareBtn.classList.remove('is-copied');
+        shareBtn.disabled = false;
     }
 
     scrollContainer.innerHTML = ''; // 清空之前的内容
@@ -970,15 +983,32 @@ function showSoulExchangeModal() {
         return card;
     };
 
-    // ▼▼▼ 手动构建每个分组并在之间添加分隔线 ▼▼▼
-    const allGroups = [
-        soulExchange.five,
-        soulExchange.fifteen,
-        soulExchange.thirty
-    ];
+    // ▼▼▼ 构建分组：默认读灵魂交换三分组；传入自定义分组则用传入数据 ▼▼▼
+    const rawGroups = Array.isArray(groupsOverride)
+        ? groupsOverride
+        : [soulExchange.five, soulExchange.fifteen, soulExchange.thirty];
+    const heroById = (state.heroesByIdMap && state.heroesByIdMap.size)
+        ? state.heroesByIdMap
+        : new Map((state.allHeroes || []).filter(h => h && h.heroId).map(h => [h.heroId, h]));
 
-    allGroups.forEach((heroIds, index) => {
-        // 在第二个和第三个分组前添加分隔线
+    // 只保留有可渲染英雄的分组：空分组不产生容器，分隔线只在「已显示的分组之间」添加
+    const renderedGroups = [];
+    rawGroups.forEach(heroIds => {
+        const heroes = [];
+        (Array.isArray(heroIds) ? heroIds : []).forEach(id => {
+            const hero = heroById.get(id);
+            if (hero) heroes.push(hero);
+        });
+        if (heroes.length) renderedGroups.push(heroes);
+    });
+
+    // 记录当前显示的分组（英雄身份键），供右上角「复制链接」编码分享
+    state.soulExchangeSharedGroups = renderedGroups.map(heroes =>
+        heroes.map(h => (typeof heroIdentity === 'function' ? heroIdentity(h) : h.heroId)).filter(Boolean)
+    );
+
+    renderedGroups.forEach((heroes, index) => {
+        // 在第二个及之后已显示的分组前添加分隔线
         if (index > 0) {
             const separator = document.createElement('hr');
             separator.className = 'soul-exchange-separator';
@@ -988,13 +1018,10 @@ function showSoulExchangeModal() {
         const heroesContainer = document.createElement('div');
         heroesContainer.className = 'soul-exchange-heroes-container';
 
-        heroIds.forEach(id => {
-            const hero = state.heroesByIdMap.get(id);
-            if (hero) {
-                // 调用卡片创建函数，并传入 hideStars: true 选项
-                const card = createSoulExchangeCard(hero, { hideStars: true });
-                heroesContainer.appendChild(card);
-            }
+        heroes.forEach(hero => {
+            // 调用卡片创建函数，并传入 hideStars: true 选项
+            const card = createSoulExchangeCard(hero, { hideStars: true });
+            heroesContainer.appendChild(card);
         });
 
         scrollContainer.appendChild(heroesContainer);

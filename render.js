@@ -2660,6 +2660,7 @@ function renderDetailsInModal(hero, context = {}) {
         // 开括号算不算"在行首"：串首 / 前面只有空白 / 本行它前面只有子行标记 `[*]`、`[**]` …
         //   / 以及官方颜色开标记（`[#e290ff]`、`[#!]`、`[##elementblue]`）——标记不算正文。
         const _isLineHead = (s, i) => {
+            if (i === 0 || /\s/.test(s[i - 1])) return true;
             const ls = s.lastIndexOf('\n', i - 1) + 1;
             return /^\s*(?:\[\*+\]\s*)?(?:\[[^\[\]\n]{0,40}\]\s*)*$/.test(s.slice(ls, i));
         };

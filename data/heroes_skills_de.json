@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Verstärkt das Leben aller Verbündeten um 700. Das verstärkte Leben kann die max. LP überschreiten.\n[*] Verstärkt das Leben aller Verbündeten um zusätzlich 100 pro [##elementgreen]Natur[#]schild, bis zu 1700.",
-      "Alle [##elementblue]Eisgegner[#] erleiden[#Dynamic] 1016 [#]Sandschaden über 4 Züge.",
+      "Alle [##elementblue]Eisgegner[#] erleiden[#Dynamic] 1016 [#]Sandschaden über 4 Züge. Der Wirker und alle seine Verbündeten absorbieren 20% des zugefügten Sandschadens als verstärktes Leben.",
       "Alle [##elementred]Feuergegner[#] erleiden[#Dynamic] 1016 [#]Wasserschaden über 4 Züge. Der Wirker und alle seine Verbündeten absorbieren 20% des zugefügten Wasserschadens als verstärktes Leben.",
       "Alle [##elementpurple]Schattengegner[#] erleiden[#Dynamic] 1016 [#]Brandschaden über 4 Züge. Der Wirker und alle seine Verbündeten absorbieren 20% des zugefügten Brandschadens als verstärktes Leben.",
       "Alle [##elementyellow]Lichtgegner[#] erleiden[#Dynamic] 1016 [#]Giftschaden über 4 Züge. Der Wirker und alle seine Verbündeten absorbieren 20% des zugefügten Giftschadens als Lebensverstärkung."
@@ -28932,7 +28932,7 @@
       "Fügt dem Ziel 600% Schaden zu.",
       "[#!]Wachstumssegen:[#] Verursacht [#!]2x [#] zusätzlichen Schaden für jeden Punkt des modifizierten Angriffs. (Der zusätzliche Schaden richtet sich nach dem veränderten Angriff des Wirkers zum Zeitpunkt, wenn der Schaden verursacht wird.\n[*]Bis zu maximal [#!] 600 [#] zusätzlicher Schaden.\n[*]Statuseffekte, die den verursachten Schaden beeinflussen, wirken sich auf den zusätzlichen Schaden aus.\n[*]Der Verteidigungsstatus wirkt sich nicht auf den zusätzlichen Schaden aus.\n[*]Statuseffekte, die den Angriffsstatus beeinflussen, wirken sich nicht auf den zusätzlichen Schaden aus.)",
       "Das Ziel erleidet[#Dynamic] 776 [#]Brandschaden über 4 Züge. Im Einsatz gegen [##elementgreen]Natur[#]-Charaktere kann dieser Statuseffekt nicht gereinigt werden und hält 2 Züge länger an.",
-      "Alle Verbündeten werfen mit einer Wahrscheinlichkeit von [#!] 100%[#] 4 Züge lang negative Statusänderungen auf einen zufälligen Charakter des gegnerischen Teams zurück. (Statuseffekte, die von Charakteren, Lakaien und Feinden auf derselben Seite gewirkt werden, können nicht zurückgeworfen werden.)"
+      "Alle Verbündeten werfen 4 Züge lang negative Statusänderungen, negative Stapel und Verwelken-Effekte auf einen zufälligen Charakter des gegnerischen Teams zurück. (Statuseffekte, die von Charakteren, Lakaien und Feinden auf derselben Seite gewirkt werden, können nicht zurückgeworfen werden.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Reinigt sicher 1 negative Statusänderung von allen Verbündeten. (Sicheres Reinigen umgeht Sekundäreffekte wie z. B. Schaden beim Entfernen von negativen Statusänderungen. Externe Effekte wie passive Fähigkeiten und Familieneffekte können trotzdem aktiviert werden.\n[*]Negative Statusänderungen werden in der Reihenfolge gereinigt, in der sie erhalten wurden. Die neuesten Statusänderungen werden zuerst gereinigt.)",
       "Heilt alle Verbündeten um 35%.",
-      "Alle Verbündeten werfen mit einer Wahrscheinlichkeit von [#!] 100%[#] 4 Züge lang negative Statusänderungen auf einen zufälligen Charakter des gegnerischen Teams zurück. (Statuseffekte, die von Charakteren, Lakaien und Feinden auf derselben Seite gewirkt werden, können nicht zurückgeworfen werden.)"
+      "Alle Verbündeten werfen 4 Züge lang negative Statusänderungen, negative Stapel und Verwelken-Effekte auf einen zufälligen Charakter des gegnerischen Teams zurück. (Statuseffekte, die von Charakteren, Lakaien und Feinden auf derselben Seite gewirkt werden, können nicht zurückgeworfen werden.)"
      ]
     }
    ]

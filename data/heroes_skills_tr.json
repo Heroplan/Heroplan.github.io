@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Tüm müttefiklerin sağlığını 700 artırır. Güçlendirilmiş sağlık, maks. SP'yi geçebilir.\n[*] Her [##elementgreen]Doğa[#] kalkanı için tüm müttefiklerin sağlığını ek olarak 100 daha artırır. Güçlendirilmiş sağlık en fazla 1700 olabilir.",
-      "Tüm [##elementblue]Buz[#] düşmanları 4 tur boyunca[#Dynamic] 1016 [#]Kum hasarı alır.",
+      "Tüm [##elementblue]Buz[#] düşmanları, 4 tur boyunca[#Dynamic] 1016 [#]Kum hasarı alır. Eylemci ve tüm müttefikleri, verilen Kum hasarının% 20 kadarını güçlendirilmiş sağlık olarak emer.",
       "Tüm [##elementred]Ateş[#] düşmanları, 4 tur boyunca[#Dynamic] 1016 [#]Su hasarı alır. Eylemci ve tüm müttefikleri, verilen Su hasarının% 20 kadarını güçlendirilmiş sağlık olarak emer.",
       "Tüm [##elementpurple]Karanlık[#] düşmanlar, 4 tur boyunca[#Dynamic] 1016 [#]Yakma hasarı alır. Eylemci ve tüm müttefikleri, verilen Yakma hasarının% 20 kadarını güçlendirilmiş sağlık olarak emer.",
       "Tüm [##elementyellow]Kutsal[#] düşmanlar, 4 tur boyunca[#Dynamic] 1016 [#]Zehir hasarı alır. Eylemci ve tüm müttefikleri, verilen Zehir hasarının% 20 kadarını güçlendirilmiş sağlık olarak emer."
@@ -28932,7 +28932,7 @@
       "Hedefe% 600 hasar verir.",
       "[#!]Büyüme Lütfu:[#] Her değiştirilen saldırı puanı için [#!]2x [#] ekstra hasar verir. (Ekstra hasar, hasar verildiğinde eylemcideki değiştirilmiş saldırıya göre verilir. En fazla [#!] 600 [#] ek ekstra hasar\n[*]Verilen hasarı etkileyen durum efektleri ekstra hasarı etkiler.\n[*]Savunma istatistiği, ekstra hasarı etkilemez.\n[*]Saldırı istatistiğini etkileyen durum efektleri, ekstra hasarı etkilemez.)",
       "Hedef,[#Dynamic] 776 [#]Yakma hasarı alır. Bu efekt 4 tur boyunca sürer. [##elementgreen]Doğa[#] karakterlerine karşı bu durum efekti arındırılamaz olur ve 2 tur daha uzun sürer.",
-      "Tüm müttefiklerin, 4 tur boyunca durum engellerini karşı takımdaki rastgele bir karaktere yansıtmak için [#!]% 100 [#] şansı bulunur. (Aynı taraftaki karakterlerin, Hizmetkarların ve Canavarların uyguladığı durum efektleri yansıtılamaz.)"
+      "Tüm müttefikler, 4 tur boyunca durum engellerini, olumsuz istifleri ve Soldurma efektlerini karşı takımdaki rastgele bir karaktere yansıtır. (Aynı taraftaki karakterlerin, Hizmetkarların ve Canavarların uyguladığı durum efektleri yansıtılamaz.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Tüm müttefiklerden 1 durum engelini güvenle arındırır. (Güvenli arındırma, kaldırılan durum engelinin kaldırmadan sonra hasar gibi ikincil efektlerini atlatır. Pasif yetenekler ve aile efektleri gibi dış efektler yine de etkinleşebilir.\n[*]Durum engelleri, alındıkları sırayla arındırılır. İlk önce son eklenen durum engelleri arındırılır.)",
       "Tüm müttefikler için% 35 sağlık yeniler.",
-      "Tüm müttefiklerin, 4 tur boyunca durum engellerini karşı takımdaki rastgele bir karaktere yansıtmak için [#!]% 100 [#] şansı bulunur. (Aynı taraftaki karakterlerin, Hizmetkarların ve Canavarların uyguladığı durum efektleri yansıtılamaz.)"
+      "Tüm müttefikler, 4 tur boyunca durum engellerini, olumsuz istifleri ve Soldurma efektlerini karşı takımdaki rastgele bir karaktere yansıtır. (Aynı taraftaki karakterlerin, Hizmetkarların ve Canavarların uyguladığı durum efektleri yansıtılamaz.)"
      ]
     }
    ]

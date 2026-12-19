@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Wzmacnia zdrowie wszystkich sojuszników o 700 pkt. Wzmocnione zdrowie może przekroczyć maks. liczbę PŻ.\n[*] Wzmacnia zdrowie wszystkich sojuszników o dodatkowe 100 pkt. za każdą tarczę [##elementgreen]natury[#], maksymalnie do 1700 pkt.",
-      "Wszyscy wrogowie [##elementblue]lodu[#] otrzymują[#Dynamic] 1016 [#]pkt. obrażeń od piasku przez okres 4 tur.",
+      "Wszysci wrogowie żywiołu [##elementblue]lodu[#] odnoszą[#Dynamic] 1016 [#]pkt. obrażeń od piasku w ciągu 4 tur. Rzucający i wszyscy sojusznicy pochłaniają 20% zadanych obrażeń od piasku w postaci wzmocnionego zdrowia.",
       "Wszysci wrogowie żywiołu [##elementred]ognia[#] odnoszą[#Dynamic] 1016 [#]pkt. obrażeń od wody w ciągu 4 tur. Rzucający i wszyscy sojusznicy pochłaniają 20% zadanych obrażeń od wody w postaci wzmocnionego zdrowia.",
       "Wszysci wrogowie żywiołu [##elementpurple]mroku[#] odnoszą[#Dynamic] 1016 [#]pkt. obrażeń od poparzenia w ciągu 4 tur. Rzucający i wszyscy sojusznicy pochłaniają 20% zadanych obrażeń od poparzenia w postaci wzmocnionego zdrowia.",
       "Wrogowie żywiołu [##elementyellow]światłości[#] odnoszą[#Dynamic] 1016 [#]pkt. obrażeń od trucizny przez okres 4 tur. Rzucający i wszyscy sojusznicy pochłaniają 20% zadanych obrażeń od trucizny w postaci wzmocnionego zdrowia."
@@ -28932,7 +28932,7 @@
       "Zadaje 600% obrażeń celowi.",
       "[#!]Dar wzrostu:[#] zadaje [#!]2x [#] dodatkowych obrażeń za każdy punkt zmodyfikowanego ataku. (Obrażenia dodatkowe są zależne od zmodyfikowanego ataku rzucającego w chwili zadania obrażeń.\n[*]Maksymalnie do [#!] 600 [#] obrażeń dodatkowych.\n[*]Efekty ze statusu wpływające na zadawane obrażenia mają wpływ na obrażenia dodatkowe.\n[*]Obrona nie wpływa na obrażenia dodatkowe.\n[*]Efekty ze statusu wpływające na atak nie mają wpływu na obrażenia dodatkowe.)",
       "Cel otrzymuje[#Dynamic] 776 [#]obrażeń od poparzenia przez 4 tur(y). Tego efektu statusu nie da się usunąć i obowiązuje dłużej o 2 tur(y) w przypadku postaci [##elementgreen]natury[#].",
-      "Wszyscy sojusznicy mają [#!] 100% [#] szans na odbicie dowolnej dolegliwości ze statusu na losową postać w przeciwnej drużynie przez okres 4 tur. (Efekty ze statusu rzucone przez postaci, sojuszników i potwory po tej samej stronie nie mogą zostać odbite.)"
+      "Wszyscy sojusznicy odbijają dolegliwości ze statusu, kumulacje negatywne i efekty suszy na losową postać w przeciwnej drużynie przez okres 4 tur. (Efekty ze statusu rzucone przez postaci, sojuszników i potwory po tej samej stronie nie mogą zostać odbite.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Bezpiecznie oczyszcza status wszystkich sojuszników z 1 dolegliwości. (Bezpieczne oczyszczenie pomija efekty drugorzędne, takie jak obrażenia nakładane przez usuwane osłabienia statusu. Efekty zewnętrzne, takie jak umiejętności pasywne i efekty rodziny wciąż mogą zostać aktywowane.\n[*]Oczyszcza status z dolegliwości w kolejności ich otrzymania. W pierwszej kolejności oczyszczane są ostatnio otrzymane dolegliwości ze statusu.)",
       "Regeneruje 35% zdrowia wszystkich sojuszników.",
-      "Wszyscy sojusznicy mają [#!] 100% [#] szans na odbicie dowolnej dolegliwości ze statusu na losową postać w przeciwnej drużynie przez okres 4 tur. (Efekty ze statusu rzucone przez postaci, sojuszników i potwory po tej samej stronie nie mogą zostać odbite.)"
+      "Wszyscy sojusznicy odbijają dolegliwości ze statusu, kumulacje negatywne i efekty suszy na losową postać w przeciwnej drużynie przez okres 4 tur. (Efekty ze statusu rzucone przez postaci, sojuszników i potwory po tej samej stronie nie mogą zostać odbite.)"
      ]
     }
    ]

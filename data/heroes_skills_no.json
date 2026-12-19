@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Øker helsen til alle allierte med 700. Økt helse kan overskride maksimal HP.\n[*] Øker helsen til alle allierte med ytterligere 100 for hvert [##elementgreen]natur[#]-skjold på brettet, opptil 1700.",
-      "Alle [##elementblue]is[#]-fiender tar[#Dynamic] 1016 [#]sandskade over 4 runder.",
+      "Alle [##elementblue]is[#]-fiender tar[#Dynamic] 1016 [#]sandskade over 4 runder. Brukeren og alle allierte absorberer 20% av påført sandskade som økt helse.",
       "Alle [##elementred]ild[#]-fiender tar[#Dynamic] 1016 [#]vannskade over 4 runder. Brukeren og alle allierte absorberer 20% av påført vannskade som økt helse.",
       "Alle [##elementpurple]mørke[#]-fiender tar[#Dynamic] 1016 [#]brannskade over 4 runder. Brukeren og alle allierte absorberer 20% av påført brannskade som økt helse.",
       "Alle [##elementyellow]hellig[#]-fiender tar[#Dynamic] 1016 [#]giftskade over 4 runder. Brukeren og alle allierte absorberer 20% av påført giftskade som økt helse."
@@ -28932,7 +28932,7 @@
       "Påfør 600% skade på målet.",
       "[#!]Vekstvelsignelse:[#] Påfører [#!]2x [#] ekstra skade for hvert punkt med modifisert angrep. (Ekstra skade er basert på det modifiserte angrepet på bruker når skade påføres.\n[*]Opptil maksimalt [#!] 600 [#] ytterligere ekstra skade.\n[*]Statuseffekter som påvirker skade påført, påvirker ekstra skade.\n[*]Forsvarstall påvirker ikke ekstra skade.\n[*]Statuseffekter som påvirker angrepstall, påvirker ikke ekstra skade.)",
       "Målet tar[#Dynamic] 776 [#]brannskade over 4 runder. Mot [##elementgreen]natur[#]-figurer kan ikke denne effekten renses bort og varer 2 runder lenger.",
-      "Alle allierte har [#!] 100%[#] sjanse til å reflektere alle statuslidelser til en tilfeldig figur på det andre laget i 4 runder. (Statuseffekter brukt av figurer, undersåtter og djevler på samme side kan ikke reflekteres.)"
+      "Alle allierte reflekterer alle statuslidelser, negative stabler og visne-effekter til en tilfeldig figur på det andre laget i 4 runder. (Statuseffekter brukt av figurer, undersåtter og djevler på samme side kan ikke reflekteres.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Renser bort 1 statuslidelse fra alle allierte på en trygg måte. (Trygg rensing forbigår sekundære effekter, som skade ved fjerning, fra de fjernede statuslidelsene. Eksterne effekter, som passive ferdigheter og familieeffekter, kan fortsatt aktiveres.\n[*]Statuslidelser fjernes i rekkefølgen de er mottatt. De siste statuslidelsene fjernes først.)",
       "Få tilbake 35% helse til alle allierte.",
-      "Alle allierte har [#!] 100%[#] sjanse til å reflektere alle statuslidelser til en tilfeldig figur på det andre laget i 4 runder. (Statuseffekter brukt av figurer, undersåtter og djevler på samme side kan ikke reflekteres.)"
+      "Alle allierte reflekterer alle statuslidelser, negative stabler og visne-effekter til en tilfeldig figur på det andre laget i 4 runder. (Statuseffekter brukt av figurer, undersåtter og djevler på samme side kan ikke reflekteres.)"
      ]
     }
    ]

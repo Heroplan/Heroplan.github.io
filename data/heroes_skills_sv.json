@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Ökar alla allierades hälsa med 700. Hälsan kan komma att överstiga maxhälsan.\n[*] Ökar hälsan för alla allierade med ytterligare 100 per [##elementgreen]natursköld[#], upp till 1700.",
-      "Alla [##elementblue]isfiender[#] tar[#Dynamic] 1016 [#]sandskada under 4 rundor.",
+      "Alla [##elementblue]isfiender[#] tar[#Dynamic] 1016 [#]sandskada över 4 rundor. Användaren och alla allierade absorberar 20% av den gjorda sandskadan som ökad hälsa.",
       "Alla [##elementred]eldfiender[#] tar[#Dynamic] 1016 [#]vattenskada över 4 rundor. Användaren och alla allierade absorberar 20% av den gjorda vattenskadan som ökad hälsa.",
       "Alla [##elementpurple]mörkerfiender[#] tar[#Dynamic] 1016 [#]eldskada över 4 rundor. Användaren och alla allierade absorberar 20% av den gjorda eldskadan som ökad hälsa.",
       "Alla [##elementyellow]heliga[#] fiender tar[#Dynamic] 1016 [#]giftskada över 4 rundor. Användaren och alla allierade absorberar 20% av den gjorda giftskadan som ökad hälsa."
@@ -28932,7 +28932,7 @@
       "Skadar målet med 600%.",
       "[#!]Tillväxtfavör:[#] Gör [#!]2x [#] extra skada för varje modifierat attackpoäng. (Extra skada baseras på användarens modifierade attack när skadan görs.\n[*]Upp till [#!] 600 [#] extra skada.\n[*]Statuseffekter som påverkar utdelad skada påverkar extraskadan.\n[*]Försvarsattributet påverkar inte extraskadan.\n[*]Statuseffekter som påverkar attackattributet påverkar inte extraskadan.)",
       "Målet tar[#Dynamic] 776 [#]eldskada under 4 rundor. Den här statuseffekten kan inte renas från [##elementgreen]naturkaraktärer[#] och varar 2 rundor längre mot dem.",
-      "Alla allierade har [#!] 100%[#] chans att reflektera negativa statuseffekter till en slumpad karaktär i motståndarlaget i 4 rundor. (Statuseffekter som kastas av karaktärer, undersåtar eller odjur på samma sida kan inte reflekteras.)"
+      "Alla allierade reflekterar negativa statuseffekter, negativa staplar och vittringseffekter till en slumpmässig karaktär i motståndarlaget i 4 rundor. (Statuseffekter som kastas av karaktärer, undersåtar eller odjur på samma sida kan inte reflekteras.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Renar, på säkert manér, 1 negativ statuseffekt från alla allierade. (Säker rensning ignorerar sekundära effekter, som skada vid borttagning, från den borttagna negativa statuseffekten. Externa effekter som passiva förmågor och familjeeffekter kan dock fortfarande aktiveras.\n[*]Negativa statuseffekter rensas bort i den ordning de fåtts. De senaste statuseffekterna rensas bort först.)",
       "Alla allierade återfår 35% hälsa.",
-      "Alla allierade har [#!] 100%[#] chans att reflektera negativa statuseffekter till en slumpad karaktär i motståndarlaget i 4 rundor. (Statuseffekter som kastas av karaktärer, undersåtar eller odjur på samma sida kan inte reflekteras.)"
+      "Alla allierade reflekterar negativa statuseffekter, negativa staplar och vittringseffekter till en slumpmässig karaktär i motståndarlaget i 4 rundor. (Statuseffekter som kastas av karaktärer, undersåtar eller odjur på samma sida kan inte reflekteras.)"
      ]
     }
    ]

@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Booste la santé de tous les alliés de 700. Le maximum de PV peut être dépassé.\n[*] Booste la santé de tous les alliés de 100 en plus pour chaque bouclier de [##elementgreen]nature[#], jusqu'à un maximum de 1700.",
-      "Tous les ennemis de [##elementblue]glace[#] reçoivent[#Dynamic] 1016 [#]points de dégâts de sable sur 4 tours.",
+      "Tous les ennemis de [##elementblue]glace[#] subissent[#Dynamic] 1016 [#]points de dégâts de sable en 4 tours. Le lanceur et ses alliés absorbent 20% des dégâts de sable sous forme de santée boostée.",
       "Tous les ennemis de [##elementred]feu[#] subissent[#Dynamic] 1016 [#]points de dégâts d'eau en 4 tours. Le lanceur et ses alliés absorbent 20% des dégâts d'eau sous forme de santée boostée.",
       "Tous les ennemis [##elementpurple]sombres[#] subissent[#Dynamic] 1016 [#]points de dégâts de brûlure en 4 tours. Le lanceur et ses alliés absorbent 20% des dégâts de brûlure sous forme de santée boostée.",
       "Tous les ennemis [##elementyellow]sacrés[#] subissent[#Dynamic] 1016 [#]points de dégâts de poison en 4 tours. Le lanceur et ses alliés absorbent 20% des dégâts de poison sous forme de santée boostée."
@@ -28932,7 +28932,7 @@
       "Inflige 600% de dégâts à la cible.",
       "[#!]Bienfait de croissance:[#] inflige [#!] 2 fois[#] plus de dégâts supplémentaires pour chaque point d'attaque modifiée. (Les dégâts supplémentaires dépendent de l'attaque modifiée du lanceur au moment où les dégâts sont infligés.\n[*]Jusqu'à [#!] 600 [#] points de dégâts supplémentaires.\n[*]Les effets affectant les dégâts infligés affectent les dégâts supplémentaires.\n[*]La défense n'affecte pas les dégâts supplémentaires.\n[*]Les effets affectant l'attaque n'affectent pas les dégâts supplémentaires.)",
       "La cible reçoit[#Dynamic] 776 [#]de dégâts de brûlure sur 4 tours. Cet effet appliqué ne peut pas être purifié et dure 2 tours de plus sur les personnages de [##elementgreen]nature[#].",
-      "Tous les alliés un [#!] 100%[#] de chances de renvoyer leurs effets négatifs à un personnage aléatoire de l'équipe adverse pendant 4 tours. (Les effets lancés par les personnages, sbires et démons alliés ne peuvent pas être renvoyés.)"
+      "Tous les alliés renvoient leurs effets négatifs, charges négatives et effets de flétrissement à un personnage aléatoire de l'équipe adverse pendant 4 tours. (Les effets lancés par les personnages, sbires et démons alliés ne peuvent pas être renvoyés.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Purifie de façon sûre 1 effet négatif pour tous les alliés. (La purification sûre permet d'éviter les effets secondaires de la suppression d'un effet négatif, par exemple les dégâts lors de la suppression. Les effets externes comme les effets passifs ou de famille peuvent toujours s'appliquer.\n[*]Les effets négatifs sont purifiés selon l'ordre dans lequel ils ont été reçus, en commençant par les plus récents.)",
       "Restaure 35% de la santé de tous les alliés.",
-      "Tous les alliés un [#!] 100%[#] de chances de renvoyer leurs effets négatifs à un personnage aléatoire de l'équipe adverse pendant 4 tours. (Les effets lancés par les personnages, sbires et démons alliés ne peuvent pas être renvoyés.)"
+      "Tous les alliés renvoient leurs effets négatifs, charges négatives et effets de flétrissement à un personnage aléatoire de l'équipe adverse pendant 4 tours. (Les effets lancés par les personnages, sbires et démons alliés ne peuvent pas être renvoyés.)"
      ]
     }
    ]

@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Meningkatkan kesehatan semua sekutu sebesar 700. Peningkatan kesehatan dapat melebihi HP maksimal.\n[*] Meningkatkan kesehatan semua sekutu sebanyak 100 lagi untuk setiap perisai [##elementgreen]Alam[#], hingga 1700.",
-      "Semua musuh [##elementblue]Es[#] mengalami[#Dynamic] 1016 [#]kerusakan Pasir selama 4 giliran.",
+      "Semua musuh [##elementblue]Es[#] mengalami[#Dynamic] 1016 [#]kerusakan Pasir selama 4 giliran. Perapal dan semua sekutunya menyerap 20% dari kerusakan Pasir yang ditimbulkan sebagai kesehatan yang ditingkatkan.",
       "Semua musuh [##elementred]Api[#] mengalami[#Dynamic] 1016 [#]kerusakan Air selama 4 giliran. Perapal dan semua sekutunya menyerap 20% dari kerusakan Air yang ditimbulkan sebagai kesehatan yang ditingkatkan.",
       "Semua musuh [##elementpurple]Gelap[#] mengalami[#Dynamic] 1016 [#]kerusakan Terbakar selama 4 giliran. Perapal dan semua sekutunya menyerap 20% dari kerusakan Terbakar yang ditimbulkan sebagai kesehatan yang ditingkatkan.",
       "Semua musuh [##elementyellow]Suci[#] mengalami[#Dynamic] 1016 [#]kerusakan Racun selama 4 giliran. Perapal dan semua sekutunya menyerap 20% dari kerusakan Racun yang ditimbulkan sebagai kesehatan yang ditingkatkan."
@@ -28932,7 +28932,7 @@
       "Menimbulkan kerusakan 600% pada sasaran.",
       "[#!]Anugerah Bertumbuh:[#] Menimbulkan [#!]2x [#] kerusakan ekstra untuk setiap titik serangan yang dimodifikasi. (Kerusakan ekstra didasarkan pada serangan yang dimodifikasi pada pengguna ketika kerusakan ditimbulkan.\n[*]Hingga maksimum [#!] 600 [#] kerusakan ekstra tambahan.\n[*]Efek status yang memengaruhi kerusakan yang ditimbulkan akan memengaruhi kerusakan ekstra.\n[*]Statistik pertahanan tidak memengaruhi kerusakan ekstra.\n[*]Efek status yang memengaruhi statistik serangan tidak memengaruhi kerusakan ekstra.)",
       "Sasaran mengalami[#Dynamic] 776 [#]kerusakan Terbakar selama 4 giliran. Melawan karakter [##elementgreen]Alam[#], efek status ini menjadi tidak bisa dibersihkan selama 2 giliran lebih lama.",
-      "Semua sekutu berpeluang [#!] 100% [#] memantulkan status pelemahan ke karakter acak di tim lawan selama 4 giliran. (Efek status yang dirapal oleh karakter, Antek, dan Iblis di sisi yang sama tidak bisa dipantulkan.)"
+      "Semua sekutu memantulkan status pelemahan, tumpukan negatif, dan efek Layu ke karakter acak di tim lawan selama 4 giliran. (Efek status yang dirapal oleh karakter, Antek, dan Iblis di sisi yang sama tidak bisa dipantulkan.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Dengan aman membersihkan 1 status pelemahan dari semua sekutu. (Pembersihan yang aman melewati efek sekunder, seperti kerusakan pada penghapusan, dari status pelemahan yang dihapus. Efek eksternal seperti keahlian pasif dan efek keluarga masih bisa aktif.\n[*]Status pelemahan dibersihkan sesuai urutan diterima. Status pelemahan terbaru dibersihkan terlebih dahulu.)",
       "Memulihkan 35% kesehatan untuk semua sekutu.",
-      "Semua sekutu berpeluang [#!] 100% [#] memantulkan status pelemahan ke karakter acak di tim lawan selama 4 giliran. (Efek status yang dirapal oleh karakter, Antek, dan Iblis di sisi yang sama tidak bisa dipantulkan.)"
+      "Semua sekutu memantulkan status pelemahan, tumpukan negatif, dan efek Layu ke karakter acak di tim lawan selama 4 giliran. (Efek status yang dirapal oleh karakter, Antek, dan Iblis di sisi yang sama tidak bisa dipantulkan.)"
      ]
     }
    ]

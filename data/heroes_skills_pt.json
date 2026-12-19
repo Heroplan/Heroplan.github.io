@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Reforça a vida de todos os aliados em 700. A vida reforçada pode exceder o limite de PV.\n[*] Reforça a vida de todos os aliados em mais 100 por cada escudo de [##elementgreen]Natureza[#] no tabuleiro, até o limite de 1700.",
-      "Todos os inimigos de [##elementblue]Gelo[#] recebem[#Dynamic] 1016 [#]de dano de Areia por 4 turnos.",
+      "Todos os inimigos de [##elementblue]Gelo[#] recebem[#Dynamic] 1016 [#]de dano de areia por 4 turnos. O invocador e todos os aliados absorvem 20% do dano de areia como vida reforçada.",
       "Todos os inimigos de [##elementred]Fogo[#] recebem[#Dynamic] 1016 [#]de dano de água por 4 turnos. O invocador e todos os aliados absorvem 20% do dano de água como vida reforçada.",
       "Todos os inimigos de [##elementpurple]Trevas[#] recebem[#Dynamic] 1016 [#]de dano de queimadura por 4 turnos. O invocador e todos os aliados absorvem 20% do dano de queimadura como vida reforçada.",
       "Todos os inimigos de [##elementyellow]Luz[#] recebem[#Dynamic] 1016 [#]de dano de Veneno por 4 turnos. O invocador e todos os aliados absorvem 20% do dano de Veneno como vida reforçada."
@@ -28932,7 +28932,7 @@
       "Causa 600% de dano ao alvo.",
       "[#!]Dádiva de Crescimento:[#] causa [#!]2x [#] mais dano adicional por cada ponto de ataque modificado. (O dano adicional é baseado no ataque modificado do invocador quando o dano é causado.\n[*] Limite de [#!] 600 [#] de dano adicional.\n[*] Os efeitos de status que afetam o dano causado não afetam o dano adicional\n[*] O atributo de defesa não afeta o dano adicional.\n[*] Os efeitos de status que afetam o atributo de ataque não afetam o dano adicional.)",
       "O alvo recebe[#Dynamic] 776 [#]de dano de queimadura por 4 turnos. Contra personagens de [##elementgreen]Natureza[#], este efeito de status não pode ser expurgado e dura mais 2 turnos.",
-      "Todos os aliados têm [#!] 100% [#] de chance de refletir males de status, aplicando-os a um personagem aleatório da equipe adversária por 4 turnos. (Não é possível refletir efeitos de status lançados por personagens, ajudantes e demônios aliados.)"
+      "Todos os aliados refletem os males de status, acumulações negativas e efeitos Atrofia, aplicando-os a um personagem aleatório da equipe adversária por 4 turnos. (Não é possível refletir efeitos de status lançados por personagens, ajudantes e demônios aliados.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Expurga com segurança 1 mal de status de todos os aliados. (O expurgo seguro ignora efeitos secundários, como o dano ao remover, do mal de status removido. Efeitos externos, como habilidades passivas e efeitos da família, ainda podem ser ativados.\n[*]Os males de status são expurgados na ordem em que foram recebidos. Os males de status mais recentes são expurgados primeiro.)",
       "Recupera 35% da vida de todos os aliados.",
-      "Todos os aliados têm [#!] 100% [#] de chance de refletir males de status, aplicando-os a um personagem aleatório da equipe adversária por 4 turnos. (Não é possível refletir efeitos de status lançados por personagens, ajudantes e demônios aliados.)"
+      "Todos os aliados refletem os males de status, acumulações negativas e efeitos Atrofia, aplicando-os a um personagem aleatório da equipe adversária por 4 turnos. (Não é possível refletir efeitos de status lançados por personagens, ajudantes e demônios aliados.)"
      ]
     }
    ]

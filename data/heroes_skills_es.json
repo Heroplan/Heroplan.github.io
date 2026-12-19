@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Potencia la vitalidad de todos los aliados en 700. La vitalidad potenciada puede exceder la VIT máxima.\n[*] Potencia la vitalidad de todos los aliados en 100 más por cada escudo de [##elementgreen]naturaleza[#] hasta un máximo de 1700.",
-      "Todos los enemigos de [##elementblue]hielo[#] reciben[#Dynamic] 1016 [#]de daño de arena durante 4 turnos.",
+      "Todos los enemigos de [##elementblue]hielo[#] reciben[#Dynamic] 1016 [#]de daño de arena durante 4 turnos. El héroe y todos los aliados absorben un 20% del daño de arena infligido como vitalidad potenciada.",
       "Todos los enemigos de [##elementred]fuego[#] reciben[#Dynamic] 1016 [#]de daño de agua durante 4 turnos. El héroe y todos los aliados absorben un 20% del daño de agua infligido como vitalidad potenciada.",
       "Todos los enemigos [##elementpurple]oscuros[#] reciben[#Dynamic] 1016 [#]de daño de quemadura durante 4 turnos. El héroe y todos los aliados absorben un 20% del daño de quemadura infligido como vitalidad potenciada.",
       "Todos los enemigos [##elementyellow]sagrados[#] reciben[#Dynamic] 1016 [#]de daño de veneno durante 4 turnos. El héroe y todos los aliados absorben un 20% del daño de veneno infligido como vitalidad potenciada."
@@ -28932,7 +28932,7 @@
       "Causa un 600% de daño al objetivo.",
       "[#!]Bendición de crecimiento:[#] Inflige [#!]x 2 [#] de daño extra por cada punto de ataque modificado. (El daño extra se basa en el ataque modificado del héroe en el momento de infligir daño.\n[*] Hasta un máximo de [#!] 600 [#] de daño extra adicional.\n[*] Los efectos de estado que afectan al daño infligido también influyen en el daño extra.\n[*] La estadística de defensa no influye en el daño extra.\n[*] Los efectos de estado que afectan al ataque no influyen en el daño extra.)",
       "El objetivo recibe[#Dynamic] 776 [#]de daño de quemadura durante 4 turnos. Este efecto de estado no se puede purificar y dura 2 turnos más en personajes de [##elementgreen]naturaleza[#].",
-      "Todos los aliados tienen un [#!] 100%[#] de probabilidad de reflejar los estados alterados a un personaje aleatorio del equipo contrario durante 4 turnos. (No se pueden reflejar los efectos de estado aplicados por personajes, secuaces y demonios del mismo bando.)"
+      "Todos los aliados reflejan los estados alterados, acumulaciones negativas y efectos de merma a un personaje aleatorio del equipo contrario durante 4 turnos. (No se pueden reflejar los efectos de estado aplicados por personajes, secuaces y demonios del mismo bando.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Purifica de forma segura 1 estado alterado de todos los aliados. (La purificación segura ignora los efectos secundarios (por ejemplo, el daño con la eliminación) del estado alterado eliminado. Pueden activarse efectos externos, como habilidades pasivas y efectos de familia.\n[*]Los estados alterados se purifican en el orden en el que se han recibido; los más recientes se purifican primero.)",
       "Recupera un 35% de vitalidad para todos los aliados.",
-      "Todos los aliados tienen un [#!] 100%[#] de probabilidad de reflejar los estados alterados a un personaje aleatorio del equipo contrario durante 4 turnos. (No se pueden reflejar los efectos de estado aplicados por personajes, secuaces y demonios del mismo bando.)"
+      "Todos los aliados reflejan los estados alterados, acumulaciones negativas y efectos de merma a un personaje aleatorio del equipo contrario durante 4 turnos. (No se pueden reflejar los efectos de estado aplicados por personajes, secuaces y demonios del mismo bando.)"
      ]
     }
    ]

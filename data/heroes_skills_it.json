@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Aumenta di 700 la Salute di tutti gli alleati. La Salute potenziata può superare gli HP massimi.\n[*] Aumenta la Salute di tutti gli alleati di un ulteriore 100 per ogni scudo di tipo [##elementgreen]Natura[#], fino a un massimo di 1700.",
-      "Tutti i nemici di tipo [##elementblue]Ghiaccio[#] subiscono[#Dynamic] 1016 [#]danni da sabbia nel corso di 4 turni.",
+      "Tutti i nemici di tipo [##elementblue]Ghiaccio[#] subiscono[#Dynamic] 1016 [#]danni da sabbia nel corso di 4 turni. L'evocatore e tutti i suoi alleati assorbono il 20% dei danni da sabbia inflitti come Salute potenziata.",
       "Tutti i nemici di tipo [##elementred]Fuoco[#] subiscono[#Dynamic] 1016 [#]danni da acqua nel corso di 4 turni. L'evocatore e tutti i suoi alleati assorbono il 20% dei danni da acqua inflitti come Salute potenziata.",
       "Tutti i nemici di tipo [##elementpurple]Oscurità[#] subiscono[#Dynamic] 1016 [#]danni da ustione nel corso di 4 turni. L'evocatore e tutti i suoi alleati assorbono il 20% dei danni da ustione inflitti come Salute potenziata.",
       "Tutti i nemici di tipo [##elementyellow]Sacro[#] subiscono[#Dynamic] 1016 [#]danni da veleno nel corso di 4 turni. L'evocatore e tutti i suoi alleati assorbono il 20% dei danni da veleno inflitti come Salute potenziata."
@@ -28932,7 +28932,7 @@
       "Infligge 600% di danni al bersaglio.",
       "[#!]Beneficio della Crescita:[#] infligge danni extra [#!]x 2 [#] per ogni punto di Attacco modificato. (I danni extra si basano sull'attacco modificato dell'evocatore quando viene inflitto il danno.\n[*] Fino a un massimo di [#!] 600 [#] danni extra.\n[*] Gli effetti di stato che influenzano i danni inflitti si applicano anche ai danni extra.\n[*] La statistica Difesa non influisce sui danni extra.\n[*] Gli effetti di stato che influenzano la statistica Attacco non si applicano ai danni extra.)",
       "Il bersaglio subisce[#Dynamic] 776 [#]danni da ustione nell'arco di 4 turni. Contro i personaggi di tipo [##elementgreen]Natura[#], questo effetto di stato diventa non rimovibile e dura 2 turni in più.",
-      "Tutti gli alleati hanno il [#!] 100% [#] di probabilità di riflettere su un personaggio a caso della squadra avversaria i disturbi per 4 turni. (Gli effetti di stato lanciati da personaggi, servitori e demoni dello stesso lato non possono essere riflessi.)"
+      "Tutti gli alleati riflettono su un personaggio a caso della squadra avversaria i disturbi, le iterazioni negative e gli effetti di Avvizzimento per 4 turni. (Gli effetti di stato lanciati da personaggi, servitori e demoni dello stesso lato non possono essere riflessi.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Rimuove in modo sicuro 1 disturbo da tutti gli alleati. (L'annullamento sicuro ignora gli effetti secondari, come i danni su rimozione, del disturbo rimosso. Gli effetti esterni come le abilità passive e gli effetti delle famiglie possono comunque essere attivati.\n[*]I disturbi vengono rimossi nell'ordine in cui sono stati ricevuti. I disturbi più recenti vengono rimossi per primi.)",
       "Fa recuperare il 35% di Salute a tutti gli alleati.",
-      "Tutti gli alleati hanno il [#!] 100% [#] di probabilità di riflettere su un personaggio a caso della squadra avversaria i disturbi per 4 turni. (Gli effetti di stato lanciati da personaggi, servitori e demoni dello stesso lato non possono essere riflessi.)"
+      "Tutti gli alleati riflettono su un personaggio a caso della squadra avversaria i disturbi, le iterazioni negative e gli effetti di Avvizzimento per 4 turni. (Gli effetti di stato lanciati da personaggi, servitori e demoni dello stesso lato non possono essere riflessi.)"
      ]
     }
    ]

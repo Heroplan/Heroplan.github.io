@@ -11253,7 +11253,7 @@
      "id": "ritual_of_the_elements",
      "lines": [
       "Forstærker helbred for alle allierede med 700. Forstærket helbred kan overstige maks. HP.\n[*] Forstærker helbred med yderligere 100 per [##elementgreen]natur[#]-skjold på brættet, op til et forstærket helbred på 1700.",
-      "Alle [##elementblue]is[#]-fjender tager[#Dynamic] 1016 [#]i sandskade i 4 runder.",
+      "Alle [##elementblue]is[#]-fjender modtager[#Dynamic] 1016 [#]sandskade i 4 runder. Kasteren og alle deres allierede absorberer 20% af den påførte sandskade som forbedret helbred.",
       "Alle [##elementred]ild[#]-fjender modtager[#Dynamic] 1016 [#]vandskade i 4 runder. Kasteren og alle deres allierede absorberer 20% af den påførte vandskade som forbedret helbred.",
       "Alle [##elementpurple]mørke[#] fjender modtager[#Dynamic] 1016 [#]ildskade i 4 runder. Kasteren og alle deres allierede absorberer 20% af den påførte ildskade som forbedret helbred.",
       "Alle [##elementyellow]hellige[#] fjender modtager[#Dynamic] 1016 [#]giftskade i 4 runder. Kasteren og alle deres allierede absorberer 20% af den påførte giftskade som forbedret helbred."
@@ -28932,7 +28932,7 @@
       "Giver 600% skade til målet.",
       "[#!]Vækstvelsignelse:[#] Forvolder [#!]2x [#] ekstra skade for hvert point i det modificerede angreb. (Ekstra skade er baseret på det modificerede angreb på kasteren, når skaden er uddelt.\n[*]Op til [#!] 600 [#] ekstra skade.\n[*]Statuseffekter, der påvirker den forvoldte skade, påvirker også den ekstra skade.\n[*]Forsvarsstatistikker påvirker ikke ekstra skade.\n[*]Statuseffekter, der påvirker angrebsstatistikken, påvirker ikke den ekstra skade.)",
       "Målet får[#Dynamic] 776 [#]brandskade i 4 runder. Mod [##elementgreen]natur[#]-figurer kan denne statuseffekt ikke fjernes og varer i 2 ekstra runder.",
-      "Alle allierede har en [#!] 100%[#] for at sender enhver statuslidelse tilbage mod en tilfældig figur på modstanderholdet i 4 runder. (Statuseffekter, der kastes af figurer, håndlangere og djævle på samme side kan ikke tilbagekastes.)"
+      "Alle allierede sender statuslidelser, negative kumulative effekter og visne-effekter tilbage mod en tilfældig figur på modstanderholdet i 4 runder. (Statuseffekter, der kastes af figurer, håndlangere og djævle på samme side kan ikke tilbagekastes.)"
      ]
     }
    ]
@@ -31998,7 +31998,7 @@
      "lines": [
       "Fjerner sikkert 1 statuslidelse fra alle allierede. (Sikker fjernelse tilsidesætter sekundære effekter, for eksempel skade ved fjernelse, fra den fjernede statuslidelse. Eksterne effekter som passive færdigheder og familieeffekter kan stadig være aktive.\n[*]Statuslidelser ryddes i samme rækkefølge, som de er kommet. Den seneste statuslidelse ryddes først.)",
       "Gendanner 35% helbred for alle allierede.",
-      "Alle allierede har en [#!] 100%[#] for at sender enhver statuslidelse tilbage mod en tilfældig figur på modstanderholdet i 4 runder. (Statuseffekter, der kastes af figurer, håndlangere og djævle på samme side kan ikke tilbagekastes.)"
+      "Alle allierede sender statuslidelser, negative kumulative effekter og visne-effekter tilbage mod en tilfældig figur på modstanderholdet i 4 runder. (Statuseffekter, der kastes af figurer, håndlangere og djævle på samme side kan ikke tilbagekastes.)"
      ]
     }
    ]

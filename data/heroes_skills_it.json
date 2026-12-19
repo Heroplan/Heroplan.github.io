@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Fa recuperare il 45% di Salute a tutti gli alleati.",
-      "Aumenta di 2 turni la durata delle magie benefiche di stato di tutti gli alleati.",
+      "Aumenta di 2 turni la durata delle magie benefiche di stato di tutti gli alleati.\n[*]La modifica della durata interessa gli effetti rimovibili, persistenti e non rimovibili.",
       "Tutti gli alleati sono immuni dai nuovi disturbi per 4 turni."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Riposiziona casualmente i nemici.",
       "Infligge il 215% di danni a tutti i nemici.",
-      "Aumenta di 1 turno la durata dei disturbi attivi di tutti i nemici.",
+      "Aumenta di 1 turno la durata dei disturbi attivi di tutti i nemici.\n[*]La modifica della durata interessa gli effetti rimovibili, persistenti e non rimovibili.",
       "Tutti i nemici ricevono -20% di rigenerazione mana per 2 turni. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Infligge 355% di danni a tutti i nemici.",
-      "Riduce di 2 turni la durata dei disturbi attivi di tutti gli alleati.",
-      "Riduce di 2 turno la durata delle magie benefiche attive di tutti i nemici.",
+      "Riduce di 2 turni la durata dei disturbi attivi di tutti gli alleati.\n[*]La modifica della durata interessa gli effetti rimovibili, persistenti e non rimovibili.\n[*] Se la durata di un effetto viene ridotta a zero, l'effetto è considerato come scaduto naturalmente.",
+      "Riduce di 2 turni la durata delle magie benefiche attive di tutti i nemici.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Tutti gli alleati sono immuni dall'annullamento delle magie benefiche e dalle riallocazioni per 4 turni. (L'immunità include anche questo stesso effetto.\n[*] Include anche il saccheggio.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Infligge 490% di danni al bersaglio.",
-      "Maggiore è il mana dei nemici, più danni subiscono fino a un 680% massimo.",
+      "Maggiore è il mana del nemico, più danni subiscono fino a un 680% massimo.",
       "L'evocatore ottiene il 75% di probabilità di schivare gli attacchi con Abilità speciali che infliggono danni per 3 turni.",
       "[##elementpurple]Collegamento elementale[#] fornisce a tutti gli alleati di tipo [##elementpurple]Oscurità[#] un 20% di Difesa per 4 turni. Questo effetto non può essere annullato."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Riduce del -100% il mana di tutti i nemici di tipo [##elementyellow]Sacro[#]. Riduce del -50% il mana di tutti gli altri nemici.",
-      "Aumenta del 30% il mana di tutti gli alleati di tipo [##elementpurple]Oscurità[#] ad eccezione dell'evocatore. Aumenta del 15% il mana di tutti gli altri alleati."
+      "Aumenta del 30% il mana di tutti gli alleati di tipo [##elementpurple]Oscurità[#] ad eccezione dell'evocatore. Aumenta del 15% il mana di tutti gli altri alleati.\n[*]Non ha effetto sugli altri personaggi [#!]Griffex[#]."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Riduce del -100% il mana di tutti i nemici di tipo [##elementyellow]Sacro[#]. Riduce del -55% il mana di tutti gli altri nemici.",
-      "Aumenta del 30% il mana di tutti gli alleati di tipo [##elementpurple]Oscurità[#] ad eccezione dell'evocatore. Aumenta del 15% il mana di tutti gli altri alleati.",
+      "Aumenta del 30% il mana di tutti gli alleati di tipo [##elementpurple]Oscurità[#] ad eccezione dell'evocatore. Aumenta del 15% il mana di tutti gli altri alleati.\n[*]Non ha effetto sugli altri personaggi [#!]Griffex[#].",
       "Tutti gli alleati sono immuni a nuovi effetti negativi del mana per 5 turni. (Questo include sia i disturbi che influenzano la generazione di mana che le riduzioni dirette di mana.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Infligge 380% di danni al bersaglio e ai nemici vicini.",
-      "Riduce di 2 turni la durata dei disturbi attivi dell'evocatore e degli alleati vicini.",
+      "Riduce di 2 turni la durata dei disturbi attivi dell'evocatore e degli alleati vicini.\n[*]La modifica della durata interessa gli effetti rimovibili, persistenti e non rimovibili.\n[*] Se la durata di un effetto viene ridotta a zero, l'effetto è considerato come scaduto naturalmente.",
       "L'evocatore e gli alleati vicini ricevono il 40% alla probabilità critica per 3 turni. (I colpi critici degli attacchi normali infliggono +100% di danni.\n[*] I colpi critici riducono la Salute massima dei nemici. Questo effetto è più potente contro la Salute potenziata.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Infligge 450% di danni a tutti i nemici.",
-      "Riduce di 3 turni la durata dei disturbi attivi di tutti gli alleati.",
-      "Riduce di 3 turno la durata delle magie benefiche attive di tutti i nemici.",
+      "Riduce di 3 turni la durata dei disturbi attivi di tutti gli alleati.\n[*]La modifica della durata interessa gli effetti rimovibili, persistenti e non rimovibili.\n[*] Se la durata di un effetto viene ridotta a zero, l'effetto è considerato come scaduto naturalmente.",
+      "Riduce di 3 turni la durata delle magie benefiche attive di tutti i nemici.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Tutti gli alleati ricevono 35% Difesa per 5 turni.",
       "Tutti i nemici ricevono -35% Difesa per 5 turni."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Infligge 220% di danni al bersaglio.",
-      "Maggiore è il mana dei nemici, più danni subiscono fino a un 250% massimo.",
+      "Maggiore è il mana del nemico, più danni subiscono fino a un 250% massimo.",
       "Quando il mana è pieno, il bersaglio lancia automaticamente [#!]Attacco irrazionale[#] su un alleato a caso nel corso di 3 turni."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Ruba l'ultima magia benefica degli effetti di stato annullabile a tutti i nemici e la distribuisce casualmente tra gli alleati.\n[*]Se nessuna magia benefica è stata rubata con successo, infligge il 200% di danni a tutti i nemici.",
-      "Annulla l'ultimo disturbo rimovibile da tutti gli alleati e lo distribuisce casualmente tra i nemici."
+      "Annulla l'ultimo disturbo rimovibile da tutti gli alleati e lo distribuisce casualmente tra i nemici.\n[*]Se nessun disturbo è stato distribuito con successo, infligge il 200% di danni a tutti i nemici."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Infligge 280% di danni al bersaglio.",
-      "Maggiore è il mana dei nemici, più danni subiscono fino a un 400% massimo."
+      "Maggiore è il mana del nemico, più danni subiscono fino a un 400% massimo."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Infligge 360% di danni al bersaglio e ai nemici vicini.",
-      "Riduce di 1 turno la durata delle magie benefiche del bersaglio e dei nemici vicini.",
+      "Riduce di 1 turno la durata delle magie benefiche del bersaglio e dei nemici vicini.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Il bersaglio e i nemici vicini subiscono Ustione corrosiva per 3 turni. Ustione corrosiva infligge[#Dynamic] 101 [#]danni da ustione e riduce del -16% a ogni turno la Difesa del bersaglio. Infligge danni extra agli Eroi con servitori o con un servitore Mega."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Infligge 190% di danni a tutti i nemici.",
-      "Riduce di 1 turno la durata delle magie benefiche attive di tutti i nemici.",
+      "Riduce di 1 turno la durata delle magie benefiche attive di tutti i nemici.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Tutti i nemici subiscono Gelo corrosivo per 4 turni. Gelo corrosivo infligge[#Dynamic] 70 [#]danni da gelo e riduce di -11% l'Attacco del bersaglio a ogni turno. Infligge danni extra agli Eroi con servitori o con un servitore Mega."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Infligge 550% di danni al bersaglio.",
-      "Riduce di 1 turno la durata delle magie benefiche del bersaglio e dei nemici vicini.",
+      "Riduce di 1 turno la durata delle magie benefiche del bersaglio e dei nemici vicini.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Il bersaglio e i nemici vicini subiscono Veleno corrosivo per 4 turni. Veleno corrosivo infligge[#Dynamic] 144 [#]danni da veleno e riduce di -13% la rigenerazione mana del bersaglio a ogni turno. Infligge danni extra agli Eroi con servitori o con un servitore Mega. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Infligge 560% di danni al bersaglio.",
-      "Riduce di 2 turno la durata delle magie benefiche del bersaglio e dei nemici vicini.",
+      "Riduce di 2 turni la durata delle magie benefiche del bersaglio e dei nemici vicini.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Il bersaglio e i nemici vicini subiscono Veleno corrosivo per 4 turni. Veleno corrosivo infligge[#Dynamic] 204 [#]danni da veleno e riduce di -15% la rigenerazione mana del bersaglio a ogni turno. Infligge danni extra agli Eroi con servitori o con un servitore Mega. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Infligge 280% di danni a tutti i nemici.",
-      "Riduce di 1 turno la durata delle magie benefiche attive di tutti i nemici.",
+      "Riduce di 1 turno la durata delle magie benefiche attive di tutti i nemici.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Tutti i nemici subiscono Veleno corrosivo per 4 turni. Veleno corrosivo infligge[#Dynamic] 50 [#]danni da veleno e riduce di -9% la rigenerazione mana del bersaglio a ogni turno. Infligge danni extra agli Eroi con servitori o con un servitore Mega. (Influisce solo sul mana generato dall'abbinamento degli scudi o sul mana ottenuto dalla squadra in difesa alla fine del proprio turno.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Rimuove in modo sicuro tutti i disturbi da tutti gli alleati e aumenta del 10% il mana di tutti gli alleati per ogni disturbo rimosso.",
+      "Rimuove in modo sicuro tutti i disturbi da tutti gli alleati e aumenta del 10% il mana di tutti gli alleati per ogni disturbo rimosso.\n[*]L'annullamento sicuro ignora gli effetti secondari, come i danni su rimozione, del disturbo rimosso. Gli effetti esterni come le abilità passive e gli effetti delle famiglie possono comunque essere attivati.",
       "Tutti gli alleati superano le magie benefiche difensive con i loro attacchi per 4 turni. Se una qualsiasi magia benefica difensiva viene superata, il mana dell'alleato attaccante aumenta di 15%. (Le magie benefiche difensive includono i contrattacchi.)",
       "Tutti gli alleati sono immuni a nuovi effetti negativi del mana per 4 turni e il loro mana aumenta del 20% per ogni effetto resistito. (Questo include sia i disturbi che influenzano la generazione di mana che le riduzioni dirette di mana.)",
       "[#!]Iterazione (max: 10):[#] tutti gli alleati ottengono il 35% di Attacco. (L'annullamento riduce di [#!] 1 [#] le iterazioni positive.)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Recupera il 27% della Salute di tutti gli alleati.\n[*] Recupera un ulteriore 3% della Salute per ogni disturbo presente sui nemici, fino a un massimo del 42% della Salute totale.",
-      "Annulla l'ultimo disturbo rimovibile da tutti gli alleati e lo distribuisce casualmente tra i nemici.",
+      "Annulla gli ultimi 2 disturbi rimovibili da tutti gli alleati e li distribuisce casualmente tra i nemici.",
       "Tutti i nemici subiscono - -75% alle cure ricevute per 3 turni."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Riduce di 2 turno la durata delle magie benefiche attive di tutti i nemici.",
+      "Riduce di 2 turni la durata delle magie benefiche attive di tutti i nemici.\n[*]La modifica della durata influisce sugli effetti persistenti, annullabili e non annullabili.\n[*] Se la durata di un qualsiasi effetto viene ridotta a zero, l'effetto viene considerato scaduto naturalmente.",
       "Infligge il 500% di danni a tutti i nemici.",
       "Cura l'evocatore per il 25% dei danni inflitti.",
       "Alla fine di ogni turno, tutti gli alleati sparano un [#!]Raggio astrale[#] contro un nemico a caso per 5 turni.\n[*]Ogni Raggio astrale infligge il 150% di danni.\n[*]Ogni Raggio astrale riduce la Salute massima del nemico colpito di 150. L'effetto è più forte contro bersagli con Salute potenziata. (La Salute massima non può essere inferiore al 30% di quella originaria.\n[*] La Salute potenziata viene ridotta di 150 extra.)"

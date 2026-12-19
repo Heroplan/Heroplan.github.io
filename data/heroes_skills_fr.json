@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Restaure 45% de la santé de tous les alliés.",
-      "Augmente la durée des bonus actifs de tous les alliés de 2 tours.",
+      "Augmente la durée des bonus actifs de tous les alliés de 2 tours.\n[*]La modification de durée affecte les effets dissipables, obstinés et non dissipables.",
       "Tous les alliés sont immunisés contre les nouveaux effets négatifs pour 4 tours."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Réorganise les positions ennemies aléatoirement.",
       "Inflige 215% de dégâts à tous les ennemis.",
-      "Augmente la durée des effets négatifs actifs de tous les ennemis de 1 tour.",
+      "Augmente la durée des effets négatifs actifs de tous les ennemis de 1 tour.\n[*]La modification de durée affecte les effets dissipables, obstinés et non dissipables.",
       "Tous les ennemis reçoivent -20% de génération de mana pour 2 tours. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Inflige 355% de dégâts à tous les ennemis.",
-      "Réduit la durée des effets négatifs actifs de tous les alliés de 2 tours.",
-      "Réduit la durée des bonus actifs de tous les ennemis de 2 tour.",
+      "Réduit la durée des effets négatifs actifs de tous les alliés de 2 tours.\n[*]La modification de durée affecte les effets purifiables, obstinés et non purifiables.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
+      "Réduit la durée des bonus actifs de tous les ennemis de 2 tours.\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "Tous les alliés sont immunisés contre les retraits et les transferts de bonus pendant 4 tours. (L'immunité concerne également cet effet.\n[*] Concerne également Pillage.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Inflige 490% de dégâts à la cible.",
-      "Plus les ennemis ont de mana, plus ils subissent de dégâts, jusqu'à un maximum de 680%.",
+      "Plus l'ennemi a de mana, plus il subit de dégâts, jusqu'à un maximum de 680%.",
       "Le lanceur reçoit 75% de chances d'esquiver les compétences spéciales infligeant des dégâts pendant 3 tours.",
       "Le [##elementpurple]lien élémentaire[#] octroie 20% de défense à tous les alliés [##elementpurple]sombres[#] pendant 4 tours. Cet effet ne peut pas être dissipé."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Réduit le mana de tous les ennemis [##elementyellow]sacrés[#] de -100%, et celui de tous les autres ennemis de -50%.",
-      "Augmente le mana de tous les alliés [##elementpurple]sombres[#] à l'exception du lanceur de 30%. Augmente le mana de tous les autres alliés de 15%."
+      "Augmente le mana de tous les alliés [##elementpurple]sombres[#] à l'exception du lanceur de 30%. Augmente le mana de tous les autres alliés de 15%.\n[*]Cela n'a aucun effet sur les autres [#!]Griffex[#]."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Réduit le mana de tous les ennemis [##elementyellow]sacrés[#] de -100%, et celui de tous les autres ennemis de -55%.",
-      "Augmente le mana de tous les alliés [##elementpurple]sombres[#] à l'exception du lanceur de 30%. Augmente le mana de tous les autres alliés de 15%.",
+      "Augmente le mana de tous les alliés [##elementpurple]sombres[#] à l'exception du lanceur de 30%. Augmente le mana de tous les autres alliés de 15%.\n[*]Cela n'a aucun effet sur les autres [#!]Griffex[#].",
       "Tous les alliés sont immunisés contre les nouveaux effets négatifs affectant le mana pendant 5 tours. (Concerne à la fois les effets affectant la génération de mana et les réductions de mana directes.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Inflige 380% de dégâts à la cible et aux ennemis proches.",
-      "Réduit la durée des effets négatifs actifs du lanceur et des alliés proches de 2 tours.",
+      "Réduit la durée des effets négatifs actifs du lanceur et des alliés proches de 2 tours.\n[*]La modification de durée affecte les effets purifiables, obstinés et non purifiables.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "Le lanceur et les alliés à proximité reçoivent 40% de chances de coup critique pour 3 tours. (Les coups critiques infligent 100% de dégâts supplémentaires avec les attaques normales.\n[*]Les coups critiques réduisent la santé maximum des ennemis. Cet effet est plus puissant contre la santé boostée.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Inflige 450% de dégâts à tous les ennemis.",
-      "Réduit la durée des effets négatifs actifs de tous les alliés de 3 tours.",
-      "Réduit la durée des bonus actifs de tous les ennemis de 3 tour.",
+      "Réduit la durée des effets négatifs actifs de tous les alliés de 3 tours.\n[*]La modification de durée affecte les effets purifiables, obstinés et non purifiables.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
+      "Réduit la durée des bonus actifs de tous les ennemis de 3 tours.\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "Tous les alliés reçoivent 35% de défense pour 5 tours.",
       "Tous les ennemis reçoivent -35% de défense pour 5 tours."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Inflige 220% de dégâts à la cible.",
-      "Plus les ennemis ont de mana, plus ils subissent de dégâts, jusqu'à un maximum de 250%.",
+      "Plus l'ennemi a de mana, plus il subit de dégâts, jusqu'à un maximum de 250%.",
       "La cible lance automatiquement [#!]Attaque irréfléchie[#] sur un allié aléatoire quand son mana est plein pendant 3 tours."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Vole le bonus dissipable le plus récent de chaque ennemi, puis les redistribue aux alliés.\n[*]Si aucun bonus n'a été volé, inflige 200% de dégâts à tous les ennemis.",
-      "Retire l'effet négatif purifiable le plus récent de chaque allié, et inflige aléatoirement les effets retirés aux ennemis."
+      "Retire l'effet négatif purifiable le plus récent de chaque allié, et inflige aléatoirement les effets retirés aux ennemis.\n[*]Si aucun effet négatif n'a été distribué, inflige 200% de dégâts à tous les ennemis."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Inflige 280% de dégâts à la cible.",
-      "Plus les ennemis ont de mana, plus ils subissent de dégâts, jusqu'à un maximum de 400%."
+      "Plus l'ennemi a de mana, plus il subit de dégâts, jusqu'à un maximum de 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Inflige 360% de dégâts à la cible et aux ennemis proches.",
-      "Réduit la durée en tours des bonus de la cible et des ennemis proches de 1 tour(s).",
+      "Réduit la durée en tours des bonus de la cible et des ennemis proches de 1 tour(s).\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "La cible et les ennemis proches sont affectés pendant 3 tours par Brûlure corrosive, qui inflige[#Dynamic] 101 [#]points de dégâts et réduit la défense des ennemis affectés de -16% à chaque tour. Inflige des dégâts supplémentaires aux héros disposant de sbires ou de méga sbires."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Inflige 190% de dégâts à tous les ennemis.",
-      "Réduit la durée des bonus actifs de tous les ennemis de 1 tour.",
+      "Réduit la durée des bonus actifs de tous les ennemis de 1 tour.\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "Tous les ennemis sont affectés pendant 4 tours par Givre corrosif, qui inflige[#Dynamic] 70 [#]points de dégâts de givre et réduit l'attaque des ennemis affectés de -11% à chaque tour. Inflige des dégâts supplémentaires aux héros disposant de sbires ou de méga sbires."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Inflige 550% de dégâts à la cible.",
-      "Réduit la durée en tours des bonus de la cible et des ennemis proches de 1 tour(s).",
+      "Réduit la durée en tours des bonus de la cible et des ennemis proches de 1 tour(s).\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "La cible et les ennemis proches sont affectés pendant 4 tours par Poison corrosif, qui inflige[#Dynamic] 144 [#]points de dégâts de poison et réduit la génération de mana des ennemis affectés de -13% à chaque tour. Inflige des dégâts supplémentaires aux héros disposant de sbires ou de méga sbires. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Inflige 560% de dégâts à la cible.",
-      "Réduit la durée en tours des bonus de la cible et des ennemis proches de 2 tour(s).",
+      "Réduit la durée en tours des bonus de la cible et des ennemis proches de 2 tours.\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "La cible et les ennemis proches sont affectés pendant 4 tours par Poison corrosif, qui inflige[#Dynamic] 204 [#]points de dégâts de poison et réduit la génération de mana des ennemis affectés de -15% à chaque tour. Inflige des dégâts supplémentaires aux héros disposant de sbires ou de méga sbires. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Inflige 280% de dégâts à tous les ennemis.",
-      "Réduit la durée des bonus actifs de tous les ennemis de 1 tour.",
+      "Réduit la durée des bonus actifs de tous les ennemis de 1 tour.\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "Tous les ennemis sont affectés pendant 4 tours par Poison corrosif, qui inflige[#Dynamic] 50 [#]points de dégâts de poison et réduit la génération de mana des ennemis affectés de -9% à chaque tour. Inflige des dégâts supplémentaires aux héros disposant de sbires ou de méga sbires. (Affecte uniquement le mana généré en associant des boucliers et le mana obtenu par l'équipe de défense à la fin du tour.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Purifie de façon sûre tous les effets négatifs des alliés, et augmente leur mana de 10% pour chaque effet purifié.",
+      "Purifie de façon sûre tous les effets négatifs des alliés, et augmente leur mana de 10% pour chaque effet purifié.\n[*]La purification sûre permet d'éviter les effets secondaires de la suppression d'un effet négatif, par exemple les dégâts lors de la suppression. Les effets externes comme les effets passifs ou de famille peuvent toujours s'appliquer.",
       "Les attaques de tous les alliés contournent les bonus défensifs pendant 4 tours. Quand des bonus sont contournés, le mana de l'allié qui a attaqué augmente de 15%. (Les bonus défensifs incluent des contre-attaques.)",
       "Tous les alliés sont immunisés contre les nouveaux effets négatifs affectant le mana pendant 4 tours, et leur mana augmente de 20% à chaque fois qu'ils résistent à un effet. (Concerne à la fois les effets affectant la génération de mana et les réductions de mana directes.)",
       "[#!]Cumul (max: 10):[#] tous les alliés reçoivent 35% d'attaque. (La dissipation réduit les cumuls positifs de [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Rend 27% de santé à tous les alliés.\n[*]Rend 3% supplémentaires pour chaque effet négatif sur les ennemis, jusqu'à un maximum de 42%.",
-      "Retire l'effet négatif purifiable le plus récent de chaque allié, et inflige aléatoirement les effets retirés aux ennemis.",
+      "Retire les 2 effets négatifs purifiables les plus récents de chaque allié et les inflige aléatoirement aux ennemis.",
       "Les soins reçus par tous les ennemis diminuent de -75% pendant 3 tours."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Réduit la durée des bonus actifs de tous les ennemis de 2 tour.",
+      "Réduit la durée des bonus actifs de tous les ennemis de 2 tours.\n[*]La modification de durée affecte les effets obstinés, ceux qui peuvent être dissipés et ceux qui ne peuvent pas l'être.\n[*]Si la durée d'un effet est réduite à zéro, il est considéré qu'il a pris fin naturellement.",
       "Inflige 500% de dégâts à tous les ennemis.",
       "Soigne le lanceur à hauteur de 25% des dégâts infligés.",
       "Pendant 5 tours, à la fin de chaque tour, tous les alliés lancent un [#!]rayon astral[#] sur un ennemi aléatoire.\n[*]Chaque rayon astral inflige 150% de dégâts.\n[*]Chaque rayon astral réduit la santé maximale de la cible de 150. L'effet est plus puissant sur les cibles dont la santé est boostée. (La santé maximum ne peut pas descendre sous 30% de la santé maximum d'origine.\n[*]La santé boostée subit une réduction supplémentaire de 150.)"

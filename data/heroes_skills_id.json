@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Memulihkan kesehatan semua sekutu sebesar 45%.",
-      "Menambah durasi genjotan status aktif semua sekutu selama 2 giliran.",
+      "Menambah durasi genjotan status aktif semua sekutu selama 2 giliran.\n[*]Modifikasi durasi memengaruhi efek yang bisa dibersihkan, Bandel, dan yang tidak bisa dibersihkan.",
       "Semua sekutu kebal terhadap status pelemahan baru selama 4 giliran."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Mengatur ulang posisi musuh secara acak.",
       "Menimbulkan 215% kerusakan kepada semua musuh.",
-      "Menambah durasi status pelemahan aktif semua musuh selama 1 giliran.",
+      "Menambah durasi status pelemahan aktif semua musuh selama 1 giliran.\n[*]Modifikasi durasi memengaruhi efek yang bisa dibersihkan, Bandel, dan yang tidak bisa dibersihkan.",
       "Generasi mana semua musuh jadi -20% selama 2 giliran. (Hanya memengaruhi mana dari hasil perisai yang cocok atau mana yang diperoleh tim pertahanan di akhir giliran mereka.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Menimbulkan kerusakan 355% pada semua musuh.",
-      "Mengurangi durasi status pelemahan aktif semua sekutu selama 2 giliran.",
-      "Mengurangi durasi genjotan aktif semua musuh selama 2 giliran.",
+      "Mengurangi durasi status pelemahan aktif semua sekutu selama 2 giliran.\n[*]Modifikasi durasi memengaruhi efek yang bisa dibersihkan, Bandel, dan yang tidak bisa dibersihkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
+      "Mengurangi durasi genjotan aktif semua musuh selama 2 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Semua sekutu kebal terhadap pengenyahan genjotan dan realokasi selama 4 giliran. (Kekebalan juga termasuk efek ini sendiri.\n[*] Juga termasuk Geledah.)"
      ]
     }
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Mana semua musuh [##elementyellow]Suci[#] berkurang -100%. Mana semua musuh lainnya berkurang -50%.",
-      "Mana semua semua sekutu [##elementpurple]Gelap[#] bertambah 30% kecuali perapal. Mana semua sekutu lainnya bertambah 15%."
+      "Mana semua semua sekutu [##elementpurple]Gelap[#] bertambah 30% kecuali perapal. Mana semua sekutu lainnya bertambah 15%.\n[*]Ini tidak ada efeknya pada karakter [#!]Griffex[#] lainnya."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Mana semua musuh [##elementyellow]Suci[#] berkurang -100%. Mana semua musuh lainnya berkurang -55%.",
-      "Mana semua semua sekutu [##elementpurple]Gelap[#] bertambah 30% kecuali perapal. Mana semua sekutu lainnya bertambah 15%.",
+      "Mana semua semua sekutu [##elementpurple]Gelap[#] bertambah 30% kecuali perapal. Mana semua sekutu lainnya bertambah 15%.\n[*]Ini tidak ada efeknya pada karakter [#!]Griffex[#] lainnya.",
       "Semua sekutu kebal terhadap efek mana negatif yang baru selama 5 giliran. (Ini termasuk pelemahan yang memengaruhi generasi mana dan pengurangan mana langsung.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Menimbulkan kerusakan 380% pada sasaran dan musuh terdekat.",
-      "Mengurangi durasi status pelemahan aktif perapal dan sekutu terdekat selama 2 giliran.",
+      "Mengurangi durasi status pelemahan aktif perapal dan sekutu terdekat selama 2 giliran.\n[*]Modifikasi durasi memengaruhi efek yang bisa dibersihkan, Bandel, dan yang tidak bisa dibersihkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Perapal dan sekutu terdekat berpeluang kritis 40% selama 3 giliran. (Serangan kritis menimbulkan +100% lebih banyak kerusakan dari serangan normal.\n[*]Serangan kritis mengurangi kesehatan maks. musuh. Efek ini lebih kuat terhadap peningkatan kesehatan.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Menimbulkan kerusakan 450% pada semua musuh.",
-      "Mengurangi durasi status pelemahan aktif semua sekutu selama 3 giliran.",
-      "Mengurangi durasi genjotan aktif semua musuh selama 3 giliran.",
+      "Mengurangi durasi status pelemahan aktif semua sekutu selama 3 giliran.\n[*]Modifikasi durasi memengaruhi efek yang bisa dibersihkan, Bandel, dan yang tidak bisa dibersihkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
+      "Mengurangi durasi genjotan aktif semua musuh selama 3 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Semua sekutu mendapat 35% pertahanan selama 5 giliran.",
       "Semua musuh mendapat -35% pertahanan selama 5 giliran."
      ]
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Mencuri genjotan efek status terbaru yang bisa dienyahkan dari semua musuh dan secara acak membagikannya kepada sekutu.\n[*]Jika tidak ada genjotan yang berhasil dicuri, menimbulkan kerusakan sebesar 200% kepada semua musuh.",
-      "Mengangkat status pelemahan yang bisa dibersihkan terbaru dari semua sekutu dan secara acak membagikannya kepada musuh."
+      "Mengangkat status pelemahan yang bisa dibersihkan terbaru dari semua sekutu dan secara acak membagikannya kepada musuh.\n[*]Jika tidak ada pelemahan yang berhasil didistribusikan, menimbulkan kerusakan sebesar 200% kepada semua musuh."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Menimbulkan kerusakan 360% pada sasaran dan musuh terdekat.",
-      "Mengurangi durasi giliran sasaran dan genjotan musuh terdekat selama 1 giliran.",
+      "Mengurangi durasi giliran sasaran dan genjotan musuh terdekat selama 1 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Sasaran dan musuh terdekat mengalami Pembakaran Korosif selama 3 giliran. Pembakaran Korosif menimbulkan[#Dynamic] 101 [#]kerusakan Terbakar dan menurunkan pertahanan sasaran sebesar -16% per giliran. Menimbulkan kerusakan ekstra terhadap pahlawan dengan beberapa Antek atau satu Antek Mega."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Menimbulkan kerusakan 190% pada semua musuh.",
-      "Mengurangi durasi genjotan aktif semua musuh selama 1 giliran.",
+      "Mengurangi durasi genjotan aktif semua musuh selama 1 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Semua musuh mengalami Pembekuan Korosif selama 4 giliran. Pembekuan Korosif menimbulkan[#Dynamic] 70 [#]kerusakan Beku dan menurunkan pertahanan sasaran sebesar -11% per giliran. Menimbulkan kerusakan ekstra terhadap pahlawan dengan beberapa Antek atau satu Antek Mega."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Menimbulkan kerusakan 550% pada sasaran.",
-      "Mengurangi durasi giliran sasaran dan genjotan musuh terdekat selama 1 giliran.",
+      "Mengurangi durasi giliran sasaran dan genjotan musuh terdekat selama 1 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Sasaran dan musuh terdekat mengalami Keracunan Korosif selama 4 giliran. Keracunan Korosif menimbulkan[#Dynamic] 144 [#]kerusakan Racun dan menurunkan generasi mana sebesar -13% per giliran. Menimbulkan kerusakan ekstra terhadap pahlawan dengan beberapa Antek atau satu Antek Mega. (Hanya memengaruhi mana dari hasil perisai yang cocok atau mana yang diperoleh tim pertahanan di akhir giliran mereka.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Menimbulkan kerusakan 560% pada sasaran.",
-      "Mengurangi durasi giliran sasaran dan genjotan musuh terdekat selama 2 giliran.",
+      "Mengurangi durasi giliran sasaran dan genjotan musuh terdekat selama 2 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Sasaran dan musuh terdekat mengalami Keracunan Korosif selama 4 giliran. Keracunan Korosif menimbulkan[#Dynamic] 204 [#]kerusakan Racun dan menurunkan generasi mana sebesar -15% per giliran. Menimbulkan kerusakan ekstra terhadap pahlawan dengan beberapa Antek atau satu Antek Mega. (Hanya memengaruhi mana dari hasil perisai yang cocok atau mana yang diperoleh tim pertahanan di akhir giliran mereka.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Menimbulkan kerusakan 280% pada semua musuh.",
-      "Mengurangi durasi genjotan aktif semua musuh selama 1 giliran.",
+      "Mengurangi durasi genjotan aktif semua musuh selama 1 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Semua musuh mengalami Keracunan Korosif selama 4 giliran. Keracunan Korosif menimbulkan[#Dynamic] 50 [#]kerusakan Racun dan menurunkan generasi mana sebesar -9% per giliran. Menimbulkan kerusakan ekstra terhadap pahlawan dengan beberapa Antek atau satu Antek Mega. (Hanya memengaruhi mana dari hasil perisai yang cocok atau mana yang diperoleh tim pertahanan di akhir giliran mereka.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Dengan aman membersihkan semua status pelemahan dari semua sekutu, dan menambah mana semua sekutu sebesar 10% untuk setiap pelemahan yang dibersihkan.",
+      "Dengan aman membersihkan semua status pelemahan dari semua sekutu, dan menambah mana semua sekutu sebesar 10% untuk setiap pelemahan yang dibersihkan.\n[*]Pembersihan yang aman melewati efek sekunder, seperti kerusakan pada penghapusan, dari status pelemahan yang dihapus. Efek eksternal seperti keahlian pasif dan efek keluarga masih bisa aktif.",
       "Semua sekutu melewati genjotan defensif dengan serangan mereka selama 4 giliran. Jika genjotan defensif dilewati, mana sekutu yang menyerang naik 15%. (Genjotan defensif termasuk serangan balik.)",
       "Semua sekutu kebal terhadap efek mana negatif yang baru selama 4 giliran, dan mana mereka naik 20% untuk setiap efek yang ditampik. (Ini termasuk pelemahan yang memengaruhi generasi mana dan pengurangan mana langsung.)",
       "[#!]Tumpukan (Maks: 10):[#] Semua sekutu mendapat 35% serangan. (Pengenyahan mengurangi tumpukan positif sebanyak [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Memulihkan 27% kesehatan untuk semua sekutu.\n[*]Memulihkan tambahan 3% kesehatan per status pelemahan pada musuh, hingga total 42% kesehatan.",
-      "Mengangkat status pelemahan yang bisa dibersihkan terbaru dari semua sekutu dan secara acak membagikannya kepada musuh.",
+      "Mengangkat 2 status pelemahan yang bisa dibersihkan terbaru dari semua sekutu dan secara acak membagikannya kepada musuh.",
       "Semua musuh mendapat pengurangan -75% untuk setiap kesembuhan yang diterima selama 3 giliran."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Mengurangi durasi genjotan aktif semua musuh selama 2 giliran.",
+      "Mengurangi durasi genjotan aktif semua musuh selama 2 giliran.\n[*]Modifikasi durasi memengaruhi efek yang Bandel, yang bisa dienyahkan, dan yang tidak bisa dienyahkan.\n[*]Jika durasi efek apa pun dikurangi menjadi nol, efek tersebut dianggap telah kedaluwarsa secara alami.",
       "Menimbulkan 500% kerusakan kepada semua musuh.",
       "Menyembuhkan 25% kerusakan yang diterima perapal.",
       "Di akhir setiap giliran, semua sekutu menembakkan [#!]Sinar Astral[#] ke musuh acak selama 5 giliran.\n[*]Setiap Sinar Astral menimbulkan kerusakan 150%.\n[*]Setiap Sinar Astral mengurangi Kesehatan Maks. musuh yang terkena sebesar 150. Efek ini lebih kuat terhadap sasaran yang mendapat peningkatan kesehatan. (Kesehatan maks. tidak boleh lebih rendah dari 30% dari kesehatan maks. awal.\n[*] Peningkatan kesehatan dikurangi 150 lagi.)"

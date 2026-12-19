@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Gendanner 45% helbred for alle allierede.",
-      "Øger varigheden af alle fjenders aktive statusbuffere med 2 ture.",
+      "Øger varigheden af alle fjenders aktive statusbuffere med 2 ture.\n[*]Ændringen af varighed påvirker både effekter, der kan fjernes, er stædige eller ikke kan ryddes.",
       "Alle allierede er immune over for nye statuslidelser i 4 omgang."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Omarrangerer fjendens positioner tilfældigt.",
       "Giver 215% skade på alle fjender.",
-      "Reducerer varigheden af alle fjenders aktive statuslidelser med 1 runde.",
+      "Reducerer varigheden af alle fjenders aktive statuslidelser med 1 runde.\n[*]Ændringen af varighed påvirker både effekter, der kan fjernes, er stædige eller ikke kan ryddes.",
       "Alle fjender gendanner -20% mana i 2 runder. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Giver 355% i skade til alle fjender.",
-      "Reducerer varigheden af alle allieredes aktive statuslidelser med 2 runder.",
-      "Reducerer varigheden på aktive buffere for alle fjender med 2 runde.",
+      "Reducerer varigheden af alle allieredes aktive statuslidelser med 2 runder.\n[*]Ændringen af varighed påvirker effekter, der kan fjernes, er stædige eller ikke kan ryddes.\n[*]Hvis en effekts varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
+      "Reducerer varigheden på aktive buffere for alle fjender med 2 runder.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en buffers varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Alle allierede er immune over for ophævelser af buffere og omfordelinger i 4 runder. (Immuniteten inkluderer også selv denne effekt.\n[*] Inkluderer også Ransagning.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Giver 490% skade til målet.",
-      "Jo mere mana fjenderne har, jo mere skade vil de få op til 680%.",
+      "Jo mere mana fjenden har, desto større skade rammes de af – op til 680%.",
       "Kasteren får 75% chance for at undvige særlige evner, der påfører skade, i 3 runder.",
       "[##elementpurple]Elementlink[#] giver alle [##elementpurple]mørke[#] allierede 20% forsvar i 4 runder. Denne effekt kan ikke ophæves."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Reducerer mana for alle [##elementyellow]hellige[#] fjender med -100%. Reducerer mana for alle andre fjender med -50%.",
-      "Forøger mana for alle [##elementpurple]mørke[#] allierede, undtagen kasteren, med 30%. Forøger mana for alle allierede med 15%."
+      "Forøger mana for alle [##elementpurple]mørke[#] allierede, undtagen kasteren, med 30%. Forøger mana for alle allierede med 15%.\n[*]Det har ingen effekt på andre [#!]Griffex[#]-figurer."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Reducerer mana for alle [##elementyellow]hellige[#] fjender med -100%. Reducerer mana for alle andre fjender med -55%.",
-      "Forøger mana for alle [##elementpurple]mørke[#] allierede, undtagen kasteren, med 30%. Forøger mana for alle allierede med 15%.",
+      "Forøger mana for alle [##elementpurple]mørke[#] allierede, undtagen kasteren, med 30%. Forøger mana for alle allierede med 15%.\n[*]Det har ingen effekt på andre [#!]Griffex[#]-figurer.",
       "Alle allierede er immune over for nye negative manaeffekter i 5 runder. (Det inkluderer begge lidelser, der påvirker managendannelse og direkte manareduktion.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Giver 380% skade til målet og fjender i nærheden.",
-      "Reducerer varigheden af kasterens og alle dennes allieredes aktive statuslidelser med 2 runder.",
+      "Reducerer varigheden af kasterens og alle dennes allieredes aktive statuslidelser med 2 runder.\n[*]Ændringen af varighed påvirker effekter, der kan fjernes, er stædige eller ikke kan ryddes.\n[*]Hvis en effekts varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Kasteren og allierede i nærheden får 40% kritisk chance i 3 runder. (Kritiske træffere giver +100% mere skade fra normale angreb.\n[*] Kritiske træffere reducerer fjenders maksimale helbred. Denne effekt er stærkere mod boostet helbred.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Giver 450% i skade til alle fjender.",
-      "Reducerer varigheden af alle allieredes aktive statuslidelser med 3 runder.",
-      "Reducerer varigheden på aktive buffere for alle fjender med 3 runde.",
+      "Reducerer varigheden af alle allieredes aktive statuslidelser med 3 runder.\n[*]Ændringen af varighed påvirker effekter, der kan fjernes, er stædige eller ikke kan ryddes.\n[*]Hvis en effekts varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
+      "Reducerer varigheden på aktive buffere for alle fjender med 3 runder.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en buffers varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Alle allierede får 35% forsvar i 5 runder.",
       "Alle allierede får -35% forsvar i 5 runder."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Giver 220% skade til målet.",
-      "Jo mere mana fjenderne har, jo mere skade vil de få op til 250%.",
+      "Jo mere mana fjenden har, desto større skade rammes de af – op til 250%.",
       "Målet kaster automatisk [#!]tankeløst angreb[#] mod en tilfældig allieret, når mana er fyldt op i 3 runder."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Stjæler den seneste statuseffektbuffer, der kan ophæves, fra alle fjender og fordeler dem tilfældigt blandt de allierede.\n[*]Hvis der ikke blev stjålet buffere, gives der 200% i skade til alle fjender.",
-      "Fjerner den seneste statuslidelse, der kan renses, fra alle allierede og fordeler dem tilfældigt på fjender."
+      "Fjerner den seneste statuslidelse, der kan renses, fra alle allierede og fordeler dem tilfældigt på fjender.\n[*]Hvis der ikke blev distribueret lidelser, gives der 200% i skade til alle fjender."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Giver 280% skade til målet.",
-      "Jo mere mana fjenderne har, jo mere skade vil de få op til 400%."
+      "Jo mere mana fjenden har, desto større skade rammes de af – op til 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Giver 360% skade til målet og fjender i nærheden.",
-      "Reducerer varigheden på buffere tilhørende målet og fjender i nærheden med 1 runde.",
+      "Reducerer varigheden på buffere tilhørende målet og fjender i nærheden med 1 runde.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en effekts varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Målet og fjender i nærheden rammes af ætsende flammer i 3 runder. De ætsende flammer giver[#Dynamic] 101 [#]brandskade og sænker målets forsvar med -16% for hver runde. Giver ekstra skade til helte med håndlangere eller kæmpehåndlanger."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Giver 190% i skade til alle fjender.",
-      "Reducerer varigheden på aktive buffere for alle fjender med 1 runde.",
+      "Reducerer varigheden på aktive buffere for alle fjender med 1 runde.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en effekts varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Alle fjender rammes af ætsende frost i 4 runder. Den ætsende frost giver[#Dynamic] 70 [#]frostskade og sænker målets angreb med -11% for hver runde. Giver ekstra skade til helte med håndlangere eller kæmpehåndlanger."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Giver 550% skade til målet.",
-      "Reducerer varigheden på buffere tilhørende målet og fjender i nærheden med 1 runde.",
+      "Reducerer varigheden på buffere tilhørende målet og fjender i nærheden med 1 runde.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en effekts varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Målet og fjender i nærheden rammes af ætsende gift i 4 runder. Den ætsende gift giver[#Dynamic] 144 [#]giftskade og sænker målets managendannelse med -13% for hver runde. Giver ekstra skade til helte med håndlangere eller kæmpehåndlanger. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Giver 560% skade til målet.",
-      "Reducerer varigheden på buffere tilhørende målet og fjender i nærheden med 2 runde.",
+      "Reducerer varigheden på buffere tilhørende målet og fjender i nærheden med 2 runder.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en buffers varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Målet og fjender i nærheden rammes af ætsende gift i 4 runder. Den ætsende gift giver[#Dynamic] 204 [#]giftskade og sænker målets managendannelse med -15% for hver runde. Giver ekstra skade til helte med håndlangere eller kæmpehåndlanger. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Giver 280% i skade til alle fjender.",
-      "Reducerer varigheden på aktive buffere for alle fjender med 1 runde.",
+      "Reducerer varigheden på aktive buffere for alle fjender med 1 runde.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en effekts varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Alle fjender rammes af ætsende gift i 4 runder. Den ætsende gift giver[#Dynamic] 50 [#]giftskade og sænker målets managendannelse med -9% for hver runde. Giver ekstra skade til helte med håndlangere eller kæmpehåndlanger. (Påvirker kun mana, der genereres ved at matche skjolde, eller mana, som forsvarsholdet genvinder, når deres runde slutter.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Fjerner sikkert alle statuslidelser fra alle allierede og øger alle allieredes mana med 10% for hver af de rensede lidelser.",
+      "Fjerner sikkert alle statuslidelser fra alle allierede og øger alle allieredes mana med 10% for hver af de rensede lidelser.\n[*]Sikker fjernelse tilsidesætter sekundære effekter, for eksempel skade ved fjernelse, fra den fjernede statuslidelse. Eksterne effekter som passive færdigheder og familieeffekter kan stadig være aktive.",
       "Alle allierede omgår forsvarsbuffere med deres angreb i 4 runder. Hvis forsvarsbuffere omgås, øges den angribende allieredes mana med 15%. (Forsvarsbuffere inkluderer modangreb.)",
       "Alle allierede er immune over for nye negative manaeffekter i 4 runder, og deres mana forøges med 20% for hver modstået effekt. (Det inkluderer begge lidelser, der påvirker managendannelse og direkte manareduktion.)",
       "[#!]Kumulativ (maks.: 10):[#] Alle allierede får 35% angreb. (Ophæver positive kumulative effekter med [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Gendanner 27% helbred for alle allierede.\n[*]Gendanner yderligere 3% helbred for hver statuslidelse på fjender, op til 42% helbred i alt.",
-      "Fjerner den seneste statuslidelse, der kan renses, fra alle allierede og fordeler dem tilfældigt på fjender.",
+      "Løfter de seneste 2 statuslidelser, der kan fjernes, fra alle allierede og fordeler dem tilfældigt på fjender.",
       "Alle fjender får -75% forringelse af enhver helbredelse modtaget i 3 runder."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Reducerer varigheden på aktive buffere for alle fjender med 2 runde.",
+      "Reducerer varigheden på aktive buffere for alle fjender med 2 runder.\n[*]Ændringen af varighed påvirker effekter, der er stædige, ophævelige og uophævelige.\n[*]Hvis en buffers varighed reduceres til nul, regnes effekten for at være udløbet naturligt.",
       "Giver 500% skade på alle fjender.",
       "Heler kasteren for 25% af tildelt skade.",
       "I slutningen af hver runde affyrer alle allierede en [#!]astralstråle[#] mod en tilfældig fjende i 5 runder.\n[*]Hver astralstråle forvolder 150% skade.\n[*]Hver astralstråle reducerer maks. helbred for den ramte fjende med 150. Effekten er større mod mål med forstærket helbred. (Maks. helbred kan ikke blive lavere end 30% af det oprindelige maks. helbred.\n[*] Forstærket helbred reduceres med yderligere 150.)"

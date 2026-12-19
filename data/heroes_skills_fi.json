@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Palauttaa 45% liittolaisten terveyttä.",
-      "Pidentää kaikkien liittolaisten aktiivisten tehosteiden kestoa 2 vuorolla.",
+      "Pidentää kaikkien liittolaisten aktiivisten tehosteiden kestoa 2 vuorolla.\n[*]Keston muutos vaikuttaa puhdistettaviin ja sitkeisiin efekteihin, sekä niihin, joita ei voi puhdistaa.",
       "Kaikki liittolaiset ovat immuuneja uusille vaivoille 4 vuoron ajan."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Uudelleenjärjestää vihollisten paikat sattumanvaraisesti.",
       "Tuottaa 215% vauriota kaikille vihollisille.",
-      "Pidentää kaikkien vihollisten aktiivisten vaivojen kestoa 1 vuorolla.",
+      "Pidentää kaikkien vihollisten aktiivisten vaivojen kestoa 1 vuorolla.\n[*]Keston muutos vaikuttaa puhdistettaviin ja sitkeisiin efekteihin, sekä niihin, joita ei voi puhdistaa.",
       "Kaikki viholliset saavat -20% manatuotantoa 2 vuoron ajaksi. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Tuottaa 355% vauriota kaikille vihollisille.",
-      "Lyhentää kaikkien liittolaisten aktiivisten vaivojen kestoa 2 vuorolla.",
-      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 2 vuorolla.",
+      "Lyhentää kaikkien liittolaisten aktiivisten vaivojen kestoa 2 vuorolla.\n[*]Keston muutos vaikuttaa puhdistettaviin ja sitkeisiin efekteihin, sekä niihin, joita ei voi puhdistaa.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
+      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 2 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Kaikki liittolaiset ovat immuuneja tehosteiden häivytyksille ja siirroille 4 vuoron ajan. (Immuniteetti koskee myös tätä vaikutusta itseään.\n[*] Koskee myös ryöstämistä.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Tuottaa 490% vauriota kohteelle.",
-      "Mitä enemmän manaa vihollisilla on, sitä suuremmat vauriot heihin kohdistuu. Vaurio on enintään 680%.",
+      "Mitä enemmän manaa vihollisella on, sitä suuremmat vauriot häneen kohdistuu. Vaurio on enintään 680%.",
       "Loitsija saa 75%:n mahdollisuuden väistää vauriota tekevät erikoistaidot 3 vuoron ajaksi.",
       "[##elementpurple]Elementtiyhteys[#] antaa kaikille [##elementpurple]pimeyden liittolaisille[#] 20% puolustusta 4 vuoron ajan. Vaikutusta ei voi häivyttää."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Vähentää kaikkien [##elementyellow]pyhien[#] vihollisten manaa -100%. Vähentää muiden vihollisten manaa -50%.",
-      "Nostaa kaikkien [##elementpurple]pimeyden[#] liittolaisten paitsi loitsijan manaa 30%. Nostaa muiden liittolaisten manaa 15%."
+      "Nostaa kaikkien [##elementpurple]pimeyden[#] liittolaisten paitsi loitsijan manaa 30%. Nostaa muiden liittolaisten manaa 15%.\n[*]Tällä ei ole vaikutusta muihin [#!]Griffex[#]-hahmoihin."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Vähentää kaikkien [##elementyellow]pyhien[#] vihollisten manaa -100%. Vähentää muiden vihollisten manaa -55%.",
-      "Nostaa kaikkien [##elementpurple]pimeyden[#] liittolaisten paitsi loitsijan manaa 30%. Nostaa muiden liittolaisten manaa 15%.",
+      "Nostaa kaikkien [##elementpurple]pimeyden[#] liittolaisten paitsi loitsijan manaa 30%. Nostaa muiden liittolaisten manaa 15%.\n[*]Tällä ei ole vaikutusta muihin [#!]Griffex[#]-hahmoihin.",
       "Kaikki liittolaiset ovat immuuneja uusille negatiivisille manaefekteille 5 vuoron ajan. (Tämä koskee sekä manatuotantoa vähentäviä vaivoja että suoria manavähennyksiä.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Tuottaa 380% vauriota kohteelle ja lähellä oleville vihollisille.",
-      "Lyhentää loitsijan ja lähellä olevien liittolaisten aktiivisten vaivojen kestoa 2 vuorolla.",
+      "Lyhentää loitsijan ja lähellä olevien liittolaisten aktiivisten vaivojen kestoa 2 vuorolla.\n[*]Keston muutos vaikuttaa puhdistettaviin ja sitkeisiin efekteihin, sekä niihin, joita ei voi puhdistaa.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Loitsija ja lähellä olevat liittolaiset saavat 40% kriittisiä iskuja 3 vuoron ajaksi. (Normaalien hyökkäysten kriittiset osumat tekevät +100% enemmän vauriota.\n[*]Kriittiset osumat vähentävät vihollisten maksimiterveyttä. Vaikutus on suurempi tehostettua terveyttä vastaan.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Tuottaa 450% vauriota kaikille vihollisille.",
-      "Lyhentää kaikkien liittolaisten aktiivisten vaivojen kestoa 3 vuorolla.",
-      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 3 vuorolla.",
+      "Lyhentää kaikkien liittolaisten aktiivisten vaivojen kestoa 3 vuorolla.\n[*]Keston muutos vaikuttaa puhdistettaviin ja sitkeisiin efekteihin, sekä niihin, joita ei voi puhdistaa.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
+      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 3 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Kaikki liittolaiset saavat 35% puolustusta 5 vuoron ajaksi.",
       "Kaikki viholliset saavat -35% puolustusta 5 vuoron ajaksi."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Tuottaa 220% vauriota kohteelle.",
-      "Mitä enemmän manaa vihollisilla on, sitä suuremmat vauriot heihin kohdistuu. Vaurio on enintään 250%.",
+      "Mitä enemmän manaa vihollisella on, sitä suuremmat vauriot häneen kohdistuu. Vaurio on enintään 250%.",
       "Kohde automaattisesti loitsii satunnaisen liittolaisen [#!]mielettömällä hyökkäyksellä[#] manan ollessa täynnä 3 vuoron aikana."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Varastaa uusimman häivytettävän tilaefektitehosteen kaikilta vihollisilta ja jakaa ne sattumanvaraisesti liittolaisille.\n[*]Jos yhtään tehostetta ei varasteta onnistuneesti, tuottaa 200% vauriota kaikille vihollisille.",
-      "Ottaa viimeisimmän puhdistettavan vaivan kaikilta liittolaisilta ja jakaa ne sattumanvaraisesti vihollisille."
+      "Ottaa viimeisimmän puhdistettavan vaivan kaikilta liittolaisilta ja jakaa ne sattumanvaraisesti vihollisille.\n[*]Jos yhtään vaivaa ei jaeta onnistuneesti, tuottaa 200% vauriota kaikille vihollisille."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Tuottaa 280% vauriota kohteelle.",
-      "Mitä enemmän manaa vihollisilla on, sitä suuremmat vauriot heihin kohdistuu. Vaurio on enintään 400%."
+      "Mitä enemmän manaa vihollisella on, sitä suuremmat vauriot häneen kohdistuu. Vaurio on enintään 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Tuottaa 360% vauriota kohteelle ja lähellä oleville vihollisille.",
-      "Lyhentää kohteen ja lähellä olevien vihollisten tehosteiden kestoa 1 vuorolla.",
+      "Lyhentää kohteen ja lähellä olevien vihollisten tehosteiden kestoa 1 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Kohde ja lähellä olevat viholliset saavat syövyttävän palamisen 3 vuoron ajaksi. Syövyttävä palaminen tuottaa[#Dynamic] 101 [#]palovauriota ja laskee kohteen puolustusta -16% joka vuoro. Tuottaa lisävauriota sankareille, joilla on käskyläisiä tai megakäskyläinen."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Tuottaa 190% vauriota kaikille vihollisille.",
-      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 1 vuorolla.",
+      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 1 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Kaikki viholliset saavat syövyttävän jäätymisen 4 vuoron ajaksi. Syövyttävä jäätyminen tuottaa[#Dynamic] 70 [#]jäävauriota ja laskee kohteen hyökkäystä -11% joka vuoro. Tuottaa lisävauriota sankareille, joilla on käskyläisiä tai megakäskyläinen."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Tuottaa 550% vauriota kohteelle.",
-      "Lyhentää kohteen ja lähellä olevien vihollisten tehosteiden kestoa 1 vuorolla.",
+      "Lyhentää kohteen ja lähellä olevien vihollisten tehosteiden kestoa 1 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Kohde ja lähellä olevat viholliset saavat syövyttävän myrkytyksen 4 vuoron ajaksi. Syövyttävä myrkytys tuottaa[#Dynamic] 144 [#]myrkkyvauriota ja laskee kohteen manatuotantoa -13% joka vuoro. Tuottaa lisävauriota sankareille, joilla on käskyläisiä tai megakäskyläinen. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Tuottaa 560% vauriota kohteelle.",
-      "Lyhentää kohteen ja lähellä olevien vihollisten tehosteiden kestoa 2 vuorolla.",
+      "Lyhentää kohteen ja lähellä olevien vihollisten tehosteiden kestoa 2 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Kohde ja lähellä olevat viholliset saavat syövyttävän myrkytyksen 4 vuoron ajaksi. Syövyttävä myrkytys tuottaa[#Dynamic] 204 [#]myrkkyvauriota ja laskee kohteen manatuotantoa -15% joka vuoro. Tuottaa lisävauriota sankareille, joilla on käskyläisiä tai megakäskyläinen. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Tuottaa 280% vauriota kaikille vihollisille.",
-      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 1 vuorolla.",
+      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 1 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Kaikki viholliset saavat syövyttävän myrkytyksen 4 vuoron ajaksi. Syövyttävä myrkytys tuottaa[#Dynamic] 50 [#]myrkkyvauriota ja laskee kohteen manatuotantoa -9% joka vuoro. Tuottaa lisävauriota sankareille, joilla on käskyläisiä tai megakäskyläinen. (Vaikuttaa vain kilpien yhdistämisestä saatuun manaan ja manaan, jonka puolustusryhmä saa vuoronsa lopussa.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Puhdistaa turvallisesti kaikki vaivat kaikilta liittolaisilta, ja lisää kaikkien liittolaisten manaa 10% jokaista puhdistettua vaivaa kohti.",
+      "Puhdistaa turvallisesti kaikki vaivat kaikilta liittolaisilta, ja lisää kaikkien liittolaisten manaa 10% jokaista puhdistettua vaivaa kohti.\n[*]Turvallinen puhdistus ohittaa poistetun vaivan toissijaiset efektit, kuten poistamisesta syntyvän vaurion. Ulkoiset efektit, kuten passiiviset taidot ja perhevaikutukset, voivat silti aktivoitua.",
       "Kaikki liittolaiset ohittavat puolustustehosteita hyökkäyksillään 4 vuoron ajan. Jos hyökkäävä liittolainen ohittaa puolustustehosteita, hänen manansa kasvaa 15%. (Vastahyökkäykset kuuluvat puolustustehosteisiin.)",
       "Kaikki liittolaiset ovat immuuneja negatiivisille manaefekteille 4 vuoron ajan, ja heidän manansa kasvaa 20% jokaista vastustettua efektiä kohti. (Tämä koskee sekä manatuotantoa vähentäviä vaivoja että suoria manavähennyksiä.)",
       "[#!]Kasauma (maksimi: 10):[#] Kaikki liittolaiset saavat 35% hyökkäystä. (Häivytys poistaa [#!] 1 [#] positiivista kasaumaa.)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Palauttaa kaikille liittolaisille 27% terveyttä.\n[*]Palauttaa lisäksi 3% terveyttä vihollisten jokaista vaivaa kohti, yhteensä enintään 42% terveyttä.",
-      "Ottaa viimeisimmän puhdistettavan vaivan kaikilta liittolaisilta ja jakaa ne sattumanvaraisesti vihollisille.",
+      "Ottaa 2 viimeisintä puhdistettavaa vaivaa kaikilta liittolaisilta ja jakaa ne sattumanvaraisesti vihollisille.",
       "Kaikki viholliset saavat -75% tehottomampaa parannusta 3 vuoron ajan."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 2 vuorolla.",
+      "Lyhentää kaikkien vihollisten aktiivisten tehosteiden kestoa 2 vuorolla.\n[*]Keston muutos vaikuttaa sitkeisiin, häivytettäviin ja ei häivytettävissä oleviin efekteihin.\n[*]Jos jonkin efektin kesto menee nollaan, efektin katsotaan päättyneen luonnollisesti.",
       "Tuottaa 500% vauriota kaikille vihollisille.",
       "Parantaa loitsijaa 25% tehdystä vauriosta.",
       "Kaikki liittolaiset ampuvat [#!]astraalisäteen[#] satunnaiseen viholliseen jokaisen vuoron lopussa 5 vuoron ajan.\n[*]Jokainen astraalisäde tekee 150% vauriota.\n[*]Jokainen astraalisäde vähentää osutun vihollisen maksimiterveyttä 150 pisteellä. Vaikutus on suurempi kohteissa, joiden terveyttä on tehostettu. (Maksimiterveys ei voi olla matalampi kuin 30% alkuperäisestä maksimiterveydestä.\n[*] Tehostetusta terveydestä vähennetään vielä 150 lisää.)"

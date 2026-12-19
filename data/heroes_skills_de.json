@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Heilt alle Verbündeten um 45%.",
-      "Verlängert die Dauer der aktiven Statusboni aller Verbündeten um 2 Züge.",
+      "Verlängert die Dauer der aktiven Statusboni aller Verbündeten um 2 Züge.\n[*]Die veränderte Dauer betrifft säuberbare, hartnäckige und nicht säuberbare Effekte.",
       "Alle Verbündeten sind für 4 Züge immun gegen neue negative Statusänderungen."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Ordnet die Positionen des Feindes zufällig neu an.",
       "Verursacht 215% Schaden bei allen Gegnern.",
-      "Verlängert die Dauer der aktiven negativen Statusänderungen aller Gegner um 1 Zug.",
+      "Verlängert die Dauer der aktiven negativen Statusänderungen aller Gegner um 1 Zug.\n[*]Die veränderte Dauer betrifft säuberbare, hartnäckige und nicht säuberbare Effekte.",
       "Alle Gegner erhalten -20% Manaregeneration für 2 Züge. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Verursacht 355% Schaden bei allen Gegnern.",
-      "Verkürzt die Dauer der aktiven negativen Statusänderungen aller Verbündeten um 2 Züge.",
-      "Verkürzt die Dauer der aktiven Boni aller Feinde um 2 Zug.",
+      "Verkürzt die Dauer der aktiven negativen Statusänderungen aller Verbündeten um 2 Züge.\n[*]Die veränderte Dauer betrifft säuberbare, hartnäckige und nicht säuberbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
+      "Verkürzt die Dauer der aktiven Boni aller Feinde um 2 Züge.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Alle Verbündeten sind für 4 Züge gegen Boni-Entfernungen und Verschiebungen immun. (Die Immunität umfasst auch diesen Effekt selbst.\n[*] Umfasst auch Ausrauben.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Fügt dem Ziel 490% Schaden zu.",
-      "Je mehr Mana die Gegner haben, desto mehr Schaden nehmen sie, bis zu 680%.",
+      "Je mehr Mana der Gegner hat, desto mehr Schaden nimmt er, bis zu 680%.",
       "Der Wirker erhält für 3 Züge eine Chance von 75%, Spezialfähigkeiten auszuweichen, die Schaden zufügen.",
       "Die [##elementpurple]elementare Verbindung[#] gewährt allen [##elementpurple]Schattenverbündeten[#] 20% Verteidigung für 4 Züge. Dieser Effekt kann nicht gebannt werden."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Verringert das Mana aller [##elementyellow]Licht[#]feinde um -100%. Verringert das Mana aller anderen Feinde um -50%.",
-      "Erhöht das Mana aller [##elementpurple]Schatten[#]verbündeten um 30%, mit Ausnahme des Wirkers. Erhöht das Mana aller anderen Verbündeten um 15%."
+      "Erhöht das Mana aller [##elementpurple]Schatten[#]verbündeten um 30%, mit Ausnahme des Wirkers. Erhöht das Mana aller anderen Verbündeten um 15%.\n[*]Dies hat keinen Effekt auf andere [#!]Griffex[#]-Charaktere."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Verringert das Mana aller [##elementyellow]Licht[#]feinde um -100%. Verringert das Mana aller anderen Feinde um -55%.",
-      "Erhöht das Mana aller [##elementpurple]Schatten[#]verbündeten um 30%, mit Ausnahme des Wirkers. Erhöht das Mana aller anderen Verbündeten um 15%.",
+      "Erhöht das Mana aller [##elementpurple]Schatten[#]verbündeten um 30%, mit Ausnahme des Wirkers. Erhöht das Mana aller anderen Verbündeten um 15%.\n[*]Dies hat keinen Effekt auf andere [#!]Griffex[#]-Charaktere.",
       "Alle Verbündeten sind immun gegen neue negative Manaeffekte für 5 Züge. (Dies umfasst sowohl Beeinträchtigungen der Manaerzeugung als auch direkte Manareduzierungen.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Fügt dem Ziel und nahen Gegnern 380% Schaden zu.",
-      "Verkürzt die Dauer der aktiven negativen Statusänderungen des Wirkers und naher Verbündeter um 2 Züge.",
+      "Verkürzt die Dauer der aktiven negativen Statusänderungen des Wirkers und naher Verbündeter um 2 Züge.\n[*]Die veränderte Dauer betrifft säuberbare, hartnäckige und nicht säuberbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Der Wirker und nahe Verbündete erhalten 40% Chance auf kritische Treffer für 3 Züge. (Kritische Treffer verursachen +100% mehr Schaden durch normale Angriffe.\n[*]Kritische Treffer verringern das maximale Leben von Gegnern. Dieser Effekt ist stärker gegen verstärktes Leben.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Verursacht 450% Schaden bei allen Gegnern.",
-      "Verkürzt die Dauer der aktiven negativen Statusänderungen aller Verbündeten um 3 Züge.",
-      "Verkürzt die Dauer der aktiven Boni aller Feinde um 3 Zug.",
+      "Verkürzt die Dauer der aktiven negativen Statusänderungen aller Verbündeten um 3 Züge.\n[*]Die veränderte Dauer betrifft säuberbare, hartnäckige und nicht säuberbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
+      "Verkürzt die Dauer der aktiven Boni aller Feinde um 3 Züge.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Alle Verbündeten erhalten 35% Verteidigung für 5 Züge.",
       "Alle Gegner erhalten -35% Verteidigung für 5 Züge."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Fügt dem Ziel 220% Schaden zu.",
-      "Je mehr Mana die Gegner haben, desto mehr Schaden nehmen sie, bis zu 250%.",
+      "Je mehr Mana der Gegner hat, desto mehr Schaden nimmt er, bis zu 250%.",
       "Das Ziel wirkt automatisch [#!]Blindwütiger Angriff[#] auf einen zufälligen Verbündeten, sobald sein Mana innerhalb der nächsten 3 Züge voll ist."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Stiehlt den letzten bannbaren Statuseffekt-Bonus von allen Gegnern und verteilt ihn zufällig auf Verbündete.\n[*]Wenn keine Boni gestohlen wurden, erleiden alle Gegner 200% Schaden.",
-      "Nimmt die letzte säuberbare, negative Statusänderung von allen Verbündeten und verteilt sie zufällig auf die Feinde."
+      "Nimmt die letzte säuberbare, negative Statusänderung von allen Verbündeten und verteilt sie zufällig auf die Feinde.\n[*]Wenn keine negativen Statusänderungen ausgelöst wurden, erleiden alle Gegner 200% Schaden."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Fügt dem Ziel 280% Schaden zu.",
-      "Je mehr Mana die Gegner haben, desto mehr Schaden nehmen sie, bis zu 400%."
+      "Je mehr Mana der Gegner hat, desto mehr Schaden nimmt er, bis zu 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Fügt dem Ziel und nahen Gegnern 360% Schaden zu.",
-      "Verkürzt die Dauer der Boni des Ziels und naher Feinde um 1 Zug.",
+      "Verkürzt die Dauer der Boni des Ziels und naher Feinde um 1 Zug.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Das Ziel und nahe Gegner erleiden ätzenden Brand für 3 Züge. Der ätzende Brand verursacht[#Dynamic] 101 [#]Brandschaden und verringert die Verteidigung des Ziels um -16% pro Zug. Verursacht zusätzlichen Schaden gegen Helden mit Lakaien oder einem Mega-Lakaien."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Verursacht 190% Schaden bei allen Gegnern.",
-      "Verkürzt die Dauer der aktiven Boni aller Feinde um 1 Zug.",
+      "Verkürzt die Dauer der aktiven Boni aller Feinde um 1 Zug.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Alle Gegner erleiden ätzenden Frost für 4 Züge. Der ätzende Frost verursacht[#Dynamic] 70 [#]Frostschaden und verringert den Angriff des Ziels um -11% pro Zug. Verursacht zusätzlichen Schaden gegen Helden mit Lakaien oder einem Mega-Lakaien."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Fügt dem Ziel 550% Schaden zu.",
-      "Verkürzt die Dauer der Boni des Ziels und naher Feinde um 1 Zug.",
+      "Verkürzt die Dauer der Boni des Ziels und naher Feinde um 1 Zug.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Das Ziel und nahe Gegner erleiden ätzendes Gift für 4 Züge. Das ätzende Gift verursacht[#Dynamic] 144 [#]Giftschaden und verringert die Manaregeneration des Ziels um -13% pro Zug. Verursacht zusätzlichen Schaden gegen Helden mit Lakaien oder einem Mega-Lakaien. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Fügt dem Ziel 560% Schaden zu.",
-      "Verkürzt die Dauer der Boni des Ziels und naher Feinde um 2 Zug.",
+      "Verkürzt die Dauer der Boni des Ziels und naher Feinde um 2 Züge.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Das Ziel und nahe Gegner erleiden ätzendes Gift für 4 Züge. Das ätzende Gift verursacht[#Dynamic] 204 [#]Giftschaden und verringert die Manaregeneration des Ziels um -15% pro Zug. Verursacht zusätzlichen Schaden gegen Helden mit Lakaien oder einem Mega-Lakaien. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Verursacht 280% Schaden bei allen Gegnern.",
-      "Verkürzt die Dauer der aktiven Boni aller Feinde um 1 Zug.",
+      "Verkürzt die Dauer der aktiven Boni aller Feinde um 1 Zug.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Alle Gegner erleiden ätzendes Gift für 4 Züge. Das ätzende Gift verursacht[#Dynamic] 50 [#]Giftschaden und verringert die Manaregeneration des Ziels um -9% pro Zug. Verursacht zusätzlichen Schaden gegen Helden mit Lakaien oder einem Mega-Lakaien. (Betrifft nur Mana, das aus zueinander passenden Schilden generiert wird oder Mana, das das Verteidigungsteam am Ende dessen Zuges erhält.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Reinigt alle negativen Statusänderungen aller Verbündeten auf sichere Weise und erhöht das Mana aller Verbündeten um 10% für jede gereinigte negative Statusänderung.",
+      "Reinigt alle negativen Statusänderungen aller Verbündeten auf sichere Weise und erhöht das Mana aller Verbündeten um 10% für jede gereinigte negative Statusänderung.\n[*]Sicheres Reinigen umgeht Sekundäreffekte wie z. B. Schaden beim Entfernen von negativen Statusänderungen. Externe Effekte wie passive Fähigkeiten und Familieneffekte können trotzdem aktiviert werden.",
       "Alle Verbündeten umgehen defensive Stärkungen mit ihren Angriffen für 4 Züge. Wenn defensive Stärkungen umgangen werden, erhöht sich das Mana des angreifenden Verbündeten um 15%. (Verteidigungsboni schließen Gegenangriffe mit ein.)",
       "Alle verbündeten Charaktere sind 4 Züge lang immun gegen neue negative Mana-Effekte und ihr Mana wird für jeden widerstandenen Effekt um 20% erhöht. (Dies umfasst sowohl Beeinträchtigungen der Manaerzeugung als auch direkte Manareduzierungen.)",
       "[#!]Stapel (Max.: 10):[#] Alle Verbündeten erhalten 35% Angriff. (Bannen verringert die positiven Stapel um [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Stellt 27% Leben für alle Verbündeten wieder her.\n[*] Stellt zusätzliche 3% Leben für jede negative Statusänderung der Gegner wieder her, bis zu 42% Leben insgesamt.",
-      "Nimmt die letzte säuberbare, negative Statusänderung von allen Verbündeten und verteilt sie zufällig auf die Feinde.",
+      "Nimmt die letzten 2 säuberbaren, negativen Statusänderungen von allen Verbündeten und verteilt sie zufällig auf die Gegner.",
       "Alle Gegner erhalten -75% Verringerung für jede erhaltene Heilung für 3 Züge."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Verkürzt die Dauer der aktiven Boni aller Feinde um 2 Zug.",
+      "Verkürzt die Dauer der aktiven Boni aller Feinde um 2 Züge.\n[*]Die Veränderung der Dauer betrifft hartnäckige, entfernbare und nicht entfernbare Effekte.\n[*]Wenn die Dauer eines beliebigen Effekts auf 0 reduziert wird, wird der Effekt so behandelt, als wäre er auf natürliche Weise abgelaufen.",
       "Verursacht 500% Schaden bei allen Gegnern.",
       "Heilt den Wirker für 25% des zugefügten Schadens.",
       "Am Ende jeder Runde feuern alle Verbündeten 5 Züge lang einen [#!]Astralstrahl[#] auf einen zufälligen Gegner ab.\n[*]Jeder Astralstrahl verursacht 150% Schaden.\n[*]Jeder Astralstrahl verringert die maximale Gesundheit des getroffenen Gegners um 150. Der Effekt ist bei Zielen mit erhöhter Gesundheit stärker. (Das max. Leben kann nicht unter 30% des ursprünglichen max. Lebens fallen.\n[*] Verstärktes Leben wird zusätzlich um 150 verringert.)"

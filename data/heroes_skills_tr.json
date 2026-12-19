@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Tüm müttefikler için% 45 sağlık yeniler.",
-      "Tüm müttefiklerin aktif durum buff'larının süresini 2 tur artırır.",
+      "Tüm müttefiklerin aktif durum buff'larının süresini 2 tur artırır.\n[*]Süre değişikliği; arındırılabilen, İnatçı ve arındırılamayan efektleri etkiler.",
       "Tüm müttefikler 4 tur boyunca yeni durum engellerine karşı bağışıklık kazanır."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Düşman konumlarını rastgele yeniden düzenler.",
       "Tüm düşmanlara% 215 hasar verir.",
-      "Tüm düşmanların aktif durum engellerinin süresini 1 tur artırır.",
+      "Tüm düşmanların aktif durum engellerinin süresini 1 tur artırır.\n[*]Süre değişikliği; arındırılabilen, İnatçı ve arındırılamayan efektleri etkiler.",
       "Tüm düşmanlar 2 tur boyunca% -20 mana yenilemesi alır. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Tüm düşmanlara% 355 hasar verir.",
-      "Tüm müttefiklerin aktif durum engellerinin süresini 2 tur azaltır.",
-      "Tüm düşmanların aktif buff'larının süresini 2 tur azaltır.",
+      "Tüm müttefiklerin aktif durum engellerinin süresini 2 tur azaltır.\n[*]Süre değişikliği; arındırılabilen, İnatçı ve arındırılamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
+      "Tüm düşmanların aktif buff'larının süresini 2 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Tüm müttefikler 4 tur boyunca buff bozulmalarına ve yeniden dağıtmalara karşı bağışıklık kazanır. (Bağışıklık bu efektin kendisini de kapsar.\n[*] Yağmalamayı da içerir.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Hedefe% 490 hasar verir.",
-      "Düşmanın ne kadar çok manası varsa,% 680 limitine kadar daha fazla hasar alır.",
+      "Düşmanın ne kadar çok manası varsa o kadar çok hasar alır. Bu hasar,% 680 oranına kadar çıkabilir.",
       "Eylemci, 3 tur boyunca hasar veren Özel Yetenekleri% 75 savuşturma şansı kazanır.",
       "[##elementpurple]Element Bağlantısı[#], 4 tur boyunca tüm [##elementpurple]Karanlık[#] müttefiklere% 20 savunma verir. Bu efekt bozulamaz."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Tüm [##elementyellow]Kutsal[#] düşmanların manasını% -100 azaltır. Diğer tüm düşmanların manasını% -50 azaltır.",
-      "Eylemci hariç tüm [##elementpurple]Karanlık[#] müttefiklerin manasını% 30 artırır. Diğer tüm müttefiklerin manasını% 15 artırır."
+      "Eylemci hariç tüm [##elementpurple]Karanlık[#] müttefiklerin manasını% 30 artırır. Diğer tüm müttefiklerin manasını% 15 artırır.\n[*]Bunun, diğer [#!]Griffex[#] karakterleri üzerinde etkisi yoktur."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Tüm [##elementyellow]Kutsal[#] düşmanların manasını% -100 azaltır. Diğer tüm düşmanların manasını% -55 azaltır.",
-      "Eylemci hariç tüm [##elementpurple]Karanlık[#] müttefiklerin manasını% 30 artırır. Diğer tüm müttefiklerin manasını% 15 artırır.",
+      "Eylemci hariç tüm [##elementpurple]Karanlık[#] müttefiklerin manasını% 30 artırır. Diğer tüm müttefiklerin manasını% 15 artırır.\n[*]Bunun, diğer [#!]Griffex[#] karakterleri üzerinde etkisi yoktur.",
       "Tüm müttefiklerin 5 tur boyunca yeni olumsuz mana efektlerine karşı bağışıklığı bulunur. (Buna mana üretimini ve doğrudan mana azaltmayı etkileyen her iki engel dâhildir.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Hedefe ve civardaki düşmanlara% 380 hasar verir.",
-      "Eylemcinin ve yakındaki müttefiklerin aktif durum engellerinin süresini 2 tur azaltır.",
+      "Eylemcinin ve yakındaki müttefiklerin aktif durum engellerinin süresini 2 tur azaltır.\n[*]Süre değişikliği; arındırılabilen, İnatçı ve arındırılamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Eylemci ve yakındaki müttefikler 3 tur boyunca% 40 kritik şansı alır. (Kritik darbeler, normal saldırılardan +% 100 daha fazla hasar verir.\n[*]Kritik darbeler, düşmanların maks. sağlığını azaltır. Bu efekt, güçlendirilmiş sağlığa karşı daha güçlüdür.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Tüm düşmanlara% 450 hasar verir.",
-      "Tüm müttefiklerin aktif durum engellerinin süresini 3 tur azaltır.",
-      "Tüm düşmanların aktif buff'larının süresini 3 tur azaltır.",
+      "Tüm müttefiklerin aktif durum engellerinin süresini 3 tur azaltır.\n[*]Süre değişikliği; arındırılabilen, İnatçı ve arındırılamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
+      "Tüm düşmanların aktif buff'larının süresini 3 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Tüm müttefikler 5 tur boyunca% 35 savunma alır.",
       "Tüm düşmanlar 5 tur boyunca% -35 savunma alır."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Hedefe% 220 hasar verir.",
-      "Düşmanın ne kadar çok manası varsa,% 250 limitine kadar daha fazla hasar alır.",
+      "Düşmanın ne kadar çok manası varsa o kadar çok hasar alır. Bu hasar,% 250 oranına kadar çıkabilir.",
       "Mana dolduğunda hedef 3 tur boyunca rastgele bir müttefike [#!]Akılsız Saldırı[#] uygular."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Tüm düşmanlardan son bozulabilen durum efekti buff'ını çalar ve rastgele müttefiklere dağıtır.\n[*]Hiçbir buff başarıyla çalınmazsa tüm düşmanlara% 200 hasar verir.",
-      "Tüm müttefiklerden son arındırılabilir durum engelini kaldırır ve bu engeli rastgele düşmanlara dağıtır."
+      "Tüm müttefiklerden son arındırılabilir durum engelini kaldırır ve bu engeli rastgele düşmanlara dağıtır.\n[*]Hiçbir engel başarıyla dağıtılamazsa tüm düşmanlara% 200 hasar verir."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Hedefe% 280 hasar verir.",
-      "Düşmanın ne kadar çok manası varsa,% 400 limitine kadar daha fazla hasar alır."
+      "Düşmanın ne kadar çok manası varsa o kadar çok hasar alır. Bu hasar,% 400 oranına kadar çıkabilir."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Hedefe ve civardaki düşmanlara% 360 hasar verir.",
-      "Hedefin ve yakındaki düşmanların buff'larının süresini 1 tur azaltır.",
+      "Hedefin ve yakındaki düşmanların buff'larının süresini 1 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Hedef ve yakındaki düşmanlar 3 tur boyunca Yıpratıcı Yakma alır. Yıpratıcı Yakma,[#Dynamic] 101 [#]Yakma hasarı verir ve hedefin savunmasını her turda% -16 azaltır. Hizmetkarı veya Mega Hizmetkarı bulunan kahramanlara ekstra hasar verir."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Tüm düşmanlara% 190 hasar verir.",
-      "Tüm düşmanların aktif buff'larının süresini 1 tur azaltır.",
+      "Tüm düşmanların aktif buff'larının süresini 1 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Tüm düşmanlar 4 tur boyunca Yıpratıcı Ayaz alır. Yıpratıcı Ayaz,[#Dynamic] 70 [#]Ayaz hasarı verir ve hedefin saldırısını her turda% -11 azaltır. Hizmetkarı veya Mega Hizmetkarı bulunan kahramanlara ekstra hasar verir."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Hedefe% 550 hasar verir.",
-      "Hedefin ve yakındaki düşmanların buff'larının süresini 1 tur azaltır.",
+      "Hedefin ve yakındaki düşmanların buff'larının süresini 1 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Hedef ve yakındaki düşmanlar 4 tur boyunca Yıpratıcı Zehir alır. Yıpratıcı Zehir,[#Dynamic] 144 [#]Zehir hasarı verir ve hedefin mana üretimini her turda% -13 azaltır. Hizmetkarı veya Mega Hizmetkarı bulunan kahramanlara ekstra hasar verir. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Hedefe% 560 hasar verir.",
-      "Hedefin ve yakındaki düşmanların buff'larının süresini 2 tur azaltır.",
+      "Hedefin ve yakındaki düşmanların buff'larının süresini 2 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Hedef ve yakındaki düşmanlar 4 tur boyunca Yıpratıcı Zehir alır. Yıpratıcı Zehir,[#Dynamic] 204 [#]Zehir hasarı verir ve hedefin mana üretimini her turda% -15 azaltır. Hizmetkarı veya Mega Hizmetkarı bulunan kahramanlara ekstra hasar verir. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Tüm düşmanlara% 280 hasar verir.",
-      "Tüm düşmanların aktif buff'larının süresini 1 tur azaltır.",
+      "Tüm düşmanların aktif buff'larının süresini 1 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Tüm düşmanlar 4 tur boyunca Yıpratıcı Zehir alır. Yıpratıcı Zehir,[#Dynamic] 50 [#]Zehir hasarı verir ve hedefin mana üretimini her turda% -9 azaltır. Hizmetkarı veya Mega Hizmetkarı bulunan kahramanlara ekstra hasar verir. (Yalnızca kalkan eşleştirmekten üretilen veya turunun sonunda savunma takımından kazanılan manayı etkiler.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Tüm müttefiklerden tüm durum engellerini güvenle arındırır ve arındırılan her engel için tüm müttefiklerin manasını% 10 artırır.",
+      "Tüm müttefiklerden tüm durum engellerini güvenle arındırır ve arındırılan her engel için tüm müttefiklerin manasını% 10 artırır.\n[*]Güvenli arındırma, kaldırılan durum engelinin kaldırmadan sonra hasar gibi ikincil efektlerini atlatır. Pasif yetenekler ve aile efektleri gibi dış efektler yine de etkinleşebilir.",
       "Tüm müttefikler, saldırılarıyla savunma buff'larını 4 tur boyunca atlatır. Herhangi bir savunma buff'ı atlatılırsa saldıran müttefikin manası% 15 artar. (Savunma bufflarına kontrataklar dâhildir.)",
       "Tüm müttefiklerin 4 tur boyunca olumsuz mana efektlerine karşı bağışıklığı bulunur ve manaları direnilen her efekt için% 20 artar. (Buna mana üretimini ve doğrudan mana azaltmayı etkileyen her iki engel dâhildir.)",
       "[#!]İstif (Maks.: 10):[#] Tüm müttefikler% 35 saldırı alır. (Dağıtma, olumlu istifleri [#!] 1 [#] azaltır.)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Tüm müttefikler için% 27 sağlık yeniler.\n[*]Düşmanların üzerindeki her bir durum engeli için en fazla toplam% 42 sağlık olmak üzere ek% 3 sağlık yeniler.",
-      "Tüm müttefiklerden son arındırılabilir durum engelini kaldırır ve bu engeli rastgele düşmanlara dağıtır.",
+      "Tüm müttefiklerden en son 2 arındırılabilir durum engelini kaldırır ve bu engeli rastgele düşmanlara dağıtır.",
       "Tüm düşmanlar 3 tur boyunca alınan her şifa için% -75 düşüş alır."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Tüm düşmanların aktif buff'larının süresini 2 tur azaltır.",
+      "Tüm düşmanların aktif buff'larının süresini 2 tur azaltır.\n[*]Süre değişikliği; İnatçı, bozulabilen ve bozulamayan efektleri etkiler.\n[*]Herhangi bir efektin süresi sıfırlandıysa efektin doğal olarak süresi dolmuş sayılır.",
       "Tüm düşmanlara% 500 hasar verir.",
       "Eylemciyi verilen hasardan% 25 ile iyileştirir.",
       "5 tur boyunca tüm müttefikler her turun sonunda rastgele bir düşmana [#!]Astral Işın[#] atar.\n[*]Her Astral Işın% 150 hasar verir.\n[*]Her Astral Işın, vurulan düşmanın Maks. Sağlığını 150 azaltır. Efekt, güçlendirilmiş sağlığa sahip hedeflere karşı daha güçlüdür. (Maks. sağlık, asıl maks. sağlığın% 30 oranından daha fazla düşemez.\n[*] Güçlendirilmiş sağlık ek 150 daha düşürülür.)"

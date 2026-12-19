@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Alla allierade återfår 45% hälsa.",
-      "Förlänger aktiva statusbonusar hos alla allierade i närheten med 2 rundor.",
+      "Förlänger aktiva statusbonusar hos alla allierade i närheten med 2 rundor.\n[*]Tidsmodifieringen påverkar effekter som kan rensas, envisa effekter och effekter som inte kan rensas.",
       "Alla allierade är immuna mot nya negativa statuseffekter under 4 rundor."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Flyttar om fiendens positioner slumpmässigt.",
       "Gör 215% skada mot alla fiender.",
-      "Förlänger tiden för bonusarna hos alla fiender i närheten med 1 runda.",
+      "Förlänger tiden för bonusarna hos alla fiender i närheten med 1 runda.\n[*]Tidsmodifieringen påverkar effekter som kan rensas, envisa effekter och effekter som inte kan rensas.",
       "Alla fiender genererar -20% mana under 2 rundor. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Alla fiender tar 355% skada.",
-      "Minskar tiden för bonusarna hos alla allierade i närheten med 2 rundor.",
-      "Förkortar tiden för bonusarna hos alla fiender i närheten med 2 runda.",
+      "Minskar tiden för bonusarna hos alla allierade i närheten med 2 rundor.\n[*]Tidsmodifieringen påverkar effekter som kan rensas, envisa effekter och effekter som inte kan rensas.\n[*]Om en effekts tid förkortas till noll anses den ha tagit slut på naturlig väg.",
+      "Förkortar tiden för bonusarna hos alla fiender i närheten med 2 rundor.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Alla allierade är immuna mot att få bonusar avbrutna och överförda i 4 rundor. (Immuniteten inkluderar även den här effekten.\n[*] Inkluderar även plundring.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Skadar målet med 490%.",
-      "Ju mer mana fienderna har, desto mer skada tar de, upp till 680%.",
+      "Ju mer mana fienden har, desto mer skada tar den, upp till 680%.",
       "Användaren får 75% chans att undvika specialförmågor som gör skada under 3 rundor.",
       "[##elementpurple]Elementlänk[#] ger alla [##elementpurple]mörkerallierade[#] 20% försvar i 4 rundor. Effekten kan inte tas bort."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Reducerar alla [##elementyellow] heliga fienders[#] mana med -100%. Reducerar alla övriga fienders mana med -50%.",
-      "Ökar alla [##elementpurple]mörkerallierades[#] mana, utom användarens, med 30%. Ökar alla övriga allierades mana med 15%."
+      "Ökar alla [##elementpurple]mörkerallierades[#] mana, utom användarens, med 30%. Ökar alla övriga allierades mana med 15%.\n[*]Det har ingen effekt på andra [#!]Griffex[#]-karaktärer."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Reducerar alla [##elementyellow] heliga fienders[#] mana med -100%. Reducerar alla övriga fienders mana med -55%.",
-      "Ökar alla [##elementpurple]mörkerallierades[#] mana, utom användarens, med 30%. Ökar alla övriga allierades mana med 15%.",
+      "Ökar alla [##elementpurple]mörkerallierades[#] mana, utom användarens, med 30%. Ökar alla övriga allierades mana med 15%.\n[*]Det har ingen effekt på andra [#!]Griffex[#]-karaktärer.",
       "Alla allierade är immuna mot negativa manaeffekter i 5 rundor. (Det här inkluderar både negativa effekter som påverkar manaskapande och direkta manaminskningar.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Skadar målet och fiender i närheten med 380%.",
-      "Minskar tiden för bonusarna hos användaren och allierade i närheten med 2 rundor.",
+      "Minskar tiden för bonusarna hos användaren och allierade i närheten med 2 rundor.\n[*]Tidsmodifieringen påverkar effekter som kan rensas, envisa effekter och effekter som inte kan rensas.\n[*]Om en effekts tid förkortas till noll anses den ha tagit slut på naturlig väg.",
       "Anfallaren och allierade i närheten får 40% kritisk träffchans under 3 rundor. (Kritiska träffar gör 100% mer skada med vanliga attacker.\n[*]Kritiska träffar sänker fienders maxhälsa. Effekten är starkare mot ökad hälsa.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Alla fiender tar 450% skada.",
-      "Minskar tiden för bonusarna hos alla allierade i närheten med 3 rundor.",
-      "Förkortar tiden för bonusarna hos alla fiender i närheten med 3 runda.",
+      "Minskar tiden för bonusarna hos alla allierade i närheten med 3 rundor.\n[*]Tidsmodifieringen påverkar effekter som kan rensas, envisa effekter och effekter som inte kan rensas.\n[*]Om en effekts tid förkortas till noll anses den ha tagit slut på naturlig väg.",
+      "Förkortar tiden för bonusarna hos alla fiender i närheten med 3 rundor.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Alla allierade får 35% försvar i 5 rundor.",
       "Alla fiender får -35% försvar i 5 rundor."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Skadar målet med 220%.",
-      "Ju mer mana fienderna har, desto mer skada tar de, upp till 250%.",
+      "Ju mer mana fienden har, desto mer skada tar den, upp till 250%.",
       "Målet kastar automatiskt [#!]Vettlös attack[#] på slumpad allierad när dess mana är full under 3 rundor."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Stjäl den senaste statuseffektbonusen som kan avbrytas från alla fiender och fördelar dem slumpmässigt bland allierade.\n[*]Om inga bonusar stals görs 200% skada mot alla fiender.",
-      "Lyfter den senaste statuseffekten som kan renas från alla allierade och fördelar den slumpmässigt till fienderna."
+      "Lyfter den senaste statuseffekten som kan renas från alla allierade och fördelar den slumpmässigt till fienderna.\n[*]Om inga negativa statuseffekter fördelades om görs 200% skada mot alla fiender."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Skadar målet med 280%.",
-      "Ju mer mana fienderna har, desto mer skada tar de, upp till 400%."
+      "Ju mer mana fienden har, desto mer skada tar den, upp till 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Skadar målet och fiender i närheten med 360%.",
-      "Förkortar tiden för bonusarna hos målet och fiender i närheten med 1 runda.",
+      "Förkortar tiden för bonusarna hos målet och fiender i närheten med 1 runda.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Målet och fiender i närheten drabbas av nedbrytande eld under 3 rundor. Elden gör[#Dynamic] 101 [#]eldskada och sänker målets försvar med -16% varje runda. Gör extra skada mot hjältar med undersåtar eller en megaundersåte."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Alla fiender tar 190% skada.",
-      "Förkortar tiden för bonusarna hos alla fiender i närheten med 1 runda.",
+      "Förkortar tiden för bonusarna hos alla fiender i närheten med 1 runda.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Alla fiender drabbas av nedbrytande frost under 4 rundor. Frosten gör[#Dynamic] 70 [#]frostskada och sänker målets attack med -11% varje runda. Gör extra skada mot hjältar med undersåtar eller en megaundersåte."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Skadar målet med 550%.",
-      "Förkortar tiden för bonusarna hos målet och fiender i närheten med 1 runda.",
+      "Förkortar tiden för bonusarna hos målet och fiender i närheten med 1 runda.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Målet och fiender i närheten drabbas av nedbrytande gift under 4 rundor. Giftet gör[#Dynamic] 144 [#]giftskada och sänker målets manaskapande med -13% varje runda. Gör extra skada mot hjältar med undersåtar eller en megaundersåte. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Skadar målet med 560%.",
-      "Förkortar tiden för bonusarna hos målet och fiender i närheten med 2 runda.",
+      "Förkortar tiden för bonusarna hos målet och fiender i närheten med 2 rundor.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Målet och fiender i närheten drabbas av nedbrytande gift under 4 rundor. Giftet gör[#Dynamic] 204 [#]giftskada och sänker målets manaskapande med -15% varje runda. Gör extra skada mot hjältar med undersåtar eller en megaundersåte. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Alla fiender tar 280% skada.",
-      "Förkortar tiden för bonusarna hos alla fiender i närheten med 1 runda.",
+      "Förkortar tiden för bonusarna hos alla fiender i närheten med 1 runda.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Alla fiender drabbas av nedbrytande gift under 4 rundor. Giftet gör[#Dynamic] 50 [#]giftskada och sänker målets manaskapande med -9% varje runda. Gör extra skada mot hjältar med undersåtar eller en megaundersåte. (Påverkar bara mana som genererats av matchning av sköldar eller mana försvarslaget får i slutet av sin runda.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Rensar säkert alla negativa statuseffekter från alla allierade och ökar alla allierades mana med 10% för varje rensad negativ effekt.",
+      "Rensar säkert alla negativa statuseffekter från alla allierade och ökar alla allierades mana med 10% för varje rensad negativ effekt.\n[*]Säker rensning ignorerar sekundära effekter, som skada vid borttagning, från den borttagna negativa statuseffekten. Externa effekter som passiva förmågor och familjeeffekter kan dock fortfarande aktiveras.",
       "Alla allierade ignorerar försvarsbonusar med sina attacker under 4 rundor. När försvarsbonusar ignoreras ökas den anfallande allierades mana med 15%. (Försvarsbonusar inkluderar motattacker.)",
       "Alla allierade är immuna mot nya negativa manaeffekter i 4 rundor och deras mana ökar med 20% för varje effekt som stås emot. (Det här inkluderar både negativa effekter som påverkar manaskapande och direkta manaminskningar.)",
       "[#!]Stapel (max: 10):[#] Alla allierade får 35% attack. (Avbrytningar minskar positiva staplar med [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Återställer 27% hälsa för alla allierade.\n[*]Återställer ytterligare 3% hälsa per negativ statuseffekt på alla fiender, upp till 42% hälsa sammanlagt.",
-      "Lyfter den senaste statuseffekten som kan renas från alla allierade och fördelar den slumpmässigt till fienderna.",
+      "Tar de 2 senaste negativa statuseffekterna som kan rensas från alla allierade och fördelar dem slumpmässigt på fienderna.",
       "Alla fiender får -75% minskat helande i 3 rundor."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Förkortar tiden för bonusarna hos alla fiender i närheten med 2 runda.",
+      "Förkortar tiden för bonusarna hos alla fiender i närheten med 2 rundor.\n[*]Förlängningen påverkar envisa effekter och effekter som kan och inte kan avbrytas.\n[*]Om en effekts tid minskas till noll anses den ha tagit slut på naturlig väg.",
       "Gör 500% skada mot alla fiender.",
       "Helar anfallaren från 25% av gjord skada.",
       "I slutet av varje runda avfyrar alla allierade en [#!]stjärnstråle[#] mot en slumpvald fiende i 5 rundor.\n[*]Varje stjärnstråle gör 150% skada.\n[*]Varje stjärnstråle minskar den träffade fiendens maxhälsa med 150. Den här effekten är starkare mot mål med ökad hälsa. (Maxhälsan kan inte understiga 30% av den ursprungliga maxhälsan.\n[*] Eventuell ökad hälsa minskas med ytterligare 150.)"

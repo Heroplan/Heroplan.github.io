@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Restaura 45% da vida de todos os aliados.",
-      "Aumenta em 2 turnos a duração dos reforços de status ativos de todos os aliados.",
+      "Aumenta em 2 turnos a duração dos reforços de status ativos de todos os aliados.\n[*]A modificação da duração afeta efeitos dissipáveis, persistentes e indissipáveis.",
       "Todos os aliados ficam imunes a novos males de status por 4 turnos."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Reorganiza as posições inimigas aleatoriamente.",
       "Causa 215% de dano a todos os inimigos.",
-      "Aumenta a duração dos males de status ativos de todos os inimigos em 1 turno.",
+      "Aumenta a duração dos males de status ativos de todos os inimigos em 1 turno.\n[*]A modificação da duração afeta efeitos dissipáveis, persistentes e indissipáveis.",
       "Todos os inimigos ganham -20% de geração de mana por 2 turnos. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Causa 355% de dano a todos os inimigos.",
-      "Reduz a duração dos males de status ativos de todos os aliados em 2 turnos.",
-      "Reduz a duração dos reforços ativos de todos os inimigos em 2 turno.",
+      "Reduz a duração dos males de status ativos de todos os aliados em 2 turnos.\n[*]A modificação da duração afeta efeitos expurgáveis, persistentes e não expurgáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
+      "Reduz a duração dos reforços ativos de todos os inimigos em 2 turnos.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "Todos os aliados ficam imunes a transferências e dissipações de reforços por 4 turnos. (A imunidade também inclui o próprio efeito.\n[*] Também inclui saques.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Causa 490% de dano ao alvo.",
-      "Quanto mais mana os inimigos têm, mais dano recebem, até o limite de 680%.",
+      "Quanto mais mana o inimigo tem, mais dano recebe, até o limite de 680%.",
       "O invocador recebe 75% de chance de se esquivar de habilidades especiais que causam dano por 3 turnos.",
       "[##elementpurple]Vínculo Elemental[#] dá a todos os aliados de [##elementpurple]Trevas[#] 20% de defesa por 4 turnos. Este efeito não pode ser dissipado."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Reduz o mana de todos os inimigos de [##elementyellow]Luz[#] em -100%. Reduz o mana de todos os outros inimigos em -50%.",
-      "Aumenta o mana de todos os aliados de [##elementpurple]Trevas[#], exceto o invocador, em 30%. Aumenta o mana de todos os outros aliados em 15%."
+      "Aumenta o mana de todos os aliados de [##elementpurple]Trevas[#], exceto o invocador, em 30%. Aumenta o mana de todos os outros aliados em 15%.\n[*]Não afeta outros personagens [#!]Griffex[#]."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Reduz o mana de todos os inimigos de [##elementyellow]Luz[#] em -100%. Reduz o mana de todos os outros inimigos em -55%.",
-      "Aumenta o mana de todos os aliados de [##elementpurple]Trevas[#], exceto o invocador, em 30%. Aumenta o mana de todos os outros aliados em 15%.",
+      "Aumenta o mana de todos os aliados de [##elementpurple]Trevas[#], exceto o invocador, em 30%. Aumenta o mana de todos os outros aliados em 15%.\n[*]Não afeta outros personagens [#!]Griffex[#].",
       "Todos os aliados ficam imunes a novos efeitos negativos de mana por 5 turnos. (Isso inclui males que afetam a geração de mana e reduções diretas de mana.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Causa 380% de dano ao alvo e inimigos próximos.",
-      "Reduz a duração dos males de status ativos do invocador e dos aliados próximos em 2 turnos.",
+      "Reduz a duração dos males de status ativos do invocador e dos aliados próximos em 2 turnos.\n[*]A modificação da duração afeta efeitos expurgáveis, persistentes e não expurgáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "O invocador e os aliados próximos ganham 40% de chance de golpes críticos por 3 turnos. (Acertos críticos de ataques normais causam 100% mais dano.\n[*] Os acertos críticos reduzem o limite de vida dos inimigos. Este efeito é mais forte contra vida reforçada.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Causa 450% de dano a todos os inimigos.",
-      "Reduz a duração dos males de status ativos de todos os aliados em 3 turnos.",
-      "Reduz a duração dos reforços ativos de todos os inimigos em 3 turno.",
+      "Reduz a duração dos males de status ativos de todos os aliados em 3 turnos.\n[*]A modificação da duração afeta efeitos expurgáveis, persistentes e não expurgáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
+      "Reduz a duração dos reforços ativos de todos os inimigos em 3 turnos.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "Todos os aliados ganham 35% de defesa por 5 turnos.",
       "Todos os inimigos recebem -35% de defesa por 5 turnos."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Causa 220% de dano ao alvo.",
-      "Quanto mais mana os inimigos têm, mais dano recebem, até o limite de 250%.",
+      "Quanto mais mana o inimigo tem, mais dano recebe, até o limite de 250%.",
       "O alvo lança [#!]Ataque Irracional[#] automaticamente em um aliado aleatório quando o mana está cheio no início de um turno durante 3 turnos."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Rouba o reforço de efeito de status dissipável mais recente de todos os inimigos e o distribui aleatoriamente entre os aliados.\n[*]Caso não tenham sido roubados reforços, causa 200% de dano a todos os inimigos.",
-      "Remove o mal de status expurgável mais recente de todos os aliados e distribui esses males aleatoriamente entre os inimigos."
+      "Remove o mal de status expurgável mais recente de todos os aliados e distribui esses males aleatoriamente entre os inimigos.\n[*]Caso não tenham sido distribuídos males, causa 200% de dano a todos os inimigos."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Causa 280% de dano ao alvo.",
-      "Quanto mais mana os inimigos têm, mais dano recebem, até o limite de 400%."
+      "Quanto mais mana o inimigo tem, mais dano recebe, até o limite de 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Causa 360% de dano ao alvo e inimigos próximos.",
-      "Reduz a duração dos reforços do alvo e dos inimigos próximos em 1 turno.",
+      "Reduz a duração dos reforços do alvo e dos inimigos próximos em 1 turno.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "O alvo e os inimigos próximos recebem Queimadura Corrosiva por 3 turnos. A Queimadura Corrosiva causa[#Dynamic] 101 [#]de dano de queimadura e diminui a defesa do alvo em -16% a cada turno. Causa dano adicional contra heróis com ajudantes ou um mega-ajudante."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Causa 190% de dano a todos os inimigos.",
-      "Reduz a duração dos reforços ativos de todos os inimigos em 1 turno.",
+      "Reduz a duração dos reforços ativos de todos os inimigos em 1 turno.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "Todos os inimigos recebem Neve Corrosiva por 4 turnos. A Neve Corrosiva causa[#Dynamic] 70 [#]de dano de neve e diminui o ataque do alvo em -11% a cada turno. Causa dano adicional contra heróis com ajudantes ou um mega-ajudante."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Causa 550% de dano ao alvo.",
-      "Reduz a duração dos reforços do alvo e dos inimigos próximos em 1 turno.",
+      "Reduz a duração dos reforços do alvo e dos inimigos próximos em 1 turno.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "O alvo e os inimigos próximos recebem Veneno Corrosivo por 4 turnos. Queimadura Corrosiva causa[#Dynamic] 144 [#]de dano de Veneno e diminui a geração de mana do alvo em -13% a cada turno. Causa dano adicional contra heróis com ajudantes ou um mega-ajudante. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Causa 560% de dano ao alvo.",
-      "Reduz a duração dos reforços do alvo e dos inimigos próximos em 2 turno.",
+      "Reduz a duração dos reforços do alvo e dos inimigos próximos em 2 turnos.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "O alvo e os inimigos próximos recebem Veneno Corrosivo por 4 turnos. Queimadura Corrosiva causa[#Dynamic] 204 [#]de dano de Veneno e diminui a geração de mana do alvo em -15% a cada turno. Causa dano adicional contra heróis com ajudantes ou um mega-ajudante. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Causa 280% de dano a todos os inimigos.",
-      "Reduz a duração dos reforços ativos de todos os inimigos em 1 turno.",
+      "Reduz a duração dos reforços ativos de todos os inimigos em 1 turno.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "Todos os inimigos recebem Veneno Corrosivo por 4 turnos. Queimadura Corrosiva causa[#Dynamic] 50 [#]de dano de Veneno e diminui a geração de mana do alvo em -9% a cada turno. Causa dano adicional contra heróis com ajudantes ou um mega-ajudante. (Afeta apenas o mana gerado por escudos combinados ou recebido pela equipe de defesa ao fim do turno dela.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Expurga com segurança todos os males de status de todos os aliados e aumenta em 10% o mana de todos os aliados por cada mal expurgado.",
+      "Expurga com segurança todos os males de status de todos os aliados e aumenta em 10% o mana de todos os aliados por cada mal expurgado.\n[*]O expurgo seguro ignora efeitos secundários, como o dano ao remover, do mal de status removido. Efeitos externos, como habilidades passivas e efeitos da família, ainda podem ser ativados.",
       "Os ataques de todos os aliados ignoram reforços defensivos por 4 turnos. Quando um reforço defensivo é ignorado, o mana do aliado atacante aumenta em 15%. (Os reforços defensivos incluem contra-ataques.)",
       "Todos os aliados ficam imunes a novos efeitos de mana negativos por 4 turnos, e o mana deles aumenta em 20% por cada efeito resistido. (Isso inclui males que afetam a geração de mana e reduções diretas de mana.)",
       "[#!]Acumulação (máx.: 10):[#] todos os aliados recebem 35% de ataque. (A dissipação remove [#!] 1 [#] acumulação positiva.)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Restaura 27% da vida de todos os aliados.\n[*] Restaura mais 3% de vida por cada mal de status dos inimigos, até o limite total de 42% de vida.",
-      "Remove o mal de status expurgável mais recente de todos os aliados e distribui esses males aleatoriamente entre os inimigos.",
+      "Remove os 2 males de status expurgáveis mais recentes de todos os aliados e distribui esses males aleatoriamente entre os inimigos.",
       "Todos os inimigos recebem -75% menos cura por 3 turnos."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Reduz a duração dos reforços ativos de todos os inimigos em 2 turno.",
+      "Reduz a duração dos reforços ativos de todos os inimigos em 2 turnos.\n[*]A modificação da duração afeta efeitos persistentes, dissipáveis e indissipáveis.\n[*] Quando a duração de qualquer efeito chega a zero, o efeito é considerado naturalmente expirado.",
       "Causa 500% de dano a todos os inimigos.",
       "Cura o invocador em 25% do dano causado.",
       "Ao fim de cada turno, todos os aliados disparam um [#!]Feixe Astral[#] contra um inimigo aleatório por 5 turnos.\n[*] Cada Feixe Astral causa 150% de dano.\n[*] Cada Feixe Astral reduz o limite de vida do inimigo atingido em 150. O efeito é mais forte contra alvos com vida reforçada. (O limite de vida não pode ser inferior a 30% do limite de vida original.\n[*] A vida reforçada recebe uma redução adicional de 150.)"

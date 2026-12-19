@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Regeneruje 45% zdrowia wszystkich sojuszników.",
-      "Wydłuża czas działania aktywnych wzmocnień statusu wszystkich sojuszników o 2 tur(y).",
+      "Wydłuża czas działania aktywnych wzmocnień statusu wszystkich sojuszników o 2 tur(y).\n[*]Zmiana czasu działania wpływa na oczyszczalne, nieustępliwe i nieoczyszczalne efekty.",
       "Wszyscy sojusznicy są odporni na nowe obrażenia ze statusu przez 4 tur(y)."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Zmienia losowo ustawienie wrogów.",
       "Zadaje 215% obrażeń wszystkim przeciwnikom.",
-      "Wydłuża czas działania aktywnych dolegliwości ze statusu wszystkich wrogów o 1 turę.",
+      "Wydłuża czas działania aktywnych dolegliwości ze statusu wszystkich wrogów o 1 turę.\n[*]Zmiana czasu działania wpływa na oczyszczalne, nieustępliwe i nieoczyszczalne efekty.",
       "Wszyscy wrogowie otrzymują -20% regeneracji many przez 2 tur(y). (Wpływa tylko na manę generowaną przez pasujące tarcze lub manę, którą broniąca się drużyna otrzymuje pod koniec swojej tury.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Zadaje 355% obrażeń wszystkim przeciwnikom.",
-      "Skraca czas działania aktywnych dolegliwości ze statusu wszystkich sojuszników o 2 tur(y).",
-      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 2 turę.",
+      "Skraca czas działania aktywnych dolegliwości ze statusu wszystkich sojuszników o 2 tur(y).\n[*]Zmiana czasu trwania wpływa na oczyszczalne, nieustępliwe i nieoczyszczalne efekty.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
+      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 2 tur(y).\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Wszyscy sojusznicy stają się odporni na odczarowanie i przeniesienie wzmocnień przez 4 tur(y). (Odporność obejmuje również ten efekt.\n[*] Obejmuje także ograbienie.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Zadaje 490% obrażeń celowi.",
-      "Im więcej many mają przeciwnicy, tym większe obrażenia odniosą, maks. 680%.",
+      "Im więcej many ma przeciwnik, tym większe obrażenia odniesie, maks. 680%.",
       "Rzucający bohater na 3 tur(y) otrzymuje 75% szans unikania umiejętności specjalnych zadających obrażenia.",
       "[##elementpurple]Spoiwo żywiołów[#] zwiększa o 20% obronę wszystkim sojusznikom [##elementpurple]mroku[#] przez 4 tur(y). Odwołanie tego efektu nie jest możliwe."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Obniża manę wszystkich wrogów z mocą [##elementyellow]światłości[#] o -100%. Obniża manę wszystkich pozostałych wrogów o -50%.",
-      "Zwiększa manę wszystkich sojuszników z mocą [##elementpurple]mroku[#] z wyjątkiem bohatera o 30%. Zwiększa manę wszystkich pozostałych sojuszników o 15%."
+      "Zwiększa manę wszystkich sojuszników z mocą [##elementpurple]mroku[#] z wyjątkiem bohatera o 30%. Zwiększa manę wszystkich pozostałych sojuszników o 15%.\n[*]Nie ma wpływu na inne postaci [#!]Griffeksa[#]."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Obniża manę wszystkich wrogów z mocą [##elementyellow]światłości[#] o -100%. Obniża manę wszystkich pozostałych wrogów o -55%.",
-      "Zwiększa manę wszystkich sojuszników z mocą [##elementpurple]mroku[#] z wyjątkiem bohatera o 30%. Zwiększa manę wszystkich pozostałych sojuszników o 15%.",
+      "Zwiększa manę wszystkich sojuszników z mocą [##elementpurple]mroku[#] z wyjątkiem bohatera o 30%. Zwiększa manę wszystkich pozostałych sojuszników o 15%.\n[*]Nie ma wpływu na inne postaci [#!]Griffeksa[#].",
       "Wszyscy sojusznicy są odporni na nowe negatywne efekty many przez 5 tur(y). (Obejmuje to dolegliwości wpływające na generowanie many oraz bezpośrednie zmniejszenia many.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Zadaje 380% obrażeń celowi i pobliskim wrogom.",
-      "Skraca czas działania aktywnych dolegliwości ze statusu rzucającego i pobliskich sojuszników o 2 tur(y).",
+      "Skraca czas działania aktywnych dolegliwości ze statusu rzucającego i pobliskich sojuszników o 2 tur(y).\n[*]Zmiana czasu trwania wpływa na oczyszczalne, nieustępliwe i nieoczyszczalne efekty.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Bohater i pobliscy sojusznicy otrzymują 40% szans na uderzenie krytyczne przez 3 tur(y). (Trafienia krytyczne zadają o +100% więcej obrażeń niż zwykłe ataki.\n[*]Trafienia krytyczne zmniejszają maksymalne zdrowie przeciwników. Efekt ten jest silniejszy w przypadku wzmocnionego zdrowia.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Zadaje 450% obrażeń wszystkim przeciwnikom.",
-      "Skraca czas działania aktywnych dolegliwości ze statusu wszystkich sojuszników o 3 tur(y).",
-      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 3 turę.",
+      "Skraca czas działania aktywnych dolegliwości ze statusu wszystkich sojuszników o 3 tur(y).\n[*]Zmiana czasu trwania wpływa na oczyszczalne, nieustępliwe i nieoczyszczalne efekty.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
+      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 3 tur(y).\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Wszyscy sojusznicy otrzymują 35% do obrony przez 5 tur(y).",
       "Wszyscy wrogowie otrzymują -35% do obrony przez 5 tur(y)."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Zadaje 220% obrażeń celowi.",
-      "Im więcej many mają przeciwnicy, tym większe obrażenia odniosą, maks. 250%.",
+      "Im więcej many ma przeciwnik, tym większe obrażenia odniesie, maks. 250%.",
       "Cel automatycznie rzuca [#!]Furiacki atak[#] na losowego sojusznika przez 3 tur(y), jeśli mana jest nienaruszona."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Zabiera ostatnie odwoływalne wzmocnienie efektu ze statusu wszystkim wrogom i losowo rozprowadza je na wszystkich sojuszników.\n[*]Jeśli nie doszło do kradzieży wzmocnień, zadaje wszystkim wrogom 200% obrażeń.",
-      "Zdejmuje ostatnią oczyszczalną dolegliwość ze statusu ze wszystkich sojuszników i losowo rzuca ją na wrogów."
+      "Zdejmuje ostatnią oczyszczalną dolegliwość ze statusu ze wszystkich sojuszników i losowo rzuca ją na wrogów.\n[*]Jeśli nie doszło do udanego rozprowadzenia dolegliwości, zadaje wszystkim wrogom 200% obrażeń."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Zadaje 280% obrażeń celowi.",
-      "Im więcej many mają przeciwnicy, tym większe obrażenia odniosą, maks. 400%."
+      "Im więcej many ma przeciwnik, tym większe obrażenia odniesie, maks. 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Zadaje 360% obrażeń celowi i pobliskim wrogom.",
-      "Skraca czas działania wzmocnień celu i pobliskich wrogów o 1 turę.",
+      "Skraca czas działania wzmocnień celu i pobliskich wrogów o 1 turę.\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Cel i pobliscy wrogowie otrzymują cykliczne poparzenie na czas 3 tur. Cykliczne poparzenie zadaje[#Dynamic] 101 [#]pkt. obrażeń od poparzenia i obniża obronę celu o -16% na turę. Zadaje dodatkowe obrażenia przeciwko bohaterom z pomocnikami lub mega pomocnikiem."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Zadaje 190% obrażeń wszystkim przeciwnikom.",
-      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 1 turę.",
+      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 1 turę.\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Wszyscy wrogowie otrzymują cykliczne odmrożenie na czas 4 tur. Cykliczne odmrożenie zadaje[#Dynamic] 70 [#]pkt. obrażeń od szronu i obniża atak celu o -11% na turę. Zadaje dodatkowe obrażenia przeciwko bohaterom z pomocnikami lub mega pomocnikiem."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Zadaje 550% obrażeń celowi.",
-      "Skraca czas działania wzmocnień celu i pobliskich wrogów o 1 turę.",
+      "Skraca czas działania wzmocnień celu i pobliskich wrogów o 1 turę.\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Cel i pobliscy wrogowie otrzymują cykliczne zatrucie na czas 4 tur. Cykliczne zatrucie zadaje[#Dynamic] 144 [#]pkt. obrażeń od trucizny i obniża regenerację many celu o -13% na turę. Zadaje dodatkowe obrażenia przeciwko bohaterom z pomocnikami lub mega pomocnikiem. (Wpływa tylko na manę generowaną przez pasujące tarcze lub manę, którą broniąca się drużyna otrzymuje pod koniec swojej tury.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Zadaje 560% obrażeń celowi.",
-      "Skraca czas działania wzmocnień celu i pobliskich wrogów o 2 turę.",
+      "Skraca czas działania wzmocnień celu i pobliskich wrogów o 2 tur(y).\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Cel i pobliscy wrogowie otrzymują cykliczne zatrucie na czas 4 tur. Cykliczne zatrucie zadaje[#Dynamic] 204 [#]pkt. obrażeń od trucizny i obniża regenerację many celu o -15% na turę. Zadaje dodatkowe obrażenia przeciwko bohaterom z pomocnikami lub mega pomocnikiem. (Wpływa tylko na manę generowaną przez pasujące tarcze lub manę, którą broniąca się drużyna otrzymuje pod koniec swojej tury.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Zadaje 280% obrażeń wszystkim przeciwnikom.",
-      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 1 turę.",
+      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 1 turę.\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Wszyscy wrogowie otrzymują cykliczne zatrucie na czas 4 tur. Cykliczne zatrucie zadaje[#Dynamic] 50 [#]pkt. obrażeń od trucizny i obniża regenerację many celu o -9% na turę. Zadaje dodatkowe obrażenia przeciwko bohaterom z pomocnikami lub mega pomocnikiem. (Wpływa tylko na manę generowaną przez pasujące tarcze lub manę, którą broniąca się drużyna otrzymuje pod koniec swojej tury.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Bezpiecznie oczyszcza wszystkich sojuszników ze wszystkich dolegliwości ze statusu i zwiększa ich manę o 10% za każdą oczyszczoną dolegliwość.",
+      "Bezpiecznie oczyszcza wszystkich sojuszników ze wszystkich dolegliwości ze statusu i zwiększa ich manę o 10% za każdą oczyszczoną dolegliwość.\n[*]Bezpieczne oczyszczenie pomija efekty drugorzędne, takie jak obrażenia nakładane przez usuwane osłabienia statusu. Efekty zewnętrzne, takie jak umiejętności pasywne i efekty rodziny wciąż mogą zostać aktywowane.",
       "Ataki wszystkich sojuszników pomijają wzmocnienia obrony na czas 4 tur. W przypadku obejścia wzmocnienia obrony, mana atakującego sojusznika zostaje zwiększona o 15%. (Wzmocnienia obrony obejmują kontrataki.)",
       "Wszyscy sojusznicy są odporni na nowe negatywne efekty many przez okres 4 tur, a ich mana zostaje zwiększona o 20% za każdy odparty efekt. (Obejmuje to dolegliwości wpływające na generowanie many oraz bezpośrednie zmniejszenia many.)",
       "[#!]Kumulacja (maks.: 10):[#] Wszyscy sojusznicy otrzymują 35% do ataku. (Odczarowanie zmniejsza liczbę pozytywnych kumulacji o [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Regeneruje 27% zdrowia wszystkich sojuszników.\n[*]Dodatkowo regeneruje 3% zdrowia za każdą nałożoną na wrogów dolegliwość ze statusu, maksymalnie do 42% zdrowia.",
-      "Zdejmuje ostatnią oczyszczalną dolegliwość ze statusu ze wszystkich sojuszników i losowo rzuca ją na wrogów.",
+      "Zdejmuje ostatnie oczyszczalne dolegliwości ze statusu (2) ze wszystkich sojuszników i rzuca je na wrogów.",
       "Regeneracja wszystkich wrogów spada o -75% przez 3 tur(y)."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 2 turę.",
+      "Skraca czas działania aktywnych wzmocnień wszystkich wrogów o 2 tur(y).\n[*]Zmiana czasu trwania wpływa na efekty nieustępliwe, odwoływalne oraz nieodwoływalne czarami.\n[*]Jeśli czas trwania jakiegoś efektu zostanie zredukowany do zera, efekt jest uznawany za naturalnie wygaszony.",
       "Zadaje 500% obrażeń wszystkim przeciwnikom.",
       "Przywraca bohaterowi 25% z zadanych obrażeń.",
       "Na końcu każdej tury wszyscy sojusznicy strzelają [#!]astralnym promieniem[#] w losowego wroga przez okres 5 tur.\n[*]Każdy astralny promień zadaje 150% obrażeń.\n[*]Każdy astralny promień zmniejsza maksymalne zdrowie trafionego wroga o 150. Efekt jest silniejszy przeciwko celom ze wzmocnionym zdrowiem. (Maksymalne zdrowie nie może być niższe niż 30% pierwotnego maksymalnego zdrowia.\n[*] Wzmocnione zdrowie zostaje zmniejszone o dodatkowe 150 pkt.)"

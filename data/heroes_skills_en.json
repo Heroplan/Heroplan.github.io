@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Recovers 45% health for all allies.",
-      "Increases the duration of all allies' active status buffs by 2 turns.",
+      "Increases the duration of all allies' active status buffs by 2 turns.\n[*]The duration modification affects cleansable, Stubborn and uncleansable effects.",
       "All allies are immune to new status ailments for 4 turns."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Rearranges the enemy positions randomly.",
       "Deals 215% damage to all enemies.",
-      "Increases the duration of all enemies' active status ailments by 1 turn.",
+      "Increases the duration of all enemies' active status ailments by 1 turn.\n[*]The duration modification affects cleansable, Stubborn and uncleansable effects.",
       "All enemies get -20% mana generation for 2 turns. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Deals 355% damage to all enemies.",
-      "Reduces the duration of all allies' active status ailments by 2 turns.",
-      "Reduces the duration of all enemies' active buffs by 2 turn.",
+      "Reduces the duration of all allies' active status ailments by 2 turns.\n[*]The duration modification affects cleansable, Stubborn and uncleansable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
+      "Reduces the duration of all enemies' active buffs by 2 turns.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "All allies are immune to buff dispels and reallocations for 4 turns. (The immunity also includes this effect itself.\n[*] Also includes Ransack.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Deals 490% damage to the target.",
-      "The more mana the enemies have, the more damage they will receive, up to 680%.",
+      "The more mana the enemy has, the more damage they will receive, up to 680%.",
       "The caster gets 75% chance to dodge Special Skills that deal damage for 3 turns.",
       "[##elementpurple]Element Link[#] gives all [##elementpurple]Dark[#] allies 20% defense for 4 turns. This effect can't be dispelled."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Reduces the mana of all [##elementyellow]Holy[#] enemies by -100%. Reduces the mana of all other enemies by -50%.",
-      "Increases the mana of all [##elementpurple]Dark[#] allies except the caster by 30%. Increases the mana of all other allies by 15%."
+      "Increases the mana of all [##elementpurple]Dark[#] allies except the caster by 30%. Increases the mana of all other allies by 15%.\n[*]This has no effect on other [#!]Griffex[#] characters."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Reduces the mana of all [##elementyellow]Holy[#] enemies by -100%. Reduces the mana of all other enemies by -55%.",
-      "Increases the mana of all [##elementpurple]Dark[#] allies except the caster by 30%. Increases the mana of all other allies by 15%.",
+      "Increases the mana of all [##elementpurple]Dark[#] allies except the caster by 30%. Increases the mana of all other allies by 15%.\n[*]This has no effect on other [#!]Griffex[#] characters.",
       "All allies are immune to new negative mana effects for 5 turns. (This includes both ailments affecting mana generation and direct mana reductions.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Deals 380% damage to the target and nearby enemies.",
-      "Reduces the duration of the caster and nearby allies' active status ailments by 2 turns.",
+      "Reduces the duration of the caster and nearby allies' active status ailments by 2 turns.\n[*]The duration modification affects cleansable, Stubborn and uncleansable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "The caster and nearby allies get 40% critical chance for 3 turns. (Critical hits deal +100% more damage from normal attacks.\n[*]Critical hits reduce enemies' max health. This effect is stronger against boosted health.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Deals 450% damage to all enemies.",
-      "Reduces the duration of all allies' active status ailments by 3 turns.",
-      "Reduces the duration of all enemies' active buffs by 3 turn.",
+      "Reduces the duration of all allies' active status ailments by 3 turns.\n[*]The duration modification affects cleansable, Stubborn and uncleansable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
+      "Reduces the duration of all enemies' active buffs by 3 turns.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "All allies get 35% defense for 5 turns.",
       "All enemies get -35% defense for 5 turns."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Deals 220% damage to the target.",
-      "The more mana the enemies have, the more damage they will receive, up to 250%.",
+      "The more mana the enemy has, the more damage they will receive, up to 250%.",
       "The target automatically casts [#!]Mindless Attack[#] on a random ally when mana is full at the start of a turn during 3 turns."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Steals the latest dispellable status effect buff from all enemies and randomly distributes them on allies.\n[*]If no buffs were successfully stolen, deals 200% damage to all enemies.",
-      "Lifts the latest cleansable status ailment from all allies and randomly distributes them on enemies."
+      "Lifts the latest cleansable status ailment from all allies and randomly distributes them on enemies.\n[*]If no ailments were successfully distributed, deals 200% damage to all enemies."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Deals 280% damage to the target.",
-      "The more mana the enemies have, the more damage they will receive, up to 400%."
+      "The more mana the enemy has, the more damage they will receive, up to 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Deals 360% damage to the target and nearby enemies.",
-      "Reduces the duration of the target and nearby enemies' buffs by 1 turn.",
+      "Reduces the duration of the target and nearby enemies' buffs by 1 turn.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "The target and nearby enemies receive Corrosive Burn for 3 turns. The Corrosive Burn deals[#Dynamic] 101 [#]Burn damage and lowers the target's defense by -16% each turn. Deals extra damage against heroes with Minions or a Mega Minion."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Deals 190% damage to all enemies.",
-      "Reduces the duration of all enemies' active buffs by 1 turn.",
+      "Reduces the duration of all enemies' active buffs by 1 turn.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "All enemies receive Corrosive Frost for 4 turns. The Corrosive Frost deals[#Dynamic] 70 [#]Frost damage and lowers the target's attack by -11% each turn. Deals extra damage against heroes with Minions or a Mega Minion."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Deals 550% damage to the target.",
-      "Reduces the duration of the target and nearby enemies' buffs by 1 turn.",
+      "Reduces the duration of the target and nearby enemies' buffs by 1 turn.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "The target and nearby enemies receive Corrosive Poison for 4 turns. The Corrosive Poison deals[#Dynamic] 144 [#]Poison damage and lowers the target's mana generation by -13% each turn. Deals extra damage against heroes with Minions or a Mega Minion. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Deals 560% damage to the target.",
-      "Reduces the duration of the target and nearby enemies' buffs by 2 turn.",
+      "Reduces the duration of the target and nearby enemies' buffs by 2 turns.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "The target and nearby enemies receive Corrosive Poison for 4 turns. The Corrosive Poison deals[#Dynamic] 204 [#]Poison damage and lowers the target's mana generation by -15% each turn. Deals extra damage against heroes with Minions or a Mega Minion. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Deals 280% damage to all enemies.",
-      "Reduces the duration of all enemies' active buffs by 1 turn.",
+      "Reduces the duration of all enemies' active buffs by 1 turn.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "All enemies receive Corrosive Poison for 4 turns. The Corrosive Poison deals[#Dynamic] 50 [#]Poison damage and lowers the target's mana generation by -9% each turn. Deals extra damage against heroes with Minions or a Mega Minion. (Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Safely cleanses all status ailments from all allies, and increases all allies' mana by 10% for each cleansed ailment.",
+      "Safely cleanses all status ailments from all allies, and increases all allies' mana by 10% for each cleansed ailment.\n[*]Safe cleanse bypasses secondary effects, such as damage on removal, from the removed status ailment. External effects such as passive skills and family effects can still activate.",
       "All allies bypass defensive buffs with their attacks for 4 turns. If any defensive buffs are bypassed, the attacking ally's mana is increased by 15%. (Defensive buffs include counterattacks.)",
       "All allies are immune to new negative mana effects for 4 turns, and their mana is increased by 20% for each resisted effect. (This includes both ailments affecting mana generation and direct mana reductions.)",
       "[#!]Stack (Max: 10):[#] All allies get 35% attack. (Dispelling reduces positive stacks by [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Recovers 27% health for all allies.\n[*]Recovers additional 3% health for each status ailment on enemies, up to 42% health in total.",
-      "Lifts the latest cleansable status ailment from all allies and randomly distributes them on enemies.",
+      "Lifts the latest 2 cleansable status ailments from all allies and randomly distributes them on enemies.",
       "All enemies get -75% decrease for any healing received for 3 turns."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Reduces the duration of all enemies' active buffs by 2 turn.",
+      "Reduces the duration of all enemies' active buffs by 2 turns.\n[*]The duration modification affects Stubborn, dispellable and undispellable effects.\n[*]If the duration of any effect is reduced to zero, the effect is considered as having expired naturally.",
       "Deals 500% damage to all enemies.",
       "Heals the caster for 25% of damage dealt.",
       "At the end of each turn, all allies shoot an [#!]Astral Beam[#] at a random enemy for 5 turns.\n[*]Each Astral Beam deals 150% damage.\n[*]Each Astral Beam reduces the Max Health of the hit enemy by 150. The effect is stronger against targets with boosted health. (Max health can't get lower than 30% of the original max health.\n[*] Any boosted health is reduced by an additional 150.)"

@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Få tilbake 45% helse til alle allierte.",
-      "Øker varigheten til alle alliertes aktive statusøkninger til alle fiender med 2 runder.",
+      "Øker varigheten til alle alliertes aktive statusøkninger til alle fiender med 2 runder.\n[*]Modifiseringen i varighet påvirker effekter som kan renses, er sta og ikke kan renses.",
       "Alle allierte er immune mot nye statuslidelser i 4 runder."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Omarrangerer fiendens stillinger tilfeldig.",
       "Påfører 215% skade på alle fiender.",
-      "Øker varigheten til de aktive statuslidelsene til alle fiender med 1 runde.",
+      "Øker varigheten til de aktive statuslidelsene til alle fiender med 1 runde.\n[*]Modifiseringen i varighet påvirker effekter som kan renses, er sta og ikke kan renses.",
       "Alle fiender får -20% mana-generering i 2 runder. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Påfører 355% skade på alle fiender.",
-      "Reduserer varigheten til de aktive statuslidelsene til alle allierte med 2 runder.",
-      "Reduserer varigheten til de aktive økningene til alle fiendene med 2 runder.",
+      "Reduserer varigheten til de aktive statuslidelsene til alle allierte med 2 runder.\n[*]Modifiseringen i varighet påvirker effekter som kan renses, er sta og ikke kan renses.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
+      "Reduserer varigheten til de aktive økningene til alle fiendene med 2 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Alle allierte er immune mot fjerning og flytting av økninger i 4 runder. (Immuniteten inkluderer også selve denne effekten.\n[*] Inkluderer også ransake.)"
      ]
     }
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Reduserer mana til alle [##elementyellow]hellig[#]-fiender med -100%. Reduserer manaen til alle andre fiender med -50%.",
-      "Øker mana til alle [##elementpurple]mørke[#]-allierte med unntak av brukeren med 30%. Øker manaen til alle andre allierte med 15%."
+      "Øker mana til alle [##elementpurple]mørke[#]-allierte med unntak av brukeren med 30%. Øker manaen til alle andre allierte med 15%.\n[*]Dette har ingen effekt på andre [#!]Griffex[#]-figurer."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Reduserer mana til alle [##elementyellow]hellig[#]-fiender med -100%. Reduserer manaen til alle andre fiender med -55%.",
-      "Øker mana til alle [##elementpurple]mørke[#]-allierte med unntak av brukeren med 30%. Øker manaen til alle andre allierte med 15%.",
+      "Øker mana til alle [##elementpurple]mørke[#]-allierte med unntak av brukeren med 30%. Øker manaen til alle andre allierte med 15%.\n[*]Dette har ingen effekt på andre [#!]Griffex[#]-figurer.",
       "Alle allierte er immune mot nye negative manaeffekter i 5 runder. (Dette inkluderer både lidelser som påvirker managenerering, og direkte manareduksjoner.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Påfører 380% skade på målet og fiender i nærheten.",
-      "Reduserer varigheten til brukerens og allierte i nærhetens aktive statuslidelsene med 2 runder.",
+      "Reduserer varigheten til brukerens og allierte i nærhetens aktive statuslidelsene med 2 runder.\n[*]Modifiseringen i varighet påvirker effekter som kan renses, er sta og ikke kan renses.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Brukeren og allierte i nærheten får 40% fulltreffersjanse i 3 runder. (Kritisk treff gjør +100% mer skade fra normale angrep.\n[*]Kritiske treff reduserer fiendens maksimale helse. Denne effekten er sterkere mot økt helse.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Påfører 450% skade på alle fiender.",
-      "Reduserer varigheten til de aktive statuslidelsene til alle allierte med 3 runder.",
-      "Reduserer varigheten til de aktive økningene til alle fiendene med 3 runder.",
+      "Reduserer varigheten til de aktive statuslidelsene til alle allierte med 3 runder.\n[*]Modifiseringen i varighet påvirker effekter som kan renses, er sta og ikke kan renses.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
+      "Reduserer varigheten til de aktive økningene til alle fiendene med 3 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Alle allierte får 35% forsvar i 5 runder.",
       "Alle fiender får -35% forsvar i 5 runder."
      ]
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Stjeler den nyeste fjernbare statuseffektøkningen fra alle fiender, og fordeler dem tilfeldig på allierte.\n[*]Hvis ingen økninger ble vellykket stjålet, påføres alle fiender 200% skade.",
-      "Fjerner nyeste statuslidelse som kan renses bort, fra alle allierte og fordeler dem tilfeldig på fiendene."
+      "Fjerner nyeste statuslidelse som kan renses bort, fra alle allierte og fordeler dem tilfeldig på fiendene.\n[*]Hvis ingen lidelser ble vellykket distribuert, påføres alle fiender 200% skade."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Påfører 360% skade på målet og fiender i nærheten.",
-      "Reduserer varigheten til økningene til målet og fiender i nærheten, med 1 runder.",
+      "Reduserer varigheten til økningene til målet og fiender i nærheten, med 1 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Målet og fiender i nærheten utsettes for etsende brenning i 3 runder. Etsende brenning gjør[#Dynamic] 101 [#]brannskade og senker målets forsvar med -16% hver runde. Påfører ekstra skade mot helter med undersått eller megaundersått."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Påfører 190% skade på alle fiender.",
-      "Reduserer varigheten til de aktive økningene til alle fiendene med 1 runder.",
+      "Reduserer varigheten til de aktive økningene til alle fiendene med 1 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Alle fiender utsettes for etsende frost i 4 runder. Etsende frost gjør[#Dynamic] 70 [#]frostskade og senker målets angrep med -11% hver runde. Påfører ekstra skade mot helter med undersått eller megaundersått."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Påfør 550% skade på målet.",
-      "Reduserer varigheten til økningene til målet og fiender i nærheten, med 1 runder.",
+      "Reduserer varigheten til økningene til målet og fiender i nærheten, med 1 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Målet og fiender i nærheten utsettes for etsende gift i 4 runder. Etsende gift gjør[#Dynamic] 144 [#]giftskade og senker målets mana-generering med -13% hver runde. Påfører ekstra skade mot helter med undersått eller megaundersått. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Påfør 560% skade på målet.",
-      "Reduserer varigheten til økningene til målet og fiender i nærheten, med 2 runder.",
+      "Reduserer varigheten til økningene til målet og fiender i nærheten, med 2 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Målet og fiender i nærheten utsettes for etsende gift i 4 runder. Etsende gift gjør[#Dynamic] 204 [#]giftskade og senker målets mana-generering med -15% hver runde. Påfører ekstra skade mot helter med undersått eller megaundersått. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Påfører 280% skade på alle fiender.",
-      "Reduserer varigheten til de aktive økningene til alle fiendene med 1 runder.",
+      "Reduserer varigheten til de aktive økningene til alle fiendene med 1 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Alle fiender utsettes for etsende gift i 4 runder. Etsende gift gjør[#Dynamic] 50 [#]giftskade og senker målets mana-generering med -9% hver runde. Påfører ekstra skade mot helter med undersått eller megaundersått. (Påvirker kun mana generert fra matchende skjold eller mana fått av forsvarsteamet ved slutten av runden deres.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Fjerner alle statuslidelser på en trygg måte fra alle allierte, og øker alle alliertes mana med 10% for hver rensede lidelse.",
+      "Fjerner alle statuslidelser på en trygg måte fra alle allierte, og øker alle alliertes mana med 10% for hver rensede lidelse.\n[*]Trygg rensing forbigår sekundære effekter, som skade ved fjerning, fra de fjernede statuslidelsene. Eksterne effekter, som passive ferdigheter og familieeffekter, kan fortsatt aktiveres.",
       "Alle allierte forbigår defensive økninger med angrepene sine i 4 runder. Hvis noen defensive økninger forbigås, økes den angripenedes alliertes mana med 15%. (Forsvarsøkninger inkluderer motangrep.)",
       "Alle allierte er immune mot nye negative manaeffekter i 4 runder, og deres mana øker med 20% for hver motståtte effekt. (Dette inkluderer både lidelser som påvirker managenerering, og direkte manareduksjoner.)",
       "[#!]Stabel (Maks: 10):[#] Alle allierte får 35% angrep. (Fjerning reduserer positive stabler med [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Gjenvinner 27% helse for alle allierte.\n[*]Gjenvinner ytterligere 3% helse for hver statuslidelse på fiender, opptil 42% helse til sammen.",
-      "Fjerner nyeste statuslidelse som kan renses bort, fra alle allierte og fordeler dem tilfeldig på fiendene.",
+      "Fjerner de nyeste 2 statuslidelsene som kan renses bort, fra alle allierte og fordeler dem tilfeldig på fiendene.",
       "Alle fiender får -75% reduksjon på all helbredelse de mottar i 3 runder."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Reduserer varigheten til de aktive økningene til alle fiendene med 2 runder.",
+      "Reduserer varigheten til de aktive økningene til alle fiendene med 2 runder.\n[*]Modifiseringen i varighet påvirker både effekter som er sta, kan fjernes og ikke kan fjernes.\n[*]Hvis varigheten til en effekt reduseres til null, anses effekten å ha utløpt naturlig.",
       "Påfører 500% skade på alle fiender.",
       "Helbreder brukeren for 25% av tildelt skade.",
       "Ved slutten av hver tur vil alle allierte skyte en [#!]astralstråle[#] på en tilfeldig fiende i 5 turer.\n[*]Hver astralstråle påfører 150% skade.\n[*]Hver astralstråle reduserer maksimal helse på fienden truffet med 150. Effekten er sterkere overfor mål med økt helse. (Maksimal helse kan ikke være mindre enn 30% av opprinnelig maksimal helse.\n[*] Økt helse reduseres med ytterligere 150.)"

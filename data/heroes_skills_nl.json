@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Alle bondgenoten genezen 45%.",
-      "Verlengt de duur van actieve statusoppeppers van alle bondgenoten met 2 beurten.",
+      "Verlengt de duur van actieve statusoppeppers van alle bondgenoten met 2 beurten.\n[*]De verandering van de duur is van invloed op zuiverbare, hardnekkige en niet-zuiverbare effecten.",
       "Alle bondgenoten zijn 4 beurten lang immuun voor nieuwe statussen."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Stelt de vijanden opnieuw op in willekeurige posities.",
       "Alle vijanden lijden 215% schade.",
-      "Verlengt de duur van actieve statusaandoeningen van alle vijanden met 1 beurt.",
+      "Verlengt de duur van actieve statusaandoeningen van alle vijanden met 1 beurt.\n[*]De verandering van de duur is van invloed op zuiverbare, hardnekkige en niet-zuiverbare effecten.",
       "Alle vijanden recupereren 2 beurten lang -20% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Alle vijanden lijden 355% schade.",
-      "Verkort de duur van actieve statuseffecten van alle bondgenoten met 2 beurten.",
-      "Verkort de duur van actieve oppeppers van alle vijanden met 2 beurt.",
+      "Verkort de duur van actieve statuseffecten van alle bondgenoten met 2 beurten.\n[*]De tijdsaanpassing is van invloed op zuiverbare, hardnekkige en niet-zuiverbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
+      "Verkort de duur van actieve oppeppers van alle vijanden met 2 beurten.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Alle bondgenoten zijn 4 beurten immuun voor effecten die oppeppers ongedaan maken of verplaatsen. (De immuniteit geldt ook voor dit effect zelf.\n[*] Is ook inclusief plundering.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Het doelwit lijdt 490% schade.",
-      "Hoe meer mana vijanden hebben, hoe meer schade ze zullen lijden (max. 680%).",
+      "Hoe meer mana de vijand heeft, des te meer schade deze lijdt (max. 680%).",
       "De spreukspreker krijgt 75% kans om speciale vaardigheden die schade toebrengen te ontwijken gedurende 3 beurten.",
       "[##elementpurple]Elementenlink[#] geeft alle [##elementpurple]duistere bondgenoten[#] 20% verdediging aan het eind van de beurt gedurende 4 beurten. Dit effect kan niet worden verwijderd."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Vermindert de mana van alle [##elementyellow]heilige[#] vijanden met -100%. Vermindert de mana van alle andere vijanden met -50%.",
-      "Verhoogt de mana van alle [##elementpurple]duistere[#] bondgenoten behalve de spreukspreker met 30%. Verhoogt de mana van alle andere bondgenoten met 15%."
+      "Verhoogt de mana van alle [##elementpurple]duistere[#] bondgenoten behalve de spreukspreker met 30%. Verhoogt de mana van alle andere bondgenoten met 15%.\n[*]Dit heeft geen effect op andere [#!]Griffex[#]-personages."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Vermindert de mana van alle [##elementyellow]heilige[#] vijanden met -100%. Vermindert de mana van alle andere vijanden met -55%.",
-      "Verhoogt de mana van alle [##elementpurple]duistere[#] bondgenoten behalve de spreukspreker met 30%. Verhoogt de mana van alle andere bondgenoten met 15%.",
+      "Verhoogt de mana van alle [##elementpurple]duistere[#] bondgenoten behalve de spreukspreker met 30%. Verhoogt de mana van alle andere bondgenoten met 15%.\n[*]Dit heeft geen effect op andere [#!]Griffex[#]-personages.",
       "Alle bondgenoten zijn 5 beurten lang immuun voor nieuwe negatieve mana-effecten. (Dit geldt voor effecten die manarecuperatie beïnvloeden en die mana rechtstreeks verlagen.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Het doelwit en vijanden in de buurt lijden 380% schade.",
-      "Verkort de duur van actieve statuseffecten van de spreukspeker en bondgenoten in de buurt met 2 beurten.",
+      "Verkort de duur van actieve statuseffecten van de spreukspeker en bondgenoten in de buurt met 2 beurten.\n[*]De tijdsaanpassing is van invloed op zuiverbare, hardnekkige en niet-zuiverbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "De held en bondgenoten in de buurt krijgen voor 3 beurten 40% kans op een kritieke aanval. (Kritieke treffers richten +100% meer schade aan dan normale aanvallen.\n[*]Kritieke treffers verminderen de maximale gezondheid van vijanden. Dit effect is sterker tegen verhoogde gezondheid.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Alle vijanden lijden 450% schade.",
-      "Verkort de duur van actieve statuseffecten van alle bondgenoten met 3 beurten.",
-      "Verkort de duur van actieve oppeppers van alle vijanden met 3 beurt.",
+      "Verkort de duur van actieve statuseffecten van alle bondgenoten met 3 beurten.\n[*]De tijdsaanpassing is van invloed op zuiverbare, hardnekkige en niet-zuiverbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
+      "Verkort de duur van actieve oppeppers van alle vijanden met 3 beurten.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Alle bondgenoten hebben 5 beurten lang 35% verdedigende kracht.",
       "Alle vijanden hebben 5 beurten lang -35% verdedigende kracht."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Het doelwit lijdt 220% schade.",
-      "Hoe meer mana vijanden hebben, hoe meer schade ze zullen lijden (max. 250%).",
+      "Hoe meer mana de vijand heeft, des te meer schade deze lijdt (max. 250%).",
       "Het doelwit gebruikt gedurende 3 beurten [#!]Hersenloze Aanval[#] automatisch op een willekeurige bondgenoot wanneer mana vol is."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Steelt de nieuwste, verwijderbare statuseffectoppepper van alle vijanden en geeft deze willekeurig aan bondgenoten.\n[*]Als er geen oppeppers zijn gestolen, lijden alle vijanden 200% schade.",
-      "Neemt het laatste zuiverbare statuseffect weg van alle bondgenoten en verdeelt het willekeurig over alle vijanden."
+      "Neemt het laatste zuiverbare statuseffect weg van alle bondgenoten en verdeelt het willekeurig over alle vijanden.\n[*]Als er geen aandoeningen zijn verdeeld, lijden alle vijanden 200% schade."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Het doelwit lijdt 280% schade.",
-      "Hoe meer mana vijanden hebben, hoe meer schade ze zullen lijden (max. 400%)."
+      "Hoe meer mana de vijand heeft, des te meer schade deze lijdt (max. 400%)."
      ]
     }
    ]
@@ -53137,12 +53137,12 @@
       "[*] 1 e:",
       "[**]De spreukspreker steelt 10% mana van het doelwit. (Nadat een personage [#!] 5 [#] directe mana heeft ontvangen van speciale vaardigheden tijdens één beurt, hebben alle daaropvolgende directe manatoevoegingen van speciale vaardigheden minder effect op dat personage.)",
       "[**]Het doelwit lijdt 460% schade.",
-      "[**]Hoe minder mana vijanden hebben, hoe meer schade ze zullen lijden (max. 600%).",
+      "[**]Hoe minder mana vijanden hebben, des te meer schade ze zullen lijden (max. 600%).",
       "[**]Alle bondgenoten recupereren 3 beurten lang 25% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)",
       "[*] 2 e:",
       "[**]De spreukspreker steelt 20% mana van het doelwit. (Nadat een personage [#!] 5 [#] directe mana heeft ontvangen van speciale vaardigheden tijdens één beurt, hebben alle daaropvolgende directe manatoevoegingen van speciale vaardigheden minder effect op dat personage.)",
       "[**]Het doelwit lijdt 530% schade.",
-      "[**]Hoe minder mana vijanden hebben, hoe meer schade ze zullen lijden (max. 700%).",
+      "[**]Hoe minder mana vijanden hebben, des te meer schade ze zullen lijden (max. 700%).",
       "[**]Alle bondgenoten recupereren 3 beurten lang 30% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)"
      ]
     }
@@ -53181,12 +53181,12 @@
       "[*] 1 e:",
       "[**]De spreukspreker steelt 15% mana van het doelwit. (Nadat een personage [#!] 5 [#] directe mana heeft ontvangen van speciale vaardigheden tijdens één beurt, hebben alle daaropvolgende directe manatoevoegingen van speciale vaardigheden minder effect op dat personage.)",
       "[**]Het doelwit lijdt 500% schade.",
-      "[**]Hoe minder mana vijanden hebben, hoe meer schade ze zullen lijden (max. 650%).",
+      "[**]Hoe minder mana vijanden hebben, des te meer schade ze zullen lijden (max. 650%).",
       "[**]Alle bondgenoten recupereren 3 beurten lang 26% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)",
       "[*] 2 e:",
       "[**]De spreukspreker steelt 25% mana van het doelwit. (Nadat een personage [#!] 5 [#] directe mana heeft ontvangen van speciale vaardigheden tijdens één beurt, hebben alle daaropvolgende directe manatoevoegingen van speciale vaardigheden minder effect op dat personage.)",
       "[**]Het doelwit lijdt 550% schade.",
-      "[**]Hoe minder mana vijanden hebben, hoe meer schade ze zullen lijden (max. 720%).",
+      "[**]Hoe minder mana vijanden hebben, des te meer schade ze zullen lijden (max. 720%).",
       "[**]Alle bondgenoten recupereren 3 beurten lang 35% mana. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)"
      ]
     }
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Het doelwit en vijanden in de buurt lijden 360% schade.",
-      "Verkort de duur van oppeppers van het doelwit en vijanden in de buurt met 1 beurt.",
+      "Verkort de duur van oppeppers van het doelwit en vijanden in de buurt met 1 beurt.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Het doelwit en alle vijanden in de buurt lijden 3 beurten lang bijtende vuurschade. De bijtende vuurschade brengt elke beurt[#Dynamic] 101 [#]vuurschade toe en verlaagt de verdediging van het doelwit met -16%. Brengt extra schade aan bij helden met volgelingen of een megavolgeling."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Alle vijanden lijden 190% schade.",
-      "Verkort de duur van actieve oppeppers van alle vijanden met 1 beurt.",
+      "Verkort de duur van actieve oppeppers van alle vijanden met 1 beurt.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Alle vijanden lijden 4 beurten lang bijtende vorstschade. De bijtende vorstschade brengt elke beurt[#Dynamic] 70 [#]vorstschade toe en verlaagt de aanvalskracht van het doelwit met -11%. Brengt extra schade aan bij helden met volgelingen of een megavolgeling."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Het doelwit lijdt 550% schade.",
-      "Verkort de duur van oppeppers van het doelwit en vijanden in de buurt met 1 beurt.",
+      "Verkort de duur van oppeppers van het doelwit en vijanden in de buurt met 1 beurt.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Het doelwit en vijanden in de buurt lijden 4 beurten lang bijtende gifschade. De bijtende gifschade brengt elke beurt[#Dynamic] 144 [#]gifschade toe en verlaagt de manarecuperatie van het doelwit met -13%. Brengt extra schade aan bij helden met volgelingen of een megavolgeling. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Het doelwit lijdt 560% schade.",
-      "Verkort de duur van oppeppers van het doelwit en vijanden in de buurt met 2 beurt.",
+      "Verkort de duur van oppeppers van het doelwit en vijanden in de buurt met 2 beurten.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Het doelwit en vijanden in de buurt lijden 4 beurten lang bijtende gifschade. De bijtende gifschade brengt elke beurt[#Dynamic] 204 [#]gifschade toe en verlaagt de manarecuperatie van het doelwit met -15%. Brengt extra schade aan bij helden met volgelingen of een megavolgeling. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Alle vijanden lijden 280% schade.",
-      "Verkort de duur van actieve oppeppers van alle vijanden met 1 beurt.",
+      "Verkort de duur van actieve oppeppers van alle vijanden met 1 beurt.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Alle vijanden lijden 4 beurten lang bijtende gifschade. De bijtende gifschade brengt elke beurt[#Dynamic] 50 [#]gifschade toe en verlaagt de manarecuperatie van het doelwit met -9%. Brengt extra schade aan bij helden met volgelingen of een megavolgeling. (Beïnvloedt alleen mana die gegenereerd wordt door schilden te combineren of mana die het verdedigingsteam krijgt na afloop van hun beurt.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Zuivert veilig alle statusaandoeningen van alle bondgenoten en verhoogt de mana van alle bondgenoten met 10% voor elk gezuiverd effect.",
+      "Zuivert veilig alle statusaandoeningen van alle bondgenoten en verhoogt de mana van alle bondgenoten met 10% voor elk gezuiverd effect.\n[*]Veilig zuiveren omzeilt secundaire effecten, zoals schade bij verwijdering, die optreden bij het verwijderen van een statusaandoening. Externe effecten zoals passieve vaardigheden en familie-effecten kunnen nog steeds actief zijn.",
       "Alle bondgenoten omzeilen 4 beurten lang verdedigingsoppeppers met hun aanvallen. Als er verdedigingsoppeppers omzeild worden, stijgt de mana van de aanvallende bondgenoot met 15%. (Verdedigende oppeppers zijn inclusief tegenaanvallen.)",
       "Alle bondgenoten zijn 4 beurten lang immuun voor nieuwe negatieve mana-effecten en hun mana wordt verhoogd met 20% voor elk weerstaan effect. (Dit geldt voor effecten die manarecuperatie beïnvloeden en die mana rechtstreeks verlagen.)",
       "[#!]Cumulatief (max. 10):[#] alle bondgenoten krijgen 35% aanvalskracht. (Verwijdering vermindert positieve cumulatieve effecten met [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Alle bondgenoten herstellen 27% gezondheid.\n[*]Herstelt 3% extra gezondheid voor iedere statusaandoening op vijanden, tot maximaal 42% gezondheid in totaal.",
-      "Neemt het laatste zuiverbare statuseffect weg van alle bondgenoten en verdeelt het willekeurig over alle vijanden.",
+      "Neemt de laatste 2 zuiverbare statusaandoeningen weg van alle bondgenoten en verdeelt het willekeurig over alle vijanden.",
       "Alle vijanden genezen 3 beurten lang -75% extra wanneer ze worden genezen."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Verkort de duur van actieve oppeppers van alle vijanden met 2 beurt.",
+      "Verkort de duur van actieve oppeppers van alle vijanden met 2 beurten.\n[*]De verandering van de duur is van invloed op harnekkige, verwijderbare en niet-verwijderbare effecten.\n[*]Als de duur van een effect de nul bereikt, wordt het effect beschouwd als verlopen.",
       "Alle vijanden lijden 500% schade.",
       "Geneest de held voor 25% van de toegebrachte schade.",
       "Alle bondgenoten schieten 5 beurten lang een [#!]astrale straal[#] naar een willekeurige vijand na afloop van de beurt.\n[*]Elke astrale straal brengt 150% schade toe.\n[*]Elke astrale straal vermindert de maximale gezondheid van de geraakte vijand met 150. Het effect is sterker tegen doelwitten met gebooste gezondheid. (Max. gezondheid kan niet lager zijn dan 30% van de oorspronkelijke max. gezondheid.\n[*] Gebooste gezondheid wordt verminderd met nog eens 150.)"

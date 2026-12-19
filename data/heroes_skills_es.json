@@ -1137,7 +1137,7 @@
      "id": "astral_gemstones",
      "lines": [
       "Recupera un 45% de vitalidad para todos los aliados.",
-      "Aumenta la duración de las bendiciones de estado activas de todos los aliados 2 turnos.",
+      "Aumenta la duración de las bendiciones de estado activas de todos los aliados 2 turnos.\n[*]La modificación de duración afecta a efectos purificables, obstinados e impurificables.",
       "Los aliados son inmunes a nuevos estados alterados durante 4 turnos."
      ]
     }
@@ -1249,7 +1249,7 @@
      "lines": [
       "Reorganiza las posiciones del enemigo aleatoriamente.",
       "Inflige un 215% de daño a todos los enemigos.",
-      "Aumenta la duración de los estados alterados activos de todos los enemigos 1 turno.",
+      "Aumenta la duración de los estados alterados activos de todos los enemigos 1 turno.\n[*]La modificación de duración afecta a efectos purificables, obstinados e impurificables.",
       "Todos los enemigos reciben un -20% de regeneración de maná durante 2 turnos. (Afecta solo al maná generado al combinar escudos u obtenido por el equipo de defensa al final de su turno.)"
      ]
     }
@@ -2567,8 +2567,8 @@
      "id": "struck_by_thunder",
      "lines": [
       "Causa un 355% de daño a todos los enemigos.",
-      "Reduce la duración de los estados alterados activos de todos los aliados 2 turnos.",
-      "Reduce la duración de las bendiciones activas de todos los enemigos 2 turno.",
+      "Reduce la duración de los estados alterados activos de todos los aliados 2 turnos.\n[*]La modificación de duración afecta a efectos purificables, obstinados e impurificables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
+      "Reduce la duración de las bendiciones activas de todos los enemigos 2 turnos.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "Todos los aliados son inmunes a descartes y reasignaciones de bendiciones durante 4 turnos. (La inmunidad también incluye este efecto.\n[*] También incluye saqueo.)"
      ]
     }
@@ -9424,7 +9424,7 @@
      "id": "dagger_of_shadows",
      "lines": [
       "Causa un 490% de daño al objetivo.",
-      "Cuanto más maná tienen los enemigos, más daño recibirán, hasta un 680%.",
+      "Cuanto más maná tiene el enemigo, más daño recibirá, hasta un 680%.",
       "El héroe obtiene un 75% de probabilidad de esquivar las habilidades especiales que infligen daño durante 3 turnos.",
       "El [##elementpurple]enlace de elemento[#] proporciona a todos los aliados [##elementpurple]oscuros[#] un 20% de defensa durante 4 turnos. Este efecto no se puede descartar."
      ]
@@ -11498,7 +11498,7 @@
      "id": "mana_manipulation",
      "lines": [
       "Reduce el maná de todos los enemigos [##elementyellow]sagrados[#] en un -100%. Reduce el maná de los demás enemigos en un -50%.",
-      "Aumenta el maná de todos los aliados [##elementpurple]oscuros[#], salvo el héroe, en un 30%. Aumenta el maná de los demás aliados en un 15%."
+      "Aumenta el maná de todos los aliados [##elementpurple]oscuros[#], salvo el héroe, en un 30%. Aumenta el maná de los demás aliados en un 15%.\n[*]Esto no afecta a otros personajes [#!]Griffex[#]."
      ]
     }
    ]
@@ -11527,7 +11527,7 @@
      "id": "memory_manipulation",
      "lines": [
       "Reduce el maná de todos los enemigos [##elementyellow]sagrados[#] en un -100%. Reduce el maná de los demás enemigos en un -55%.",
-      "Aumenta el maná de todos los aliados [##elementpurple]oscuros[#], salvo el héroe, en un 30%. Aumenta el maná de los demás aliados en un 15%.",
+      "Aumenta el maná de todos los aliados [##elementpurple]oscuros[#], salvo el héroe, en un 30%. Aumenta el maná de los demás aliados en un 15%.\n[*]Esto no afecta a otros personajes [#!]Griffex[#].",
       "Todos los aliados son inmunes a los efectos de maná negativos nuevos durante 5 turnos. (Incluye tanto las alteraciones que afectan a la regeneración de maná como a las que afectan a las reducciones de maná directas.)"
      ]
     }
@@ -18670,7 +18670,7 @@
      "id": "raising_morale",
      "lines": [
       "Causa un 380% de daño al objetivo y a los enemigos cercanos.",
-      "Reduce la duración de los estados alterados activos del héroe y los aliados cercanos 2 turnos.",
+      "Reduce la duración de los estados alterados activos del héroe y los aliados cercanos 2 turnos.\n[*]La modificación de duración afecta a efectos purificables, obstinados e impurificables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "El héroe y los aliados cercanos reciben una probabilidad de crítico del 40% durante 3 turnos. (Los golpes críticos infligen un más de 100% más de daño de los ataques normales.\n[*] Los golpes críticos reducen la vitalidad máxima de los enemigos. Este efecto es más fuerte contra la vitalidad potenciada.)"
      ]
     }
@@ -18977,8 +18977,8 @@
      "id": "reporting_for_duty",
      "lines": [
       "Causa un 450% de daño a todos los enemigos.",
-      "Reduce la duración de los estados alterados activos de todos los aliados 3 turnos.",
-      "Reduce la duración de las bendiciones activas de todos los enemigos 3 turno.",
+      "Reduce la duración de los estados alterados activos de todos los aliados 3 turnos.\n[*]La modificación de duración afecta a efectos purificables, obstinados e impurificables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
+      "Reduce la duración de las bendiciones activas de todos los enemigos 3 turnos.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "Todos los aliados reciben un 35% de defensa durante 5 turnos.",
       "Todos los enemigos reciben -35% de defensa durante 5 turnos."
      ]
@@ -25961,7 +25961,7 @@
      "id": "arcane_blast",
      "lines": [
       "Causa un 220% de daño al objetivo.",
-      "Cuanto más maná tienen los enemigos, más daño recibirán, hasta un 250%.",
+      "Cuanto más maná tiene el enemigo, más daño recibirá, hasta un 250%.",
       "El objetivo lanza automáticamente [#!]Ataque salvaje[#] en un aliado aleatorio cuando el maná está lleno durante 3 turnos."
      ]
     }
@@ -26501,7 +26501,7 @@
      "id": "masterful_balance",
      "lines": [
       "Roba la última bendición de estado descartable de todos los enemigos y la distribuye aleatoriamente entre los aliados.\n[*]Si no se roba ninguna bendición, inflige un 200% de daño a todos los enemigos.",
-      "Quita el último estado alterado purificable de todos los aliados y lo distribuye aleatoriamente entre los enemigos."
+      "Quita el último estado alterado purificable de todos los aliados y lo distribuye aleatoriamente entre los enemigos.\n[*]Si no se distribuye ninguna alteración, inflige un 200% de daño a todos los enemigos."
      ]
     }
    ]
@@ -40914,7 +40914,7 @@
      "id": "destructive_strike",
      "lines": [
       "Causa un 280% de daño al objetivo.",
-      "Cuanto más maná tienen los enemigos, más daño recibirán, hasta un 400%."
+      "Cuanto más maná tiene el enemigo, más daño recibirá, hasta un 400%."
      ]
     }
    ]
@@ -58386,7 +58386,7 @@
      "id": "brutal_bull_rush",
      "lines": [
       "Causa un 360% de daño al objetivo y a los enemigos cercanos.",
-      "Reduce la duración de las bendiciones del objetivo y de los enemigos cercanos 1 turno.",
+      "Reduce la duración de las bendiciones del objetivo y de los enemigos cercanos 1 turno.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "El objetivo y los enemigos cercanos reciben una quemadura corrosiva durante 3 turnos. Esta inflige[#Dynamic] 101 [#]de daño de quemadura y reduce la defensa del objetivo en un -16% cada turno. Inflige daño extra a los héroes con secuaces o un megasecuaz."
      ]
     }
@@ -58409,7 +58409,7 @@
      "id": "freezing_crystal",
      "lines": [
       "Causa un 190% de daño a todos los enemigos.",
-      "Reduce la duración de las bendiciones activas de todos los enemigos 1 turno.",
+      "Reduce la duración de las bendiciones activas de todos los enemigos 1 turno.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "Todos los enemigos reciben escarcha corrosiva durante 4 turnos. Esta inflige[#Dynamic] 70 [#]de daño de escarcha y reduce el ataque del objetivo en un -11% cada turno. Inflige daño extra a los héroes con secuaces o un megasecuaz."
      ]
     }
@@ -58432,7 +58432,7 @@
      "id": "doomstrike",
      "lines": [
       "Causa un 550% de daño al objetivo.",
-      "Reduce la duración de las bendiciones del objetivo y de los enemigos cercanos 1 turno.",
+      "Reduce la duración de las bendiciones del objetivo y de los enemigos cercanos 1 turno.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "El objetivo y los enemigos cercanos reciben veneno corrosivo durante 4 turnos. Este inflige[#Dynamic] 144 [#]de daño de veneno y reduce la regeneración de maná del objetivo en un -13% cada turno. Inflige daño extra a los héroes con secuaces o un megasecuaz. (Afecta solo al maná generado al combinar escudos u obtenido por el equipo de defensa al final de su turno.)"
      ]
     }
@@ -58461,7 +58461,7 @@
      "id": "pulsarstrike",
      "lines": [
       "Causa un 560% de daño al objetivo.",
-      "Reduce la duración de las bendiciones del objetivo y de los enemigos cercanos 2 turno.",
+      "Reduce la duración de las bendiciones del objetivo y de los enemigos cercanos 2 turnos.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "El objetivo y los enemigos cercanos reciben veneno corrosivo durante 4 turnos. Este inflige[#Dynamic] 204 [#]de daño de veneno y reduce la regeneración de maná del objetivo en un -15% cada turno. Inflige daño extra a los héroes con secuaces o un megasecuaz. (Afecta solo al maná generado al combinar escudos u obtenido por el equipo de defensa al final de su turno.)"
      ]
     }
@@ -58506,7 +58506,7 @@
      "id": "draining_blade",
      "lines": [
       "Causa un 280% de daño a todos los enemigos.",
-      "Reduce la duración de las bendiciones activas de todos los enemigos 1 turno.",
+      "Reduce la duración de las bendiciones activas de todos los enemigos 1 turno.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "Todos los enemigos reciben veneno corrosivo durante 4 turnos. Este inflige[#Dynamic] 50 [#]de daño de veneno y reduce la regeneración de maná del objetivo en un -9% cada turno. Inflige daño extra a los héroes con secuaces o un megasecuaz. (Afecta solo al maná generado al combinar escudos u obtenido por el equipo de defensa al final de su turno.)"
      ]
     }
@@ -58998,7 +58998,7 @@
     {
      "id": "royal_meatball_buffet_mayhem",
      "lines": [
-      "Purifica de forma segura los estados alterados de todos los aliados y aumenta el maná de todos los aliados un 10% por cada estado purificado.",
+      "Purifica de forma segura los estados alterados de todos los aliados y aumenta el maná de todos los aliados un 10% por cada estado purificado.\n[*]La purificación segura ignora los efectos secundarios (por ejemplo, el daño con la eliminación) del estado alterado eliminado. Pueden activarse efectos externos, como habilidades pasivas y efectos de familia.",
       "Todos los aliados ignoran las bendiciones defensivas con sus ataques durante 4 turnos. Si se ignora una bendición defensiva, aumenta un 15% el maná del aliado atacante. (Las bendiciones defensivas incluyen los contraataques.)",
       "Todos los aliados son inmunes a los efectos de maná negativos nuevos durante 4 turnos, y su maná aumenta un 20% por cada efecto resistido. (Incluye tanto las alteraciones que afectan a la regeneración de maná como a las que afectan a las reducciones de maná directas.)",
       "[#!]Acumulación (máx.: 10):[#] Todos los aliados obtienen un 35% de ataque. (Descartar reduce las acumulaciones positivas en [#!] 1 [#].)"
@@ -59991,7 +59991,7 @@
      "id": "sylvan_solace",
      "lines": [
       "Todos los aliados recuperan un 27% de vitalidad.\n[*] Recupera un 3% de vitalidad adicional por cada estado alterado que tengan los enemigos hasta un 42% en total.",
-      "Quita el último estado alterado purificable de todos los aliados y lo distribuye aleatoriamente entre los enemigos.",
+      "Quita los últimos 2 estados alterados purificables de todos los aliados y los distribuye aleatoriamente entre los enemigos.",
       "Todos los enemigos obtienen una reducción de un -75% en cualquier curación recibida durante 3 turnos."
      ]
     }
@@ -61500,7 +61500,7 @@
     {
      "id": "cosmic_balance",
      "lines": [
-      "Reduce la duración de las bendiciones activas de todos los enemigos 2 turno.",
+      "Reduce la duración de las bendiciones activas de todos los enemigos 2 turnos.\n[*]La modificación de duración afecta a efectos obstinados, descartables e indescartables.\n[*] Si la duración de cualquier efecto se reduce a cero, se considera que el efecto ha caducado de forma natural.",
       "Inflige un 500% de daño a todos los enemigos.",
       "Cura al héroe un 25% del daño causado.",
       "Al final de cada turno, todos los aliados disparan un [#!]rayo astral[#] contra un objetivo aleatorio durante 5 turnos.\n[*] Cada rayo astral causa un 150% de daño.\n[*] Cada rayo astral reduce en 150 la vitalidad máxima del enemigo golpeado. El efecto es más fuerte contra objetivos con vitalidad potenciada. (La vitalidad máxima no puede ser inferior al 30% de la vitalidad máxima original.\n[*] Reduce toda la vitalidad potenciada en 150 adicional.)"

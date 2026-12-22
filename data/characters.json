@@ -47469,66 +47469,6 @@
       },
       {
         "rarity": 5,
-        "specialId": "firewall_mayhem",
-        "canBeReceivedDate": "2025-05-08 07:00:00",
-        "origin": "CovenantSummon",
-        "id": "fox_ember",
-        "element": "Red",
-        "family": "fox",
-        "baseHealth": 924,
-        "baseAttack": 612,
-        "baseDefense": 601,
-        "manaSpeedId": "average",
-        "passiveSkills": [
-          "reduced_healing_for_all_enemies"
-        ],
-        "classType": "Wizard",
-        "aetherGift": "aether_ailment_shield"
-      },
-      {
-        "rarity": 5,
-        "specialId": "magmatic_burns_mayhem",
-        "canBeReceivedDate": "2025-12-27 07:00:00",
-        "origin": "TowerMagic",
-        "id": "magic_carpet_jwala",
-        "element": "Red",
-        "family": "magic_carpet",
-        "baseHealth": 1120,
-        "baseAttack": 650,
-        "baseDefense": 633,
-        "manaSpeedId": "average",
-        "passiveSkills": [
-          "reduce_big_minion_health",
-          "fly_magic_carpet",
-          "buffs_to_debuffs_on_special_cast_magic_carpet"
-        ],
-        "classType": "Barbarian",
-        "aetherGift": "aether_rage"
-      },
-      {
-        "parentHeroId": "tales1_persa",
-        "rarity": 5,
-        "specialId": "oceans_decay_mayhem",
-        "canBeReceivedDate": "2025-01-09 07:00:00",
-        "origin": "UntoldTales1",
-        "id": "tales1_persa_costume_jellyfish_noble",
-        "element": "Yellow",
-        "family": "tales1_baddies",
-        "baseHealth": 729,
-        "baseAttack": 480,
-        "baseDefense": 493,
-        "manaSpeedId": "changing_tides",
-        "passiveSkills": [
-          "tales1_extra_special_damage_and_add_stacking_mana_generation"
-        ],
-        "classType": "Druid",
-        "aetherGift": "aether_special_boost",
-        "costumeBonusPassiveSkillIds": [
-          "resist_insanity"
-        ]
-      },
-      {
-        "rarity": 5,
         "specialId": "thieving_shot",
         "canBeReceivedDate": "2025-11-24 07:00:00",
         "origin": "Goblin",
@@ -47662,25 +47602,6 @@
       },
       {
         "rarity": 5,
-        "specialId": "alchemy_experiment_mayhem",
-        "canBeReceivedDate": "2025-05-04 07:00:00",
-        "origin": "SuperElemental",
-        "id": "slime_gooze",
-        "element": "Red",
-        "family": "slime",
-        "baseHealth": 1161,
-        "baseAttack": 553,
-        "baseDefense": 582,
-        "manaSpeedId": "average",
-        "passiveSkills": [
-          "summon_slime_minion_on_damage_red",
-          "summon_slime_minion_on_death_red"
-        ],
-        "classType": "Sorcerer",
-        "aetherGift": "aether_special_armor"
-      },
-      {
-        "rarity": 5,
         "specialId": "target_practice_mayhem",
         "canBeReceivedDate": "2026-09-23 07:00:00",
         "origin": "Goblin",
@@ -47752,25 +47673,6 @@
         "aetherGift": "aether_defense"
       },
       {
-        "rarity": 5,
-        "specialId": "seeking_shots_mayhem",
-        "canBeReceivedDate": "2025-09-09 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "institute_professor_morryster",
-        "element": "Purple",
-        "family": "institute",
-        "baseHealth": 1089,
-        "baseAttack": 597,
-        "baseDefense": 635,
-        "manaSpeedId": "average",
-        "passiveSkills": [
-          "reduce_insanity_per_turn",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Fighter",
-        "aetherGift": "aether_counterattack"
-      },
-      {
         "rarity": 4,
         "specialId": "frenzied_rend_mayhem",
         "canBeReceivedDate": "2025-09-09 07:00:00",
@@ -47787,25 +47689,6 @@
         ],
         "classType": "Rogue",
         "aetherGift": "aether_special_boost"
-      },
-      {
-        "rarity": 5,
-        "specialId": "drawn_to_the_depths_mayhem",
-        "canBeReceivedDate": "2025-09-23 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "forsaken_demhalar",
-        "element": "Red",
-        "family": "forsaken",
-        "baseHealth": 1089,
-        "baseAttack": 625,
-        "baseDefense": 607,
-        "manaSpeedId": "fast",
-        "passiveSkills": [
-          "reduce_insanity_per_turn",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Sorcerer",
-        "aetherGift": "aether_rage"
       },
       {
         "rarity": 5,
@@ -47828,43 +47711,6 @@
       },
       {
         "rarity": 5,
-        "specialId": "cult_of_arachnid_mayhem",
-        "canBeReceivedDate": "2025-11-06 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "forsaken_kadath",
-        "element": "Purple",
-        "family": "forsaken",
-        "baseHealth": 1127,
-        "baseAttack": 644,
-        "baseDefense": 628,
-        "manaSpeedId": "fast",
-        "passiveSkills": [
-          "reduce_insanity_per_turn",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Wizard",
-        "aetherGift": "aether_bulwark"
-      },
-      {
-        "rarity": 3,
-        "specialId": "ravenous_pounce_mayhem",
-        "canBeReceivedDate": "2025-12-03 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "forsaken_jax",
-        "element": "Green",
-        "family": "forsaken",
-        "baseHealth": 523,
-        "baseAttack": 307,
-        "baseDefense": 327,
-        "manaSpeedId": "very_fast",
-        "passiveSkills": [
-          "reduce_insanity_per_turn"
-        ],
-        "classType": "Rogue",
-        "aetherGift": "aether_attack"
-      },
-      {
-        "rarity": 5,
         "specialId": "mutated_specimen_mayhem",
         "canBeReceivedDate": "2025-12-03 07:00:00",
         "origin": "ShadowQuest",
@@ -47881,43 +47727,6 @@
         ],
         "classType": "Sorcerer",
         "aetherGift": "aether_ailment_shield"
-      },
-      {
-        "rarity": 4,
-        "specialId": "binding_contract_mayhem",
-        "canBeReceivedDate": "2025-12-03 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "institute_ryleh",
-        "element": "Purple",
-        "family": "institute",
-        "baseHealth": 679,
-        "baseAttack": 373,
-        "baseDefense": 386,
-        "manaSpeedId": "average",
-        "passiveSkills": [
-          "reduce_insanity_per_turn"
-        ],
-        "classType": "Wizard",
-        "aetherGift": "aether_defense"
-      },
-      {
-        "rarity": 5,
-        "specialId": "volatile_crystal_conduit_mayhem",
-        "canBeReceivedDate": "2026-01-11 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "institute_wilcox",
-        "element": "Red",
-        "family": "institute",
-        "baseHealth": 1121,
-        "baseAttack": 663,
-        "baseDefense": 640,
-        "manaSpeedId": "fast",
-        "passiveSkills": [
-          "revive_in_alternative_form_with_insanity_chance",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Ranger",
-        "aetherGift": "aether_special_boost"
       },
       {
         "rarity": 5,
@@ -47978,44 +47787,6 @@
       },
       {
         "rarity": 5,
-        "specialId": "discordant_incantation_mayhem",
-        "canBeReceivedDate": "2026-02-24 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "forsaken_cassilda",
-        "element": "Blue",
-        "family": "forsaken",
-        "baseHealth": 1144,
-        "baseAttack": 656,
-        "baseDefense": 660,
-        "manaSpeedId": "average",
-        "passiveSkills": [
-          "reduce_insanity_per_turn",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Sorcerer",
-        "aetherGift": "aether_counterattack"
-      },
-      {
-        "rarity": 5,
-        "specialId": "sword_of_xuvhosh_mayhem",
-        "canBeReceivedDate": "2026-04-14 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "forsaken_amarosa",
-        "element": "Red",
-        "family": "forsaken",
-        "baseHealth": 1157,
-        "baseAttack": 678,
-        "baseDefense": 650,
-        "manaSpeedId": "average",
-        "passiveSkills": [
-          "reduce_insanity_per_turn",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Paladin",
-        "aetherGift": "aether_vampire"
-      },
-      {
-        "rarity": 5,
         "specialId": "aetheric_transmutation_mayhem",
         "canBeReceivedDate": "2026-07-02 07:00:00",
         "origin": "ShadowQuest",
@@ -48054,25 +47825,6 @@
       },
       {
         "rarity": 5,
-        "specialId": "ocular_ray_mayhem",
-        "canBeReceivedDate": "2026-05-19 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "forsaken_nyctalos",
-        "element": "Purple",
-        "family": "forsaken",
-        "baseHealth": 1161,
-        "baseAttack": 676,
-        "baseDefense": 660,
-        "manaSpeedId": "very_fast",
-        "passiveSkills": [
-          "reduce_insanity_per_turn",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Ranger",
-        "aetherGift": "aether_attack"
-      },
-      {
-        "rarity": 5,
         "specialId": "mysteries_of_the_worm_mayhem",
         "canBeReceivedDate": "2026-08-17 07:00:00",
         "origin": "ShadowQuest",
@@ -48089,25 +47841,6 @@
         ],
         "classType": "Cleric",
         "aetherGift": "aether_fiend_resist"
-      },
-      {
-        "rarity": 5,
-        "specialId": "obliterating_surge_mayhem",
-        "canBeReceivedDate": "2025-09-09 07:00:00",
-        "origin": "ShadowQuest",
-        "id": "forsaken_khatrox",
-        "element": "Green",
-        "family": "forsaken",
-        "baseHealth": 1099,
-        "baseAttack": 637,
-        "baseDefense": 580,
-        "manaSpeedId": "slow",
-        "passiveSkills": [
-          "reduce_insanity_per_turn",
-          "corrupt_minions_all_enemies"
-        ],
-        "classType": "Barbarian",
-        "aetherGift": "aether_bulwark"
       },
       {
         "costumeBonusesId": "musketeer_jun_2026",
@@ -51081,5 +50814,5 @@
       }
     ]
   },
-  "charactersConfigId": -601320310
+  "charactersConfigId": 769610069
 }

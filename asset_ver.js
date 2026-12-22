@@ -2,7 +2,7 @@
 window.AV = {
   "data/PassiveSkillIconCollection.json": "2bc3afe4",
   "data/PassiveSkillIconFlags.json": "d1bce9be",
-  "data/characters.json": "2747f947",
+  "data/characters.json": "668b09b8",
   "data/characters_balanced.json": "b2679aab",
   "data/costume_bonuses.json": "e3b63736",
   "data/hero_order.json": "2286e658",
@@ -372,5 +372,5 @@ window.AV = {
   "langs_json/speed_tc.json": "875803d7",
   "langs_json/speed_tr.json": "98bfbc0d",
   "lottery_display.json": "143446f1",
-  "lottery_official.json": "071a4322",
+  "lottery_official.json": "a9c686e9",
 };
